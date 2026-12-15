@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400">
+<rect width="720" height="400" fill="white"/>
+<text x="360.0" y="24" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold">Held-out exact-match accuracy vs training samples</text>
+<line x1="70" y1="345.0" x2="540" y2="345.0" stroke="#ddd"/>
+<text x="62" y="349.0" text-anchor="end" font-family="sans-serif" font-size="11">0.00</text>
+<line x1="70" y1="268.8" x2="540" y2="268.8" stroke="#ddd"/>
+<text x="62" y="272.8" text-anchor="end" font-family="sans-serif" font-size="11">0.25</text>
+<line x1="70" y1="192.5" x2="540" y2="192.5" stroke="#ddd"/>
+<text x="62" y="196.5" text-anchor="end" font-family="sans-serif" font-size="11">0.50</text>
+<line x1="70" y1="116.2" x2="540" y2="116.2" stroke="#ddd"/>
+<text x="62" y="120.2" text-anchor="end" font-family="sans-serif" font-size="11">0.75</text>
+<line x1="70" y1="40.0" x2="540" y2="40.0" stroke="#ddd"/>
+<text x="62" y="44.0" text-anchor="end" font-family="sans-serif" font-size="11">1.00</text>
+<line x1="70.0" y1="40" x2="70.0" y2="345" stroke="#eee"/>
+<text x="70.0" y="363" text-anchor="middle" font-family="sans-serif" font-size="11">32</text>
+<line x1="226.7" y1="40" x2="226.7" y2="345" stroke="#eee"/>
+<text x="226.7" y="363" text-anchor="middle" font-family="sans-serif" font-size="11">64</text>
+<line x1="383.3" y1="40" x2="383.3" y2="345" stroke="#eee"/>
+<text x="383.3" y="363" text-anchor="middle" font-family="sans-serif" font-size="11">128</text>
+<line x1="540.0" y1="40" x2="540.0" y2="345" stroke="#eee"/>
+<text x="540.0" y="363" text-anchor="middle" font-family="sans-serif" font-size="11">256</text>
+<line x1="70" y1="40" x2="70" y2="345" stroke="#333"/><line x1="70" y1="345" x2="540" y2="345" stroke="#333"/>
+<text x="305.0" y="390" text-anchor="middle" font-family="sans-serif" font-size="12">Training samples N (log scale) — 260 unseen combos tested</text>
+<path d="M70.0,40.0 L226.7,40.0 L383.3,40.0 L540.0,40.0" fill="none" stroke="#1f77b4" stroke-width="2.5"/>
+<circle cx="70.0" cy="40.0" r="4" fill="#1f77b4"/>
+<circle cx="226.7" cy="40.0" r="4" fill="#1f77b4"/>
+<circle cx="383.3" cy="40.0" r="4" fill="#1f77b4"/>
+<circle cx="540.0" cy="40.0" r="4" fill="#1f77b4"/>
+<line x1="565" y1="60" x2="590" y2="60" stroke="#1f77b4" stroke-width="3"/>
+<text x="596" y="64" font-family="sans-serif" font-size="12">CAWM</text>
+<path d="M70.0,283.6 L226.7,164.3 L383.3,60.7 L540.0,43.1" fill="none" stroke="#d62728" stroke-width="2.5"/>
+<circle cx="70.0" cy="283.6" r="4" fill="#d62728"/>
+<line x1="70.0" y1="265.3" x2="70.0" y2="301.9" stroke="#d62728" stroke-width="1"/>
+<circle cx="226.7" cy="164.3" r="4" fill="#d62728"/>
+<line x1="226.7" y1="92.2" x2="226.7" y2="236.5" stroke="#d62728" stroke-width="1"/>
+<circle cx="383.3" cy="60.7" r="4" fill="#d62728"/>
+<line x1="383.3" y1="54.3" x2="383.3" y2="67.2" stroke="#d62728" stroke-width="1"/>
+<circle cx="540.0" cy="43.1" r="4" fill="#d62728"/>
+<line x1="540.0" y1="40.4" x2="540.0" y2="45.8" stroke="#d62728" stroke-width="1"/>
+<line x1="565" y1="100" x2="590" y2="100" stroke="#d62728" stroke-width="3"/>
+<text x="596" y="104" font-family="sans-serif" font-size="12">Transformer WM</text>
+<path d="M70.0,325.4 L226.7,295.7 L383.3,152.2 L540.0,40.4" fill="none" stroke="#2ca02c" stroke-width="2.5"/>
+<circle cx="70.0" cy="325.4" r="4" fill="#2ca02c"/>
+<line x1="70.0" y1="320.6" x2="70.0" y2="330.3" stroke="#2ca02c" stroke-width="1"/>
+<circle cx="226.7" cy="295.7" r="4" fill="#2ca02c"/>
+<line x1="226.7" y1="289.5" x2="226.7" y2="301.9" stroke="#2ca02c" stroke-width="1"/>
+<circle cx="383.3" cy="152.2" r="4" fill="#2ca02c"/>
+<line x1="383.3" y1="126.5" x2="383.3" y2="178.0" stroke="#2ca02c" stroke-width="1"/>
+<circle cx="540.0" cy="40.4" r="4" fill="#2ca02c"/>
+<line x1="540.0" y1="40.0" x2="540.0" y2="41.1" stroke="#2ca02c" stroke-width="1"/>
+<line x1="565" y1="140" x2="590" y2="140" stroke="#2ca02c" stroke-width="3"/>
+<text x="596" y="144" font-family="sans-serif" font-size="12">Dense MLP WM</text>
+</svg>

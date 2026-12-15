@@ -1,0 +1,77 @@
+# CAWM：不靠暴力 scaling 的结构化世界模型（理论 + 最小原型）
+
+> **状态：理论第一步已证/已数值核验，最小原型（MVP）在合成模块化因果世界中完成 3 种子对比实验。**
+> 这不是“已经解决 JEPA”，也不是 AGI；这是一个可复现、可反驳、范围明确的研究起点。
+
+有人放话“彻底解决 JEPA”。我们的回应不是对骂，而是把最基本的问题推清楚、写出代码、跑出对照实验：JEPA 为什么会坍塌？防坍塌到底保证了什么？什么情况下因子根本不可辨识？结构化先验到底能带来多少样本效率与适应优势？
+
+## 核心结果一图流
+
+**样本效率与组合泛化**（留出 260 个未见全局组合上的 4 因子全对率，3 种子均值；参数/步数匹配）：
+
+| 训练样本 N | CAWM (6,099 参数) | Transformer WM (6,919 参数) | Dense MLP WM (6,028 参数) |
+|---:|---:|---:|---:|
+| 32 | **1.000 ± 0.000** | 0.201 ± 0.060 | 0.064 ± 0.016 |
+| 64 | **1.000 ± 0.000** | 0.592 ± 0.237 | 0.162 ± 0.020 |
+| 128 | **1.000 ± 0.000** | 0.932 ± 0.021 | 0.632 ± 0.084 |
+| 256 | **1.000 ± 0.000** | 0.990 ± 0.009 | 0.999 ± 0.002 |
+
+**持续适应**（改变 1 个因子的规则，用 32 条新样本微调 160 步；3 种子均值）：
+
+| 模型 | 改动因子准确率 | 未改动因子联合精确率 | 4 因子全对率 |
+|---|---:|---:|---:|
+| CAWM | **0.987 ± 0.022** | **1.000 ± 0.000** | **0.987 ± 0.022** |
+| Transformer WM | 0.851 ± 0.089 | 0.865 ± 0.087 | 0.747 ± 0.153 |
+| Dense MLP WM | 0.456 ± 0.033 | 0.917 ± 0.026 | 0.422 ± 0.032 |
+
+**内部诊断**：CAWM 潜表征有效秩均值 7.97（本质最大 8，无坍塌）；学到的动作→slot 门控几乎严格对角（对角均值 2.383 vs 非对角 <0.001）——稀疏因果边是从数据学出来的，不是写死的。
+
+> 诚实的细节：更早的适应步数（~40 步）Transformer 适应更快但会遗忘其他因子；160 步时 CAWM 反超且零遗忘。实验是约 6k 参数的小模型、合成因子对齐向量观测，不能外推到像素级/前沿规模；详见技术报告“局限”一节。
+
+## 理论与算法
+
+- **P1（线性高斯定理，已证 + 数值核验）**：无约束线性 JEPA 的全局最优是 `E=0`（数值 loss `1.24e-36`）；加白化约束 `EΣxEᵀ=I_d` 后 `rank(E)=d`，最优预测器 `P*=EAΣxEᵀ`，剩余损失闭式
+  `L(W)=tr(WΣ̃εWᵀ)+||WÃ(I−WᵀW)||_F²`。
+  重要警告：`d=n` 时所有正交白化编码器损失相同（std `7.9e-17`）——防坍塌 ≠ 因子化。
+- **P2（K=2 最小情形）**：动作→slot 分组稀疏 `Ω(θ)` 只在 `|b1|≠|b2|` 时钉住因子轴；`|b1|=|b2|` 时 `Ω(θ)≡2|b|`，**连续旋转不可辨识**——这是明确反例，迫使算法加入独立性/非高斯约束与多步非线性预测。
+- **P3（玩具分离）**：K 个独立二元模块，模块化学习 `Θ(K)` 样本 vs 无结构查表 `Ω(2^K)`。
+- **CAWM v0.2**：共享编码器 → K 个 slot；EMA 目标编码器；per-slot predictor 输入全部动作 + group Lasso 自动发现稀疏动作边；JEPA 潜损失 + VICReg 防坍塌 + 共享解码器监督下一状态。
+
+## 目录（所有研究内容）
+
+- [`technical-report.md`](technical-report.md)：完整技术报告（摘要、理论、算法、实验协议、结果、讨论与局限、下一步）
+- [`x-thread-zh.md`](x-thread-zh.md)：可直接发的 X 推文串草稿（不点名、不带脏字、只摆可复现事实）
+- `research/`
+  - [`cawm-v0.1.md`](research/cawm-v0.1.md)：CAWM 算法提案
+  - [`cawm-theory-step1.md`](research/cawm-theory-step1.md)：P1 严格推导、P2/P3 精确版本、数值验证记录
+  - [`cawm-p2-minimal.md`](research/cawm-p2-minimal.md)：P2 最小 K=2 反例与修补条件
+  - [`cawm_experiment.py`](research/cawm_experiment.py)：环境 + 三模型 + 样本效率/持续适应实验（约 150 秒 CPU 全量）
+  - [`verify_p1.py`](research/verify_p1.py)、[`verify_p2.py`](research/verify_p2.py)：纯 numpy 数值核验
+  - [`summarize_results.py`](research/summarize_results.py)：从原始 JSON 生成表格/CSV/SVG
+- `results/`
+  - [`results.json`](results/results.json)：全部原始运行记录（含每种子逐因子准确率、潜有效秩、动作门控）
+  - [`summary.md`](results/summary.md)、[`sample_efficiency.csv`](results/sample_efficiency.csv)、[`adaptation.csv`](results/adaptation.csv)
+  - [`sample_efficiency.svg`](results/sample_efficiency.svg)：样本效率曲线
+- [`requirements.txt`](requirements.txt)、[`LICENSE`](LICENSE)
+
+## 复现
+
+```powershell
+pip install -r requirements.txt
+python research/verify_p1.py
+python research/verify_p2.py
+python research/cawm_experiment.py --mode full --threads 4
+python research/summarize_results.py
+```
+
+## 对“彻底解决 JEPA”的最低验证标准
+
+1. 可复现的代码和权重/配置；
+2. 论文或至少预印本，写清假设、基线和失败情形；
+3. 与 JEPA/SADL/Transformer 世界模型在同等参数与算力下的对比。
+
+在拿出这三样之前，“彻底解决”只是一个待验证声明，不是结果。本仓库同样不声称“解决 JEPA”，只给出可检验的第一步与公开的实验记录，欢迎复现、挑错或拿出真东西反驳。
+
+---
+
+**声明：本仓库全部文字、推导、代码与图表均由 AI 助手（DeepSeek Harness）生成；数值结果由脚本在本地实际运行产生并已核对。**

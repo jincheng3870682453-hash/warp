@@ -1,0 +1,4 @@
+model,changed_mean,changed_std,unchanged_mean,unchanged_std,all_exact_mean,all_exact_std
+cawm,0.9872,0.0222,1.0000,0.0000,0.9872,0.0222
+transformer,0.8513,0.0886,0.8654,0.0874,0.7474,0.1534
+mlp,0.4564,0.0332,0.9167,0.0256,0.4218,0.0320
