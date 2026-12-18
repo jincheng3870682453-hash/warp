@@ -10,6 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f6feb.svg" alt="License MIT"/></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-3776ab.svg" alt="Python 3.10+"/></a>
   <img src="https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg" alt="PyTorch"/>
+  <a href="https://github.com/jincheng3870682453-hash/warp/actions/workflows/ci.yml"><img src="https://github.com/jincheng3870682453-hash/warp/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
   <img src="https://img.shields.io/badge/tests-14%20passing-2ea043.svg" alt="Tests passing"/>
   <img src="https://img.shields.io/badge/status-research%20prototype-8b949e.svg" alt="Research prototype"/>
   <img src="https://img.shields.io/badge/modalities-vision%20%7C%20text%20%7C%20audio%20%7C%20video-6f42c1.svg" alt="Modalities"/>
