@@ -16,6 +16,14 @@ L = ||ẑ_{t+1} − sg(z̄_{t+1})||² + λ_w||Cov(z_t) − I||_F² + λ_s Σ_{i,
 
 一个 cell、一个公式、一个 loss：潜预测 + 白化防坍塌 + 动作列分组稀疏。最小可运行验证：`warp.py` + `test_warp.py`——2 个三元因子、2 个动作、16 条训练样本、留出 12 个未见组合，500 步后未见组合精确匹配 **100%**，潜有效秩 3.95/4，动作门控严格对角，4 个单元测试全部通过（CPU 约 1.5 秒）。短文与可直接发的推文串见 [`warp-article-zh.md`](warp-article-zh.md)。
 
+## v0.3 新增：混合观测、消融、纯 JEPA（2026-12-18）
+
+1. **因子对齐消融**：同架构下，动作稀疏项单独就能达到 N=32/64 全对（1.000），并把动作门控从 CE-only 的 0.376 提到 0.999；白化单独几乎没用（0.732 @ N=32），在这个有逐因子标签的玩具里 JEPA/白化不是取得满分的必要条件。
+2. **未知混合观测**：`x = Q·one_hot(state)`，随机正交混合 `Q`，训练损失不看因子标签。新加双线性 WARP 单元 `z'_i = A_i z_i + Σ_j a_j B_ij z_i`（468 参数 vs 稠密残差 1,252、直接 MLP 1,308）：单混合矩阵下 N=64 三模型都能 1.000，但换 3 个混合矩阵后稀疏版平均只有 0.917（最低 0.773），**未分解完整双线性基线 1.000 全过**。结论：在混合观测上未证明稀疏 WARP 的样本效率优势，只有参数更少和动作图更可读。
+3. **纯 JEPA 自监督（最小可用版）**：`Bilinear-WARP` + EMA target + 强防坍塌 `whiten=2.0` + action sparse，训练损失**不含观测重构、不含因子标签**，只预测下一潜状态。K=4 混合观测、留出 260 个组合、后验岭回归线性读出：N=64 0.946±0.093；N=128 0.973±0.034；**N=256 三个种子均 1.000**，潜有效秩 7.93/8。弱防坍塌（0.05）在 2/3 种子上会掉到 0.15–0.62，强防坍塌是关键。仍只是合成线性混合玩具，不是真实感知或“解决 JEPA”。
+
+详情：[`results/v03_summary.md`](results/v03_summary.md)。新增测试 [`test_bilinear_warp.py`](test_bilinear_warp.py)，目前全部 7 个单元测试通过。
+
 ## 核心结果一图流
 
 **样本效率与组合泛化**（留出 260 个未见全局组合上的 4 因子全对率，3 种子均值；参数/步数匹配）：
@@ -50,7 +58,7 @@ L = ||ẑ_{t+1} − sg(z̄_{t+1})||² + λ_w||Cov(z_t) − I||_F² + λ_s Σ_{i,
 
 ## 目录（所有研究内容）
 
-- [`warp.py`](warp.py) + [`test_warp.py`](test_warp.py)：收成一个东西的核心单元与最小单元测试（先跑这个）
+- [`warp.py`](warp.py) + [`test_warp.py`](test_warp.py) + [`test_bilinear_warp.py`](test_bilinear_warp.py)：核心 WARP cell、双线性混合观测 cell 与单元测试（先跑这个）
 - [`warp-article-zh.md`](warp-article-zh.md)：WARP 短文、标题与可直接发的 X 推文串
 - [`technical-report.md`](technical-report.md)：完整技术报告（摘要、理论、算法、实验协议、结果、讨论与局限、下一步）
 - [`x-thread-zh.md`](x-thread-zh.md)：可直接发的 X 推文串草稿（不点名、不带脏字、只摆可复现事实）
@@ -61,7 +69,12 @@ L = ||ẑ_{t+1} − sg(z̄_{t+1})||² + λ_w||Cov(z_t) − I||_F² + λ_s Σ_{i,
   - [`cawm_experiment.py`](research/cawm_experiment.py)：环境 + 三模型 + 样本效率/持续适应实验（约 150 秒 CPU 全量）
   - [`verify_p1.py`](research/verify_p1.py)、[`verify_p2.py`](research/verify_p2.py)：纯 numpy 数值核验
   - [`summarize_results.py`](research/summarize_results.py)：从原始 JSON 生成表格/CSV/SVG
+  - [`warp_ablation.py`](research/warp_ablation.py)：同架构八种损失消融
+  - [`warp_mixed_observation.py`](research/warp_mixed_observation.py)：混合观测、MLP/双线性 WARP、稠密基线、纯 JEPA 自监督
+  - [`summarize_v03.py`](research/summarize_v03.py)：生成 v0.3 汇总
 - `results/`
+  - [`v03_summary.md`](results/v03_summary.md)：v0.3 消融、混合观测、跨混合矩阵鲁棒性、纯 JEPA 结果
+  - `ablation_v03.json`、`mixed_full_v03.json`、`jepa_pure_n64.json`、`jepa_pure_strong_n64.json`、`jepa_pure_max_n128_256.json` 等原始记录
   - [`results.json`](results/results.json)：全部原始运行记录（含每种子逐因子准确率、潜有效秩、动作门控）
   - [`summary.md`](results/summary.md)、[`sample_efficiency.csv`](results/sample_efficiency.csv)、[`adaptation.csv`](results/adaptation.csv)
   - [`sample_efficiency.svg`](results/sample_efficiency.svg)：样本效率曲线
@@ -75,6 +88,12 @@ python research/verify_p1.py
 python research/verify_p2.py
 python research/cawm_experiment.py --mode full --threads 4
 python research/summarize_results.py
+# v0.3 单元测试
+python -m unittest discover -s . -p "test_*.py" -v
+# v0.3 消融 / 混合观测 / 纯 JEPA（CPU）
+python research/warp_ablation.py --threads 4
+python research/warp_mixed_observation.py --mode full --threads 4
+python research/summarize_v03.py
 ```
 
 ## 对“彻底解决 JEPA”的最低验证标准

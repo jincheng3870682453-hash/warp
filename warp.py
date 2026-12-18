@@ -58,6 +58,47 @@ class WARP(nn.Module):
         return self.action_column_norms().sum()
 
 
+class BilinearActionCell(nn.Module):
+    """Bilinear WARP cell for linearly mixed discrete observations.
+
+        z'_i = A_i z_i + sum_j a_j B_ij z_i
+
+    A_i is the action-independent local transition. Each B_ij is the effect of
+    action j on slot i; a group-Lasso penalty on whole matrices learns which
+    action affects which slot. At initialization every A_i is identity and every
+    B_ij is zero.
+    """
+
+    def __init__(self, num_slots, latent_dim, num_actions=None):
+        super().__init__()
+        self.num_slots = num_slots
+        self.latent_dim = latent_dim
+        self.num_actions = num_slots if num_actions is None else num_actions
+        self.base = nn.ParameterList([
+            nn.Parameter(torch.eye(latent_dim)) for _ in range(num_slots)
+        ])
+        self.effects = nn.ParameterList([
+            nn.Parameter(torch.zeros(self.num_actions, latent_dim, latent_dim))
+            for _ in range(num_slots)
+        ])
+
+    def forward(self, z, a):
+        """z: (B,K,L), a: (B,A) -> z_hat_next: (B,K,L)."""
+        outs = []
+        for i in range(self.num_slots):
+            base = z[:, i] @ self.base[i].T
+            per_action = torch.einsum('bd,acd->bac', z[:, i], self.effects[i])
+            outs.append(base + (per_action * a.unsqueeze(-1)).sum(dim=1))
+        return torch.stack(outs, dim=1)
+
+    def action_column_norms(self):
+        """(K slots, A actions): Frobenius norm of every action-effect matrix."""
+        return torch.stack([e.norm(dim=(1, 2)) for e in self.effects], dim=0)
+
+    def group_lasso(self):
+        return self.action_column_norms().sum()
+
+
 def vicreg_loss(z, eps=1e-4):
     """Variance + covariance anti-collapse on latent features z (B, ...)."""
     z = z.reshape(z.shape[0], -1)
