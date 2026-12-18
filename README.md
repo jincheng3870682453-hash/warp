@@ -34,6 +34,25 @@ L = ||ẑ_{t+1} − sg(z̄_{t+1})||² + λ_w||Cov(z_t) − I||_F² + λ_s Σ_{i,
 - **INTACT 式本地动作似然辅助头**：N=64 读出均值 0.758–0.846（最好 0.846±0.092），也低于强 VICReg 纯 JEPA 的 0.946。**负面/未复现完整目标**。
 - 保留的最佳纯 JEPA 配置不变：`Bilinear-WARP + EMA + latent prediction + VICReg whiten=2.0 + action group Lasso=2e-3`，N=256 三种子读出 1.000，有效秩 7.93/8。官方完整 SADL 架构（hidden H + BatchNorm projector Z）尚未在本机复现，不声称超过或复现 SADL 论文指标。
 
+## v1.0 真实图像 JEPA（2026-12-18 晚）
+
+不再用 one-hot 合成世界：`research/real_image_jepa.py` 在**真实 MNIST 手写数字图片**上端到端自监督训练。
+
+- 每张 28×28 图切成 4 个 14×14 patch；随机遮住 1 个，在线编码器只看其余 3 个，预测器根据上下文预测**EMA 目标编码器**对被遮 patch 的潜表征；全图池化特征加 VICReg 防坍塌。**训练全程不用标签**，标签只在冻结后的线性探针评估时使用。
+- 模型 113,600 个可训练参数，CPU 训练；保存了权重 `results/real_mnist_jepa_model.pt`。
+
+真实结果（MNIST test 10,000 张，线性探针）：
+
+| 设置 | 无标签训练量 | 线性探针准确率 |
+|---|---:|---:|
+| VICReg-JEPA（保存权重那次） | 20,000 张, 40 轮 | **88.23%** |
+| VICReg-JEPA（更长） | 40,000 张, 50 轮 | **88.55%** |
+| SIGReg-JEPA | 20,000 张, 40 轮 | 84.47% |
+| 随机初始化同架构编码器 | — | 82.38% |
+| 原始像素逻辑回归 | — | 89.92% |
+
+**结论**：无标签 JEPA 学到了真实可迁移的视觉表征（比随机初始化同架构高 5.9–6.2 个百分点，潜有效秩 59.2/64 没塌）；但还差于直接拿原始像素做线性分类约 1.4 个百分点，更不是 SOTA 或“解决 JEPA”。SIGReg 在连续图像特征上能跑，但仍不如 VICReg 在这个小网络里。
+
 ## 核心结果一图流
 
 **样本效率与组合泛化**（留出 260 个未见全局组合上的 4 因子全对率，3 种子均值；参数/步数匹配）：
@@ -84,8 +103,11 @@ L = ||ẑ_{t+1} − sg(z̄_{t+1})||² + λ_w||Cov(z_t) − I||_F² + λ_s Σ_{i,
   - [`summarize_v03.py`](research/summarize_v03.py)：生成 v0.3 汇总
   - [`warp_regularizers.py`](research/warp_regularizers.py)：SIGReg / canonical capacity / SADL-style bridge 的独立重实现
   - [`summarize_followup.py`](research/summarize_followup.py)：生成公开代码跟踪报告
+  - [`real_image_jepa.py`](research/real_image_jepa.py)：真实 MNIST 图像上的端到端自监督 JEPA（掩码 patch 预测 + EMA target + VICReg/SIGReg + 线性探针）
 - `results/`
   - [`v04_followup.md`](results/v04_followup.md)：公开 SADL/INTACT/LeWM 源码要点与移植对照（含负面结果）
+  - `real_mnist_jepa.json`、`real_mnist_jepa_run1.json`、`real_mnist_jepa_run2.json`、`real_mnist_jepa_sigreg.json`、`real_mnist_pilot.json`：真实图像实验原始记录
+  - `real_mnist_jepa_model.pt`：20k/40 轮 VICReg-JEPA 保存的权重（online + target encoder）
   - [`v03_summary.md`](results/v03_summary.md)：v0.3 消融、混合观测、跨混合矩阵鲁棒性、纯 JEPA 结果
   - `ablation_v03.json`、`mixed_full_v03.json`、`jepa_pure_n64.json`、`jepa_pure_strong_n64.json`、`jepa_pure_max_n128_256.json` 等原始记录
   - [`results.json`](results/results.json)：全部原始运行记录（含每种子逐因子准确率、潜有效秩、动作门控）
@@ -107,6 +129,8 @@ python -m unittest discover -s . -p "test_*.py" -v
 python research/warp_ablation.py --threads 4
 python research/warp_mixed_observation.py --mode full --threads 4
 python research/summarize_v03.py
+# 真实 MNIST 图像 JEPA（会自动下载数据到 data/；CPU 约 90 秒 / 20k 图 40 轮）
+python research/real_image_jepa.py --unlabeled 20000 --epochs 40 --threads 6
 ```
 
 ## 对“彻底解决 JEPA”的最低验证标准
