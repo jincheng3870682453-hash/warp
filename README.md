@@ -34,6 +34,26 @@ L = ||ẑ_{t+1} − sg(z̄_{t+1})||² + λ_w||Cov(z_t) − I||_F² + λ_s Σ_{i,
 - **INTACT 式本地动作似然辅助头**：N=64 读出均值 0.758–0.846（最好 0.846±0.092），也低于强 VICReg 纯 JEPA 的 0.946。**负面/未复现完整目标**。
 - 保留的最佳纯 JEPA 配置不变：`Bilinear-WARP + EMA + latent prediction + VICReg whiten=2.0 + action group Lasso=2e-3`，N=256 三种子读出 1.000，有效秩 7.93/8。官方完整 SADL 架构（hidden H + BatchNorm projector Z）尚未在本机复现，不声称超过或复现 SADL 论文指标。
 
+## v2.0 可安装统一多模态 JEPA 框架 `warpjepa`（2026-12-18）
+
+仓库现在包含一个可安装、可训练、可断点续训、可评估、可推理的多模态包 `warpjepa/`：
+
+- **统一架构**：`VisionEncoder`（CNN）、`TextEncoder`（Embedding + Transformer）、`AudioEncoder`（1D CNN）各自编码到同一维共享潜空间；每个模态在线编码后通过共享 predictor + 目标模态 query 预测其余模态的 EMA target 潜表示；VICReg 防坍塌。缺失模态时可只输入存在模态。
+- **完整工程**：`pyproject.toml`、配置 `configs/omni_smoke.json`、数据 `warpjepa/data.py`（内置配对合成数据 + `load_torch_dataset` 接口）、训练/断点/评估/线性探针/跨模态检索、CLI `python -m warpjepa train|eval|predict`、示例权重 `checkpoints/omni_jepa_smoke.pt`、14 个单元测试全过（含模态 dropout、反向梯度、权重存取、1 轮训练冒烟）。
+- **实测冒烟（不是吹成绩）**：256 条配对合成样本训练 80 轮，JEPA loss 1.37 → 0.42，总 loss 1.73 → 0.51；音频线性探针 100%，但视觉/文本线性探针只有 0.16/0.03，跨模态预测检索基本是随机水平（0.00–0.02，100 个候选中随机≈0.01）。结论：**流水线确实能端到端训练和保存权重，但跨模态对齐在当前合成数据和 12.7 万参数小模型上尚未学成**，需要更长训练/更大模型/真实配对数据，不把“能跑”冒充“已对齐”。
+
+快速开始：
+
+```bash
+pip install -e .
+python -m warpjepa train --config configs/omni_smoke.json
+python -m warpjepa eval --config configs/omni_smoke.json
+python -m warpjepa predict --config configs/omni_smoke.json
+# 断点续训：python -m warpjepa train --config configs/omni_smoke.json --resume checkpoints/omni_jepa_smoke.pt
+```
+
+真实 MNIST 视觉 JEPA 仍是 `research/real_image_jepa.py`（88.55% 线性探针），尚未替换掉其视觉分支接入统一包。
+
 ## v1.0 真实图像 JEPA（2026-12-18 晚）
 
 不再用 one-hot 合成世界：`research/real_image_jepa.py` 在**真实 MNIST 手写数字图片**上端到端自监督训练。
@@ -87,6 +107,7 @@ L = ||ẑ_{t+1} − sg(z̄_{t+1})||² + λ_w||Cov(z_t) − I||_F² + λ_s Σ_{i,
 
 ## 目录（所有研究内容）
 
+- [`warpjepa/`](warpjepa/) + [`pyproject.toml`](pyproject.toml) + [`configs/omni_smoke.json`](configs/omni_smoke.json) + [`test_omni.py`](test_omni.py)：统一多模态 JEPA 可安装包、配置与测试
 - [`warp.py`](warp.py) + [`test_warp.py`](test_warp.py) + [`test_bilinear_warp.py`](test_bilinear_warp.py)：核心 WARP cell、双线性混合观测 cell 与单元测试（先跑这个）
 - [`warp-article-zh.md`](warp-article-zh.md)：WARP 短文、标题与可直接发的 X 推文串
 - [`technical-report.md`](technical-report.md)：完整技术报告（摘要、理论、算法、实验协议、结果、讨论与局限、下一步）

@@ -1,0 +1,60 @@
+{
+  "dataset": "MNIST",
+  "protocol": "CNN-JEPA masked-image latent prediction + EMA target + VICReg; frozen linear probe",
+  "config": {
+    "out": "G:\\AI agent\\publish\\results\\real_mnist_cnn_pilot.json",
+    "save_model": "G:\\AI agent\\publish\\results\\real_mnist_cnn_pilot.pt",
+    "unlabeled": 10000,
+    "probe_train": 5000,
+    "epochs": 5,
+    "batch": 128,
+    "lr": 0.001,
+    "reg_weight": 1.0,
+    "d": 128,
+    "threads": 6,
+    "seed": 0
+  },
+  "trainable_params": 177088,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.5338395623824536,
+      "jepa": 0.08091046501142092,
+      "reg": 0.45292909959187877,
+      "elapsed_s": 9.1
+    },
+    {
+      "epoch": 2,
+      "loss": 0.2183168582045115,
+      "jepa": 0.0373737871981202,
+      "reg": 0.18094307088699096,
+      "elapsed_s": 17.8
+    },
+    {
+      "epoch": 3,
+      "loss": 0.18536651325531495,
+      "jepa": 0.05600561211124445,
+      "reg": 0.12936090133511102,
+      "elapsed_s": 26.6
+    },
+    {
+      "epoch": 4,
+      "loss": 0.2017172892124225,
+      "jepa": 0.08715564996386185,
+      "reg": 0.1145616390575201,
+      "elapsed_s": 35.3
+    },
+    {
+      "epoch": 5,
+      "loss": 0.24057952085366616,
+      "jepa": 0.13120229551807427,
+      "reg": 0.10937722533559188,
+      "elapsed_s": 44.2
+    }
+  ],
+  "probe_acc": 0.9164999723434448,
+  "random_init_probe_acc": 0.9106000065803528,
+  "raw_pixel_probe_acc": 0.8913999795913696,
+  "latent_eff_rank": 35.24315643310547,
+  "latent_std": 1.0117131471633911
+}
