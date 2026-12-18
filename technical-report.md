@@ -248,7 +248,18 @@ python research/summarize_results.py
 
 ### 9.4 测试
 
-`test_warp.py`（4 个旧测试）+ `test_bilinear_warp.py`（3 个新测试：恒等初始化、解析局部动力学精确性、混合观测训练冒烟）全部通过（7 tests, CPU 约 3 秒）。
+`test_warp.py`（4 个旧测试）+ `test_bilinear_warp.py`（3 个新测试：恒等初始化、解析局部动力学精确性、混合观测训练冒烟）+ `test_regularizers.py`（3 个测试：SIGReg 对坍塌/低秩的惩罚、canonical capacity 对恒等/独立通道的区分、SADL bridge 在无损通道失活）共 10 个测试全部通过（CPU 约 3.3 秒）。
+
+### 9.5 v0.4 公开代码跟踪（SADL / INTACT / LeWM / V-JEPA 2）
+
+公开代码确认存在：`zju3dv/SADL`（MIT，378★）公开了 SIGReg、CanonicalCapacityMatching 及多种 free-energy 模式；`zju3dv/INTACT-JEPA`（1347★）公开方法文档与训练代码；`lucas-maes/le-wm`（4719★）公开 `jepa.py`；`facebookresearch/vjepa2`（5026★）公开视频 JEPA 训练/模型；`hhxpoint/solved-jepa` 追踪声明时间线。
+
+- **SADL 核心机制（源码读到）**：BatchNorm projector 减去 batch 均值，可能让编码器的共享方向坍塌在端点 Z 不可见；因此除了输出正则器 D(Z)，还要比较 detached demand 与上游编码器 H 到 Z 的 finite-SNR canonical capacity，若 supply 不足才直接约束 H。完整官方训练依赖 CUDA/Hopper kernel 与 stable-worldmodel；本机没有照搬整套框架。
+- **SIGReg 移植（独立重实现，`research/warp_regularizers.py`）**：随机单位投影 + Epps–Pulley 特征函数与标准高斯匹配。纯 JEPA、K=4 混合观测、N=64、3 种子：w=0.1 读出 0.715±0.147，w=0.5 0.601±0.173，w=2 0.395±0.042，w=0.1+sparse 0.721；与 VICReg2 同用 0.499±0.090。均低于 VICReg2+sparse 的 0.946±0.093。结论：在离散 one-hot 线性混合的 12 维瓶颈里强行匹配连续高斯边际会冲突；SIGReg 对像素连续特征（LeWM 原设定）可能有效，但在我们的玩具不适用。此结论不外推到 SADL 原文任务。
+- **INTACT 式 local action likelihood**：从在线潜状态 `z_t` 与观测到的潜变化 `m_t = ema(z_{t+1}) - z_t` 预测动作（二元交叉熵，辅助权重 1/2 测试）。N=64 读出均值 0.758–0.846，最佳 `VICReg2 + action aux w=2` 0.846±0.092，仍低于不加动作头的 0.946±0.093。完整 INTACT 还包括 goal 意图分支、SIGReg 与 forward 项共用编码器；未在本地复现整套 INTACT训练，不能把结果与论文直接比较。
+- 当前纯 JEPA 最佳配置仍是 `Bilinear-WARP + EMA + latent prediction + VICReg(2.0) + group Lasso(2e-3)`：N=256 时 3 种子 260 留出组合线性读出 1.000，有效秩 7.93。完整数据表和种子结果在 `results/v04_followup.md` / `v04_followup.csv`。
+
+补充：`test_bilinear_warp.py` 的训练冒烟测试已加固定 `torch.manual_seed(0)` + 单线程，避免测试发现顺序影响 RNG。
 
 ---
 

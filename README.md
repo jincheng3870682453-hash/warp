@@ -22,7 +22,17 @@ L = ||ẑ_{t+1} − sg(z̄_{t+1})||² + λ_w||Cov(z_t) − I||_F² + λ_s Σ_{i,
 2. **未知混合观测**：`x = Q·one_hot(state)`，随机正交混合 `Q`，训练损失不看因子标签。新加双线性 WARP 单元 `z'_i = A_i z_i + Σ_j a_j B_ij z_i`（468 参数 vs 稠密残差 1,252、直接 MLP 1,308）：单混合矩阵下 N=64 三模型都能 1.000，但换 3 个混合矩阵后稀疏版平均只有 0.917（最低 0.773），**未分解完整双线性基线 1.000 全过**。结论：在混合观测上未证明稀疏 WARP 的样本效率优势，只有参数更少和动作图更可读。
 3. **纯 JEPA 自监督（最小可用版）**：`Bilinear-WARP` + EMA target + 强防坍塌 `whiten=2.0` + action sparse，训练损失**不含观测重构、不含因子标签**，只预测下一潜状态。K=4 混合观测、留出 260 个组合、后验岭回归线性读出：N=64 0.946±0.093；N=128 0.973±0.034；**N=256 三个种子均 1.000**，潜有效秩 7.93/8。弱防坍塌（0.05）在 2/3 种子上会掉到 0.15–0.62，强防坍塌是关键。仍只是合成线性混合玩具，不是真实感知或“解决 JEPA”。
 
-详情：[`results/v03_summary.md`](results/v03_summary.md)。新增测试 [`test_bilinear_warp.py`](test_bilinear_warp.py)，目前全部 7 个单元测试通过。
+详情：[`results/v03_summary.md`](results/v03_summary.md)。新增测试 [`test_bilinear_warp.py`](test_bilinear_warp.py)，目前全部 10 个单元测试通过。
+
+## v0.4 公开 JEPA 代码跟踪（2026-12-18 晚）
+
+已查并阅读公开源码：`zju3dv/SADL`（378★，MIT）、`zju3dv/INTACT-JEPA`（1347★）、`lucas-maes/le-wm`（4719★）、`facebookresearch/vjepa2`（5026★），以及追踪仓库 `hhxpoint/solved-jepa`。SADL 源码核心是 **SIGReg 特征函数匹配 + 对被 BatchNorm projector 掩盖的上游编码器做单边 demand–supply canonical-capacity 约束**；INTACT 是 **局部意图 `z_{t+1}-z_t` 与目标意图 `sg(z_g)-z_t` 共用条件动作预测器**；LeWM 的 `jepa.py` 是像素 encoder→projector、action encoder、history predictor、CEM rollout。
+
+实际移植并对照结果（[`results/v04_followup.md`](results/v04_followup.md)，原始 JSON 在 `results/jepa_sigreg_n64.json`、`jepa_reg_more_n64.json`、`jepa_action_n64.json`）：
+
+- **SIGReg 移植**（`research/warp_regularizers.py`，独立重实现）：纯 JEPA、K=4 混合观测、N=64、3 种子，SIGReg 权重 0.1 时读出 0.715±0.147，0.5 时 0.601，2.0 时 0.395；与强 VICReg 同用也是 0.499。**负面**：不如强 VICReg(2.0)+sparse 的 0.946±0.093——把离散 one-hot 的线性混合硬拟合成连续高斯边际不适配。
+- **INTACT 式本地动作似然辅助头**：N=64 读出均值 0.758–0.846（最好 0.846±0.092），也低于强 VICReg 纯 JEPA 的 0.946。**负面/未复现完整目标**。
+- 保留的最佳纯 JEPA 配置不变：`Bilinear-WARP + EMA + latent prediction + VICReg whiten=2.0 + action group Lasso=2e-3`，N=256 三种子读出 1.000，有效秩 7.93/8。官方完整 SADL 架构（hidden H + BatchNorm projector Z）尚未在本机复现，不声称超过或复现 SADL 论文指标。
 
 ## 核心结果一图流
 
@@ -72,7 +82,10 @@ L = ||ẑ_{t+1} − sg(z̄_{t+1})||² + λ_w||Cov(z_t) − I||_F² + λ_s Σ_{i,
   - [`warp_ablation.py`](research/warp_ablation.py)：同架构八种损失消融
   - [`warp_mixed_observation.py`](research/warp_mixed_observation.py)：混合观测、MLP/双线性 WARP、稠密基线、纯 JEPA 自监督
   - [`summarize_v03.py`](research/summarize_v03.py)：生成 v0.3 汇总
+  - [`warp_regularizers.py`](research/warp_regularizers.py)：SIGReg / canonical capacity / SADL-style bridge 的独立重实现
+  - [`summarize_followup.py`](research/summarize_followup.py)：生成公开代码跟踪报告
 - `results/`
+  - [`v04_followup.md`](results/v04_followup.md)：公开 SADL/INTACT/LeWM 源码要点与移植对照（含负面结果）
   - [`v03_summary.md`](results/v03_summary.md)：v0.3 消融、混合观测、跨混合矩阵鲁棒性、纯 JEPA 结果
   - `ablation_v03.json`、`mixed_full_v03.json`、`jepa_pure_n64.json`、`jepa_pure_strong_n64.json`、`jepa_pure_max_n128_256.json` 等原始记录
   - [`results.json`](results/results.json)：全部原始运行记录（含每种子逐因子准确率、潜有效秩、动作门控）

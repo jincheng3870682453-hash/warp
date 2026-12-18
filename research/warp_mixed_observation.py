@@ -18,6 +18,10 @@ import torch.nn.functional as F
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from warp import WARP, BilinearActionCell, vicreg_loss
 try:
+    from .warp_regularizers import sigreg_loss
+except ImportError:
+    from warp_regularizers import sigreg_loss
+try:
     from .cawm_experiment import BASE_RULES, N_STATE, RULES
 except ImportError:  # direct `python research/warp_mixed_observation.py`
     from cawm_experiment import BASE_RULES, N_STATE, RULES
@@ -41,6 +45,21 @@ LOSS_VARIANTS = {
     'jepa_pure_full_strong':  dict(obs=0.0, jepa=1.0, whiten=0.5, sparse=2e-3),
     'jepa_pure_white_max':    dict(obs=0.0, jepa=1.0, whiten=2.0, sparse=0.0),
     'jepa_pure_full_max':     dict(obs=0.0, jepa=1.0, whiten=2.0, sparse=2e-3),
+    # SIGReg-inspired isotropic Gaussian characteristic-function anti-collapse (from public SADL/LeWM)
+    'jepa_sigreg_01':         dict(obs=0.0, jepa=1.0, whiten=0.0, sigreg=0.1, sparse=0.0),
+    'jepa_sigreg_05':         dict(obs=0.0, jepa=1.0, whiten=0.0, sigreg=0.5, sparse=0.0),
+    'jepa_sigreg_01_sparse':  dict(obs=0.0, jepa=1.0, whiten=0.0, sigreg=0.1, sparse=2e-3),
+    'jepa_sigreg_05_sparse':  dict(obs=0.0, jepa=1.0, whiten=0.0, sigreg=0.5, sparse=2e-3),
+    'jepa_sigreg_2':          dict(obs=0.0, jepa=1.0, whiten=0.0, sigreg=2.0, sparse=0.0),
+    'jepa_sigreg_2_sparse':   dict(obs=0.0, jepa=1.0, whiten=0.0, sigreg=2.0, sparse=2e-3),
+    'jepa_sigreg_5_sparse':   dict(obs=0.0, jepa=1.0, whiten=0.0, sigreg=5.0, sparse=2e-3),
+    'jepa_both_max_sparse':   dict(obs=0.0, jepa=1.0, whiten=2.0, sigreg=1.0, sparse=2e-3),
+    'jepa_whiten4_sparse':    dict(obs=0.0, jepa=1.0, whiten=4.0, sigreg=0.0, sparse=2e-3),
+    # INTACT-inspired local action likelihood: preserve action-recoverable changes (uses actions only).
+    'jepa_white_action':      dict(obs=0.0, jepa=1.0, whiten=2.0, sparse=0.0, action_aux=1.0),
+    'jepa_white_action_sparse': dict(obs=0.0, jepa=1.0, whiten=2.0, sparse=2e-3, action_aux=1.0),
+    'jepa_white4_action_sparse': dict(obs=0.0, jepa=1.0, whiten=4.0, sparse=2e-3, action_aux=1.0),
+    'jepa_action_only':       dict(obs=0.0, jepa=1.0, whiten=2.0, sparse=0.0, action_aux=2.0),
 }
 
 
@@ -93,15 +112,19 @@ def make_split(k, q, seed, n_train, n_test):
 
 
 class MixedWARP(nn.Module):
-    def __init__(self, k, obs_dim, latent_dim=N_STATE, hidden=24, ema=0.99):
+    def __init__(self, k, obs_dim, latent_dim=N_STATE, hidden=24, ema=0.99, action_head=False):
         super().__init__()
         self.k, self.latent_dim, self.ema = k, latent_dim, ema
+        self.use_action_head = action_head
         self.encoders = nn.ModuleList([nn.Linear(obs_dim, latent_dim) for _ in range(k)])
         self.target_encoders = copy.deepcopy(self.encoders)
         for p in self.target_encoders.parameters():
             p.requires_grad_(False)
         self.cell = WARP(k, latent_dim, k, hidden)
         self.decoder = nn.Linear(k * latent_dim, obs_dim)
+        if getattr(self, 'use_action_head', False):
+            self.action_head = nn.Sequential(nn.Linear(2 * k * latent_dim, 32), nn.GELU(),
+                                             nn.Linear(32, k))
 
     def encode(self, x, target=False):
         encs = self.target_encoders if target else self.encoders
@@ -120,18 +143,25 @@ class MixedWARP(nn.Module):
         if x_next is not None:
             with torch.no_grad():
                 aux['z_next'] = self.encode(x_next, target=True)
+            if getattr(self, 'use_action_head', False):
+                m = aux['z_next'] - z.detach()  # observed latent intent (no gradient through delta)
+                feat = torch.cat([z.reshape(len(z), -1), m.reshape(len(z), -1)], dim=-1)
+                aux['action_logits'] = self.action_head(feat)
         return obs_hat, aux
 
 
 class BilinearMixedWARP(MixedWARP):
-    def __init__(self, k, obs_dim, latent_dim=N_STATE, ema=0.99):
-        super().__init__(k, obs_dim, latent_dim=latent_dim, hidden=1, ema=ema)
+    def __init__(self, k, obs_dim, latent_dim=N_STATE, ema=0.99, action_head=False):
+        super().__init__(k, obs_dim, latent_dim=latent_dim, hidden=1, ema=ema, action_head=action_head)
         self.encoders = nn.ModuleList([nn.Linear(obs_dim, latent_dim, bias=False) for _ in range(k)])
         self.target_encoders = copy.deepcopy(self.encoders)
         for p in self.target_encoders.parameters():
             p.requires_grad_(False)
         self.cell = BilinearActionCell(k, latent_dim)
         self.decoder = nn.Linear(k * latent_dim, obs_dim, bias=False)
+        if getattr(self, 'use_action_head', False):
+            self.action_head = nn.Sequential(nn.Linear(2 * k * latent_dim, 32), nn.GELU(),
+                                             nn.Linear(32, k))
 
 
 class DenseResidual(nn.Module):
@@ -180,7 +210,8 @@ def make_model(name, k, q, seed):
         return MixedWARP(k, obs_dim), LOSS_VARIANTS[variant]
     if name.startswith('bilinear_'):
         variant = name[len('bilinear_'):]
-        return BilinearMixedWARP(k, obs_dim), LOSS_VARIANTS[variant]
+        w = LOSS_VARIANTS[variant]
+        return BilinearMixedWARP(k, obs_dim, action_head=bool(w.get('action_aux'))), w
     if name == 'dense_residual':
         return DenseResidual(k, obs_dim), LOSS_VARIANTS['obs_only']
     if name == 'full_bilinear':
@@ -209,8 +240,13 @@ def train(model, weights, data, steps, seed, lr):
             loss = loss + weights['jepa'] * F.mse_loss(aux['z_hat'], aux['z_next'])
         if weights['whiten']:
             loss = loss + weights['whiten'] * vicreg_loss(aux['z'])
+        if weights.get('sigreg', 0.0):
+            loss = loss + weights['sigreg'] * sigreg_loss(aux['z'])
         if weights['sparse']:
             loss = loss + weights['sparse'] * model.cell.group_lasso()
+        if weights.get('action_aux', 0.0):
+            loss = loss + weights['action_aux'] * F.binary_cross_entropy_with_logits(
+                aux['action_logits'], a)
         opt.zero_grad(); loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
         opt.step()

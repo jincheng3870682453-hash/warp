@@ -36,7 +36,8 @@ class TestBilinearWARP(unittest.TestCase):
     def test_mixed_observation_training_smoke(self):
         from research.warp_mixed_observation import (BilinearMixedWARP, LOSS_VARIANTS,
                                                      evaluate, mixing_matrix, make_split, train)
-        torch.set_num_threads(2)
+        torch.set_num_threads(1)
+        torch.manual_seed(0)
         k = 2
         q = mixing_matrix(k)
         train_data, test_data = make_split(k, q, seed=123, n_train=16, n_test=12)
