@@ -1,0 +1,7 @@
+{
+  "protocol": "CNN-JEPA frozen encoder, linear probe trained on all 60k MNIST train embeddings; evaluated on 10k test",
+  "checkpoint": "G:\\AI agent\\publish\\results\\real_mnist_cnn_jepa.pt",
+  "probe_acc_all60k": 0.9588000178337097,
+  "latent_eff_rank": 53.7762565612793,
+  "latent_std": 1.0480443239212036
+}

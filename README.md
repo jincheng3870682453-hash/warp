@@ -56,6 +56,21 @@ python -m warpjepa predict --config configs/omni_smoke.json
 
 ## v1.0 真实图像 JEPA（2026-12-18 晚）
 
+### 最新：CNN-JEPA 在真实 MNIST 达到 95.88% 线性探针
+
+`research/real_image_jepa_cnn.py`：在线 CNN 编码器看被随机打码一个象限的真实图片，预测 EMA 目标编码器对完整图片的潜表征；VICReg 防坍塌；**训练无需标签、不做像素重构**。20,000 张无标签图、15 轮、CPU 约 260 秒、177,088 参数。
+
+- 10,000 张探针训练集：**95.21%** 测试准确率
+- 全部 60,000 张训练集特征训练线性探针：**95.88%**
+- 同架构随机初始化编码器：91.29%
+- 原始像素线性分类：89.92%
+- 潜有效秩 53.78/128，特征标准差 1.048（未坍塌）
+- 权重：`results/real_mnist_cnn_jepa.pt`；结果：`results/real_mnist_cnn_jepa.json`、`results/real_mnist_cnn_jepa_full_probe.json`；复评脚本：`research/eval_cnn_jepa_full_probe.py`。
+
+边界：MNIST 手写数字、18 万参数小模型、笔记本 CPU 训练；监督 MNIST 上限约 99.8%，所以 95.88% 是真实自监督表征的进展，不是 SOTA，更不是解决 JEPA。
+
+### Patch-Transformer JEPA 初版（历史记录）
+
 不再用 one-hot 合成世界：`research/real_image_jepa.py` 在**真实 MNIST 手写数字图片**上端到端自监督训练。
 
 - 每张 28×28 图切成 4 个 14×14 patch；随机遮住 1 个，在线编码器只看其余 3 个，预测器根据上下文预测**EMA 目标编码器**对被遮 patch 的潜表征；全图池化特征加 VICReg 防坍塌。**训练全程不用标签**，标签只在冻结后的线性探针评估时使用。
