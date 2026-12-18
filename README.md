@@ -170,5 +170,3 @@ See `MANIFEST.md` and `SHA256SUMS` for the complete inventory and file hashes.
 ## 9. License
 
 MIT License. See `LICENSE`.
-
-Portions of the research were developed with AI assistance. All numerical results were produced by executing the scripts in this repository and are recorded under `results/`.
