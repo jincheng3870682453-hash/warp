@@ -60,7 +60,8 @@ python -m warpjepa predict --config configs/omni_smoke.json
 
 `research/real_image_jepa_cnn.py`：在线 CNN 编码器看被随机打码一个象限的真实图片，预测 EMA 目标编码器对完整图片的潜表征；VICReg 防坍塌；**训练无需标签、不做像素重构**。20,000 张无标签图、15 轮、CPU 约 260 秒、177,088 参数。
 
-- 10,000 张探针训练集：**95.21%** 测试准确率
+- 30 轮长训（观察过拟合后是否继续提升）：**96.28%** 测试准确率（10k 探针；权重 `results/real_mnist_cnn_jepa_30ep.pt`，结果 `results/real_mnist_cnn_jepa_30ep.json`），有效秩 66.32/128
+- 15 轮、10,000 张探针训练集：**95.21%** 测试准确率
 - 全部 60,000 张训练集特征训练线性探针：**95.88%**
 - 同架构随机初始化编码器：91.29%
 - 原始像素线性分类：89.92%
