@@ -5,7 +5,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from warp import vicreg_loss
 
-MODALITIES = ('vision', 'text', 'audio')
+MODALITIES = ('vision', 'text', 'audio', 'video')
 
 
 class VisionEncoder(nn.Module):
@@ -51,6 +51,24 @@ class AudioEncoder(nn.Module):
         return self.net(wave.float())
 
 
+class VideoEncoder(nn.Module):
+    """Shared per-frame CNN + temporal mean pool. Input: (B,T,1,H,W)."""
+    def __init__(self, d=64):
+        super().__init__()
+        self.frame = nn.Sequential(
+            nn.Conv2d(1, 24, 3, padding=1), nn.GroupNorm(8, 24), nn.GELU(), nn.MaxPool2d(2),
+            nn.Conv2d(24, 48, 3, padding=1), nn.GroupNorm(8, 48), nn.GELU(), nn.MaxPool2d(2),
+            nn.Conv2d(48, 96, 3, padding=1), nn.GroupNorm(8, 96), nn.GELU(), nn.AdaptiveAvgPool2d(1), nn.Flatten(),
+        )
+        self.proj = nn.Sequential(nn.Linear(96, d), nn.LayerNorm(d))
+
+    def forward(self, video):
+        b, t = video.shape[:2]
+        x = video.reshape(b * t, *video.shape[2:]).float()
+        f = self.frame(x).reshape(b, t, -1).mean(dim=1)
+        return self.proj(f)
+
+
 class OmniJEPA(nn.Module):
     """One shared latent space; each available modality predicts every other available modality's
     EMA-target embedding. Training is self-supervised (no labels in the loss)."""
@@ -59,11 +77,12 @@ class OmniJEPA(nn.Module):
         self.d = d; self.ema = ema; self.vocab = vocab
         self.encoders = nn.ModuleDict({
             'vision': VisionEncoder(d), 'text': TextEncoder(d, vocab), 'audio': AudioEncoder(d),
+            'video': VideoEncoder(d),
         })
         self.targets = copy.deepcopy(self.encoders)
         for p in self.targets.parameters():
             p.requires_grad_(False)
-        self.mod_emb = nn.Embedding(3, d)
+        self.mod_emb = nn.Embedding(len(MODALITIES), d)
         self.predictor = nn.Sequential(nn.Linear(2 * d, 2 * d), nn.GELU(), nn.Linear(2 * d, d))
         self.pred_norm = nn.LayerNorm(d)
         self.target_id = {m: i for i, m in enumerate(MODALITIES)}
@@ -97,7 +116,7 @@ class OmniJEPA(nn.Module):
                 jepa_terms.append(F.mse_loss(pred, zt[dst].detach()))
         jepa = torch.stack(jepa_terms).mean() if jepa_terms else torch.zeros((), device=next(self.parameters()).device)
         reg = torch.stack([vicreg_loss(v) for v in z.values()]).mean() if z else torch.zeros((), device=jepa.device)
-        return {'jepa': jepa, 'vicreg': reg, 'preds': preds, 'z': z}
+        return {'jepa': jepa, 'vicreg': reg, 'preds': preds, 'z': z, 'targets': zt}
 
 
 def build_model(d=64, vocab=64, ema=0.996):

@@ -38,9 +38,9 @@ L = ||ẑ_{t+1} − sg(z̄_{t+1})||² + λ_w||Cov(z_t) − I||_F² + λ_s Σ_{i,
 
 仓库现在包含一个可安装、可训练、可断点续训、可评估、可推理的多模态包 `warpjepa/`：
 
-- **统一架构**：`VisionEncoder`（CNN）、`TextEncoder`（Embedding + Transformer）、`AudioEncoder`（1D CNN）各自编码到同一维共享潜空间；每个模态在线编码后通过共享 predictor + 目标模态 query 预测其余模态的 EMA target 潜表示；VICReg 防坍塌。缺失模态时可只输入存在模态。
+- **统一架构**：`VisionEncoder`（CNN）、`TextEncoder`（Embedding + Transformer）、`AudioEncoder`（1D CNN）、`VideoEncoder`（逐帧 CNN + 时间池化）各自编码到同一维共享潜空间；每个模态在线编码后通过共享 predictor + 目标模态 query 预测其余模态的 EMA target 潜表示；VICReg 防坍塌；训练还加入对称 InfoNCE 跨模态对齐损失（`nce_weight` / `temperature`）。缺失模态时可只输入存在模态。
 - **完整工程**：`pyproject.toml`、配置 `configs/omni_smoke.json`、数据 `warpjepa/data.py`（内置配对合成数据 + `load_torch_dataset` 接口）、训练/断点/评估/线性探针/跨模态检索、CLI `python -m warpjepa train|eval|predict`、示例权重 `checkpoints/omni_jepa_smoke.pt`、14 个单元测试全过（含模态 dropout、反向梯度、权重存取、1 轮训练冒烟）。
-- **实测冒烟（不是吹成绩）**：256 条配对合成样本训练 80 轮，JEPA loss 1.37 → 0.42，总 loss 1.73 → 0.51；音频线性探针 100%，但视觉/文本线性探针只有 0.16/0.03，跨模态预测检索基本是随机水平（0.00–0.02，100 个候选中随机≈0.01）。结论：**流水线确实能端到端训练和保存权重，但跨模态对齐在当前合成数据和 12.7 万参数小模型上尚未学成**，需要更长训练/更大模型/真实配对数据，不把“能跑”冒充“已对齐”。
+- **四模态实测（1024 条配对合成样本，100 轮，CPU 约 171 秒）**：总 loss 从早期约 3.0 降到 2.71，JEPA 0.065、VICReg 0.123、InfoNCE 2.59。冻结特征线性探针：**音频 100%、视频 80–85%，视觉/文本只有 0.05/0.13**；跨模态类级最近邻检索：**音频→视频 87%、视频→音频 94%**，但涉及视觉/文本的检索大多 0.00–0.25（随机类级约 10%）。结论：**音频↔视频已经对齐有效，视觉和文本在这个合成配对任务上仍没学会；整套包能训练、能保存、能被别人接着训练，但不是全模态已解决**。视觉上真正有效的仍是真实 MNIST JEPA（88.55% 线性探针）。
 
 快速开始：
 

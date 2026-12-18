@@ -13,8 +13,8 @@ class TestOmniJEPA(unittest.TestCase):
         batch = make_batch(ds, torch.arange(8))
         model = build_model(d=16, vocab=32)
         out = model(batch)
-        self.assertEqual(set(out['z'].keys()), {'vision', 'text', 'audio'})
-        self.assertEqual(len(out['preds']), 6)  # 3 modalities * 2 ordered targets
+        self.assertEqual(set(out['z'].keys()), {'vision', 'text', 'audio', 'video'})
+        self.assertEqual(len(out['preds']), 12)  # 4 modalities * 3 ordered targets
         for k, pred in out['preds'].items():
             self.assertEqual(tuple(pred.shape), (8, 16), k)
         loss = out['jepa'] + 0.5 * out['vicreg']

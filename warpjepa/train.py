@@ -28,19 +28,29 @@ def train(cfg, resume=None):
     epochs = cfg.get('epochs', 5); steps = max(1, n // bs) * epochs
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=steps)
     reg_w = cfg.get('reg_weight', 0.5)
+    nce_w = cfg.get('nce_weight', 1.0); temp = cfg.get('temperature', 0.1)
     history = []; t0 = time.time(); step = 0
     for ep in range(epochs):
-        perm = torch.randperm(n); tot = {'loss': 0., 'jepa': 0., 'vicreg': 0., 'n': 0}
+        perm = torch.randperm(n); tot = {'loss': 0., 'jepa': 0., 'vicreg': 0., 'nce': 0., 'n': 0}
         model.train()
         for s in range(0, n - bs + 1, bs):
-            batch = make_batch(ds, perm[s:s + bs])
+            batch = make_batch(ds, perm[s:s + bs]); bsz = len(batch['vision'])
             out = model(batch)
-            loss = out['jepa'] + reg_w * out['vicreg']
+            # symmetric InfoNCE: predicted target embedding must retrieve the true paired target among batch
+            nce_terms = []
+            for key, pred in out['preds'].items():
+                dst = key.split('->')[1]
+                a = F.normalize(pred, dim=-1); b = F.normalize(out['targets'][dst].detach(), dim=-1)
+                logits = a @ b.T / temp
+                labels = torch.arange(bsz)
+                nce_terms.append(0.5 * (F.cross_entropy(logits, labels) + F.cross_entropy(logits.T, labels)))
+            nce = torch.stack(nce_terms).mean() if nce_terms else torch.zeros(())
+            loss = out['jepa'] + reg_w * out['vicreg'] + nce_w * nce
             opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
             opt.step(); sched.step(); model.update_target(); step += 1
-            tot['loss'] += loss.item(); tot['jepa'] += out['jepa'].item(); tot['vicreg'] += out['vicreg'].item(); tot['n'] += 1
+            tot['loss'] += loss.item(); tot['jepa'] += out['jepa'].item(); tot['vicreg'] += out['vicreg'].item(); tot['nce'] += float(nce.detach()); tot['n'] += 1
         rec = {'epoch': ep + 1, 'loss': tot['loss']/tot['n'], 'jepa': tot['jepa']/tot['n'],
-               'vicreg': tot['vicreg']/tot['n'], 'elapsed_s': round(time.time()-t0, 2)}
+               'vicreg': tot['vicreg']/tot['n'], 'nce': tot['nce']/tot['n'], 'elapsed_s': round(time.time()-t0, 2)}
         history.append(rec); print(rec, flush=True)
     eval_metrics = evaluate_model(model, cfg)
     ckpt = cfg.get('checkpoint')
@@ -79,9 +89,12 @@ def linear_probe(ftr, ytr, fte, yte, epochs=200, lr=1e-2, seed=0):
     return (clf(fte).argmax(1) == yte).float().mean().item()
 
 
-def _retrieval(zsrc, ztgt):
+def _retrieval(zsrc, ztgt, labels=None):
     a = F.normalize(zsrc, dim=-1); b = F.normalize(ztgt, dim=-1)
     idx = (a @ b.T).argmax(dim=1)
+    if labels is not None:
+        # class-level nearest-neighbor retrieval (multiple samples per class)
+        return (labels[idx] == labels).float().mean().item()
     return (idx == torch.arange(len(a))).float().mean().item()
 
 
@@ -96,7 +109,7 @@ def evaluate_model(model, cfg):
                 with torch.no_grad():
                     q = model.mod_emb.weight[model.target_id[dst]].unsqueeze(0).expand(len(z[src]), -1)
                     pred = model.pred_norm(model.predictor(torch.cat([z[src], q], dim=-1)))
-                out['retrieval'][f'{src}->{dst}'] = _retrieval(pred, z[dst])
+                out['retrieval'][f'{src}->{dst}'] = _retrieval(pred, z[dst], y)
     if y is not None:
         # linear probe using a disjoint synthetic train split if available
         if not cfg.get('data_path'):
