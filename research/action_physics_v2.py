@@ -15,12 +15,16 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-OUT_DIR = Path('G:/JPEA/results/first_principles')
+import os
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+OUT_DIR = Path(os.environ.get('JEPA_RESULTS_DIR', str(_REPO_ROOT / 'results' / 'first_principles')))
 OUT_JSON = OUT_DIR / 'fp_action_physics_v2.json'
 
 
 def build_pendulum_world(device='cuda', n_frames=80000, seed=909, act_period=12, act_scale=1.4, n_modes=8):
-    cache_path = Path(f'G:/JPEA/.cache/pendulum_world_{seed}_{act_period}_{act_scale}_{n_frames}.pt')
+    cache_dir = Path(os.environ.get('JEPA_CACHE_DIR', str(_REPO_ROOT / '.cache')))
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cache_path = cache_dir / f'pendulum_world_{seed}_{act_period}_{act_scale}_{n_frames}.pt'
     if cache_path.exists():
         dev = torch.device(device)
         w = torch.load(cache_path, map_location=dev, weights_only=False)

@@ -16,7 +16,8 @@ from sklearn.metrics import adjusted_rand_score
 from mode_gate_phase_transition import build_gate_world
 from arch_endogenous_v1 import PreLNResEnc
 
-OUT = Path('G:/JPEA/results/first_principles/main_shock_drift.json')
+import os
+OUT = Path(os.environ.get('JEPA_RESULTS_DIR', str(Path(__file__).resolve().parents[1] / 'results' / 'first_principles'))) / 'main_shock_drift.json'
 
 
 class RMSNormNoAffine(nn.Module):

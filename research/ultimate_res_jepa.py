@@ -21,7 +21,8 @@ from mode_gate_phase_transition import build_gate_world
 
 import os
 
-OUT = Path(os.environ.get('ULT_OUT', 'G:/JPEA/results/first_principles/ultimate_res_jepa_results.json'))
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+OUT = Path(os.environ.get('ULT_OUT', str(_REPO_ROOT / 'results' / 'first_principles' / 'ultimate_res_jepa_results.json')))
 
 
 class PreLNBlock(nn.Module):
@@ -372,9 +373,23 @@ def main():
         run_batch('drift100k', 'U_dual_mh_sc8k', kw_C_long, drift_jobs)
 
     if phase == 'drift_a':
+        ms_a = (2000, 4000, 6000, 8000, 16000, 32000, 60000, 100000)
+        drift_jobs_a = [(0.05, 4242, 100000, s, ms_a) for s in (0, 1, 2, 3)]
         kw_A_sc = dict(kw_A, anchor_mode='procrustes', anchor_lam=0.03, anchor_start=8000)
-        run_batch('drift100k_A', 'U_dual_noanc', kw_A, drift_jobs)
-        run_batch('drift100k_A', 'U_dual_sc8k', kw_A_sc, drift_jobs)
+        run_batch('drift100k_A', 'U_dual_noanc', kw_A, drift_jobs_a)
+        run_batch('drift100k_A', 'U_dual_sc8k', kw_A_sc, drift_jobs_a)
+
+    if phase == 'grid_a':
+        grid_jobs_a = []
+        for beta, T in [(0.1, 4000), (0.05, 4000), (0.03, 8000)]:
+            for ws in [4242, 777, 888]:
+                for s in [0, 1, 2, 3]:
+                    ms = tuple(x for x in (1000, 2000, 4000, 8000) if x <= T)
+                    grid_jobs_a.append((beta, ws, T, s, ms))
+        jobs_02_a = [(0.02, 4242, 16000, s, (2000, 4000, 8000, 16000)) for s in [0, 1, 2, 3]]
+        jobs_02_a += [(0.02, 777, 16000, s, (2000, 4000, 8000, 16000)) for s in [0, 1, 2, 3]]
+        run_batch('grid', 'U_dual', kw_A, grid_jobs_a)
+        run_batch('weak02', 'U_dual', kw_A, jobs_02_a)
 
     if phase == 'drift_mh_sc':
         kw_C_long = dict(kw_B, anchor_mode='procrustes', anchor_lam=0.03, anchor_start=8000)

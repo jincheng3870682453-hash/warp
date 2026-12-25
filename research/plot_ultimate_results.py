@@ -8,7 +8,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-R = Path('G:/JPEA/results/first_principles')
+import os
+R = Path(os.environ.get('JEPA_RESULTS_DIR', str(Path(__file__).resolve().parents[1] / 'results' / 'first_principles')))
 
 
 def load(name):

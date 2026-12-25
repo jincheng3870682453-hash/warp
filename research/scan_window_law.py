@@ -15,7 +15,8 @@ import torch
 from mode_gate_phase_transition import build_gate_world
 from nucleation_window_test import WindowPureJEPA
 
-OUT_JSON = Path('G:/JPEA/results/first_principles/fp_window_law_scan.json')
+import os
+OUT_JSON = Path(os.environ.get('JEPA_RESULTS_DIR', str(Path(__file__).resolve().parents[1] / 'results' / 'first_principles'))) / 'fp_window_law_scan.json'
 
 
 def main():

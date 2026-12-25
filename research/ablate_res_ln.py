@@ -49,7 +49,8 @@ def main():
         'res_LN_post':        dict(use_res=True, use_ln=True, pre_ln=False),
         'plainMLP_outLN':     dict(use_res=False, use_ln=False, out_ln=True),
     }
-    out_path = Path('G:/JPEA/results/first_principles/fp_arch_res_vs_ln.json')
+    import os
+    out_path = Path(os.environ.get('JEPA_RESULTS_DIR', str(Path(__file__).resolve().parents[1] / 'results' / 'first_principles'))) / 'fp_arch_res_vs_ln.json'
     rows = json.loads(out_path.read_text(encoding='utf-8')) if out_path.exists() else []
     done = {(r['var'], r['dz'], r['beta'], r['seed']) for r in rows}
 

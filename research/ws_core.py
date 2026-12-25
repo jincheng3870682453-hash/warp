@@ -18,7 +18,8 @@ import torch.nn.functional as F
 from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score
 
-OUT_PATH = Path('G:/JPEA/results/first_principles/ws_results.json')
+import os
+OUT_PATH = Path(os.environ.get('JEPA_RESULTS_DIR', str(Path(__file__).resolve().parents[1] / 'results' / 'first_principles'))) / 'ws_results.json'
 
 
 class PreLNBlock(nn.Module):

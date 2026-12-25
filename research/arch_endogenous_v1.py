@@ -22,7 +22,8 @@ from sklearn.metrics import adjusted_rand_score
 from mode_gate_phase_transition import build_gate_world
 from action_physics_v2 import EncMLP
 
-OUT_DIR = Path('G:/JPEA/results/first_principles')
+import os
+OUT_DIR = Path(os.environ.get('JEPA_RESULTS_DIR', str(Path(__file__).resolve().parents[1] / 'results' / 'first_principles')))
 
 
 class ResEnc(nn.Module):

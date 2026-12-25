@@ -10,7 +10,8 @@ import torch
 from mode_gate_phase_transition import build_gate_world
 from ws_core import WSJEPA
 
-OUT_DIR = Path('G:/JPEA/results/first_principles')
+import os
+OUT_DIR = Path(os.environ.get('JEPA_RESULTS_DIR', str(Path(__file__).resolve().parents[1] / 'results' / 'first_principles')))
 
 
 def save_part(part_path, row):

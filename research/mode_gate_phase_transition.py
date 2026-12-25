@@ -7,6 +7,7 @@ Third arm: multi-frame spaced context (lagged frames) to open Gate 1 perceptuall
 """
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -18,10 +19,12 @@ import torch.nn.functional as F
 from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score
 
-sys.path.insert(0, 'G:/JPEA/research')
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT / 'research') not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / 'research'))
 from action_physics_v2 import EncMLP
 
-OUT_DIR = Path('G:/JPEA/results/first_principles')
+OUT_DIR = Path(os.environ.get('JEPA_RESULTS_DIR', str(REPO_ROOT / 'results' / 'first_principles')))
 OUT_JSON = OUT_DIR / 'fp_mode_gate_transition.json'
 
 
@@ -29,7 +32,9 @@ _BASE_TRAJ_CACHE = {}
 
 
 def build_gate_world(device='cuda', beta=0.0, stay_prob=None, seed=4242, n_frames=80000):
-    cache = Path(f'G:/JPEA/.cache/gate_world_b{beta}_p{stay_prob}_s{seed}.pt')
+    cache_dir = Path(os.environ.get('JEPA_CACHE_DIR', str(REPO_ROOT / '.cache')))
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cache = cache_dir / f'gate_world_b{beta}_p{stay_prob}_s{seed}.pt'
     if cache.exists():
         cached = torch.load(cache, map_location=device, weights_only=False)
         if 'base_x_nodecoy' in cached:

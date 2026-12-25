@@ -26,9 +26,12 @@ from sklearn.metrics import adjusted_rand_score
 from mode_gate_phase_transition import build_gate_world
 from arch_endogenous_v1 import ArchJEPA, PreLNResEnc
 
-OUT_DIR = Path('G:/JPEA/results/first_principles')
+import os
+OUT_DIR = Path(os.environ.get('JEPA_RESULTS_DIR', str(Path(__file__).resolve().parents[1] / 'results' / 'first_principles')))
 OUT_PATH = OUT_DIR / 'ad_results.json'
-LOCK_PATH = Path('G:/JPEA/.cache/tmp/ad_results.lock')
+LOCK_PATH = Path(os.environ.get('JEPA_CACHE_DIR', str(Path(__file__).resolve().parents[1] / '.cache'))) / 'tmp' / 'ad_results.lock'
+LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
+OUT_DIR.mkdir(parents=True, exist_ok=True)
 DEFAULT_MS = (500, 1000, 2000, 4000, 8000, 16000, 32000, 60000)
 
 

@@ -1,13 +1,42 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "warpjepa"
-version = "0.1.0"
-description = "WARPJEPA: unified multimodal joint-embedding predictive architecture research framework (vision + text + audio)"
+version = "0.5.0"
+description = "JEPA Engine: general-purpose joint-embedding predictive architecture engine (pure-MSE bootstrap, residual dual-stream encoders, self-calibrated latent dynamics)"
+readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["torch>=2.0", "numpy>=1.24"]
+license = { file = "LICENSE" }
+keywords = [
+    "jepa",
+    "jepa-engine",
+    "self-supervised-learning",
+    "representation-learning",
+    "predictive-coding",
+    "world-models",
+    "residual-networks",
+    "latent-space",
+    "unsupervised-learning",
+    "momentum-encoder",
+    "ema-target",
+    "procrustes-alignment",
+    "self-calibration",
+    "modality-discovery",
+    "multimodal",
+    "pytorch",
+]
+dependencies = ["torch>=2.0", "numpy>=1.24", "scikit-learn>=1.2", "scipy>=1.10", "pillow>=9.0", "matplotlib>=3.6", "tqdm>=4.64"]
+
+[project.optional-dependencies]
+data = ["torchvision>=0.15"]
+
+[project.urls]
+Repository = "https://github.com/jincheng3870682453-hash/warp"
+Changelog = "https://github.com/jincheng3870682453-hash/warp/blob/main/CHANGELOG.md"
+Issues = "https://github.com/jincheng3870682453-hash/warp/issues"
+Releases = "https://github.com/jincheng3870682453-hash/warp/releases"
 
 [project.scripts]
 warpjepa = "warpjepa.__main__:main"
