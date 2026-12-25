@@ -4,239 +4,237 @@
 
 # WARP / WARPJEPA
 
-**Unified Multimodal Joint-Embedding Predictive Architecture — Research Prototype**
+**纯预测 JEPA 的机制物理研究 —— 微弱规律如何在噪音中自我点燃、出生窗口与回火定律**
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f6feb.svg" alt="License MIT"/></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-3776ab.svg" alt="Python 3.10+"/></a>
   <img src="https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg" alt="PyTorch"/>
   <a href="https://github.com/jincheng3870682453-hash/warp/actions/workflows/ci.yml"><img src="https://github.com/jincheng3870682453-hash/warp/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
-  <img src="https://img.shields.io/badge/tests-38%20passing-2ea043.svg" alt="Tests passing"/>
+  <img src="https://img.shields.io/badge/tests-45%20passing-2ea043.svg" alt="Tests passing"/>
   <img src="https://img.shields.io/badge/status-research%20prototype-8b949e.svg" alt="Research prototype"/>
-  <img src="https://img.shields.io/badge/modalities-vision%20%7C%20text%20%7C%20audio%20%7C%20video-6f42c1.svg" alt="Modalities"/>
 </p>
 
-WARPJEPA is an open research repository investigating joint-embedding predictive architectures (JEPA) across multiple modalities. It contains a trainable multimodal framework, a self-supervised image JEPA implementation evaluated on MNIST, theoretical notes, ablation studies, and complete experimental records including negative results.
+WARPJEPA 研究一种“靠预测未来来学习表征”的模型架构（JEPA，Joint-Embedding Predictive Architecture）。仓库包含一个可训练的多模态框架、真实图像（MNIST）自监督基线，以及一组围绕**纯预测目标自身能长出什么内部秩序**的第一性原理实验与负结果档案。
 
-> **Project status:** research prototype. The repository does not claim to solve JEPA or achieve general intelligence.
+> **项目状态：** 研究原型。下列规律均在受控合成物理世界中发现并交叉验证，不声称直接适用于大规模像素模型，也不声称解决通用智能。
 
 ---
 
-## 1. Overview
+## 0. 先看结论（大白话版）
 
-The project explores an alternative to next-token prediction: learning latent representations by predicting future or missing information in an abstract embedding space. The repository provides:
+我们想知道一件事：**只让模型猜“下一刻的抽象特征”，不加任何人工防塌缩技巧、不告诉它标准答案，它能不能从一堆震耳欲聋的噪音里，自己把微弱的规律挖出来？**
 
-- **WARPJEPA**: an installable PyTorch framework for joint training over vision, text, audio, and video.
-- **CNN-JEPA**: a self-supervised image model trained and evaluated on real MNIST images.
-- **WARP cell / CAWM**: minimal latent-transition models with anti-collapse and sparse action-gating objectives, together with analytical and numerical verification.
-- **Experimental records**: all training logs, raw JSON results, checkpoints, and negative findings.
+1. **信息明明摆在眼前，纯预测模型却会装看不见。** 我们造了一个世界：里面藏着 8 种交替出现的“隐藏档位”（像风扇的 8 个转速档），同时放了一个能量大约 36 倍于信号的“大音响”背景噪音。直接对原始观测做线性分类，**97.6%** 的时候就能读出隐藏档位；但纯预测 JEPA（损失只有预测误差 MSE + 缓慢跟随的目标编码器 EMA）训练 4000 步后，读出率只有 **12%**——8 选 1 瞎蒙是 **12.5%**。它把大音响学得滚瓜烂熟（大音响还原度 R²=0.99），却完全扔掉了档位规律。
+2. **模型不是天生瞎，它出生时带着“火种”。** 完全没训练的随机神经网络，对隐藏档位天然就有 **0.33~0.46** 的弱分辨力（高于瞎蒙）。训练最初一两百步的大音响梯度冲刷像一场洪水：火种要么在头 200 步内被浇灭（永久锁死在 12%），要么靠“师生正反馈滚雪球”烧成一片（涨到 0.95 以上）。没有中间态。
+3. **解决办法不是改损失函数，而是给一个短暂的“出生窗口”。** 只在训练最开始的 W 步里暂时拿掉大音响，让火种先聚成核，第 W+1 步立刻恢复满功率大音响。结果：
+   - **W=0（没有窗口）：** 火种被冲垮，满音响下读出率 **0.121**。
+   - **W=200（200 步出生窗口）：** 回到满功率大音响后，读出率高达 **0.954**（信号较弱时 beta=0.05），beta=0.1 时达 **0.986**，而且大音响还原度依然保持 **R²≈0.97**——模型同时保住了微弱秩序和大噪音，各放各的位置，互不干扰。
+   - **W=4000（永远住在无音响的温室里）：** 在无音响测试里读出率也有 **0.95~0.98**，但**一旦放回有大音响的真实世界就当场碎掉**，读出率跌到 **0.49**、聚类一致性（ARI）跌到 **0.03~0.05**。温室里养出的不是抗压晶格，是一碰就碎的玻璃。
+4. **最佳窗口由“绝对步数”决定，不由“总训练步数的百分比”决定。** 总训练时长从 2000 步拉长到 8000 步（4 倍），最佳窗口几乎纹丝不动地停在原来的步数区间（例如 beta=0.02 时峰值窗口始终是 **700~800 步**，占总步数比例却从 40% 自动降到了 10%）。模型只认“干净环境里攒够多少次有效更新”，不认日历上的相对比例。
+5. **最佳窗口有简洁的经验公式，且不是越长越好。** 模态信号强度参数记为 `beta`（`beta` 越大，档位对摆锤快慢的调制越明显）。令“半饱和窗口 `W_half`”为模型拿到该信号强度下一半路出率增益所需的最短窗口，实验拟合得：
 
-## 2. Key Results
+   > **`W_half ≈ 0.077 × beta^(-1.97)`（指数 1.97 ≈ 2，即 `W_half ≈ 0.069 / beta²`）**
 
-### 2.1 Real-image self-supervised JEPA (MNIST)
+   在**没参与公式拟合**的留出信号强度上验证：`beta=0.025` 预测 110 步、实测 **118** 步（误差约 6%）；80% 饱和窗口公式在留出点 `beta=0.07` 预测 **25.9** 步、实测 **23.4** 步（误差约 11%）。同时，晶格几何纯度（ARI）的峰值出现在**刚够成核的短窗口**附近（如 beta=0.1 时 W=50 步 ARI=0.97），拖到 1000 步反而降到 0.73。
 
-Training uses no labels and no pixel reconstruction. A CNN encoder observes an image with one quadrant masked and predicts the EMA target encoder's representation of the clean image. VICReg is applied to prevent representation collapse. Evaluation uses a frozen encoder with a linear probe.
+![出生窗口总览与经验公式](results/first_principles/fp_window_law_fit.png)
 
-| Item | Value |
-|---|---|
-| Dataset | MNIST |
-| Training images | 20,000 (unlabeled during representation training) |
-| Model parameters | 177,088 |
-| Training | 30 epochs, CPU, ~516 s |
-| Frozen linear-probe accuracy (10k probe split) | **96.28%** |
-| Latent effective rank | 66.32 / 128 |
-| Checkpoint | `results/real_mnist_cnn_jepa_30ep.pt` |
+---
 
-Additional checkpoints and earlier results are retained under `results/`.
+## 1. 实验台：一个装着“微弱秩序”和“大音响”的世界
 
-### 2.2 Unified multimodal framework
+为了让零基础读者也能看懂后面的数字，先解释实验设置和三个指标（下文所有实验共用同一套设定）：
 
-`warpjepa` implements modality-specific encoders mapped into one shared latent space, a shared predictor conditioned on target modality, EMA target encoders, VICReg anti-collapse regularization, and symmetric InfoNCE cross-modal alignment.
+- **物理世界：** 3 个不同尺度的摆锤相互耦合。世界在 8 个离散隐藏模态（称“档位”）之间切换，每个档位给摆锤的角速度加一个固定偏移（8 档偏移均匀分布在 `-0.42` 到 `+0.42`）。`beta` 是这个偏移的强度系数：`beta=0.1` 表示中等偏弱，`beta=0.02` 表示极微弱。
+- **观测：** 摆锤运动投影到 64 维特征，再叠加上经过随机变换的“大音响”诱饵特征（平滑、能量大、含自身时间结构），用一个 128×128 的正交矩阵 `Q_obs` 混合成 128 维观测向量，再加上白噪声与偶发脉冲噪声。正交混合意味着**所有特征都混在一起**，没有任何一个通道直接告诉你档位是几。
+- **纯预测 JEPA：** 编码器 `f` 把当前（或几帧）观测压成向量 `z`，预测器根据 `z` 去猜 `hor=4` 步之后目标编码器 `g` 产出的向量 `g(x_future)`。训练损失只有猜错了多少的均方误差（MSE）。`g` 是教师网络，按学生参数的指数滑动平均（EMA，系数 0.99）缓慢更新——学生追赶老师昨天的样子，老师又被今天的学生拖着往前走。没有任何标签、没有任何对比学习排斥项、没有任何方差防塌缩正则。
+- **评估指标（全部在训练后的冻结编码器上算，一半拟合一半测试）：**
+  - **`linM`（线性档位识别率）：** 只允许用一个线性分类面从表征里读档位。8 档瞎蒙是 `1/8 = 0.125`，`0.95` 代表 95% 的测试样本被正确归到所属档位。
+  - **`ARI`（聚类一致性，取值约 0~1）：** 完全不用标签，把表征用 KMeans 自动分成 8 堆，再看分出来的堆和真实档位标签重合多少。`1.0` 是完美分堆，`0` 接近随机。`linM` 高只说明“有办法线性读出来”，`ARI` 高才说明**表征本身就长成了一颗颗边界分明的晶粒**。
+  - **`R²_D`（大音响还原度）：** 从表征里线性还原大音响信号的比例，`0.99` 表示表征几乎被大音响占满，`0.97` 表示大音响也照样被表征保留了。
+  - **`G1`（原始观测线性读出率）：** 不经过神经网络，直接在 128 维原始输入上做线性分类的档位识别率，用来回答“信息到底在不在输入里”。
 
-| Modality | Encoder |
-|---|---|
-| Vision | 2D CNN |
-| Text | Token embedding + Transformer encoder |
-| Audio | 1D CNN |
-| Video | Shared per-frame CNN + temporal pooling |
+训练用 CUDA Graph 加速，在 RTX 4060 上**每组 4000 步只需约 1.2 秒**，因此下面的网格扫描能做到每个格子 4 个独立随机种子、总共 348+ 次完整独立训练。
 
-The package is fully trainable end-to-end and includes configurations, checkpoints, evaluation, and inference commands.
+---
 
-**v0.5 correction (2026-12-25):** the previously reported weak vision–text alignment was traced to a **dataset-split bug**, not an architectural limitation. In `SyntheticMultimodalDataset`, random class prototypes (`vision_tpl`, `token_tpl`) were generated from the split `seed` (train `seed=0`, eval `seed=999`), so the same class index had **unrelated visual templates (cosine ~0.02) and completely different token sequences (0% token overlap)** in train and eval. Audio and video templates were deterministic across seeds, which is why only the audio–video branch appeared to align. With shared class prototypes (`prototype_shared=True` by default), independent sample noise per split, and the unchanged model architecture, all 12 cross-modal retrieval directions reach 97.1%–100% class-level accuracy at 100 epochs (`mean` 99.38%), and the 3-seed 60-epoch audit mean is 99.52%. See `results/omni_alignment_audit.json` and `technical-report.md` section 11 for the full 3-seed audit and scope caveats.
+## 2. 为什么模型会丢掉“摆在眼前”的规律？
 
-### 2.3 Anti-collapse regularizer geometry and closed-loop latent planning (v0.6)
+在 `research/mode_gate_phase_transition.py` 里，我们先系统地扫了信号强度 `beta`、模态驻留时间 `stay_prob`、上下文帧数 `ctx` 与 `beta` 的组合：
 
-Following Yann LeCun's 2026-12-24 remark that **choosing the anti-collapse regularizer remains an open design question** for JEPA, we built a closed-loop planning stress test with **redundant latent capacity** (16 latent dimensions for an 8-dimensional state manifold) and **unpredictable observation noise** (24 fresh Gaussian background dimensions per frame). Pure-JEPA training never uses state labels or observation reconstruction; planning is closed-loop MPC in latent space using target-encoder embeddings only.
+| 实验条件 | 原始输入线性可读率 G1 | 纯预测训练后 linM | 大音响还原度 R²_D | 结论 |
+|---|---:|---:|---:|---|
+| beta = 0.035，单帧输入（ctx=1） | 0.919 | **0.117** | 0.992 | 信息在输入里，但网络完全丢掉它 |
+| beta = 0.07，单帧输入（ctx=1） | 0.976 | **0.122** | 0.992 | 即使裸数据 97.6% 可分，照样只学 12% |
+| beta = 0.05，给 4 帧或 8 帧上下文（ctx=4 / ctx=8） | — | **0.120 / 0.117** | 1.00 | 单纯“多看几帧历史”救不了它 |
+| 放慢换档速度（stay_prob=0.995 / 0.97 / 0.85） | ~0.12 | **0.077~0.141** | 0.99 | 让档位切换更慢也救不了它 |
+| 把信号强度直接拉大到 beta = 0.4（对照） | 0.99 | **0.925**（ARI=0.80） | 0.97 | 信号强过阈值后，纯 MSE 自己能长出晶格 |
 
-在 16 维冗余潜空间（内禀状态维度仅 8）、σ_n=3 强不可预测观测噪声下（2 个混合矩阵 Q × 5 seeds = 每格 10 次独立运行）：**经典硬 InfoNCE + MSE 的对比式 JEPA 拿到 10/10 满分**——闭环潜空间 MPC 规划成功率 **100%**、held-out 因子读出 **100%**、同状态跨噪声余弦一致性 **0.9999**、潜有效秩自发稳定在 **8.01**。软目标对比变体（w=5.0）同样 10/10 满分；连 MSE 都不加的纯对比预测 JEPA 表征读出也是 100%（规划 95.5%）。相比之下 VICReg(w=0.5) 规划均值 **78.3%**（min 39.5%）、SIGReg(w=0.5) 仅 **10.1%**（潜空间被噪声灌满，同状态余弦 0.038），而 **JEPA-off（预测下一原始观测）虽然表征读出高达 100.0%，规划成功率却只有 19.1%**（潜空间被噪声污染导致规划能量失真）。
+**解读：** 梯度下降是个“省力计算器”。大音响预测起来省力、误差下降快，于是网络在头几十步就把容量全押在大音响上；微弱档位对预测误差的边际贡献太小，随即被掩盖。这不是信息论意义上的“学不到”，而是优化动力学上的“起跑线被挤死”。
 
-Mechanistic finding: variance-matching (`VICReg`) and distribution-matching (`SIGReg`) regularizers impose a fixed marginal geometry on **all** latent coordinates; when capacity is redundant and noise is present, spare coordinates get filled with noise (for SIGReg, same-state latent cosine drops to ~0.04 and effective rank fills all 16 dimensions). Contrastive predictive regularization (`predictive_infonce` in `warp.py`, standard hard InfoNCE `soft=False` being the most stable in this protocol) only requires retrieving the paired target among the batch — it places **no per-dimension variance floor**, so noise directions are actively repelled and the effective rank self-organizes to ~8.01. Full results and JEPA-off controls are in `technical-report.md` section 12 and `results/jepa_collapse_geometry_audit.json`.
+---
 
-### 2.4 Latent phase physics: restoring-force exponents, 3^m topological quantization, group representations, and nucleation (v0.7)
+## 3. 火种自举成核：不是从零长出来，而是救活一颗火星
 
-Moving from engineering-level regularizer selection to **model-level phase physics** of JEPA (4 ternary factors `Z_3^4`, 81 discrete states, orthogonal linear mixing, 24 Gaussian nuisance channels, 16-D redundant latent space). Full derivations, proofs, 800+ runs of raw data and boundaries are in `technical-report.md` section 13 and `results/jepa_phase_*.json`.
+进一步解剖未训练网络和训练头 200 步的轨迹（`results/first_principles/fp_bootstrap_nucleation_master.png` 及 `fp_traces_real.json`）发现：
 
-- **Restoring-force exponent theorem (α).** Along `z(δ) = δ·g`, `F(δ) = −⟨∇_z L, g⟩`. Smooth reflection-even regularizers satisfy `∇R(0)=0`, so `F(δ) ∝ δ` (**α = +1**): SIGReg measures **α = 0.9999**, smooth second-moment `mom2` **α = 1.00**. An affine active std-hinge (VICReg) gives **α = 0** (constant force, exact measured `0.9939` at both δ=10⁻⁴ and 10⁻³), and a log-det covariance barrier gives **α = −1** (divergent restoring force, measured `10.6×` increase per 10× shrink). This explains why Gaussian-matching SIGReg cannot pull a model out of collapse on its own.
-- **Prior–symmetry mismatch produces a "fake-healthy" noise-fluid phase (P1).** A deterministic encoder maps a discrete state to a discrete random variable; forcing a continuous `N(0, I)` prior (SIGReg) on a discrete 81-state world forces continuous observation noise into latents. For SIGReg λ ≥ 0.1, latent effective rank is **15.94/16** and std ≈ 1 (looks healthy to rank/variance monitors), yet linear readout is only **5.4–9.7%** (untrained random encoder baseline: **5.0%**) and MPC planning is **~10%** (random-action policy: **7.6%**). In contrast, contrastive InfoNCE crystallizes a **discrete lattice phase (P2)**: 81 discrete clusters, unsupervised KMeans(81) **ARI = 1.000 / purity = 1.0** on all 9 runs, effective rank **~8.05**, `l_topo` ≈ 0.01, and encoder noise-channel weights pruned to **0.018** vs signal **8.89** (per-channel weight ratio **825×** vs ~1.03 at init).
-- **Label-free 3^m topological quantization.** Without prescribing cluster count `k` or using labels, the Betti-0 single-linkage dominant plateau height lands on `{3, 9, 27, 81} = 3^m` (`m` preserved ternary factors) in **20 of 21** wide-plateau (`width ≥ 0.3`) C1 models, vs **7 of 33** for narrow plateaus (**Fisher exact p = 9.3 × 10⁻⁸**). Effective rank is uncorrelated with planning across runs (`corr(plan, erank) = −0.033` on C1, `0.036` on scan), while label-free `k_topo` (`0.724`) and `KMeans ARI` (`0.736`) track planning strongly.
-- **Spontaneous C₃ / D₃ irreducible-representation geometry.** The local rules `s' = m·s + b (mod 3)` (`m ∈ {1,2}`) generate **AGL(1, Z₃) ≅ D₃**, the symmetry group of an equilateral triangle. In P2, each factor's 3 centroids form an equilateral triangle in its own 2D plane (**4 mutually orthogonal subspaces**: off-diagonal overlap **0.0007**, angle std **2.88°**, norm CV **2.6%**), and learned single-factor transition maps in the 8-D centroid subspace have eigenvalues on the **unit circle** (mean modulus **1.000**) at **multiples of 60°** (mean error **0.0011°**). Non-trivially (unlike linear additivity), a **nonlinear GELU MLP encoder without final LayerNorm** also self-organizes orthogonal 2D subspaces and 120° triangles (`overlap = 0.0002`, `angle_std = 1.57°`, additive `R² = 0.99998` on its converged run).
-- **Non-equilibrium memory: hysteresis, self-unlearning, remanence and contrastive nucleation.** At dwell ΔT = 800 steps, `mom2`/`vic` show wide hysteresis loops (mean up/down branch readout gap **0.55 / 0.58**, max **0.93 / 0.84**): descending branches stay at readout **100%** where ascending branches drop to **14–40%**. From scratch at tiny weights (`mom2`/`vic` λ=0.003), readout peaks at **0.94 at step 500** and then *unlearns itself* to **0.07–0.13 at step 4000**. Yet starting from a pre-crystallized lattice, **all 51/51 tested target fields sustain readout ≥ 0.99 for 3000 steps — including turning anti-collapse off entirely (`bare λ=0`, pure MSE) (3/3 at readout 1.000, plan 1.000)**. Using contrastive pre-crystallization as a *seed* and switching back to unchanged `sigreg λ=0.1` reaches and holds **readout 1.000 / plan 0.99–1.00** over 3600 steps (from-scratch at step 4000: readout **0.306**, plan **0.518**). On **blind unseen mixing matrices Q∈{992,993} and unseen seeds {5,6,7}** at equal total budget (3000 steps), 200-step seeding improves `sigreg λ=0.1` planning from **0.237 → 0.709** and readout from **0.194 → 0.624**, winning **6/6 pairs** (Wilcoxon p=0.031, paired t-test p=0.00043).
+- 随机初始化的学生网络（`torch.manual_seed(seed*1000+31)` 初始化）在未训练时 `linM` 就已经有 **0.33~0.46**，部分随机种子甚至直接逼近 0.5。换句话说，随机非线性投影对 8 个离散转速偏移天然就有一种几何敏感度，这就是**火种**。
+- 但火种极脆。在大音响满功率输入下，一部分种子在头 50~200 步内 `linM` 跌回 **0.12** 并从此永久锁死（`exting` 轨迹）；另一部分种子则触发**师生正反馈雪崩**：学生表征稍微分开档位 → 预测器利用档位信息降低换档误差 → 学生拿到更干净的梯度把档位分得更开 → 拖着 EMA 老师一起分开。真实轨迹里，点燃的种子从第 0 步的 `0.325` 一路涨到第 1000 步的 `0.83`、后期的 **`0.974`**。
+- 这条雪崩的“点火窗口”就在训练最初的 **几十到二百步**。一旦大音响先赢下了网络容量，之后再等多久都不会自发翻盘。
 
-Boundary note: nucleated SIGReg (`λ=0.1`) reaches 100% *linear* readout but retains fluid-like single-sample spread (`erank ≈ 15.9`, cross-noise cosine ≈ 0.45) rather than freezing into a P2 crystal. Results are demonstrated on controlled discrete/AR(1) factor worlds, not yet on large pixel V-JEPA models; novelty is stated relative to literature we retrieved (see section 13 of `technical-report.md`).
+![火种自举成核](results/first_principles/fp_bootstrap_nucleation_master.png)
 
-![Latent phase diagram](results/phase_figures/fig1_restoring_force_and_phase_diagram.png)
+---
 
-## 3. Repository Structure
+## 4. 出生窗口期解剖：头 600 步里它们到底在干什么？
 
-```text
-.
-├── warpjepa/                   Unified multimodal JEPA package
-│   ├── model.py                Encoders, shared predictor, EMA targets
-│   ├── data.py                 Synthetic paired dataset and loader interface
-│   ├── train.py                Training, evaluation, linear probe
-│   └── __main__.py             CLI: train / eval / predict
-├── assets/                     Logo (SVG/PNG) and social preview generated by code
-├── configs/omni_smoke.json     Four-modality training configuration
-├── checkpoints/                Multimodal smoke-test checkpoint
-├── research/
-│   ├── real_image_jepa.py      Patch-based self-supervised JEPA
-│   ├── real_image_jepa_cnn.py  CNN-JEPA on MNIST
-│   ├── eval_cnn_jepa_full_probe.py
-│   ├── warp_ablation.py        Loss-component ablations
-│   ├── warp_mixed_observation.py
-│   ├── warp_regularizers.py    SIGReg / capacity regularizers
-│   ├── verify_p1.py            Numerical verification (NumPy)
-│   ├── verify_p2.py
-│   └── *.md                    Theory notes and experiment summaries
-├── results/                    Checkpoints, raw JSON, CSV, figures
-├── warp.py                     WARP cell and bilinear action cell
-├── test_*.py                   Unit tests
-├── MANIFEST.md                 Complete repository manifest
-├── SHA256SUMS                  File checksums
-├── technical-report.md         Full technical report
-└── LICENSE                     MIT
-```
+为了看清窗口期内部的微观过程，我们做了一个实验（`research/dissect_window_dynamics.py`）：`beta=0.05`，前 **W=200 步**只喂“去掉大音响子空间后的干净观测”（保留同样的白噪声与脉冲噪声），第 200 步后恢复完整大音响观测。前 600 步每隔 25 步切一刀，同时测量学生、EMA 老师、预测器输出里的档位含量，以及换档/不换档样本的预测误差。
 
-## 4. Installation
+**对照组（W=0，无出生窗口）**在同一时间窗内走的是另一条路：第 25 步大音响还原度 `R²_D` 就冲到 **0.98**，约第 100 步预测均方误差被压到约 **0.01**——它看起来“飞快学会了世界”，实际上只是把大音响背下来了，档位 `linM` 锁死在 **0.12**。
+
+下面是有窗口组（`beta=0.05, win=200, seed=0`）的完整解剖明细表（原表见 `results/first_principles/dissection_table.md`）：
+
+| 训练步数 | 阶段解读 | 学生表征档位识别率 | EMA老师档位识别率 | 预测器输出档位含量 | 大音响编码 R² | 换档样本误差 | 不换档误差 | 8档召回明细 [0..7] |
+|---:|---|---:|---:|---:|---:|---:|---:|---|
+| 0 | 初始状态（随机网络） | 0.208 | 0.220 | 0.185 | 0.92 | 1.574 | 1.538 | [0.0, 0.01, 0.77, 0.01, 0.06, 0.29, 0.1, 0.62] |
+| 25 | 第1个25步：档位直觉瞬间激活 | 0.433 | 0.248 | 0.387 | 0.90 | 1.485 | 1.417 | [0.01, 0.09, 0.92, 0.25, 0.12, 0.7, 0.46, 0.83] |
+| 50 | 学生快速提炼档位特征 | 0.516 | 0.315 | 0.453 | 0.88 | 1.381 | 1.308 | [0.12, 0.07, 0.95, 0.39, 0.11, 0.85, 0.64, 0.79] |
+| 75 | 自举正反馈加速 | 0.564 | 0.402 | 0.507 | 0.85 | 1.327 | 1.244 | [0.13, 0.11, 0.96, 0.5, 0.16, 0.88, 0.69, 0.82] |
+| 100 | 预测器开始利用档位预测未来 | 0.593 | 0.478 | 0.527 | 0.82 | 1.310 | 1.201 | [0.19, 0.17, 0.96, 0.51, 0.07, 0.87, 0.78, 0.83] |
+| 125 | 窗口内第一轮高点 | 0.642 | 0.549 | 0.558 | 0.79 | 1.275 | 1.163 | [0.35, 0.18, 0.91, 0.62, 0.19, 0.9, 0.82, 0.84] |
+| 150 | 老师加速追赶学生 | 0.602 | 0.583 | 0.500 | 0.77 | 1.293 | 1.077 | [0.53, 0.19, 0.91, 0.43, 0.27, 0.85, 0.74, 0.87] |
+| 175 | 中间档位攻坚中 | 0.572 | 0.608 | 0.484 | 0.66 | 1.158 | 0.972 | [0.65, 0.18, 0.9, 0.43, 0.28, 0.81, 0.63, 0.81] |
+| 200 | 窗口结束，大音响即将回归 | 0.609 | 0.611 | 0.522 | 0.68 | 1.255 | 1.022 | [0.65, 0.21, 0.96, 0.54, 0.39, 0.81, 0.58, 0.92] |
+| 225 | 大音响回归25步：误差砍半，档位未丢 | 0.627 | 0.667 | 0.554 | 0.91 | 0.867 | 0.476 | [0.77, 0.11, 0.93, 0.52, 0.13, 0.85, 0.77, 0.91] |
+| 250 | 完成与噪音共存分工 | 0.698 | 0.695 | 0.641 | 0.93 | 0.880 | 0.357 | [0.71, 0.18, 0.98, 0.7, 0.37, 0.88, 0.83, 0.89] |
+| 300 | 师生共同强化晶格 | 0.738 | 0.760 | 0.676 | 0.96 | 0.892 | 0.276 | [0.77, 0.21, 0.98, 0.76, 0.3, 0.95, 0.86, 0.94] |
+| 400 | 回火精修期 | 0.820 | 0.807 | 0.731 | 0.97 | 0.942 | 0.178 | [0.91, 0.39, 1.0, 0.87, 0.23, 0.99, 0.94, 0.96] |
+| 600 | 8档中7档已高度清晰 | 0.908 | 0.895 | 0.798 | 0.98 | 1.031 | 0.117 | [0.94, 0.77, 1.0, 0.91, 0.49, 0.99, 0.96, 0.97] |
+
+> 注：表中“8档召回明细 [0..7]”是按真实档位分桶统计的命中率。随机种子间共享整体相变规律，个别种子的数值会有小波动（例如 4 种子均值在 W=200 结束时 `linM` 约 0.8~0.95）。最终到第 4000 步时，该组 4 个种子的 `linM` 均值为 **0.953**。
+
+这张表里藏着 4 个非常关键的动作：
+
+1. **第 0→25 步：火种点燃。** 仅仅 25 步无大音响训练，学生档位识别率从 0.208 跳到 **0.433**，预测器输出里的档位含量同步从 0.185 涨到 **0.387**——预测器立刻开始用档位信息猜未来。
+2. **窗口内学生跑在老师前面。** EMA 老师更新慢（0.99），所以前 125 步学生（0.642）明显领先老师（0.549）。学生先把档位分开，老师被拖着跟上，到 175~200 步两者汇合在约 0.61。
+3. **第 200→225 步：回火（tempering）——把玻璃烧成真钢。** 大音响突然回归时，没有任何灾难性遗忘：25 步之内，大音响还原度 `R²_D` 从 0.68 拉回 **0.91**，整体不换档误差从 **1.022 砍半到 0.476**，换档误差从 1.255 降到 0.867；与此同时学生档位识别率**不降反升**（0.609 → 0.627 → 0.698）。网络学会了把大音响交给一部分坐标去预测、把档位放在另一部分坐标里——**共存，而不是二选一**。
+4. **8 个档位不是一起学会的，有严格的先后次序。** 看最后一列召回明细：偏离平均转速最远的极端档位（2 号、7 号、5 号档）前 25~50 步就飙到 0.8~0.95；最靠近平均转速的中间档（1 号、4 号档，对应调制偏移 -0.3 与 -0.06 附近差异较小的档）到 600 步还在为 0.49~0.77 攻坚。先把“最不像平均值的离群转速”刻出来，再慢慢劈开中间密集档。
+
+![窗口解剖曲线](results/first_principles/fp_window_dissection.png)
+
+---
+
+## 5. 温室晶格 vs 回火晶格：窗口结束后的表现才算数
+
+把不同窗口长度 `W` 训出来的模型，分别放到**无音响干净环境**和**满功率大音响环境**里测试（`fp_window_dual_eval.json`，每组 4 种子均值）：
+
+| beta | 出生窗口 W | 占总步数比例 | 无音响测试 linM | 满音响测试 linM | 无音响 ARI | 满音响 ARI | 判词 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 0.05 | 0（无窗口） | 0% | 0.326 | **0.121** | 0.005 | **0.000** | 火种熄灭 |
+| 0.05 | **200** | **5%** | **0.964** | **0.954** | 0.846 | **0.817** | **回火晶格：抗压、共存** |
+| 0.05 | 4000（全程无音响温室） | 100% | 0.950 | **0.488** | 0.673 | **0.055** | **温室玻璃：遇噪音即碎** |
+| 0.1 | 0（无窗口） | 0% | 0.491 | **0.162** | 0.105 | **0.042** | 火种基本熄灭 |
+| 0.1 | **200** | **5%** | **0.994** | **0.986** | 0.928 | **0.925** | **回火晶格：几乎满分** |
+| 0.1 | 4000（全程无音响温室） | 100% | 0.978 | **0.491** | 0.700 | **0.033** | **温室玻璃：遇噪音即碎** |
+
+**核心启示：** 判断一个表征是不是真的“发现了规律”，不能只在去噪实验室里看它多漂亮，必须把它扔回充满大音响的原生环境里考一遍。出生窗口的价值不在于永远屏蔽噪音，而在于**先用一段干净时间让秩序站稳，再让秩序在噪音里重新学会共存（回火）**。
+
+---
+
+## 6. 最佳窗口时长、百分比与经验公式
+
+### 6.1 主扫描表（T=4000 步，beta 信号强度扫描，每格 4 个独立种子取均值）
+
+这里用两个模型无关（直接对相邻网格线性插值）的定义：
+- **半饱和窗口 `W_half`：** 平均 `linM` 达到 `无窗口基线 + 0.5 × (天花板 − 无窗口基线)` 的窗口步数。
+- **80% 饱和窗口 `W_80`：** 平均 `linM` 达到 `基线 + 0.8 × (天花板 − 基线)` 的窗口步数。
+
+| beta（模态信号强度） | 极限读出率天花板 | 半饱和窗口 W_half | 80% 饱和窗口 W_80 | 4/4 全成核最小窗口（linM>0.85） | 最干净晶格窗口 W_bestARI（对应 ARI） | 拖到 W=1000 的 ARI |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.015 | 0.355 | 283 | 481 | 达不到 0.85 | 700（0.03） | 0.03 |
+| 0.02 | 0.632 | 188 | 282 | 达不到 0.85 | 700（0.26） | 0.18 |
+| 0.025（留出验证） | 0.755 | 118 | 146 | 达不到 0.85 | 300（0.54） | 0.36 |
+| 0.03 | 0.847 | 85 | 125 | 700 | 150（0.62） | 0.57 |
+| 0.05 | 0.956 | 21 | 30 | 100 | 150（0.87） | 0.74 |
+| 0.07（留出验证） | 0.974 | 8* | 23 | 30 | 150（0.94） | 0.78 |
+| 0.1 | 0.988 | 8 | 18 | 30 | 50（0.97） | 0.73 |
+
+> `*beta=0.07` 在 W=10 时 `linM` 已达 0.692，W=0 时为 0.12，线性插值得到的 7.6 步只是 0~10 步之间的近似中点；在更稳的 `W_80` 指标上公式预测 25.9 步、实测 23.4 步，吻合良好。
+
+从表里可以直接读出**百分比答案**（以常用的 4000 步训练计）：
+- 在信号中等偏弱、最常用的区间 **`beta = 0.05 ~ 0.1`**：
+  - **最小安全成核窗口**只要 **30~100 步**，占总训练量的 **0.75% ~ 2.5%**；
+  - **晶格最干净（ARI 最高）的窗口**在 **50~150 步**，占 **1.25% ~ 3.75%**；
+  - 为了稳妥（兼顾不同随机种子下的高 `linM` 与高 ARI），推荐工程经验窗口取 **100~200 步（2.5% ~ 5%）**，并在之后保留至少 10~20 倍于窗口长度的满音响回火步数。
+- **窗口过长有真实代价：** 以 beta=0.1 为例，W=50 时 ARI=**0.97**，拖到 W=500~1000 时 ARI 掉到 **0.64~0.73**（尽管 `linM` 仍有 0.96~0.99）。也就是说，长时间温室会让表征里混进更多非晶格的冗余方向，降低几何纯度。
+
+### 6.2 到底由“绝对步数”决定，还是由“占总步数的百分比”决定？
+
+我们在固定 `beta` 下，把总训练时长改成 `T = 2000 / 4000 / 8000` 三档对照：
+
+| beta | 指标 | T = 2000 步 | T = 4000 步 | T = 8000 步 | 绝对步数变化 | 比例 (W/T) 变化 |
+|---|---|---:|---:|---:|---:|---:|
+| 0.05 | `linM` 达到 0.90 所需窗口步数 | 93 步（4.63%） | 69 步（1.74%） | 51 步（0.64%） | 变异系数 **0.24** | 变异系数 **0.72** |
+| 0.02 | 峰值窗口 `W_peak`（最佳表现对应步数） | 800 步（40.0%） | 700 步（17.5%） | 800 步（10.0%） | 变异系数 **0.06** | 变异系数 **0.57** |
+
+当横轴取**绝对窗口步数 W** 时，T=2000、4000、8000 三条曲线几乎重合在一条线上（上图 D 子图）。结论很明确：**驱动成核的是“大音响介入前的有效干净更新次数 W”，而不是相对比例 `W/T`。** 如果你把训练总步数加倍，不需要把出生窗口也加倍。
+
+### 6.3 经验公式与留出验证
+
+在训练点 `beta ∈ {0.015, 0.02, 0.03, 0.05, 0.1}` 上用幂律 `W = a × beta^(-p)` 拟合（双对数线性回归）：
+
+| 拟合目标 | 拟合公式 | 训练点平均相对误差 | 固定物理指数 `p=2` 的版本 |
+|---|---|---:|---|
+| 半饱和窗口 `W_half` | **`W_half = 0.0765 × beta^(-1.97)`** | **14.1%** | `W_half ≈ 0.069 / beta²`（训练误差 14.5%） |
+| 80% 饱和窗口 `W_80` | `W_80 = 0.194 × beta^(-1.84)` | 20.9% | `W_80 ≈ 0.113 / beta²` |
+
+**留出验证（完全没参与上面拟合的中间信号强度 `beta=0.025` 与 `beta=0.07`）：**
+
+| 留出 beta | 指标 | 幂律公式预测 | 固定 `1/beta²` 公式预测 | 实验实测值 | 评价 |
+|---|---|---:|---:|---:|---|
+| **0.025** | `W_half` | 109.4 步（幂律）/ 110.4 步（`1/beta²`） | 110.4 步 | **117.7 步** | 误差仅 **~6%** |
+| **0.07** | `W_80` | 25.9 步 | 23.0 步 | **23.4 步** | 误差 **2%~11%** |
+| **0.025** | `W_80` | 171.8 步 | 180.5 步 | **145.9 步** | 同一量级，偏高约 18%~24% |
+
+**为什么指数正好是 2 左右？（第一性原理直觉）** 模态对摆锤角速度的调制**幅度**正比于 `beta`，而物理里振荡/信号的**能量（功率）正比于幅度的平方**，也就是 `beta²`。背景大音响的强度不随 `beta` 改变，因此要攒够一份能盖过背景噪音的“秩序证据”，所需的累积步数自然反比于信噪比、也就是反比于 **`beta²`**。拟合指数 `1.97` 与 `2` 高度接近，不是硬凑出来的常数游戏。
+
+**公式适用边界（诚实说明）：**
+- 公式描述的是**点燃火种所需的窗口尺度**（`W_half` / `W_80`），不是“无限拉长 W 就能突破的天花板”。
+- 当 `beta < 0.025` 时，窗口再长也只能把 `linM` 推到 0.35~0.63 的平台。原因是回火后的满音响阶段里，已经微弱成核的晶格继续在强噪音下“保温、劈开剩余中间档”的能力不够。对 `beta ≤ 0.02`，单靠一次性出生窗口还不够，需要更温和的噪音退火或多次脉冲窗口（留作后续开放问题，不在本文档夸大结论）。
+
+---
+
+## 7. 我们也趟过的坑：负结果与方法论教训（保留档案）
+
+- **动作预测世界的数值积分爆炸（重要作废声明）：** 早期 `research/action_jepa_boundary.py` 用大步长欧拉积分加位置硬夹 ±3，导致摆锤坐标 100% 卡在 `+3/-3` 方波（相邻帧相关 -0.999996）。当时得出的“模型忽略动作条件”结论是数值假象，已作废。干净的重做版本在 `research/action_physics_v2.py`（10 子步积分、力作用在速度上、圆周坐标）。
+- **评估幻觉：** 不减均值的线性 `R²` 会把圆周角方向误判为 `R²=0.948`；KNN 近邻分类不屏蔽时间相邻样本时，会因为相邻帧相似而虚报 `knn_M=0.405`（屏蔽前后 80 步邻居后立刻掉回 0.11）。本项目所有报告数字均采用**减均值、列标准化、半拟合半测试**的严格协议。
+- **不是信息不在、也不是模型容量不够：** 第 2 节已证明，单纯加宽上下文窗口（ctx=4/8）、拉长模态驻留时间、或者加防塌缩正则，都不如给模型一个短暂的“出生窗口 + 回火”来得根本。这为我们理解纯预测目标自身的涌现边界提供了一个具体、可复现、可证伪的机制样本。
+
+---
+
+## 8. 仓库其他成果与多模态框架（保留概览）
+
+本仓库同时维护一个通用多模态 JEPA 框架和早期相变研究，完整推导、参数与原始数据见 `technical-report.md`：
+
+- **多模态联合嵌入框架（`warpjepa`）：** 视觉/文本/音频/视频四个编码器映射到共享潜空间。曾发现合成数据训练/测试集原型未共享的 bug（导致跨模态检索假阴性），修复后 12 个跨模态检索方向在 10 类原型测试上达到 97.1%~100%（均值 99.38%）。详见 `results/omni_alignment_audit.json`。
+- **真实图像 CNN-JEPA（MNIST）：** 无标签、不重建像素，遮挡四分之一图像预测 EMA 目标编码器表征（配 VICReg），冻结编码器线性探针准确率 **96.28%**（`results/real_mnist_cnn_jepa_30ep.pt`）。
+- **抗塌缩几何与闭环规划：** 在 16 维冗余潜空间 + 强观测噪声下，硬 InfoNCE + MSE 对比式 JEPA 闭环规划成功率 **100%**、潜有效秩自发稳定在 **8.01**；而 VICReg / SIGReg 会把多余维度填满噪音（SIGReg 规划均值仅 10.1%）。
+- **`Z_3^4` 潜空间相变物理：** 发现恢复力指数定理（`α=+1/0/-1`）、3^m 拓扑量子化（无监督平台高度落在 `{3, 9, 27, 81}` 的显著富集）、正交三角表示自组织（AGL(1, Z₃) 对称群）、非平衡滞回/自遗忘，以及**对比预成核种子注入纯 MSE / SIGReg 后长期自持**的早期证据（v0.7，详见 `technical-report.md` 第 13 节）。
+
+---
+
+## 9. 安装与本地运行环境
+
+要求 Python ≥ 3.10 和 PyTorch（GPU 实验推荐 CUDA 版 PyTorch）。
 
 ```bash
 python -m pip install -e .
 ```
 
-Requires Python >= 3.10 and PyTorch. For the image experiments, install `torchvision` and `Pillow`; MNIST is downloaded automatically by `torchvision.datasets.MNIST`.
+真实图像实验需 `torchvision` 与 `Pillow`；本次第一性原理实验额外使用 `numpy`、`scipy`、`scikit-learn`、`matplotlib`。所有大体积仿真缓存默认写入 `.cache/`（已被 `.gitignore` 忽略，不入库）。
 
-## 5. Usage
-
-### 5.1 Unified multimodal JEPA
-
-```bash
-# Train (saves checkpoint to checkpoints/omni_jepa_smoke.pt)
-python -m warpjepa train --config configs/omni_smoke.json
-
-# Resume from checkpoint
-python -m warpjepa train --config configs/omni_smoke.json \
-  --resume checkpoints/omni_jepa_smoke.pt
-
-# Evaluate retrieval and linear probes
-python -m warpjepa eval --config configs/omni_smoke.json
-
-# Produce latent embeddings for a small batch
-python -m warpjepa predict --config configs/omni_smoke.json
-```
-
-To use a custom dataset, save a dictionary of tensors containing keys `vision`, `text`, `audio`, `video` (and optionally `label`) and set `"data_path"` in the configuration.
-
-### 5.2 Real-image JEPA on MNIST
-
-```bash
-python research/real_image_jepa_cnn.py \
-  --unlabeled 20000 --epochs 30 --batch 128 \
-  --out results/real_mnist_cnn_jepa.json \
-  --save-model results/real_mnist_cnn_jepa.pt
-```
-
-### 5.3 Tests and numerical verification
-
-```bash
-python -m unittest discover -s . -p "test_*.py" -v
-python research/verify_p1.py
-python research/verify_p2.py
-```
-
-All 38 unit tests pass.
-
-### 5.4 v0.5 JEPA audit scripts (dataset bug, collapse vs. prediction, JEPA-loss controls)
-
-```bash
-# Cross-modal alignment audit (legacy vs fixed dataset split, instance vs soft-target InfoNCE)
-python research/omni_alignment_audit.py --workers 2 --threads 2
-
-# Pure-JEPA collapse vs predictor generalization + JEPA-loss on/off controls (252 runs)
-python research/pure_jepa_bias_audit.py --workers 4
-```
-
-### 5.5 v0.6 anti-collapse geometry & planning audit
-
-```bash
-# Closed-loop latent MPC planning under observation noise (150 runs by default)
-python research/jepa_collapse_geometry_audit.py --workers 4
-```
-
-### 5.6 v0.7 JEPA latent-phase physics
-
-All experiments share one self-contained module `research/jepa_phase_physics.py` (reuses `NoisyMixedWorld`/`JEPAPlannerModel` from `jepa_collapse_geometry_audit.py`; `--ckpt-dir` caches the 54 C1 checkpoints so downstream rescue/nucleation/sustain parts run directly from the shipped checkpoints or retrain missing ones automatically).
-
-```bash
-# Exact restoring-force curves + untrained random-encoder baseline (seconds)
-python research/jepa_phase_physics.py --part forces,random_base --workers 4
-
-# Individual parts: crystal, scan, rescue, hysteresis, gauss, nucleation, mlp, blind, sustain
-python research/jepa_phase_physics.py --part crystal,blind,sustain --workers 4
-
-# Full reproduction from scratch (hours on CPU with 4 workers)
-python research/jepa_phase_physics.py --part all --workers 4 --retrain
-
-# Machine-generated summary statistics and publication figures from existing JSONs
-python research/summarize_phase_physics.py --results-dir results
-python research/plot_jepa_phases.py --results-dir results
-```
-
-## 6. Model Checkpoints
-
-| Path | Description |
-|---|---|
-| `results/real_mnist_cnn_jepa_30ep.pt` | CNN-JEPA, 30 epochs, 96.28% linear probe |
-| `results/real_mnist_cnn_jepa.pt` | CNN-JEPA, 15 epochs |
-| `results/real_mnist_cnn_pilot.pt` | CNN-JEPA, 5-epoch pilot |
-| `results/real_mnist_jepa_model.pt` | Patch-based JEPA |
-| `checkpoints/omni_jepa_smoke.pt` | Historical four-modality checkpoint (trained before the prototype-sharing fix) |
-| `checkpoints/omni_jepa_smoke_fixed.pt` | v0.5 four-modality checkpoint trained with shared class prototypes (`results/omni_smoke_fixed.json`) |
-
-See `MANIFEST.md` and `SHA256SUMS` for the complete inventory and file hashes.
-
-## 7. Scope and Limitations
-
-- MNIST is a small grayscale benchmark. The 96.28% result is a research baseline, not state of the art.
-- The unified multimodal framework trains on paired synthetic data in the provided configuration. After fixing the prototype-sharing bug, strong cross-modal alignment is demonstrated across all four modality pairs **for 10 class-prototype templates**; this is a class-consistent synthetic benchmark, not open-vocabulary or fine-grained real-world multimodal alignment.
-- On pure JEPA in the mixed-observation world, strong VICReg removes representation collapse (`z_t -> s_t` linear readout 1.000) but does not by itself guarantee accurate next-state prediction from `z_hat` on unseen factor combinations.
-- The anti-collapse geometry finding in section 2.3 is demonstrated on a controlled ternary-factor world with linear orthogonal mixing plus i.i.d. Gaussian background channels and a bilinear action cell. It isolates *why* geometric regularizers fill redundant dimensions with noise and *when* JEPA latent planning outperforms raw-observation prediction (JEPA-off); transferring the exact threshold behavior to high-dimensional pixel CNNs requires separate verification.
-- Theoretical results (P1, P2, P3) apply to restricted settings described in `technical-report.md`.
-- No result in this repository implies general intelligence, guaranteed 100% accuracy, or a complete solution to JEPA.
-
-## 8. Documentation
-
-- `technical-report.md` — methodology, derivations, experimental protocols, results, limitations
-- `MANIFEST.md` — complete file inventory
-- `results/v03_summary.md` — ablation and mixed-observation study
-- `results/v04_followup.md` — review of public SADL / INTACT / LeWM implementations and replication notes
-
-## 9. License
-
-MIT License. See `LICENSE`.
-
-## 6. 本地电脑（RTX 4060 8GB / 32GB RAM / i5-12400F）一键开跑
-
-本仓库已内置面向本地 Windows / Linux 电脑的一键环境配置与 4060 视觉相变实验脚本（无需手动调参，支持断点续跑）：
+### 本地电脑（RTX 4060 8GB / 32GB RAM / i5-12400F）一键开跑视觉相变
 
 ```powershell
 # Windows PowerShell（需先安装 Python 3.11 64-bit 与最新 NVIDIA 驱动）
@@ -244,6 +242,60 @@ powershell -ExecutionPolicy Bypass -File scripts\local_pc\setup_windows.ps1
 powershell -ExecutionPolicy Bypass -File scripts\local_pc\run_4060.ps1 -Preset quick
 ```
 
-可选参数：`-Preset smoke|quick|full`（视觉相变网格规模）、`-CpuRepro`（用 i5-12400F 5 进程复现线性相物理）、`-TrainMnistCnn`（在 4060 上训练真实 MNIST CNN-JEPA）。
-Linux / WSL2 对应脚本为 `scripts/local_pc/setup_linux.sh` 与 `scripts/local_pc/run_4060.sh`。
-新增视觉实验模块：`research/visual_phase_crystallization.py`（32×32 RGB 四因子三态世界 + 外观干扰 + CNN 编码器 + BN 投影头 + bf16 AMP），预实验数据见 `results/jepa_phase_visual_pilot.json`。
+可选参数：`-Preset smoke|quick|full`、`-CpuRepro`、`-TrainMnistCnn`。Linux / WSL2 对应 `scripts/local_pc/setup_linux.sh` 与 `scripts/local_pc/run_4060.sh`。
+
+---
+
+## 10. 一键复现本次“出生窗口与经验公式”实验
+
+```bash
+# 1) 基础相变扫描：证明纯预测 JEPA 在大音响下丢掉微弱模态，且信息本来在线性可读
+python research/mode_gate_phase_transition.py
+
+# 2) 出生窗口 vs 无窗口训练、双环境（有/无大音响）交叉测试
+python research/nucleation_window_test.py
+
+# 3) 窗口期前 600 步内部动态解剖（学生/老师/预测器/换档误差/逐档召回）并画图
+python research/dissect_window_dynamics.py
+python research/plot_window_dissection.py
+
+# 4) 窗口长度网格扫描（348 次独立训练，支持断点续跑，结果写入 fp_window_law_scan.json）
+python research/scan_window_law.py
+
+# 5) 拟合 W*(beta) 经验公式、做绝对步数 vs 比例检验、在留出 beta 上验证并出图
+python research/analyze_window_law.py
+```
+
+### 测试与通用框架使用
+
+```bash
+python -m unittest discover -s . -p "test_*.py"
+python -m warpjepa train --config configs/omni_smoke.json
+python -m warpjepa eval  --config configs/omni_smoke.json
+```
+
+当前仓库 45 个单元测试全部通过。
+
+---
+
+## 11. 目录速览与边界声明
+
+```text
+.
+├── warpjepa/                   多模态 JEPA 框架（model / data / train / CLI）
+├── research/
+│   ├── mode_gate_phase_transition.py   隐藏模态 + 大音响世界、纯预测 JEPA 基线、CUDA Graph
+│   ├── action_physics_v2.py            干净动作物理环境（修正数值积分）
+│   ├── nucleation_window_test.py       出生窗口机制实现（WindowPureJEPA）与双环境测试
+│   ├── dissect_window_dynamics.py      窗口期每 25 步细粒度解剖
+│   ├── scan_window_law.py              W × beta × T 网格扫描（带断点续跑）
+│   └── analyze_window_law.py           窗口经验公式拟合、留出验证与出图
+├── results/first_principles/   原始 JSON、汇总表与全部图（PNG）
+├── technical-report.md         早期相变与多模态研究完整技术报告
+└── LICENSE                     MIT License
+```
+
+**边界声明：**
+- “出生窗口 / 回火”与 `W ∝ beta^(-2)` 规律是在**128 维线性混合摆锤 + 8 模态调制 + 大音响**受控世界中确立的；推广到高维像素 CNN/ViT、更复杂真实音频或视觉流，需要重新测量信号强度 `beta` 的等价物理量与窗口尺度。
+- 所有“档位识别率”均为后验评估探针读数，训练过程从不接触模态标签。
+- MIT License，详见 `LICENSE`。
