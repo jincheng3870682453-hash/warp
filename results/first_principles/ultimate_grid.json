@@ -1,0 +1,2958 @@
+[
+  {
+    "name": "U_dual",
+    "seed": 0,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9902,
+      "km_ari": 0.99,
+      "R2_D": 0.9929,
+      "compactness": 0.3674,
+      "loss": 180.65598
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.957,
+        "km_ari": 0.2412,
+        "R2_D": 0.9986,
+        "compactness": 0.9978,
+        "loss": 23.36482
+      },
+      "2000": {
+        "lin_M": 0.9902,
+        "km_ari": 0.9835,
+        "R2_D": 0.9968,
+        "compactness": 0.3188,
+        "loss": 90.36368
+      },
+      "4000": {
+        "lin_M": 0.9902,
+        "km_ari": 0.99,
+        "R2_D": 0.9929,
+        "compactness": 0.3674,
+        "loss": 180.65598
+      }
+    },
+    "sec": 9.0,
+    "run_tag": "grid",
+    "beta": 0.1,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 1,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9912,
+      "km_ari": 0.9879,
+      "R2_D": 0.9919,
+      "compactness": 0.3724,
+      "loss": 113.50163
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.9844,
+        "km_ari": 0.6632,
+        "R2_D": 0.9985,
+        "compactness": 0.6589,
+        "loss": 16.43091
+      },
+      "2000": {
+        "lin_M": 0.9941,
+        "km_ari": 0.9888,
+        "R2_D": 0.9966,
+        "compactness": 0.311,
+        "loss": 178.17146
+      },
+      "4000": {
+        "lin_M": 0.9912,
+        "km_ari": 0.9879,
+        "R2_D": 0.9919,
+        "compactness": 0.3724,
+        "loss": 113.50163
+      }
+    },
+    "sec": 9.6,
+    "run_tag": "grid",
+    "beta": 0.1,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 2,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9961,
+      "km_ari": 0.9933,
+      "R2_D": 0.993,
+      "compactness": 0.3321,
+      "loss": 182.79675
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.9551,
+        "km_ari": 0.0008,
+        "R2_D": 0.9986,
+        "compactness": 1.3685,
+        "loss": 11.52858
+      },
+      "2000": {
+        "lin_M": 0.9941,
+        "km_ari": 0.9902,
+        "R2_D": 0.997,
+        "compactness": 0.3103,
+        "loss": 121.08573
+      },
+      "4000": {
+        "lin_M": 0.9961,
+        "km_ari": 0.9933,
+        "R2_D": 0.993,
+        "compactness": 0.3321,
+        "loss": 182.79675
+      }
+    },
+    "sec": 9.6,
+    "run_tag": "grid",
+    "beta": 0.1,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 3,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9932,
+      "km_ari": 0.9899,
+      "R2_D": 0.9922,
+      "compactness": 0.3893,
+      "loss": 112.82264
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.9756,
+        "km_ari": 0.7545,
+        "R2_D": 0.9984,
+        "compactness": 0.7064,
+        "loss": 30.47466
+      },
+      "2000": {
+        "lin_M": 0.9951,
+        "km_ari": 0.9898,
+        "R2_D": 0.9968,
+        "compactness": 0.3122,
+        "loss": 93.77203
+      },
+      "4000": {
+        "lin_M": 0.9932,
+        "km_ari": 0.9899,
+        "R2_D": 0.9922,
+        "compactness": 0.3893,
+        "loss": 112.82264
+      }
+    },
+    "sec": 9.4,
+    "run_tag": "grid",
+    "beta": 0.1,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 0,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9893,
+      "km_ari": 0.9858,
+      "R2_D": 0.9913,
+      "compactness": 0.3914,
+      "loss": 164.59123
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.9053,
+        "km_ari": 0.4211,
+        "R2_D": 0.9984,
+        "compactness": 0.9227,
+        "loss": 18.75936
+      },
+      "2000": {
+        "lin_M": 0.9824,
+        "km_ari": 0.6678,
+        "R2_D": 0.9969,
+        "compactness": 0.3471,
+        "loss": 217.1434
+      },
+      "4000": {
+        "lin_M": 0.9893,
+        "km_ari": 0.9858,
+        "R2_D": 0.9913,
+        "compactness": 0.3914,
+        "loss": 164.59123
+      }
+    },
+    "sec": 9.6,
+    "run_tag": "grid",
+    "beta": 0.1,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 1,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9912,
+      "km_ari": 0.9815,
+      "R2_D": 0.992,
+      "compactness": 0.3991,
+      "loss": 138.57166
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.8252,
+        "km_ari": 0.2863,
+        "R2_D": 0.9984,
+        "compactness": 1.1793,
+        "loss": 15.46759
+      },
+      "2000": {
+        "lin_M": 0.9688,
+        "km_ari": 0.7555,
+        "R2_D": 0.9962,
+        "compactness": 0.3643,
+        "loss": 131.27246
+      },
+      "4000": {
+        "lin_M": 0.9912,
+        "km_ari": 0.9815,
+        "R2_D": 0.992,
+        "compactness": 0.3991,
+        "loss": 138.57166
+      }
+    },
+    "sec": 9.4,
+    "run_tag": "grid",
+    "beta": 0.1,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 2,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9893,
+      "km_ari": 0.9765,
+      "R2_D": 0.9914,
+      "compactness": 0.3897,
+      "loss": 99.46651
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.873,
+        "km_ari": 0.279,
+        "R2_D": 0.9984,
+        "compactness": 1.1743,
+        "loss": 17.57187
+      },
+      "2000": {
+        "lin_M": 0.9443,
+        "km_ari": 0.7554,
+        "R2_D": 0.9968,
+        "compactness": 0.348,
+        "loss": 118.18001
+      },
+      "4000": {
+        "lin_M": 0.9893,
+        "km_ari": 0.9765,
+        "R2_D": 0.9914,
+        "compactness": 0.3897,
+        "loss": 99.46651
+      }
+    },
+    "sec": 9.6,
+    "run_tag": "grid",
+    "beta": 0.1,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 3,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9932,
+      "km_ari": 0.9825,
+      "R2_D": 0.9901,
+      "compactness": 0.3825,
+      "loss": 117.0253
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.8857,
+        "km_ari": 0.6075,
+        "R2_D": 0.9981,
+        "compactness": 0.7808,
+        "loss": 35.21377
+      },
+      "2000": {
+        "lin_M": 0.9648,
+        "km_ari": 0.7548,
+        "R2_D": 0.996,
+        "compactness": 0.3619,
+        "loss": 112.98499
+      },
+      "4000": {
+        "lin_M": 0.9932,
+        "km_ari": 0.9825,
+        "R2_D": 0.9901,
+        "compactness": 0.3825,
+        "loss": 117.0253
+      }
+    },
+    "sec": 9.6,
+    "run_tag": "grid",
+    "beta": 0.1,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 0,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9951,
+      "km_ari": 0.9897,
+      "R2_D": 0.9912,
+      "compactness": 0.3906,
+      "loss": 177.28278
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.9336,
+        "km_ari": 0.3559,
+        "R2_D": 0.9983,
+        "compactness": 0.7905,
+        "loss": 41.59326
+      },
+      "2000": {
+        "lin_M": 0.9932,
+        "km_ari": 0.8645,
+        "R2_D": 0.9962,
+        "compactness": 0.3573,
+        "loss": 222.30206
+      },
+      "4000": {
+        "lin_M": 0.9951,
+        "km_ari": 0.9897,
+        "R2_D": 0.9912,
+        "compactness": 0.3906,
+        "loss": 177.28278
+      }
+    },
+    "sec": 9.4,
+    "run_tag": "grid",
+    "beta": 0.1,
+    "world_seed": 888
+  },
+  {
+    "name": "U_dual",
+    "seed": 1,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9961,
+      "km_ari": 0.9868,
+      "R2_D": 0.9912,
+      "compactness": 0.4085,
+      "loss": 211.99586
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.9111,
+        "km_ari": 0.3133,
+        "R2_D": 0.998,
+        "compactness": 0.6669,
+        "loss": 33.88915
+      },
+      "2000": {
+        "lin_M": 0.9912,
+        "km_ari": 0.9808,
+        "R2_D": 0.9961,
+        "compactness": 0.3434,
+        "loss": 262.23431
+      },
+      "4000": {
+        "lin_M": 0.9961,
+        "km_ari": 0.9868,
+        "R2_D": 0.9912,
+        "compactness": 0.4085,
+        "loss": 211.99586
+      }
+    },
+    "sec": 9.5,
+    "run_tag": "grid",
+    "beta": 0.1,
+    "world_seed": 888
+  },
+  {
+    "name": "U_dual",
+    "seed": 2,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9912,
+      "km_ari": 0.9866,
+      "R2_D": 0.9917,
+      "compactness": 0.3907,
+      "loss": 134.75989
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.9258,
+        "km_ari": 0.5175,
+        "R2_D": 0.9982,
+        "compactness": 0.6533,
+        "loss": 50.65059
+      },
+      "2000": {
+        "lin_M": 0.9912,
+        "km_ari": 0.9802,
+        "R2_D": 0.9964,
+        "compactness": 0.3344,
+        "loss": 234.00125
+      },
+      "4000": {
+        "lin_M": 0.9912,
+        "km_ari": 0.9866,
+        "R2_D": 0.9917,
+        "compactness": 0.3907,
+        "loss": 134.75989
+      }
+    },
+    "sec": 9.6,
+    "run_tag": "grid",
+    "beta": 0.1,
+    "world_seed": 888
+  },
+  {
+    "name": "U_dual",
+    "seed": 3,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9951,
+      "km_ari": 0.9908,
+      "R2_D": 0.9923,
+      "compactness": 0.3911,
+      "loss": 183.69679
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.9365,
+        "km_ari": 0.1637,
+        "R2_D": 0.9981,
+        "compactness": 0.7866,
+        "loss": 25.82064
+      },
+      "2000": {
+        "lin_M": 0.9883,
+        "km_ari": 0.9664,
+        "R2_D": 0.9961,
+        "compactness": 0.3455,
+        "loss": 168.73276
+      },
+      "4000": {
+        "lin_M": 0.9951,
+        "km_ari": 0.9908,
+        "R2_D": 0.9923,
+        "compactness": 0.3911,
+        "loss": 183.69679
+      }
+    },
+    "sec": 9.4,
+    "run_tag": "grid",
+    "beta": 0.1,
+    "world_seed": 888
+  },
+  {
+    "name": "U_dual",
+    "seed": 0,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9824,
+      "km_ari": 0.9695,
+      "R2_D": 0.9932,
+      "compactness": 0.4433,
+      "loss": 139.50467
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.7881,
+        "km_ari": -0.0012,
+        "R2_D": 0.9985,
+        "compactness": 2.1692,
+        "loss": 10.37918
+      },
+      "2000": {
+        "lin_M": 0.9678,
+        "km_ari": 0.8635,
+        "R2_D": 0.9957,
+        "compactness": 0.4027,
+        "loss": 89.34352
+      },
+      "4000": {
+        "lin_M": 0.9824,
+        "km_ari": 0.9695,
+        "R2_D": 0.9932,
+        "compactness": 0.4433,
+        "loss": 139.50467
+      }
+    },
+    "sec": 9.4,
+    "run_tag": "grid",
+    "beta": 0.05,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 1,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9814,
+      "km_ari": 0.9654,
+      "R2_D": 0.9924,
+      "compactness": 0.3868,
+      "loss": 124.03889
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.7539,
+        "km_ari": -0.0014,
+        "R2_D": 0.9988,
+        "compactness": 2.2209,
+        "loss": 9.06541
+      },
+      "2000": {
+        "lin_M": 0.9424,
+        "km_ari": 0.7305,
+        "R2_D": 0.9968,
+        "compactness": 0.4409,
+        "loss": 72.21622
+      },
+      "4000": {
+        "lin_M": 0.9814,
+        "km_ari": 0.9654,
+        "R2_D": 0.9924,
+        "compactness": 0.3868,
+        "loss": 124.03889
+      }
+    },
+    "sec": 9.7,
+    "run_tag": "grid",
+    "beta": 0.05,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 2,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9844,
+      "km_ari": 0.9751,
+      "R2_D": 0.9913,
+      "compactness": 0.4002,
+      "loss": 190.88174
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.8115,
+        "km_ari": -0.001,
+        "R2_D": 0.9986,
+        "compactness": 1.9951,
+        "loss": 10.17874
+      },
+      "2000": {
+        "lin_M": 0.9697,
+        "km_ari": 0.946,
+        "R2_D": 0.9958,
+        "compactness": 0.3965,
+        "loss": 109.83212
+      },
+      "4000": {
+        "lin_M": 0.9844,
+        "km_ari": 0.9751,
+        "R2_D": 0.9913,
+        "compactness": 0.4002,
+        "loss": 190.88174
+      }
+    },
+    "sec": 9.4,
+    "run_tag": "grid",
+    "beta": 0.05,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 3,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9844,
+      "km_ari": 0.9678,
+      "R2_D": 0.9922,
+      "compactness": 0.3659,
+      "loss": 120.25448
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.7471,
+        "km_ari": -0.0007,
+        "R2_D": 0.9985,
+        "compactness": 2.861,
+        "loss": 6.01359
+      },
+      "2000": {
+        "lin_M": 0.9736,
+        "km_ari": 0.9582,
+        "R2_D": 0.9958,
+        "compactness": 0.399,
+        "loss": 75.19077
+      },
+      "4000": {
+        "lin_M": 0.9844,
+        "km_ari": 0.9678,
+        "R2_D": 0.9922,
+        "compactness": 0.3659,
+        "loss": 120.25448
+      }
+    },
+    "sec": 9.5,
+    "run_tag": "grid",
+    "beta": 0.05,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 0,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9668,
+      "km_ari": 0.7448,
+      "R2_D": 0.993,
+      "compactness": 0.4676,
+      "loss": 146.37076
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.6113,
+        "km_ari": -0.0009,
+        "R2_D": 0.9989,
+        "compactness": 3.3177,
+        "loss": 4.54132
+      },
+      "2000": {
+        "lin_M": 0.8232,
+        "km_ari": 0.605,
+        "R2_D": 0.9973,
+        "compactness": 0.5351,
+        "loss": 120.8317
+      },
+      "4000": {
+        "lin_M": 0.9668,
+        "km_ari": 0.7448,
+        "R2_D": 0.993,
+        "compactness": 0.4676,
+        "loss": 146.37076
+      }
+    },
+    "sec": 9.7,
+    "run_tag": "grid",
+    "beta": 0.05,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 1,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9688,
+      "km_ari": 0.7521,
+      "R2_D": 0.9914,
+      "compactness": 0.4944,
+      "loss": 141.6132
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.6162,
+        "km_ari": -0.0009,
+        "R2_D": 0.9989,
+        "compactness": 3.8954,
+        "loss": 4.74317
+      },
+      "2000": {
+        "lin_M": 0.8438,
+        "km_ari": 0.6526,
+        "R2_D": 0.9961,
+        "compactness": 0.5387,
+        "loss": 66.79274
+      },
+      "4000": {
+        "lin_M": 0.9688,
+        "km_ari": 0.7521,
+        "R2_D": 0.9914,
+        "compactness": 0.4944,
+        "loss": 141.6132
+      }
+    },
+    "sec": 9.5,
+    "run_tag": "grid",
+    "beta": 0.05,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 2,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9453,
+      "km_ari": 0.7618,
+      "R2_D": 0.9924,
+      "compactness": 0.4881,
+      "loss": 89.86749
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.5117,
+        "km_ari": -0.0014,
+        "R2_D": 0.9988,
+        "compactness": 3.1923,
+        "loss": 5.54927
+      },
+      "2000": {
+        "lin_M": 0.7725,
+        "km_ari": 0.5571,
+        "R2_D": 0.9972,
+        "compactness": 0.6381,
+        "loss": 63.06635
+      },
+      "4000": {
+        "lin_M": 0.9453,
+        "km_ari": 0.7618,
+        "R2_D": 0.9924,
+        "compactness": 0.4881,
+        "loss": 89.86749
+      }
+    },
+    "sec": 9.5,
+    "run_tag": "grid",
+    "beta": 0.05,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 3,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9463,
+      "km_ari": 0.8133,
+      "R2_D": 0.9912,
+      "compactness": 0.3899,
+      "loss": 147.54742
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.6094,
+        "km_ari": -0.0006,
+        "R2_D": 0.9986,
+        "compactness": 2.3022,
+        "loss": 9.57598
+      },
+      "2000": {
+        "lin_M": 0.8291,
+        "km_ari": 0.6481,
+        "R2_D": 0.9958,
+        "compactness": 0.4385,
+        "loss": 84.44463
+      },
+      "4000": {
+        "lin_M": 0.9463,
+        "km_ari": 0.8133,
+        "R2_D": 0.9912,
+        "compactness": 0.3899,
+        "loss": 147.54742
+      }
+    },
+    "sec": 9.6,
+    "run_tag": "grid",
+    "beta": 0.05,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 0,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9834,
+      "km_ari": 0.9625,
+      "R2_D": 0.9921,
+      "compactness": 0.4179,
+      "loss": 168.11372
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.7803,
+        "km_ari": 0.0022,
+        "R2_D": 0.9986,
+        "compactness": 1.7137,
+        "loss": 15.99932
+      },
+      "2000": {
+        "lin_M": 0.9238,
+        "km_ari": 0.8072,
+        "R2_D": 0.9969,
+        "compactness": 0.4002,
+        "loss": 137.37949
+      },
+      "4000": {
+        "lin_M": 0.9834,
+        "km_ari": 0.9625,
+        "R2_D": 0.9921,
+        "compactness": 0.4179,
+        "loss": 168.11372
+      }
+    },
+    "sec": 9.7,
+    "run_tag": "grid",
+    "beta": 0.05,
+    "world_seed": 888
+  },
+  {
+    "name": "U_dual",
+    "seed": 1,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9844,
+      "km_ari": 0.9785,
+      "R2_D": 0.9913,
+      "compactness": 0.4333,
+      "loss": 188.82748
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.8232,
+        "km_ari": 0.125,
+        "R2_D": 0.9983,
+        "compactness": 1.2937,
+        "loss": 16.97558
+      },
+      "2000": {
+        "lin_M": 0.9502,
+        "km_ari": 0.8468,
+        "R2_D": 0.9963,
+        "compactness": 0.39,
+        "loss": 240.28395
+      },
+      "4000": {
+        "lin_M": 0.9844,
+        "km_ari": 0.9785,
+        "R2_D": 0.9913,
+        "compactness": 0.4333,
+        "loss": 188.82748
+      }
+    },
+    "sec": 9.5,
+    "run_tag": "grid",
+    "beta": 0.05,
+    "world_seed": 888
+  },
+  {
+    "name": "U_dual",
+    "seed": 2,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9814,
+      "km_ari": 0.9738,
+      "R2_D": 0.991,
+      "compactness": 0.408,
+      "loss": 101.73204
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.7227,
+        "km_ari": 0.0625,
+        "R2_D": 0.9985,
+        "compactness": 1.5985,
+        "loss": 15.5857
+      },
+      "2000": {
+        "lin_M": 0.957,
+        "km_ari": 0.9391,
+        "R2_D": 0.9956,
+        "compactness": 0.379,
+        "loss": 185.51233
+      },
+      "4000": {
+        "lin_M": 0.9814,
+        "km_ari": 0.9738,
+        "R2_D": 0.991,
+        "compactness": 0.408,
+        "loss": 101.73204
+      }
+    },
+    "sec": 9.7,
+    "run_tag": "grid",
+    "beta": 0.05,
+    "world_seed": 888
+  },
+  {
+    "name": "U_dual",
+    "seed": 3,
+    "T": 4000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9863,
+      "km_ari": 0.9728,
+      "R2_D": 0.9927,
+      "compactness": 0.4474,
+      "loss": 173.89032
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.792,
+        "km_ari": -0.0006,
+        "R2_D": 0.9984,
+        "compactness": 1.7465,
+        "loss": 10.98076
+      },
+      "2000": {
+        "lin_M": 0.9482,
+        "km_ari": 0.8507,
+        "R2_D": 0.996,
+        "compactness": 0.4094,
+        "loss": 170.45944
+      },
+      "4000": {
+        "lin_M": 0.9863,
+        "km_ari": 0.9728,
+        "R2_D": 0.9927,
+        "compactness": 0.4474,
+        "loss": 173.89032
+      }
+    },
+    "sec": 9.7,
+    "run_tag": "grid",
+    "beta": 0.05,
+    "world_seed": 888
+  },
+  {
+    "name": "U_dual",
+    "seed": 0,
+    "T": 8000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9697,
+      "km_ari": 0.8192,
+      "R2_D": 0.9778,
+      "compactness": 0.9547,
+      "loss": 105.2758
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.4238,
+        "km_ari": -0.0016,
+        "R2_D": 0.9989,
+        "compactness": 5.4594,
+        "loss": 5.05744
+      },
+      "2000": {
+        "lin_M": 0.6963,
+        "km_ari": 0.1692,
+        "R2_D": 0.9961,
+        "compactness": 1.2011,
+        "loss": 55.07711
+      },
+      "4000": {
+        "lin_M": 0.9395,
+        "km_ari": 0.8921,
+        "R2_D": 0.9885,
+        "compactness": 0.7039,
+        "loss": 114.04117
+      },
+      "8000": {
+        "lin_M": 0.9697,
+        "km_ari": 0.8192,
+        "R2_D": 0.9778,
+        "compactness": 0.9547,
+        "loss": 105.2758
+      }
+    },
+    "sec": 18.9,
+    "run_tag": "grid",
+    "beta": 0.03,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 1,
+    "T": 8000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9688,
+      "km_ari": 0.6219,
+      "R2_D": 0.9792,
+      "compactness": 0.9898,
+      "loss": 108.29301
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.4678,
+        "km_ari": -0.0009,
+        "R2_D": 0.9989,
+        "compactness": 5.0363,
+        "loss": 11.23658
+      },
+      "2000": {
+        "lin_M": 0.7783,
+        "km_ari": 0.2828,
+        "R2_D": 0.9945,
+        "compactness": 1.3373,
+        "loss": 70.43382
+      },
+      "4000": {
+        "lin_M": 0.9414,
+        "km_ari": 0.7435,
+        "R2_D": 0.9902,
+        "compactness": 0.7354,
+        "loss": 92.31374
+      },
+      "8000": {
+        "lin_M": 0.9688,
+        "km_ari": 0.6219,
+        "R2_D": 0.9792,
+        "compactness": 0.9898,
+        "loss": 108.29301
+      }
+    },
+    "sec": 18.9,
+    "run_tag": "grid",
+    "beta": 0.03,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 2,
+    "T": 8000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9658,
+      "km_ari": 0.6912,
+      "R2_D": 0.9781,
+      "compactness": 0.9633,
+      "loss": 114.97573
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.291,
+        "km_ari": -0.0013,
+        "R2_D": 0.9989,
+        "compactness": 5.2715,
+        "loss": 7.91235
+      },
+      "2000": {
+        "lin_M": 0.6221,
+        "km_ari": 0.1841,
+        "R2_D": 0.9946,
+        "compactness": 1.8479,
+        "loss": 57.1575
+      },
+      "4000": {
+        "lin_M": 0.9326,
+        "km_ari": 0.6462,
+        "R2_D": 0.9881,
+        "compactness": 0.7435,
+        "loss": 104.02762
+      },
+      "8000": {
+        "lin_M": 0.9658,
+        "km_ari": 0.6912,
+        "R2_D": 0.9781,
+        "compactness": 0.9633,
+        "loss": 114.97573
+      }
+    },
+    "sec": 19.0,
+    "run_tag": "grid",
+    "beta": 0.03,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 3,
+    "T": 8000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9678,
+      "km_ari": 0.6932,
+      "R2_D": 0.9812,
+      "compactness": 0.9987,
+      "loss": 102.19152
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.4443,
+        "km_ari": -0.0014,
+        "R2_D": 0.9989,
+        "compactness": 5.8455,
+        "loss": 7.14989
+      },
+      "2000": {
+        "lin_M": 0.6152,
+        "km_ari": 0.1439,
+        "R2_D": 0.9955,
+        "compactness": 1.2535,
+        "loss": 58.38428
+      },
+      "4000": {
+        "lin_M": 0.8369,
+        "km_ari": 0.4825,
+        "R2_D": 0.9883,
+        "compactness": 0.8033,
+        "loss": 105.38545
+      },
+      "8000": {
+        "lin_M": 0.9678,
+        "km_ari": 0.6932,
+        "R2_D": 0.9812,
+        "compactness": 0.9987,
+        "loss": 102.19152
+      }
+    },
+    "sec": 18.7,
+    "run_tag": "grid",
+    "beta": 0.03,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 0,
+    "T": 8000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9238,
+      "km_ari": 0.4843,
+      "R2_D": 0.982,
+      "compactness": 0.9543,
+      "loss": 137.9552
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.2012,
+        "km_ari": -0.0006,
+        "R2_D": 0.9991,
+        "compactness": 3.8097,
+        "loss": 3.76971
+      },
+      "2000": {
+        "lin_M": 0.3447,
+        "km_ari": 0.0227,
+        "R2_D": 0.9965,
+        "compactness": 2.6034,
+        "loss": 41.20356
+      },
+      "4000": {
+        "lin_M": 0.709,
+        "km_ari": 0.1881,
+        "R2_D": 0.9898,
+        "compactness": 1.0226,
+        "loss": 108.64645
+      },
+      "8000": {
+        "lin_M": 0.9238,
+        "km_ari": 0.4843,
+        "R2_D": 0.982,
+        "compactness": 0.9543,
+        "loss": 137.9552
+      }
+    },
+    "sec": 18.8,
+    "run_tag": "grid",
+    "beta": 0.03,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 1,
+    "T": 8000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9238,
+      "km_ari": 0.4704,
+      "R2_D": 0.9799,
+      "compactness": 0.9218,
+      "loss": 132.01791
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.1895,
+        "km_ari": -0.0019,
+        "R2_D": 0.9991,
+        "compactness": 4.0912,
+        "loss": 4.86733
+      },
+      "2000": {
+        "lin_M": 0.3584,
+        "km_ari": 0.0292,
+        "R2_D": 0.9969,
+        "compactness": 2.4578,
+        "loss": 56.82118
+      },
+      "4000": {
+        "lin_M": 0.7881,
+        "km_ari": 0.1463,
+        "R2_D": 0.9891,
+        "compactness": 0.8958,
+        "loss": 141.66949
+      },
+      "8000": {
+        "lin_M": 0.9238,
+        "km_ari": 0.4704,
+        "R2_D": 0.9799,
+        "compactness": 0.9218,
+        "loss": 132.01791
+      }
+    },
+    "sec": 18.5,
+    "run_tag": "grid",
+    "beta": 0.03,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 2,
+    "T": 8000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9121,
+      "km_ari": 0.5328,
+      "R2_D": 0.9817,
+      "compactness": 0.8481,
+      "loss": 163.01721
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.1934,
+        "km_ari": -0.0015,
+        "R2_D": 0.999,
+        "compactness": 3.346,
+        "loss": 6.89396
+      },
+      "2000": {
+        "lin_M": 0.3359,
+        "km_ari": 0.0713,
+        "R2_D": 0.9954,
+        "compactness": 1.8506,
+        "loss": 69.06989
+      },
+      "4000": {
+        "lin_M": 0.8193,
+        "km_ari": 0.1659,
+        "R2_D": 0.9896,
+        "compactness": 0.7212,
+        "loss": 156.81055
+      },
+      "8000": {
+        "lin_M": 0.9121,
+        "km_ari": 0.5328,
+        "R2_D": 0.9817,
+        "compactness": 0.8481,
+        "loss": 163.01721
+      }
+    },
+    "sec": 18.6,
+    "run_tag": "grid",
+    "beta": 0.03,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 3,
+    "T": 8000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9404,
+      "km_ari": 0.3888,
+      "R2_D": 0.9806,
+      "compactness": 0.9389,
+      "loss": 131.31242
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.2305,
+        "km_ari": -0.001,
+        "R2_D": 0.9991,
+        "compactness": 3.7904,
+        "loss": 5.78261
+      },
+      "2000": {
+        "lin_M": 0.3203,
+        "km_ari": 0.0955,
+        "R2_D": 0.9964,
+        "compactness": 1.9074,
+        "loss": 55.5522
+      },
+      "4000": {
+        "lin_M": 0.8105,
+        "km_ari": 0.1542,
+        "R2_D": 0.9891,
+        "compactness": 0.8735,
+        "loss": 125.82111
+      },
+      "8000": {
+        "lin_M": 0.9404,
+        "km_ari": 0.3888,
+        "R2_D": 0.9806,
+        "compactness": 0.9389,
+        "loss": 131.31242
+      }
+    },
+    "sec": 18.7,
+    "run_tag": "grid",
+    "beta": 0.03,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 0,
+    "T": 8000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9678,
+      "km_ari": 0.8365,
+      "R2_D": 0.9801,
+      "compactness": 0.7627,
+      "loss": 143.54568
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.4209,
+        "km_ari": -0.001,
+        "R2_D": 0.9988,
+        "compactness": 4.0891,
+        "loss": 5.21819
+      },
+      "2000": {
+        "lin_M": 0.7891,
+        "km_ari": 0.3134,
+        "R2_D": 0.9956,
+        "compactness": 0.6727,
+        "loss": 71.34184
+      },
+      "4000": {
+        "lin_M": 0.9375,
+        "km_ari": 0.8174,
+        "R2_D": 0.9897,
+        "compactness": 0.4344,
+        "loss": 197.66022
+      },
+      "8000": {
+        "lin_M": 0.9678,
+        "km_ari": 0.8365,
+        "R2_D": 0.9801,
+        "compactness": 0.7627,
+        "loss": 143.54568
+      }
+    },
+    "sec": 18.6,
+    "run_tag": "grid",
+    "beta": 0.03,
+    "world_seed": 888
+  },
+  {
+    "name": "U_dual",
+    "seed": 1,
+    "T": 8000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9785,
+      "km_ari": 0.8322,
+      "R2_D": 0.9754,
+      "compactness": 0.9106,
+      "loss": 120.39096
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.4395,
+        "km_ari": -0.0014,
+        "R2_D": 0.9985,
+        "compactness": 3.244,
+        "loss": 6.53008
+      },
+      "2000": {
+        "lin_M": 0.7539,
+        "km_ari": 0.4226,
+        "R2_D": 0.9939,
+        "compactness": 0.7551,
+        "loss": 88.45694
+      },
+      "4000": {
+        "lin_M": 0.9531,
+        "km_ari": 0.9247,
+        "R2_D": 0.9894,
+        "compactness": 0.4705,
+        "loss": 192.94048
+      },
+      "8000": {
+        "lin_M": 0.9785,
+        "km_ari": 0.8322,
+        "R2_D": 0.9754,
+        "compactness": 0.9106,
+        "loss": 120.39096
+      }
+    },
+    "sec": 18.9,
+    "run_tag": "grid",
+    "beta": 0.03,
+    "world_seed": 888
+  },
+  {
+    "name": "U_dual",
+    "seed": 2,
+    "T": 8000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9512,
+      "km_ari": 0.7531,
+      "R2_D": 0.9785,
+      "compactness": 0.8471,
+      "loss": 113.60548
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.3164,
+        "km_ari": -0.0016,
+        "R2_D": 0.9987,
+        "compactness": 3.6056,
+        "loss": 5.59389
+      },
+      "2000": {
+        "lin_M": 0.6826,
+        "km_ari": 0.3437,
+        "R2_D": 0.9953,
+        "compactness": 0.944,
+        "loss": 76.19941
+      },
+      "4000": {
+        "lin_M": 0.9082,
+        "km_ari": 0.8607,
+        "R2_D": 0.9893,
+        "compactness": 0.4823,
+        "loss": 111.84022
+      },
+      "8000": {
+        "lin_M": 0.9512,
+        "km_ari": 0.7531,
+        "R2_D": 0.9785,
+        "compactness": 0.8471,
+        "loss": 113.60548
+      }
+    },
+    "sec": 18.9,
+    "run_tag": "grid",
+    "beta": 0.03,
+    "world_seed": 888
+  },
+  {
+    "name": "U_dual",
+    "seed": 3,
+    "T": 8000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9658,
+      "km_ari": 0.8386,
+      "R2_D": 0.9787,
+      "compactness": 0.8954,
+      "loss": 127.98463
+    },
+    "trace": {
+      "1000": {
+        "lin_M": 0.4893,
+        "km_ari": -0.0009,
+        "R2_D": 0.9986,
+        "compactness": 4.5368,
+        "loss": 5.18158
+      },
+      "2000": {
+        "lin_M": 0.7402,
+        "km_ari": 0.3571,
+        "R2_D": 0.9961,
+        "compactness": 0.8492,
+        "loss": 65.52798
+      },
+      "4000": {
+        "lin_M": 0.9385,
+        "km_ari": 0.8514,
+        "R2_D": 0.9899,
+        "compactness": 0.4832,
+        "loss": 197.75763
+      },
+      "8000": {
+        "lin_M": 0.9658,
+        "km_ari": 0.8386,
+        "R2_D": 0.9787,
+        "compactness": 0.8954,
+        "loss": 127.98463
+      }
+    },
+    "sec": 18.9,
+    "run_tag": "grid",
+    "beta": 0.03,
+    "world_seed": 888
+  },
+  {
+    "name": "U_dual",
+    "seed": 0,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9287,
+      "km_ari": 0.7475,
+      "R2_D": 0.9677,
+      "compactness": 1.3006,
+      "loss": 88.22213
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.3799,
+        "km_ari": 0.0462,
+        "R2_D": 0.9955,
+        "compactness": 1.8229,
+        "loss": 94.55113
+      },
+      "4000": {
+        "lin_M": 0.8184,
+        "km_ari": 0.385,
+        "R2_D": 0.9892,
+        "compactness": 0.8568,
+        "loss": 148.56526
+      },
+      "8000": {
+        "lin_M": 0.9277,
+        "km_ari": 0.6146,
+        "R2_D": 0.9778,
+        "compactness": 0.941,
+        "loss": 140.22861
+      },
+      "16000": {
+        "lin_M": 0.9287,
+        "km_ari": 0.7475,
+        "R2_D": 0.9677,
+        "compactness": 1.3006,
+        "loss": 88.22213
+      }
+    },
+    "sec": 37.0,
+    "run_tag": "weak02",
+    "beta": 0.02,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 1,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9326,
+      "km_ari": 0.8087,
+      "R2_D": 0.9693,
+      "compactness": 1.2253,
+      "loss": 90.54015
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.3955,
+        "km_ari": 0.0222,
+        "R2_D": 0.9965,
+        "compactness": 2.1668,
+        "loss": 76.56734
+      },
+      "4000": {
+        "lin_M": 0.7793,
+        "km_ari": 0.192,
+        "R2_D": 0.9898,
+        "compactness": 0.8206,
+        "loss": 125.38011
+      },
+      "8000": {
+        "lin_M": 0.9365,
+        "km_ari": 0.6591,
+        "R2_D": 0.9824,
+        "compactness": 0.8823,
+        "loss": 145.8943
+      },
+      "16000": {
+        "lin_M": 0.9326,
+        "km_ari": 0.8087,
+        "R2_D": 0.9693,
+        "compactness": 1.2253,
+        "loss": 90.54015
+      }
+    },
+    "sec": 36.9,
+    "run_tag": "weak02",
+    "beta": 0.02,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 2,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9258,
+      "km_ari": 0.7673,
+      "R2_D": 0.969,
+      "compactness": 1.2819,
+      "loss": 90.85492
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.4268,
+        "km_ari": 0.0423,
+        "R2_D": 0.995,
+        "compactness": 1.8572,
+        "loss": 88.51328
+      },
+      "4000": {
+        "lin_M": 0.834,
+        "km_ari": 0.4122,
+        "R2_D": 0.9888,
+        "compactness": 0.7416,
+        "loss": 135.92505
+      },
+      "8000": {
+        "lin_M": 0.9355,
+        "km_ari": 0.6403,
+        "R2_D": 0.9806,
+        "compactness": 0.868,
+        "loss": 151.49472
+      },
+      "16000": {
+        "lin_M": 0.9258,
+        "km_ari": 0.7673,
+        "R2_D": 0.969,
+        "compactness": 1.2819,
+        "loss": 90.85492
+      }
+    },
+    "sec": 36.8,
+    "run_tag": "weak02",
+    "beta": 0.02,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 3,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9336,
+      "km_ari": 0.7136,
+      "R2_D": 0.9685,
+      "compactness": 1.3609,
+      "loss": 81.09975
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.373,
+        "km_ari": 0.0093,
+        "R2_D": 0.9957,
+        "compactness": 2.8444,
+        "loss": 63.13197
+      },
+      "4000": {
+        "lin_M": 0.7275,
+        "km_ari": 0.2547,
+        "R2_D": 0.9889,
+        "compactness": 0.9886,
+        "loss": 109.20309
+      },
+      "8000": {
+        "lin_M": 0.9189,
+        "km_ari": 0.4315,
+        "R2_D": 0.9798,
+        "compactness": 1.0194,
+        "loss": 120.10279
+      },
+      "16000": {
+        "lin_M": 0.9336,
+        "km_ari": 0.7136,
+        "R2_D": 0.9685,
+        "compactness": 1.3609,
+        "loss": 81.09975
+      }
+    },
+    "sec": 36.6,
+    "run_tag": "weak02",
+    "beta": 0.02,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual",
+    "seed": 0,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9189,
+      "km_ari": 0.7295,
+      "R2_D": 0.964,
+      "compactness": 1.3803,
+      "loss": 80.99721
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.2061,
+        "km_ari": 0.006,
+        "R2_D": 0.9965,
+        "compactness": 2.1507,
+        "loss": 102.38345
+      },
+      "4000": {
+        "lin_M": 0.5596,
+        "km_ari": 0.1055,
+        "R2_D": 0.9879,
+        "compactness": 1.3176,
+        "loss": 126.92579
+      },
+      "8000": {
+        "lin_M": 0.9121,
+        "km_ari": 0.1944,
+        "R2_D": 0.9742,
+        "compactness": 1.2349,
+        "loss": 125.0147
+      },
+      "16000": {
+        "lin_M": 0.9189,
+        "km_ari": 0.7295,
+        "R2_D": 0.964,
+        "compactness": 1.3803,
+        "loss": 80.99721
+      }
+    },
+    "sec": 28.1,
+    "run_tag": "weak02",
+    "beta": 0.02,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 1,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.8984,
+      "km_ari": 0.757,
+      "R2_D": 0.9599,
+      "compactness": 1.343,
+      "loss": 90.24361
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.2295,
+        "km_ari": 0.0046,
+        "R2_D": 0.9961,
+        "compactness": 3.8195,
+        "loss": 89.23259
+      },
+      "4000": {
+        "lin_M": 0.5078,
+        "km_ari": 0.0809,
+        "R2_D": 0.9881,
+        "compactness": 1.5664,
+        "loss": 163.97272
+      },
+      "8000": {
+        "lin_M": 0.9141,
+        "km_ari": 0.3225,
+        "R2_D": 0.976,
+        "compactness": 1.143,
+        "loss": 132.9059
+      },
+      "16000": {
+        "lin_M": 0.8984,
+        "km_ari": 0.757,
+        "R2_D": 0.9599,
+        "compactness": 1.343,
+        "loss": 90.24361
+      }
+    },
+    "sec": 25.0,
+    "run_tag": "weak02",
+    "beta": 0.02,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 2,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9131,
+      "km_ari": 0.7417,
+      "R2_D": 0.965,
+      "compactness": 1.2764,
+      "loss": 88.63242
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.166,
+        "km_ari": 0.0044,
+        "R2_D": 0.9967,
+        "compactness": 3.1665,
+        "loss": 66.06931
+      },
+      "4000": {
+        "lin_M": 0.5674,
+        "km_ari": 0.1247,
+        "R2_D": 0.9896,
+        "compactness": 1.3255,
+        "loss": 127.56634
+      },
+      "8000": {
+        "lin_M": 0.9102,
+        "km_ari": 0.5622,
+        "R2_D": 0.9776,
+        "compactness": 1.0459,
+        "loss": 131.09164
+      },
+      "16000": {
+        "lin_M": 0.9131,
+        "km_ari": 0.7417,
+        "R2_D": 0.965,
+        "compactness": 1.2764,
+        "loss": 88.63242
+      }
+    },
+    "sec": 24.9,
+    "run_tag": "weak02",
+    "beta": 0.02,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual",
+    "seed": 3,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9219,
+      "km_ari": 0.7454,
+      "R2_D": 0.9656,
+      "compactness": 1.3077,
+      "loss": 85.21584
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.2559,
+        "km_ari": 0.0578,
+        "R2_D": 0.9948,
+        "compactness": 2.1739,
+        "loss": 42.71099
+      },
+      "4000": {
+        "lin_M": 0.582,
+        "km_ari": 0.1981,
+        "R2_D": 0.984,
+        "compactness": 1.0265,
+        "loss": 129.48926
+      },
+      "8000": {
+        "lin_M": 0.9326,
+        "km_ari": 0.4899,
+        "R2_D": 0.9737,
+        "compactness": 0.9987,
+        "loss": 120.31645
+      },
+      "16000": {
+        "lin_M": 0.9219,
+        "km_ari": 0.7454,
+        "R2_D": 0.9656,
+        "compactness": 1.3077,
+        "loss": 85.21584
+      }
+    },
+    "sec": 24.6,
+    "run_tag": "weak02",
+    "beta": 0.02,
+    "world_seed": 777
+  }
+]

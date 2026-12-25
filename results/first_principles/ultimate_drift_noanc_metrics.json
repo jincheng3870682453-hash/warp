@@ -1,0 +1,494 @@
+[
+  {
+    "name": "U_dual_noanc",
+    "seed": 0,
+    "T": 100000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9512,
+      "km_ari": 0.3763,
+      "R2_D": 0.9525,
+      "cka_snap": 0.4183,
+      "coord_dist_snap": 1.0127,
+      "scale_growth_vs_snap": 1.32,
+      "compactness": 1.7563,
+      "loss": 325.3501
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.9678,
+        "km_ari": 0.8635,
+        "R2_D": 0.9957,
+        "compactness": 0.4027,
+        "loss": 89.34352
+      },
+      "4000": {
+        "lin_M": 0.9824,
+        "km_ari": 0.9695,
+        "R2_D": 0.9932,
+        "cka_snap": 0.9996,
+        "coord_dist_snap": 0.0212,
+        "scale_growth_vs_snap": 1.002,
+        "compactness": 0.4433,
+        "loss": 139.50467
+      },
+      "6000": {
+        "lin_M": 0.9844,
+        "km_ari": 0.9768,
+        "R2_D": 0.987,
+        "cka_snap": 0.8954,
+        "coord_dist_snap": 0.4603,
+        "scale_growth_vs_snap": 0.895,
+        "compactness": 0.643,
+        "loss": 95.41264
+      },
+      "8000": {
+        "lin_M": 0.9883,
+        "km_ari": 0.9771,
+        "R2_D": 0.9818,
+        "cka_snap": 0.7117,
+        "coord_dist_snap": 0.6735,
+        "scale_growth_vs_snap": 0.841,
+        "compactness": 0.8781,
+        "loss": 123.48007
+      },
+      "16000": {
+        "lin_M": 0.9863,
+        "km_ari": 0.9622,
+        "R2_D": 0.9691,
+        "cka_snap": 0.6157,
+        "coord_dist_snap": 0.8137,
+        "scale_growth_vs_snap": 0.77,
+        "compactness": 1.1254,
+        "loss": 98.97567
+      },
+      "32000": {
+        "lin_M": 0.9775,
+        "km_ari": 0.7186,
+        "R2_D": 0.9645,
+        "cka_snap": 0.5094,
+        "coord_dist_snap": 0.9137,
+        "scale_growth_vs_snap": 0.814,
+        "compactness": 1.4166,
+        "loss": 111.55031
+      },
+      "60000": {
+        "lin_M": 0.9697,
+        "km_ari": 0.2564,
+        "R2_D": 0.9569,
+        "cka_snap": 0.4679,
+        "coord_dist_snap": 0.9657,
+        "scale_growth_vs_snap": 1.03,
+        "compactness": 1.6185,
+        "loss": 188.53851
+      },
+      "100000": {
+        "lin_M": 0.9512,
+        "km_ari": 0.3763,
+        "R2_D": 0.9525,
+        "cka_snap": 0.4183,
+        "coord_dist_snap": 1.0127,
+        "scale_growth_vs_snap": 1.32,
+        "compactness": 1.7563,
+        "loss": 325.3501
+      }
+    },
+    "sec": 67.4,
+    "run_tag": "drift100k_A",
+    "beta": 0.05,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual_noanc",
+    "seed": 1,
+    "T": 100000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9385,
+      "km_ari": 0.0619,
+      "R2_D": 0.9498,
+      "cka_snap": 0.3795,
+      "coord_dist_snap": 1.036,
+      "scale_growth_vs_snap": 1.305,
+      "compactness": 1.7619,
+      "loss": 351.06097
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.9424,
+        "km_ari": 0.7305,
+        "R2_D": 0.9968,
+        "compactness": 0.4409,
+        "loss": 72.21622
+      },
+      "4000": {
+        "lin_M": 0.9814,
+        "km_ari": 0.9654,
+        "R2_D": 0.9924,
+        "cka_snap": 0.9996,
+        "coord_dist_snap": 0.0259,
+        "scale_growth_vs_snap": 1.003,
+        "compactness": 0.3868,
+        "loss": 124.03889
+      },
+      "6000": {
+        "lin_M": 0.9834,
+        "km_ari": 0.837,
+        "R2_D": 0.9863,
+        "cka_snap": 0.8603,
+        "coord_dist_snap": 0.5012,
+        "scale_growth_vs_snap": 0.885,
+        "compactness": 0.5948,
+        "loss": 106.76073
+      },
+      "8000": {
+        "lin_M": 0.9834,
+        "km_ari": 0.862,
+        "R2_D": 0.9806,
+        "cka_snap": 0.6594,
+        "coord_dist_snap": 0.707,
+        "scale_growth_vs_snap": 0.84,
+        "compactness": 0.841,
+        "loss": 126.88358
+      },
+      "16000": {
+        "lin_M": 0.9834,
+        "km_ari": 0.9671,
+        "R2_D": 0.9673,
+        "cka_snap": 0.5266,
+        "coord_dist_snap": 0.8495,
+        "scale_growth_vs_snap": 0.748,
+        "compactness": 1.1727,
+        "loss": 101.46925
+      },
+      "32000": {
+        "lin_M": 0.9814,
+        "km_ari": 0.6952,
+        "R2_D": 0.9614,
+        "cka_snap": 0.4781,
+        "coord_dist_snap": 0.9258,
+        "scale_growth_vs_snap": 0.804,
+        "compactness": 1.4211,
+        "loss": 110.02596
+      },
+      "60000": {
+        "lin_M": 0.9668,
+        "km_ari": 0.5526,
+        "R2_D": 0.9552,
+        "cka_snap": 0.4313,
+        "coord_dist_snap": 0.9842,
+        "scale_growth_vs_snap": 1.016,
+        "compactness": 1.6163,
+        "loss": 190.94492
+      },
+      "100000": {
+        "lin_M": 0.9385,
+        "km_ari": 0.0619,
+        "R2_D": 0.9498,
+        "cka_snap": 0.3795,
+        "coord_dist_snap": 1.036,
+        "scale_growth_vs_snap": 1.305,
+        "compactness": 1.7619,
+        "loss": 351.06097
+      }
+    },
+    "sec": 67.1,
+    "run_tag": "drift100k_A",
+    "beta": 0.05,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual_noanc",
+    "seed": 2,
+    "T": 100000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9453,
+      "km_ari": 0.3636,
+      "R2_D": 0.9545,
+      "cka_snap": 0.3767,
+      "coord_dist_snap": 1.0334,
+      "scale_growth_vs_snap": 1.326,
+      "compactness": 1.7561,
+      "loss": 342.77942
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.9697,
+        "km_ari": 0.946,
+        "R2_D": 0.9958,
+        "compactness": 0.3965,
+        "loss": 109.83212
+      },
+      "4000": {
+        "lin_M": 0.9844,
+        "km_ari": 0.9751,
+        "R2_D": 0.9913,
+        "cka_snap": 0.9994,
+        "coord_dist_snap": 0.0259,
+        "scale_growth_vs_snap": 1.005,
+        "compactness": 0.4002,
+        "loss": 190.88174
+      },
+      "6000": {
+        "lin_M": 0.9854,
+        "km_ari": 0.974,
+        "R2_D": 0.9847,
+        "cka_snap": 0.867,
+        "coord_dist_snap": 0.4893,
+        "scale_growth_vs_snap": 0.829,
+        "compactness": 0.5956,
+        "loss": 143.05801
+      },
+      "8000": {
+        "lin_M": 0.9854,
+        "km_ari": 0.9649,
+        "R2_D": 0.9802,
+        "cka_snap": 0.6312,
+        "coord_dist_snap": 0.7222,
+        "scale_growth_vs_snap": 0.795,
+        "compactness": 0.8508,
+        "loss": 116.94186
+      },
+      "16000": {
+        "lin_M": 0.9785,
+        "km_ari": 0.9528,
+        "R2_D": 0.9674,
+        "cka_snap": 0.5204,
+        "coord_dist_snap": 0.8583,
+        "scale_growth_vs_snap": 0.75,
+        "compactness": 1.14,
+        "loss": 99.81972
+      },
+      "32000": {
+        "lin_M": 0.9766,
+        "km_ari": 0.9398,
+        "R2_D": 0.963,
+        "cka_snap": 0.4775,
+        "coord_dist_snap": 0.9247,
+        "scale_growth_vs_snap": 0.815,
+        "compactness": 1.3484,
+        "loss": 121.68
+      },
+      "60000": {
+        "lin_M": 0.9629,
+        "km_ari": 0.5627,
+        "R2_D": 0.9582,
+        "cka_snap": 0.4191,
+        "coord_dist_snap": 0.985,
+        "scale_growth_vs_snap": 1.025,
+        "compactness": 1.5621,
+        "loss": 201.35269
+      },
+      "100000": {
+        "lin_M": 0.9453,
+        "km_ari": 0.3636,
+        "R2_D": 0.9545,
+        "cka_snap": 0.3767,
+        "coord_dist_snap": 1.0334,
+        "scale_growth_vs_snap": 1.326,
+        "compactness": 1.7561,
+        "loss": 342.77942
+      }
+    },
+    "sec": 67.2,
+    "run_tag": "drift100k_A",
+    "beta": 0.05,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual_noanc",
+    "seed": 3,
+    "T": 100000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "none",
+      "anchor_lam": 0.03,
+      "anchor_start": 4000
+    },
+    "final": {
+      "lin_M": 0.9551,
+      "km_ari": 0.0234,
+      "R2_D": 0.9534,
+      "cka_snap": 0.3833,
+      "coord_dist_snap": 1.0362,
+      "scale_growth_vs_snap": 1.235,
+      "compactness": 1.7348,
+      "loss": 305.06647
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.9736,
+        "km_ari": 0.9582,
+        "R2_D": 0.9958,
+        "compactness": 0.399,
+        "loss": 75.19077
+      },
+      "4000": {
+        "lin_M": 0.9844,
+        "km_ari": 0.9678,
+        "R2_D": 0.9922,
+        "cka_snap": 0.9997,
+        "coord_dist_snap": 0.0228,
+        "scale_growth_vs_snap": 1.002,
+        "compactness": 0.3659,
+        "loss": 120.25448
+      },
+      "6000": {
+        "lin_M": 0.9814,
+        "km_ari": 0.9641,
+        "R2_D": 0.9872,
+        "cka_snap": 0.9176,
+        "coord_dist_snap": 0.4352,
+        "scale_growth_vs_snap": 0.861,
+        "compactness": 0.5453,
+        "loss": 111.59038
+      },
+      "8000": {
+        "lin_M": 0.9844,
+        "km_ari": 0.9637,
+        "R2_D": 0.9836,
+        "cka_snap": 0.7348,
+        "coord_dist_snap": 0.6791,
+        "scale_growth_vs_snap": 0.774,
+        "compactness": 0.7904,
+        "loss": 107.47324
+      },
+      "16000": {
+        "lin_M": 0.9814,
+        "km_ari": 0.959,
+        "R2_D": 0.9709,
+        "cka_snap": 0.5516,
+        "coord_dist_snap": 0.8562,
+        "scale_growth_vs_snap": 0.713,
+        "compactness": 1.1276,
+        "loss": 96.69852
+      },
+      "32000": {
+        "lin_M": 0.9805,
+        "km_ari": 0.7495,
+        "R2_D": 0.9666,
+        "cka_snap": 0.4805,
+        "coord_dist_snap": 0.9347,
+        "scale_growth_vs_snap": 0.764,
+        "compactness": 1.3825,
+        "loss": 110.65467
+      },
+      "60000": {
+        "lin_M": 0.9727,
+        "km_ari": 0.4098,
+        "R2_D": 0.9598,
+        "cka_snap": 0.4211,
+        "coord_dist_snap": 0.9962,
+        "scale_growth_vs_snap": 0.961,
+        "compactness": 1.6093,
+        "loss": 176.80072
+      },
+      "100000": {
+        "lin_M": 0.9551,
+        "km_ari": 0.0234,
+        "R2_D": 0.9534,
+        "cka_snap": 0.3833,
+        "coord_dist_snap": 1.0362,
+        "scale_growth_vs_snap": 1.235,
+        "compactness": 1.7348,
+        "loss": 305.06647
+      }
+    },
+    "sec": 67.2,
+    "run_tag": "drift100k_A",
+    "beta": 0.05,
+    "world_seed": 4242
+  }
+]

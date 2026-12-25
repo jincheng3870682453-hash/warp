@@ -1,0 +1,722 @@
+[
+  {
+    "name": "U_dual_sc8k",
+    "seed": 0,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "procrustes",
+      "anchor_lam": 0.03,
+      "anchor_start": 8000
+    },
+    "final": {
+      "lin_M": 0.9219,
+      "km_ari": 0.741,
+      "R2_D": 0.9657,
+      "cka_snap": 0.9428,
+      "coord_dist_snap": 0.4305,
+      "scale_growth_vs_snap": 0.956,
+      "compactness": 1.0078,
+      "loss": 109.60063
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.3799,
+        "km_ari": 0.0462,
+        "R2_D": 0.9955,
+        "compactness": 1.8229,
+        "loss": 94.55113
+      },
+      "4000": {
+        "lin_M": 0.8184,
+        "km_ari": 0.385,
+        "R2_D": 0.9892,
+        "compactness": 0.8568,
+        "loss": 148.56526
+      },
+      "8000": {
+        "lin_M": 0.9277,
+        "km_ari": 0.6146,
+        "R2_D": 0.9778,
+        "cka_snap": 0.9989,
+        "coord_dist_snap": 0.0345,
+        "scale_growth_vs_snap": 0.998,
+        "compactness": 0.941,
+        "loss": 140.22861
+      },
+      "12000": {
+        "lin_M": 0.9297,
+        "km_ari": 0.578,
+        "R2_D": 0.9719,
+        "cka_snap": 0.9567,
+        "coord_dist_snap": 0.3201,
+        "scale_growth_vs_snap": 0.962,
+        "compactness": 0.9945,
+        "loss": 124.45417
+      },
+      "16000": {
+        "lin_M": 0.9219,
+        "km_ari": 0.741,
+        "R2_D": 0.9657,
+        "cka_snap": 0.9428,
+        "coord_dist_snap": 0.4305,
+        "scale_growth_vs_snap": 0.956,
+        "compactness": 1.0078,
+        "loss": 109.60063
+      }
+    },
+    "sec": 13.0,
+    "run_tag": "weak02_anc",
+    "beta": 0.02,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual_sc8k",
+    "seed": 1,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "procrustes",
+      "anchor_lam": 0.03,
+      "anchor_start": 8000
+    },
+    "final": {
+      "lin_M": 0.9307,
+      "km_ari": 0.661,
+      "R2_D": 0.9693,
+      "cka_snap": 0.9373,
+      "coord_dist_snap": 0.4112,
+      "scale_growth_vs_snap": 0.951,
+      "compactness": 0.9518,
+      "loss": 110.69532
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.3955,
+        "km_ari": 0.0222,
+        "R2_D": 0.9965,
+        "compactness": 2.1668,
+        "loss": 76.56734
+      },
+      "4000": {
+        "lin_M": 0.7793,
+        "km_ari": 0.192,
+        "R2_D": 0.9898,
+        "compactness": 0.8206,
+        "loss": 125.38011
+      },
+      "8000": {
+        "lin_M": 0.9365,
+        "km_ari": 0.6591,
+        "R2_D": 0.9824,
+        "cka_snap": 0.9987,
+        "coord_dist_snap": 0.0369,
+        "scale_growth_vs_snap": 0.999,
+        "compactness": 0.8823,
+        "loss": 145.8943
+      },
+      "12000": {
+        "lin_M": 0.9287,
+        "km_ari": 0.6667,
+        "R2_D": 0.975,
+        "cka_snap": 0.958,
+        "coord_dist_snap": 0.3116,
+        "scale_growth_vs_snap": 0.961,
+        "compactness": 0.9344,
+        "loss": 120.92204
+      },
+      "16000": {
+        "lin_M": 0.9307,
+        "km_ari": 0.661,
+        "R2_D": 0.9693,
+        "cka_snap": 0.9373,
+        "coord_dist_snap": 0.4112,
+        "scale_growth_vs_snap": 0.951,
+        "compactness": 0.9518,
+        "loss": 110.69532
+      }
+    },
+    "sec": 12.8,
+    "run_tag": "weak02_anc",
+    "beta": 0.02,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual_sc8k",
+    "seed": 2,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "procrustes",
+      "anchor_lam": 0.03,
+      "anchor_start": 8000
+    },
+    "final": {
+      "lin_M": 0.9219,
+      "km_ari": 0.6982,
+      "R2_D": 0.9679,
+      "cka_snap": 0.946,
+      "coord_dist_snap": 0.4231,
+      "scale_growth_vs_snap": 0.957,
+      "compactness": 0.9551,
+      "loss": 113.18515
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.4268,
+        "km_ari": 0.0423,
+        "R2_D": 0.995,
+        "compactness": 1.8572,
+        "loss": 88.51328
+      },
+      "4000": {
+        "lin_M": 0.834,
+        "km_ari": 0.4122,
+        "R2_D": 0.9888,
+        "compactness": 0.7416,
+        "loss": 135.92505
+      },
+      "8000": {
+        "lin_M": 0.9355,
+        "km_ari": 0.6403,
+        "R2_D": 0.9806,
+        "cka_snap": 0.9988,
+        "coord_dist_snap": 0.0343,
+        "scale_growth_vs_snap": 1.001,
+        "compactness": 0.868,
+        "loss": 151.49472
+      },
+      "12000": {
+        "lin_M": 0.9346,
+        "km_ari": 0.6808,
+        "R2_D": 0.9725,
+        "cka_snap": 0.9549,
+        "coord_dist_snap": 0.3276,
+        "scale_growth_vs_snap": 0.975,
+        "compactness": 0.9213,
+        "loss": 124.61669
+      },
+      "16000": {
+        "lin_M": 0.9219,
+        "km_ari": 0.6982,
+        "R2_D": 0.9679,
+        "cka_snap": 0.946,
+        "coord_dist_snap": 0.4231,
+        "scale_growth_vs_snap": 0.957,
+        "compactness": 0.9551,
+        "loss": 113.18515
+      }
+    },
+    "sec": 12.8,
+    "run_tag": "weak02_anc",
+    "beta": 0.02,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual_sc8k",
+    "seed": 3,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "procrustes",
+      "anchor_lam": 0.03,
+      "anchor_start": 8000
+    },
+    "final": {
+      "lin_M": 0.9277,
+      "km_ari": 0.418,
+      "R2_D": 0.9662,
+      "cka_snap": 0.9359,
+      "coord_dist_snap": 0.432,
+      "scale_growth_vs_snap": 0.944,
+      "compactness": 1.1024,
+      "loss": 97.39601
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.373,
+        "km_ari": 0.0093,
+        "R2_D": 0.9957,
+        "compactness": 2.8444,
+        "loss": 63.13197
+      },
+      "4000": {
+        "lin_M": 0.7275,
+        "km_ari": 0.2547,
+        "R2_D": 0.9889,
+        "compactness": 0.9886,
+        "loss": 109.20309
+      },
+      "8000": {
+        "lin_M": 0.9189,
+        "km_ari": 0.4315,
+        "R2_D": 0.9798,
+        "cka_snap": 0.9991,
+        "coord_dist_snap": 0.0306,
+        "scale_growth_vs_snap": 1.002,
+        "compactness": 1.0194,
+        "loss": 120.10279
+      },
+      "12000": {
+        "lin_M": 0.9248,
+        "km_ari": 0.4517,
+        "R2_D": 0.9729,
+        "cka_snap": 0.9464,
+        "coord_dist_snap": 0.3366,
+        "scale_growth_vs_snap": 0.959,
+        "compactness": 1.0762,
+        "loss": 109.49702
+      },
+      "16000": {
+        "lin_M": 0.9277,
+        "km_ari": 0.418,
+        "R2_D": 0.9662,
+        "cka_snap": 0.9359,
+        "coord_dist_snap": 0.432,
+        "scale_growth_vs_snap": 0.944,
+        "compactness": 1.1024,
+        "loss": 97.39601
+      }
+    },
+    "sec": 12.8,
+    "run_tag": "weak02_anc",
+    "beta": 0.02,
+    "world_seed": 4242
+  },
+  {
+    "name": "U_dual_sc8k",
+    "seed": 0,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "procrustes",
+      "anchor_lam": 0.03,
+      "anchor_start": 8000
+    },
+    "final": {
+      "lin_M": 0.9131,
+      "km_ari": 0.2355,
+      "R2_D": 0.9592,
+      "cka_snap": 0.9292,
+      "coord_dist_snap": 0.4137,
+      "scale_growth_vs_snap": 0.951,
+      "compactness": 1.3124,
+      "loss": 93.53204
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.2061,
+        "km_ari": 0.006,
+        "R2_D": 0.9965,
+        "compactness": 2.1507,
+        "loss": 102.38345
+      },
+      "4000": {
+        "lin_M": 0.5596,
+        "km_ari": 0.1055,
+        "R2_D": 0.9879,
+        "compactness": 1.3176,
+        "loss": 126.92579
+      },
+      "8000": {
+        "lin_M": 0.9121,
+        "km_ari": 0.1944,
+        "R2_D": 0.9742,
+        "cka_snap": 0.9992,
+        "coord_dist_snap": 0.0288,
+        "scale_growth_vs_snap": 1.001,
+        "compactness": 1.2349,
+        "loss": 125.0147
+      },
+      "12000": {
+        "lin_M": 0.9062,
+        "km_ari": 0.2754,
+        "R2_D": 0.9688,
+        "cka_snap": 0.9482,
+        "coord_dist_snap": 0.3254,
+        "scale_growth_vs_snap": 0.961,
+        "compactness": 1.2857,
+        "loss": 101.37088
+      },
+      "16000": {
+        "lin_M": 0.9131,
+        "km_ari": 0.2355,
+        "R2_D": 0.9592,
+        "cka_snap": 0.9292,
+        "coord_dist_snap": 0.4137,
+        "scale_growth_vs_snap": 0.951,
+        "compactness": 1.3124,
+        "loss": 93.53204
+      }
+    },
+    "sec": 12.9,
+    "run_tag": "weak02_anc",
+    "beta": 0.02,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual_sc8k",
+    "seed": 1,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "procrustes",
+      "anchor_lam": 0.03,
+      "anchor_start": 8000
+    },
+    "final": {
+      "lin_M": 0.9121,
+      "km_ari": 0.3373,
+      "R2_D": 0.9604,
+      "cka_snap": 0.9305,
+      "coord_dist_snap": 0.4381,
+      "scale_growth_vs_snap": 0.954,
+      "compactness": 1.211,
+      "loss": 100.56371
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.2295,
+        "km_ari": 0.0046,
+        "R2_D": 0.9961,
+        "compactness": 3.8195,
+        "loss": 89.23259
+      },
+      "4000": {
+        "lin_M": 0.5078,
+        "km_ari": 0.0809,
+        "R2_D": 0.9881,
+        "compactness": 1.5664,
+        "loss": 163.97272
+      },
+      "8000": {
+        "lin_M": 0.9141,
+        "km_ari": 0.3225,
+        "R2_D": 0.976,
+        "cka_snap": 0.9986,
+        "coord_dist_snap": 0.0381,
+        "scale_growth_vs_snap": 1.0,
+        "compactness": 1.143,
+        "loss": 132.9059
+      },
+      "12000": {
+        "lin_M": 0.917,
+        "km_ari": 0.3231,
+        "R2_D": 0.9684,
+        "cka_snap": 0.9516,
+        "coord_dist_snap": 0.3311,
+        "scale_growth_vs_snap": 0.967,
+        "compactness": 1.2086,
+        "loss": 106.71258
+      },
+      "16000": {
+        "lin_M": 0.9121,
+        "km_ari": 0.3373,
+        "R2_D": 0.9604,
+        "cka_snap": 0.9305,
+        "coord_dist_snap": 0.4381,
+        "scale_growth_vs_snap": 0.954,
+        "compactness": 1.211,
+        "loss": 100.56371
+      }
+    },
+    "sec": 12.9,
+    "run_tag": "weak02_anc",
+    "beta": 0.02,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual_sc8k",
+    "seed": 2,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "procrustes",
+      "anchor_lam": 0.03,
+      "anchor_start": 8000
+    },
+    "final": {
+      "lin_M": 0.9082,
+      "km_ari": 0.5843,
+      "R2_D": 0.965,
+      "cka_snap": 0.9383,
+      "coord_dist_snap": 0.4234,
+      "scale_growth_vs_snap": 0.956,
+      "compactness": 1.1066,
+      "loss": 103.81365
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.166,
+        "km_ari": 0.0044,
+        "R2_D": 0.9967,
+        "compactness": 3.1665,
+        "loss": 66.06931
+      },
+      "4000": {
+        "lin_M": 0.5674,
+        "km_ari": 0.1247,
+        "R2_D": 0.9896,
+        "compactness": 1.3255,
+        "loss": 127.56634
+      },
+      "8000": {
+        "lin_M": 0.9102,
+        "km_ari": 0.5622,
+        "R2_D": 0.9776,
+        "cka_snap": 0.9984,
+        "coord_dist_snap": 0.034,
+        "scale_growth_vs_snap": 1.0,
+        "compactness": 1.0459,
+        "loss": 131.09164
+      },
+      "12000": {
+        "lin_M": 0.9131,
+        "km_ari": 0.4779,
+        "R2_D": 0.971,
+        "cka_snap": 0.9553,
+        "coord_dist_snap": 0.3233,
+        "scale_growth_vs_snap": 0.973,
+        "compactness": 1.0903,
+        "loss": 105.11605
+      },
+      "16000": {
+        "lin_M": 0.9082,
+        "km_ari": 0.5843,
+        "R2_D": 0.965,
+        "cka_snap": 0.9383,
+        "coord_dist_snap": 0.4234,
+        "scale_growth_vs_snap": 0.956,
+        "compactness": 1.1066,
+        "loss": 103.81365
+      }
+    },
+    "sec": 12.9,
+    "run_tag": "weak02_anc",
+    "beta": 0.02,
+    "world_seed": 777
+  },
+  {
+    "name": "U_dual_sc8k",
+    "seed": 3,
+    "T": 16000,
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "n_blocks": 2,
+      "fusion": "latent_sum",
+      "hors": [
+        4
+      ],
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0001,
+      "anchor_mode": "procrustes",
+      "anchor_lam": 0.03,
+      "anchor_start": 8000
+    },
+    "final": {
+      "lin_M": 0.9307,
+      "km_ari": 0.4933,
+      "R2_D": 0.9625,
+      "cka_snap": 0.9384,
+      "coord_dist_snap": 0.4256,
+      "scale_growth_vs_snap": 0.965,
+      "compactness": 1.0623,
+      "loss": 93.44399
+    },
+    "trace": {
+      "2000": {
+        "lin_M": 0.2559,
+        "km_ari": 0.0578,
+        "R2_D": 0.9948,
+        "compactness": 2.1739,
+        "loss": 42.71099
+      },
+      "4000": {
+        "lin_M": 0.582,
+        "km_ari": 0.1981,
+        "R2_D": 0.984,
+        "compactness": 1.0265,
+        "loss": 129.48926
+      },
+      "8000": {
+        "lin_M": 0.9326,
+        "km_ari": 0.4899,
+        "R2_D": 0.9737,
+        "cka_snap": 0.9993,
+        "coord_dist_snap": 0.0307,
+        "scale_growth_vs_snap": 1.0,
+        "compactness": 0.9987,
+        "loss": 120.31645
+      },
+      "12000": {
+        "lin_M": 0.9375,
+        "km_ari": 0.6316,
+        "R2_D": 0.9682,
+        "cka_snap": 0.949,
+        "coord_dist_snap": 0.3295,
+        "scale_growth_vs_snap": 0.971,
+        "compactness": 1.0618,
+        "loss": 115.69431
+      },
+      "16000": {
+        "lin_M": 0.9307,
+        "km_ari": 0.4933,
+        "R2_D": 0.9625,
+        "cka_snap": 0.9384,
+        "coord_dist_snap": 0.4256,
+        "scale_growth_vs_snap": 0.965,
+        "compactness": 1.0623,
+        "loss": 93.44399
+      }
+    },
+    "sec": 12.9,
+    "run_tag": "weak02_anc",
+    "beta": 0.02,
+    "world_seed": 777
+  }
+]
