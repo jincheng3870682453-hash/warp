@@ -12,6 +12,7 @@ license = { file = "LICENSE" }
 keywords = [
     "jepa",
     "jepa-engine",
+    "joint-embedding-predictive-architecture",
     "self-supervised-learning",
     "representation-learning",
     "predictive-coding",
@@ -25,7 +26,18 @@ keywords = [
     "self-calibration",
     "modality-discovery",
     "multimodal",
+    "multimodal-learning",
+    "computer-vision",
+    "video-understanding",
+    "predictive-learning",
+    "feature-learning",
+    "embedding",
+    "jepa-pytorch",
     "pytorch",
+    "deep-learning",
+    "baseline-drift",
+    "long-horizon-learning",
+    "bootstrap-learning",
 ]
 dependencies = ["torch>=2.0", "numpy>=1.24", "scikit-learn>=1.2", "scipy>=1.10", "pillow>=9.0", "matplotlib>=3.6", "tqdm>=4.64"]
 
