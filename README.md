@@ -65,6 +65,7 @@ python -m warpjepa train --config configs/omni_smoke.json
 
 - [详细测试数据、消融实验与全部结果图表](docs/benchmarks.md)
 - [本地复现指南（环境变量、单包数据还原与逐条命令）](docs/reproduction.md)
+- [经验定律、已验证特性与假设/待验证命题清单](docs/laws_and_hypotheses.md)
 - [更新日志（CHANGELOG）](CHANGELOG.md)
 - [早期理论与多模态研究报告](technical-report.md)
 - [Release v0.5.0 完整原始数据包](https://github.com/jincheng3870682453-hash/warp/releases/tag/v0.5.0)

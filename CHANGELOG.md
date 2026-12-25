@@ -15,6 +15,7 @@
 - 新增外部干扰强度冲击测试脚本 `research/main_shock_drift.py` 与多视野预测实验平台 `research/ws_core.py`。
 - 新增结果图 `fp_drift_self_correction.png` 与 `fp_ultimate_arch_benchmark.png`；`docs/benchmarks.md` 收录仓库全部 26 张结果图（25 张 PNG 与 1 张 SVG）及逐图机制说明。
 - 新增本地复现指南 `docs/reproduction.md` 与世界缓存确定性重建工具 `research/rebuild_world_cache.py`、全量缓存清单 `world_cache_manifest.json`（32 个原始世界缓存均通过张量内容哈希一致性核验）。
+- 新增经验定律与假设裁决文档 `docs/laws_and_hypotheses.md`：汇总 10 条已验证定量规律与机制特性（含 EMA 平台与骨架耦合、`linM` 与 `ARI` 解耦、可观测性-自举解耦、窗口平方反比标度、过早锚定锁定等），分类列出被证实、被推翻/收窄与阴性的驱动假设，以及 7 项尚未验证的待证命题；同步校准 `benchmarks.md` 中 EMA 平台区间与弱信号下锚样本均值表述。
 - 新增 Logo 生成脚本 `scripts/generate_logo.py`，替换为蓝青渐变六边形 J 箭头徽章 Logo，同步更新 `assets/logo.png`、`assets/logo.svg` 与社交预览横幅 `assets/social-preview.png`。
 
 ### 测试结果
