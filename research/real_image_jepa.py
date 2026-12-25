@@ -180,8 +180,8 @@ def effective_rank(feats):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--data-root', default=r'G:\AI agent\data')
-    ap.add_argument('--out', default=r'G:\AI agent\publish\results\real_mnist_jepa.json')
+    ap.add_argument('--data-root', default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data'))
+    ap.add_argument('--out', default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results', 'real_mnist_jepa.json'))
     ap.add_argument('--unlabeled', type=int, default=10000)
     ap.add_argument('--probe-train', type=int, default=10000)
     ap.add_argument('--test', type=int, default=10000)

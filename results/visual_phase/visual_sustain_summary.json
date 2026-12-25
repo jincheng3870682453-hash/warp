@@ -1,0 +1,306 @@
+{
+  "sustain_groups": [
+    {
+      "from_tag": "hard_nce_w3.0_scratch_s0",
+      "reg": "bare",
+      "w": 0.0,
+      "n": 3,
+      "read_mean": 0.8606,
+      "read_std": 0.0114,
+      "plan_mean": 1.0,
+      "cos_mean": 0.9924,
+      "erank_mean": 10.089,
+      "kt_mean": 84.33,
+      "ov_mean": 0.0033,
+      "adev_mean": 6.13
+    },
+    {
+      "from_tag": "hard_nce_w3.0_scratch_s0",
+      "reg": "sigreg",
+      "w": 0.03,
+      "n": 3,
+      "read_mean": 0.7845,
+      "read_std": 0.0039,
+      "plan_mean": 0.8854,
+      "cos_mean": 0.6729,
+      "erank_mean": 29.98,
+      "kt_mean": 2.0,
+      "ov_mean": 0.0056,
+      "adev_mean": 2.61
+    },
+    {
+      "from_tag": "hard_nce_w3.0_scratch_s0",
+      "reg": "sigreg",
+      "w": 0.1,
+      "n": 3,
+      "read_mean": 0.733,
+      "read_std": 0.0034,
+      "plan_mean": 0.5755,
+      "cos_mean": 0.7569,
+      "erank_mean": 31.085,
+      "kt_mean": 1.33,
+      "ov_mean": 0.0049,
+      "adev_mean": 2.22
+    },
+    {
+      "from_tag": "hard_nce_w3.0_seeded_s0",
+      "reg": "bare",
+      "w": 0.0,
+      "n": 3,
+      "read_mean": 0.8477,
+      "read_std": 0.0116,
+      "plan_mean": 1.0,
+      "cos_mean": 0.9934,
+      "erank_mean": 9.706,
+      "kt_mean": 82.67,
+      "ov_mean": 0.0042,
+      "adev_mean": 5.51
+    },
+    {
+      "from_tag": "hard_nce_w3.0_seeded_s0",
+      "reg": "sigreg",
+      "w": 0.03,
+      "n": 3,
+      "read_mean": 0.8138,
+      "read_std": 0.0073,
+      "plan_mean": 0.8672,
+      "cos_mean": 0.7042,
+      "erank_mean": 30.29,
+      "kt_mean": 3.0,
+      "ov_mean": 0.0042,
+      "adev_mean": 1.95
+    },
+    {
+      "from_tag": "hard_nce_w3.0_seeded_s0",
+      "reg": "sigreg",
+      "w": 0.1,
+      "n": 3,
+      "read_mean": 0.7598,
+      "read_std": 0.0113,
+      "plan_mean": 0.7552,
+      "cos_mean": 0.6843,
+      "erank_mean": 31.296,
+      "kt_mean": 2.67,
+      "ov_mean": 0.0044,
+      "adev_mean": 2.06
+    },
+    {
+      "from_tag": "sigreg_w0.1_scratch_s1",
+      "reg": "bare",
+      "w": 0.0,
+      "n": 3,
+      "read_mean": 0.7639,
+      "read_std": 0.0033,
+      "plan_mean": 0.9922,
+      "cos_mean": 0.9679,
+      "erank_mean": 15.74,
+      "kt_mean": 3.33,
+      "ov_mean": 0.0072,
+      "adev_mean": 3.26
+    },
+    {
+      "from_tag": "sigreg_w0.1_scratch_s1",
+      "reg": "sigreg",
+      "w": 0.03,
+      "n": 3,
+      "read_mean": 0.6723,
+      "read_std": 0.0115,
+      "plan_mean": 0.6901,
+      "cos_mean": 0.7211,
+      "erank_mean": 31.431,
+      "kt_mean": 1.67,
+      "ov_mean": 0.0039,
+      "adev_mean": 3.05
+    },
+    {
+      "from_tag": "sigreg_w0.1_scratch_s1",
+      "reg": "sigreg",
+      "w": 0.1,
+      "n": 3,
+      "read_mean": 0.6275,
+      "read_std": 0.0161,
+      "plan_mean": 0.362,
+      "cos_mean": 0.7064,
+      "erank_mean": 31.422,
+      "kt_mean": 1.67,
+      "ov_mean": 0.0056,
+      "adev_mean": 3.35
+    }
+  ],
+  "nucleation_into_bare": [
+    {
+      "t_seed": 0,
+      "n": 3,
+      "read_mean": 0.1816,
+      "read_std": 0.0139,
+      "plan_mean": 0.151,
+      "plan_std": 0.0195,
+      "cos_mean": 0.9955,
+      "kt_mean": 3.0
+    },
+    {
+      "t_seed": 50,
+      "n": 3,
+      "read_mean": 0.1584,
+      "read_std": 0.0167,
+      "plan_mean": 0.1067,
+      "plan_std": 0.0543,
+      "cos_mean": 0.6614,
+      "kt_mean": 3.33
+    },
+    {
+      "t_seed": 100,
+      "n": 3,
+      "read_mean": 0.1553,
+      "read_std": 0.0217,
+      "plan_mean": 0.2162,
+      "plan_std": 0.1834,
+      "cos_mean": 0.6942,
+      "kt_mean": 4.67
+    },
+    {
+      "t_seed": 200,
+      "n": 3,
+      "read_mean": 0.2032,
+      "read_std": 0.0922,
+      "plan_mean": 0.1823,
+      "plan_std": 0.1017,
+      "cos_mean": 0.6668,
+      "kt_mean": 3.33
+    },
+    {
+      "t_seed": 400,
+      "n": 3,
+      "read_mean": 0.1795,
+      "read_std": 0.0495,
+      "plan_mean": 0.1823,
+      "plan_std": 0.1544,
+      "cos_mean": 0.8745,
+      "kt_mean": 4.67
+    },
+    {
+      "t_seed": 800,
+      "n": 3,
+      "read_mean": 0.2346,
+      "read_std": 0.0961,
+      "plan_mean": 0.4323,
+      "plan_std": 0.0351,
+      "cos_mean": 0.9981,
+      "kt_mean": 8.33
+    },
+    {
+      "t_seed": 1500,
+      "n": 3,
+      "read_mean": 0.2778,
+      "read_std": 0.1305,
+      "plan_mean": 0.4427,
+      "plan_std": 0.0351,
+      "cos_mean": 0.9966,
+      "kt_mean": 8.33
+    }
+  ],
+  "nucleation_into_sigreg_01": [
+    {
+      "t_seed": 50,
+      "n": 3,
+      "read_mean": 0.57,
+      "read_std": 0.0448,
+      "plan_mean": 0.3125,
+      "plan_std": 0.2835,
+      "cos_mean": 0.8361,
+      "kt_mean": 2.0
+    },
+    {
+      "t_seed": 100,
+      "n": 3,
+      "read_mean": 0.5386,
+      "read_std": 0.0301,
+      "plan_mean": 0.3932,
+      "plan_std": 0.1495,
+      "cos_mean": 0.7713,
+      "kt_mean": 5.33
+    },
+    {
+      "t_seed": 200,
+      "n": 3,
+      "read_mean": 0.5669,
+      "read_std": 0.0189,
+      "plan_mean": 0.3229,
+      "plan_std": 0.2395,
+      "cos_mean": 0.8143,
+      "kt_mean": 2.67
+    },
+    {
+      "t_seed": 400,
+      "n": 3,
+      "read_mean": 0.5314,
+      "read_std": 0.0813,
+      "plan_mean": 0.0885,
+      "plan_std": 0.0425,
+      "cos_mean": 0.8953,
+      "kt_mean": 1.67
+    },
+    {
+      "t_seed": 800,
+      "n": 3,
+      "read_mean": 0.5509,
+      "read_std": 0.0557,
+      "plan_mean": 0.0833,
+      "plan_std": 0.0868,
+      "cos_mean": 0.9488,
+      "kt_mean": 1.67
+    }
+  ],
+  "nucleation_into_sigreg_003": [
+    {
+      "t_seed": 50,
+      "n": 3,
+      "read_mean": 0.644,
+      "read_std": 0.0062,
+      "plan_mean": 0.5599,
+      "plan_std": 0.1451,
+      "cos_mean": 0.7481,
+      "kt_mean": 1.67
+    },
+    {
+      "t_seed": 100,
+      "n": 3,
+      "read_mean": 0.6209,
+      "read_std": 0.0305,
+      "plan_mean": 0.5183,
+      "plan_std": 0.2607,
+      "cos_mean": 0.7619,
+      "kt_mean": 2.67
+    },
+    {
+      "t_seed": 200,
+      "n": 3,
+      "read_mean": 0.6425,
+      "read_std": 0.0528,
+      "plan_mean": 0.5599,
+      "plan_std": 0.0295,
+      "cos_mean": 0.7681,
+      "kt_mean": 2.0
+    },
+    {
+      "t_seed": 400,
+      "n": 3,
+      "read_mean": 0.5942,
+      "read_std": 0.0197,
+      "plan_mean": 0.2578,
+      "plan_std": 0.1508,
+      "cos_mean": 0.8338,
+      "kt_mean": 2.0
+    },
+    {
+      "t_seed": 800,
+      "n": 3,
+      "read_mean": 0.6261,
+      "read_std": 0.018,
+      "plan_mean": 0.4245,
+      "plan_std": 0.2968,
+      "cos_mean": 0.8636,
+      "kt_mean": 2.33
+    }
+  ]
+}

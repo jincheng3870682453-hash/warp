@@ -1,0 +1,35 @@
+[
+  {
+    "seed": 0,
+    "steps": 0,
+    "z_readout": 0.051333333333333335,
+    "erank": 14.206,
+    "same_state_cos": 0.028,
+    "zstd": 1.40484,
+    "tstd": 1.45409,
+    "plan_succ": 0.0156,
+    "plan_ham": 2.82
+  },
+  {
+    "seed": 1,
+    "steps": 0,
+    "z_readout": 0.050916666666666666,
+    "erank": 14.19,
+    "same_state_cos": 0.0435,
+    "zstd": 1.39221,
+    "tstd": 1.45779,
+    "plan_succ": 0.0156,
+    "plan_ham": 2.82
+  },
+  {
+    "seed": 2,
+    "steps": 0,
+    "z_readout": 0.04816666666666667,
+    "erank": 14.056,
+    "same_state_cos": 0.0149,
+    "zstd": 1.40268,
+    "tstd": 1.42421,
+    "plan_succ": 0.0156,
+    "plan_ham": 2.82
+  }
+]

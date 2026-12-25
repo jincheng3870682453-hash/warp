@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+data/
+*.egg-info/
+.venv/
+runtime/
+.cache/
+.setup/
+results/visual_phase/ckpts/
+.workbuddy/
+
+*.miora

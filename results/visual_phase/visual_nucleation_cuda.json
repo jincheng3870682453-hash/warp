@@ -1,0 +1,2993 @@
+[
+  {
+    "tag": "nucleus_sigreg_w0.1_ts50_s2",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 50,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 193.49,
+    "track": [
+      {
+        "z_readout": 0.1152,
+        "same_state_cos": 0.5404,
+        "step": 50,
+        "loss": 6.82745
+      },
+      {
+        "z_readout": 0.3436,
+        "same_state_cos": 0.9305,
+        "step": 973,
+        "loss": 1.49254
+      },
+      {
+        "z_readout": 0.5062,
+        "same_state_cos": 0.859,
+        "step": 1976,
+        "loss": 1.20947
+      },
+      {
+        "z_readout": 0.5679,
+        "same_state_cos": 0.8403,
+        "step": 2950,
+        "loss": 1.19771
+      }
+    ],
+    "z_readout": 0.5664,
+    "factor_acc": 0.9811,
+    "zstd": 1.0143,
+    "erank": 29.076,
+    "erank_centroid": 25.124,
+    "same_state_cos": 0.8482,
+    "km_ari": 0.0701,
+    "km_purity": 0.0033,
+    "kurt": 0.092,
+    "k_topo": 3,
+    "topo_width": 0.155,
+    "l_topo": 0.72045,
+    "within_rms": 5.72414,
+    "nn_dist": 7.94519,
+    "g_add_r2": 0.70698,
+    "g_overlap": 0.00582,
+    "g_overlap_max": 0.01212,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 2.438,
+    "norm_cv": 0.0286,
+    "plan_succ": 0.1953,
+    "plan_ham": 1.8281
+  },
+  {
+    "tag": "nucleus_sigreg_w0.1_ts100_s0",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 100,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 195.29,
+    "track": [
+      {
+        "z_readout": 0.107,
+        "same_state_cos": 0.2452,
+        "step": 100,
+        "loss": 6.68758
+      },
+      {
+        "z_readout": 0.4444,
+        "same_state_cos": 0.9216,
+        "step": 957,
+        "loss": 1.30129
+      },
+      {
+        "z_readout": 0.5514,
+        "same_state_cos": 0.8335,
+        "step": 1943,
+        "loss": 1.17795
+      },
+      {
+        "z_readout": 0.5782,
+        "same_state_cos": 0.8374,
+        "step": 2900,
+        "loss": 1.19337
+      }
+    ],
+    "z_readout": 0.5787,
+    "factor_acc": 0.978,
+    "zstd": 1.0024,
+    "erank": 28.875,
+    "erank_centroid": 24.737,
+    "same_state_cos": 0.8438,
+    "km_ari": 0.0678,
+    "km_purity": 0.0033,
+    "kurt": 0.043,
+    "k_topo": 1,
+    "topo_width": 0.125,
+    "l_topo": 999.0,
+    "within_rms": 5.68314,
+    "nn_dist": 0.0,
+    "g_add_r2": 0.71474,
+    "g_overlap": 0.00471,
+    "g_overlap_max": 0.00995,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 3.912,
+    "norm_cv": 0.0446,
+    "plan_succ": 0.2578,
+    "plan_ham": 1.6719
+  },
+  {
+    "tag": "nucleus_sigreg_w0.1_ts100_s2",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 100,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 195.4,
+    "track": [
+      {
+        "z_readout": 0.0638,
+        "same_state_cos": 0.1459,
+        "step": 100,
+        "loss": 6.71724
+      },
+      {
+        "z_readout": 0.2284,
+        "same_state_cos": 0.8063,
+        "step": 957,
+        "loss": 1.46814
+      },
+      {
+        "z_readout": 0.4095,
+        "same_state_cos": 0.778,
+        "step": 1943,
+        "loss": 1.30891
+      },
+      {
+        "z_readout": 0.5267,
+        "same_state_cos": 0.6944,
+        "step": 2900,
+        "loss": 1.11668
+      }
+    ],
+    "z_readout": 0.5309,
+    "factor_acc": 0.9506,
+    "zstd": 1.0158,
+    "erank": 29.57,
+    "erank_centroid": 25.748,
+    "same_state_cos": 0.7049,
+    "km_ari": 0.0794,
+    "km_purity": 0.0035,
+    "kurt": 0.12,
+    "k_topo": 12,
+    "topo_width": 0.11,
+    "l_topo": 0.72151,
+    "within_rms": 5.64567,
+    "nn_dist": 7.82479,
+    "g_add_r2": 0.64112,
+    "g_overlap": 0.0095,
+    "g_overlap_max": 0.01555,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 6.516,
+    "norm_cv": 0.0815,
+    "plan_succ": 0.6016,
+    "plan_ham": 1.6875
+  },
+  {
+    "tag": "nucleus_sigreg_w0.1_ts50_s1",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 50,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 196.51,
+    "track": [
+      {
+        "z_readout": 0.1564,
+        "same_state_cos": 0.6611,
+        "step": 50,
+        "loss": 6.78144
+      },
+      {
+        "z_readout": 0.393,
+        "same_state_cos": 0.798,
+        "step": 973,
+        "loss": 1.45386
+      },
+      {
+        "z_readout": 0.5,
+        "same_state_cos": 0.7472,
+        "step": 1976,
+        "loss": 1.24369
+      },
+      {
+        "z_readout": 0.5144,
+        "same_state_cos": 0.6503,
+        "step": 2950,
+        "loss": 1.16959
+      }
+    ],
+    "z_readout": 0.517,
+    "factor_acc": 0.9537,
+    "zstd": 1.012,
+    "erank": 29.768,
+    "erank_centroid": 25.027,
+    "same_state_cos": 0.6689,
+    "km_ari": 0.082,
+    "km_purity": 0.0034,
+    "kurt": 0.101,
+    "k_topo": 2,
+    "topo_width": 0.195,
+    "l_topo": 0.55222,
+    "within_rms": 5.71623,
+    "nn_dist": 10.35143,
+    "g_add_r2": 0.72211,
+    "g_overlap": 0.00701,
+    "g_overlap_max": 0.01456,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 6.569,
+    "norm_cv": 0.0827,
+    "plan_succ": 0.7031,
+    "plan_ham": 1.125
+  },
+  {
+    "tag": "nucleus_sigreg_w0.1_ts100_s1",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 100,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 196.32,
+    "track": [
+      {
+        "z_readout": 0.1584,
+        "same_state_cos": 0.4182,
+        "step": 100,
+        "loss": 6.73638
+      },
+      {
+        "z_readout": 0.4053,
+        "same_state_cos": 0.9178,
+        "step": 957,
+        "loss": 1.31626
+      },
+      {
+        "z_readout": 0.4918,
+        "same_state_cos": 0.8057,
+        "step": 1943,
+        "loss": 1.19593
+      },
+      {
+        "z_readout": 0.5041,
+        "same_state_cos": 0.7562,
+        "step": 2900,
+        "loss": 1.19764
+      }
+    ],
+    "z_readout": 0.5062,
+    "factor_acc": 0.9545,
+    "zstd": 0.9781,
+    "erank": 29.662,
+    "erank_centroid": 25.539,
+    "same_state_cos": 0.7651,
+    "km_ari": 0.0696,
+    "km_purity": 0.0034,
+    "kurt": 0.191,
+    "k_topo": 3,
+    "topo_width": 0.13,
+    "l_topo": 0.61457,
+    "within_rms": 5.51582,
+    "nn_dist": 8.97512,
+    "g_add_r2": 0.69439,
+    "g_overlap": 0.01094,
+    "g_overlap_max": 0.02284,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 6.834,
+    "norm_cv": 0.0877,
+    "plan_succ": 0.3203,
+    "plan_ham": 1.5781
+  },
+  {
+    "tag": "nucleus_sigreg_w0.1_ts200_s2",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 200,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 196.84,
+    "track": [
+      {
+        "z_readout": 0.0844,
+        "same_state_cos": 0.1798,
+        "step": 200,
+        "loss": 6.53429
+      },
+      {
+        "z_readout": 0.2798,
+        "same_state_cos": 0.79,
+        "step": 924,
+        "loss": 1.50182
+      },
+      {
+        "z_readout": 0.4239,
+        "same_state_cos": 0.7802,
+        "step": 1876,
+        "loss": 1.28602
+      },
+      {
+        "z_readout": 0.5741,
+        "same_state_cos": 0.7697,
+        "step": 2800,
+        "loss": 1.21899
+      }
+    ],
+    "z_readout": 0.5679,
+    "factor_acc": 0.961,
+    "zstd": 1.0267,
+    "erank": 28.672,
+    "erank_centroid": 24.846,
+    "same_state_cos": 0.7786,
+    "km_ari": 0.0756,
+    "km_purity": 0.0035,
+    "kurt": 0.09,
+    "k_topo": 3,
+    "topo_width": 0.165,
+    "l_topo": 0.63686,
+    "within_rms": 5.79449,
+    "nn_dist": 9.09859,
+    "g_add_r2": 0.68977,
+    "g_overlap": 0.00977,
+    "g_overlap_max": 0.01598,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 4.842,
+    "norm_cv": 0.0559,
+    "plan_succ": 0.625,
+    "plan_ham": 1.0859
+  },
+  {
+    "tag": "nucleus_sigreg_w0.1_ts50_s0",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 50,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 197.57,
+    "track": [
+      {
+        "z_readout": 0.1235,
+        "same_state_cos": 0.4091,
+        "step": 50,
+        "loss": 6.79583
+      },
+      {
+        "z_readout": 0.463,
+        "same_state_cos": 0.9881,
+        "step": 973,
+        "loss": 1.42047
+      },
+      {
+        "z_readout": 0.6008,
+        "same_state_cos": 0.9917,
+        "step": 1976,
+        "loss": 1.17256
+      },
+      {
+        "z_readout": 0.6255,
+        "same_state_cos": 0.9909,
+        "step": 2950,
+        "loss": 1.10907
+      }
+    ],
+    "z_readout": 0.6265,
+    "factor_acc": 0.9857,
+    "zstd": 0.9282,
+    "erank": 28.363,
+    "erank_centroid": 23.575,
+    "same_state_cos": 0.9912,
+    "km_ari": 0.0979,
+    "km_purity": 0.0038,
+    "kurt": 0.254,
+    "k_topo": 1,
+    "topo_width": 0.115,
+    "l_topo": 999.0,
+    "within_rms": 5.32621,
+    "nn_dist": 0.0,
+    "g_add_r2": 0.75634,
+    "g_overlap": 0.00603,
+    "g_overlap_max": 0.01493,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 3.719,
+    "norm_cv": 0.0414,
+    "plan_succ": 0.0391,
+    "plan_ham": 2.6641
+  },
+  {
+    "tag": "nucleus_sigreg_w0.1_ts200_s0",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 200,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 197.28,
+    "track": [
+      {
+        "z_readout": 0.144,
+        "same_state_cos": 0.3805,
+        "step": 200,
+        "loss": 6.55864
+      },
+      {
+        "z_readout": 0.4774,
+        "same_state_cos": 0.87,
+        "step": 924,
+        "loss": 1.43545
+      },
+      {
+        "z_readout": 0.5576,
+        "same_state_cos": 0.8904,
+        "step": 1876,
+        "loss": 1.17482
+      },
+      {
+        "z_readout": 0.5947,
+        "same_state_cos": 0.8283,
+        "step": 2800,
+        "loss": 1.21989
+      }
+    ],
+    "z_readout": 0.5895,
+    "factor_acc": 0.9826,
+    "zstd": 0.9985,
+    "erank": 27.462,
+    "erank_centroid": 23.484,
+    "same_state_cos": 0.8367,
+    "km_ari": 0.073,
+    "km_purity": 0.0034,
+    "kurt": 0.097,
+    "k_topo": 2,
+    "topo_width": 0.115,
+    "l_topo": 0.63761,
+    "within_rms": 5.64484,
+    "nn_dist": 8.85309,
+    "g_add_r2": 0.73633,
+    "g_overlap": 0.00454,
+    "g_overlap_max": 0.00957,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 5.943,
+    "norm_cv": 0.0726,
+    "plan_succ": 0.3047,
+    "plan_ham": 1.7734
+  },
+  {
+    "tag": "nucleus_sigreg_w0.1_ts200_s1",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 200,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 197.72,
+    "track": [
+      {
+        "z_readout": 0.1317,
+        "same_state_cos": 0.1887,
+        "step": 200,
+        "loss": 6.53574
+      },
+      {
+        "z_readout": 0.4136,
+        "same_state_cos": 0.874,
+        "step": 924,
+        "loss": 1.3573
+      },
+      {
+        "z_readout": 0.4959,
+        "same_state_cos": 0.8181,
+        "step": 1876,
+        "loss": 1.1877
+      },
+      {
+        "z_readout": 0.5412,
+        "same_state_cos": 0.8197,
+        "step": 2800,
+        "loss": 1.21908
+      }
+    ],
+    "z_readout": 0.5432,
+    "factor_acc": 0.9606,
+    "zstd": 1.0087,
+    "erank": 29.004,
+    "erank_centroid": 24.85,
+    "same_state_cos": 0.8276,
+    "km_ari": 0.0683,
+    "km_purity": 0.0032,
+    "kurt": 0.117,
+    "k_topo": 3,
+    "topo_width": 0.105,
+    "l_topo": 0.65006,
+    "within_rms": 5.68781,
+    "nn_dist": 8.74965,
+    "g_add_r2": 0.70793,
+    "g_overlap": 0.00875,
+    "g_overlap_max": 0.01563,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 3.639,
+    "norm_cv": 0.045,
+    "plan_succ": 0.0391,
+    "plan_ham": 2.4453
+  },
+  {
+    "tag": "nucleus_sigreg_w0.1_ts400_s0",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 400,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 198.17,
+    "track": [
+      {
+        "z_readout": 0.2387,
+        "same_state_cos": 0.9915,
+        "step": 400,
+        "loss": 4.78702
+      },
+      {
+        "z_readout": 0.5432,
+        "same_state_cos": 0.8608,
+        "step": 858,
+        "loss": 1.36584
+      },
+      {
+        "z_readout": 0.5844,
+        "same_state_cos": 0.8897,
+        "step": 1742,
+        "loss": 1.19514
+      },
+      {
+        "z_readout": 0.607,
+        "same_state_cos": 0.805,
+        "step": 2600,
+        "loss": 1.1675
+      }
+    ],
+    "z_readout": 0.5957,
+    "factor_acc": 0.983,
+    "zstd": 1.0,
+    "erank": 27.672,
+    "erank_centroid": 23.461,
+    "same_state_cos": 0.8136,
+    "km_ari": 0.0807,
+    "km_purity": 0.0035,
+    "kurt": 0.14,
+    "k_topo": 2,
+    "topo_width": 0.195,
+    "l_topo": 0.54562,
+    "within_rms": 5.65114,
+    "nn_dist": 10.35728,
+    "g_add_r2": 0.74698,
+    "g_overlap": 0.00537,
+    "g_overlap_max": 0.01073,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 3.294,
+    "norm_cv": 0.0379,
+    "plan_succ": 0.1328,
+    "plan_ham": 2.1016
+  },
+  {
+    "tag": "nucleus_sigreg_w0.1_ts400_s1",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 400,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 186.53,
+    "track": [
+      {
+        "z_readout": 0.0864,
+        "same_state_cos": 0.9747,
+        "step": 400,
+        "loss": 6.30569
+      },
+      {
+        "z_readout": 0.4177,
+        "same_state_cos": 0.9935,
+        "step": 858,
+        "loss": 1.38733
+      },
+      {
+        "z_readout": 0.535,
+        "same_state_cos": 0.9937,
+        "step": 1742,
+        "loss": 1.23276
+      },
+      {
+        "z_readout": 0.5802,
+        "same_state_cos": 0.9956,
+        "step": 2600,
+        "loss": 1.14121
+      }
+    ],
+    "z_readout": 0.5818,
+    "factor_acc": 0.9715,
+    "zstd": 0.9213,
+    "erank": 27.613,
+    "erank_centroid": 22.881,
+    "same_state_cos": 0.9958,
+    "km_ari": 0.0852,
+    "km_purity": 0.0036,
+    "kurt": 0.458,
+    "k_topo": 1,
+    "topo_width": 0.09,
+    "l_topo": 999.0,
+    "within_rms": 5.31886,
+    "nn_dist": 0.0,
+    "g_add_r2": 0.76464,
+    "g_overlap": 0.00759,
+    "g_overlap_max": 0.01746,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 4.176,
+    "norm_cv": 0.0498,
+    "plan_succ": 0.0312,
+    "plan_ham": 2.7812
+  },
+  {
+    "tag": "nucleus_sigreg_w0.1_ts400_s2",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 400,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 188.9,
+    "track": [
+      {
+        "z_readout": 0.1276,
+        "same_state_cos": 0.2843,
+        "step": 400,
+        "loss": 6.32002
+      },
+      {
+        "z_readout": 0.249,
+        "same_state_cos": 0.898,
+        "step": 858,
+        "loss": 1.50653
+      },
+      {
+        "z_readout": 0.3086,
+        "same_state_cos": 0.9146,
+        "step": 1742,
+        "loss": 1.42782
+      },
+      {
+        "z_readout": 0.4198,
+        "same_state_cos": 0.8717,
+        "step": 2600,
+        "loss": 1.24775
+      }
+    ],
+    "z_readout": 0.4167,
+    "factor_acc": 0.9225,
+    "zstd": 1.0132,
+    "erank": 26.735,
+    "erank_centroid": 23.206,
+    "same_state_cos": 0.8764,
+    "km_ari": 0.0527,
+    "km_purity": 0.0031,
+    "kurt": 0.199,
+    "k_topo": 2,
+    "topo_width": 0.135,
+    "l_topo": 0.50561,
+    "within_rms": 5.72929,
+    "nn_dist": 11.33148,
+    "g_add_r2": 0.69269,
+    "g_overlap": 0.00901,
+    "g_overlap_max": 0.02519,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 8.482,
+    "norm_cv": 0.103,
+    "plan_succ": 0.1016,
+    "plan_ham": 2.3906
+  },
+  {
+    "tag": "nucleus_sigreg_w0.1_ts800_s0",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 800,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 190.33,
+    "track": [
+      {
+        "z_readout": 0.2881,
+        "same_state_cos": 0.9862,
+        "step": 800,
+        "loss": 3.77365
+      },
+      {
+        "z_readout": 0.5391,
+        "same_state_cos": 0.9608,
+        "step": 726,
+        "loss": 1.41028
+      },
+      {
+        "z_readout": 0.6029,
+        "same_state_cos": 0.9884,
+        "step": 1474,
+        "loss": 1.17807
+      },
+      {
+        "z_readout": 0.6111,
+        "same_state_cos": 0.9899,
+        "step": 2200,
+        "loss": 1.18579
+      }
+    ],
+    "z_readout": 0.625,
+    "factor_acc": 0.9888,
+    "zstd": 0.9709,
+    "erank": 27.562,
+    "erank_centroid": 22.848,
+    "same_state_cos": 0.9904,
+    "km_ari": 0.0938,
+    "km_purity": 0.0037,
+    "kurt": 0.083,
+    "k_topo": 1,
+    "topo_width": 0.095,
+    "l_topo": 999.0,
+    "within_rms": 5.51091,
+    "nn_dist": 0.0,
+    "g_add_r2": 0.78075,
+    "g_overlap": 0.00589,
+    "g_overlap_max": 0.0178,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 2.543,
+    "norm_cv": 0.0272,
+    "plan_succ": 0.0469,
+    "plan_ham": 2.5234
+  },
+  {
+    "tag": "nucleus_sigreg_w0.1_ts800_s2",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 800,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 191.23,
+    "track": [
+      {
+        "z_readout": 0.1687,
+        "same_state_cos": 0.9931,
+        "step": 800,
+        "loss": 4.11142
+      },
+      {
+        "z_readout": 0.3272,
+        "same_state_cos": 0.9412,
+        "step": 726,
+        "loss": 1.64058
+      },
+      {
+        "z_readout": 0.3601,
+        "same_state_cos": 0.8745,
+        "step": 1474,
+        "loss": 1.28217
+      },
+      {
+        "z_readout": 0.4856,
+        "same_state_cos": 0.8515,
+        "step": 2200,
+        "loss": 1.23755
+      }
+    ],
+    "z_readout": 0.4907,
+    "factor_acc": 0.9491,
+    "zstd": 0.9976,
+    "erank": 26.264,
+    "erank_centroid": 22.56,
+    "same_state_cos": 0.858,
+    "km_ari": 0.0817,
+    "km_purity": 0.0035,
+    "kurt": 0.152,
+    "k_topo": 2,
+    "topo_width": 0.195,
+    "l_topo": 0.45729,
+    "within_rms": 5.63639,
+    "nn_dist": 12.32576,
+    "g_add_r2": 0.72576,
+    "g_overlap": 0.00827,
+    "g_overlap_max": 0.01362,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 6.179,
+    "norm_cv": 0.074,
+    "plan_succ": 0.2031,
+    "plan_ham": 2.3359
+  },
+  {
+    "tag": "nucleus_sigreg_w0.1_ts800_s1",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.1,
+    "proto": "nucleation_sweep",
+    "t_seed": 800,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 191.24,
+    "track": [
+      {
+        "z_readout": 0.0967,
+        "same_state_cos": 0.246,
+        "step": 800,
+        "loss": 6.06478
+      },
+      {
+        "z_readout": 0.4259,
+        "same_state_cos": 0.9952,
+        "step": 726,
+        "loss": 1.37276
+      },
+      {
+        "z_readout": 0.5123,
+        "same_state_cos": 0.9978,
+        "step": 1474,
+        "loss": 1.22049
+      },
+      {
+        "z_readout": 0.5453,
+        "same_state_cos": 0.998,
+        "step": 2200,
+        "loss": 1.18627
+      }
+    ],
+    "z_readout": 0.537,
+    "factor_acc": 0.9603,
+    "zstd": 0.8657,
+    "erank": 27.401,
+    "erank_centroid": 22.186,
+    "same_state_cos": 0.9981,
+    "km_ari": 0.101,
+    "km_purity": 0.0037,
+    "kurt": 0.448,
+    "k_topo": 2,
+    "topo_width": 0.305,
+    "l_topo": 0.53611,
+    "within_rms": 4.99829,
+    "nn_dist": 9.32327,
+    "g_add_r2": 0.79352,
+    "g_overlap": 0.01379,
+    "g_overlap_max": 0.02262,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 6.0,
+    "norm_cv": 0.0762,
+    "plan_succ": 0.0,
+    "plan_ham": 2.7656
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts50_s0",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 50,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 191.45,
+    "track": [
+      {
+        "z_readout": 0.1152,
+        "same_state_cos": 0.5371,
+        "step": 50,
+        "loss": 6.81289
+      },
+      {
+        "z_readout": 0.4815,
+        "same_state_cos": 0.8568,
+        "step": 973,
+        "loss": 1.0206
+      },
+      {
+        "z_readout": 0.6317,
+        "same_state_cos": 0.7774,
+        "step": 1976,
+        "loss": 0.85976
+      },
+      {
+        "z_readout": 0.6379,
+        "same_state_cos": 0.7727,
+        "step": 2950,
+        "loss": 0.86822
+      }
+    ],
+    "z_readout": 0.6404,
+    "factor_acc": 0.99,
+    "zstd": 1.0075,
+    "erank": 27.738,
+    "erank_centroid": 23.145,
+    "same_state_cos": 0.7832,
+    "km_ari": 0.1018,
+    "km_purity": 0.0038,
+    "kurt": 0.025,
+    "k_topo": 1,
+    "topo_width": 0.1,
+    "l_topo": 999.0,
+    "within_rms": 5.71024,
+    "nn_dist": 0.0,
+    "g_add_r2": 0.77037,
+    "g_overlap": 0.00382,
+    "g_overlap_max": 0.00842,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 3.141,
+    "norm_cv": 0.0363,
+    "plan_succ": 0.4141,
+    "plan_ham": 1.4375
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts50_s2",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 50,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 191.19,
+    "track": [
+      {
+        "z_readout": 0.0885,
+        "same_state_cos": 0.4113,
+        "step": 50,
+        "loss": 6.83013
+      },
+      {
+        "z_readout": 0.3807,
+        "same_state_cos": 0.8428,
+        "step": 973,
+        "loss": 1.06278
+      },
+      {
+        "z_readout": 0.6091,
+        "same_state_cos": 0.8262,
+        "step": 1976,
+        "loss": 0.88932
+      },
+      {
+        "z_readout": 0.6358,
+        "same_state_cos": 0.7312,
+        "step": 2950,
+        "loss": 0.85358
+      }
+    ],
+    "z_readout": 0.6389,
+    "factor_acc": 0.9973,
+    "zstd": 1.019,
+    "erank": 30.005,
+    "erank_centroid": 25.344,
+    "same_state_cos": 0.7413,
+    "km_ari": 0.0984,
+    "km_purity": 0.0038,
+    "kurt": 0.065,
+    "k_topo": 2,
+    "topo_width": 0.24,
+    "l_topo": 0.64238,
+    "within_rms": 5.7591,
+    "nn_dist": 8.96527,
+    "g_add_r2": 0.73959,
+    "g_overlap": 0.00563,
+    "g_overlap_max": 0.00954,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 3.196,
+    "norm_cv": 0.0357,
+    "plan_succ": 0.5078,
+    "plan_ham": 1.1328
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts50_s1",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 50,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 191.72,
+    "track": [
+      {
+        "z_readout": 0.1564,
+        "same_state_cos": 0.6611,
+        "step": 50,
+        "loss": 6.78144
+      },
+      {
+        "z_readout": 0.4177,
+        "same_state_cos": 0.7318,
+        "step": 973,
+        "loss": 0.95031
+      },
+      {
+        "z_readout": 0.6091,
+        "same_state_cos": 0.7126,
+        "step": 1976,
+        "loss": 0.87278
+      },
+      {
+        "z_readout": 0.6646,
+        "same_state_cos": 0.7061,
+        "step": 2950,
+        "loss": 0.85104
+      }
+    ],
+    "z_readout": 0.6528,
+    "factor_acc": 0.99,
+    "zstd": 1.0081,
+    "erank": 29.788,
+    "erank_centroid": 25.489,
+    "same_state_cos": 0.7198,
+    "km_ari": 0.1074,
+    "km_purity": 0.0039,
+    "kurt": 0.087,
+    "k_topo": 2,
+    "topo_width": 0.215,
+    "l_topo": 0.52246,
+    "within_rms": 5.69377,
+    "nn_dist": 10.89794,
+    "g_add_r2": 0.72222,
+    "g_overlap": 0.00561,
+    "g_overlap_max": 0.01246,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 3.338,
+    "norm_cv": 0.037,
+    "plan_succ": 0.7578,
+    "plan_ham": 0.8438
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts100_s0",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 100,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 191.88,
+    "track": [
+      {
+        "z_readout": 0.1235,
+        "same_state_cos": 0.0578,
+        "step": 100,
+        "loss": 6.71307
+      },
+      {
+        "z_readout": 0.5267,
+        "same_state_cos": 0.8064,
+        "step": 957,
+        "loss": 0.92501
+      },
+      {
+        "z_readout": 0.6255,
+        "same_state_cos": 0.8457,
+        "step": 1943,
+        "loss": 0.84737
+      },
+      {
+        "z_readout": 0.6831,
+        "same_state_cos": 0.7283,
+        "step": 2900,
+        "loss": 0.87791
+      }
+    ],
+    "z_readout": 0.6636,
+    "factor_acc": 0.9896,
+    "zstd": 1.0018,
+    "erank": 29.833,
+    "erank_centroid": 25.156,
+    "same_state_cos": 0.7392,
+    "km_ari": 0.0951,
+    "km_purity": 0.0038,
+    "kurt": 0.093,
+    "k_topo": 3,
+    "topo_width": 0.095,
+    "l_topo": 0.63247,
+    "within_rms": 5.65284,
+    "nn_dist": 8.93776,
+    "g_add_r2": 0.73568,
+    "g_overlap": 0.00438,
+    "g_overlap_max": 0.01119,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 5.673,
+    "norm_cv": 0.0635,
+    "plan_succ": 0.4688,
+    "plan_ham": 1.5156
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts100_s1",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 100,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 192.7,
+    "track": [
+      {
+        "z_readout": 0.1584,
+        "same_state_cos": 0.4182,
+        "step": 100,
+        "loss": 6.73638
+      },
+      {
+        "z_readout": 0.3909,
+        "same_state_cos": 0.8497,
+        "step": 957,
+        "loss": 0.97361
+      },
+      {
+        "z_readout": 0.5288,
+        "same_state_cos": 0.7698,
+        "step": 1943,
+        "loss": 0.89265
+      },
+      {
+        "z_readout": 0.5967,
+        "same_state_cos": 0.8399,
+        "step": 2900,
+        "loss": 0.87688
+      }
+    ],
+    "z_readout": 0.5941,
+    "factor_acc": 0.9734,
+    "zstd": 0.9955,
+    "erank": 29.048,
+    "erank_centroid": 24.827,
+    "same_state_cos": 0.8455,
+    "km_ari": 0.0859,
+    "km_purity": 0.0037,
+    "kurt": 0.116,
+    "k_topo": 2,
+    "topo_width": 0.175,
+    "l_topo": 0.46749,
+    "within_rms": 5.62483,
+    "nn_dist": 12.03192,
+    "g_add_r2": 0.72442,
+    "g_overlap": 0.00943,
+    "g_overlap_max": 0.01841,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 5.562,
+    "norm_cv": 0.071,
+    "plan_succ": 0.2266,
+    "plan_ham": 1.5859
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts100_s2",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 100,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 188.86,
+    "track": [
+      {
+        "z_readout": 0.0864,
+        "same_state_cos": 0.4325,
+        "step": 100,
+        "loss": 6.72487
+      },
+      {
+        "z_readout": 0.3025,
+        "same_state_cos": 0.8383,
+        "step": 957,
+        "loss": 1.06726
+      },
+      {
+        "z_readout": 0.5226,
+        "same_state_cos": 0.8683,
+        "step": 1943,
+        "loss": 0.93563
+      },
+      {
+        "z_readout": 0.5905,
+        "same_state_cos": 0.682,
+        "step": 2900,
+        "loss": 0.87075
+      }
+    ],
+    "z_readout": 0.6049,
+    "factor_acc": 0.9784,
+    "zstd": 1.0082,
+    "erank": 28.55,
+    "erank_centroid": 24.344,
+    "same_state_cos": 0.7011,
+    "km_ari": 0.0934,
+    "km_purity": 0.0037,
+    "kurt": 0.15,
+    "k_topo": 3,
+    "topo_width": 0.13,
+    "l_topo": 0.63244,
+    "within_rms": 5.69096,
+    "nn_dist": 8.99842,
+    "g_add_r2": 0.73896,
+    "g_overlap": 0.00696,
+    "g_overlap_max": 0.01423,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 4.619,
+    "norm_cv": 0.0548,
+    "plan_succ": 0.8594,
+    "plan_ham": 0.7031
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts200_s0",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 200,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 189.41,
+    "track": [
+      {
+        "z_readout": 0.1502,
+        "same_state_cos": 0.3506,
+        "step": 200,
+        "loss": 6.56094
+      },
+      {
+        "z_readout": 0.5514,
+        "same_state_cos": 0.8518,
+        "step": 924,
+        "loss": 0.94664
+      },
+      {
+        "z_readout": 0.6749,
+        "same_state_cos": 0.8131,
+        "step": 1876,
+        "loss": 0.86476
+      },
+      {
+        "z_readout": 0.7119,
+        "same_state_cos": 0.7346,
+        "step": 2800,
+        "loss": 0.86027
+      }
+    ],
+    "z_readout": 0.7114,
+    "factor_acc": 0.9961,
+    "zstd": 1.0079,
+    "erank": 28.938,
+    "erank_centroid": 24.573,
+    "same_state_cos": 0.7447,
+    "km_ari": 0.0925,
+    "km_purity": 0.0037,
+    "kurt": 0.04,
+    "k_topo": 3,
+    "topo_width": 0.11,
+    "l_topo": 0.6513,
+    "within_rms": 5.68497,
+    "nn_dist": 8.72867,
+    "g_add_r2": 0.74248,
+    "g_overlap": 0.00478,
+    "g_overlap_max": 0.00909,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 1.919,
+    "norm_cv": 0.0218,
+    "plan_succ": 0.5391,
+    "plan_ham": 1.4062
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts200_s1",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 200,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 189.53,
+    "track": [
+      {
+        "z_readout": 0.1296,
+        "same_state_cos": 0.1887,
+        "step": 200,
+        "loss": 6.53574
+      },
+      {
+        "z_readout": 0.3971,
+        "same_state_cos": 0.8119,
+        "step": 924,
+        "loss": 0.98886
+      },
+      {
+        "z_readout": 0.6132,
+        "same_state_cos": 0.8284,
+        "step": 1876,
+        "loss": 0.84629
+      },
+      {
+        "z_readout": 0.6276,
+        "same_state_cos": 0.7429,
+        "step": 2800,
+        "loss": 0.87901
+      }
+    ],
+    "z_readout": 0.6327,
+    "factor_acc": 0.9907,
+    "zstd": 1.0129,
+    "erank": 28.874,
+    "erank_centroid": 24.643,
+    "same_state_cos": 0.7539,
+    "km_ari": 0.1042,
+    "km_purity": 0.0039,
+    "kurt": 0.019,
+    "k_topo": 2,
+    "topo_width": 0.195,
+    "l_topo": 0.68024,
+    "within_rms": 5.72758,
+    "nn_dist": 8.41999,
+    "g_add_r2": 0.73178,
+    "g_overlap": 0.00562,
+    "g_overlap_max": 0.00905,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 4.712,
+    "norm_cv": 0.056,
+    "plan_succ": 0.5391,
+    "plan_ham": 1.1172
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts200_s2",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 200,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 189.32,
+    "track": [
+      {
+        "z_readout": 0.1111,
+        "same_state_cos": 0.179,
+        "step": 200,
+        "loss": 6.56634
+      },
+      {
+        "z_readout": 0.2901,
+        "same_state_cos": 0.8604,
+        "step": 924,
+        "loss": 1.02302
+      },
+      {
+        "z_readout": 0.4012,
+        "same_state_cos": 0.8278,
+        "step": 1876,
+        "loss": 0.94932
+      },
+      {
+        "z_readout": 0.5823,
+        "same_state_cos": 0.7976,
+        "step": 2800,
+        "loss": 0.8868
+      }
+    ],
+    "z_readout": 0.5833,
+    "factor_acc": 0.9792,
+    "zstd": 0.9903,
+    "erank": 29.641,
+    "erank_centroid": 25.205,
+    "same_state_cos": 0.8058,
+    "km_ari": 0.0956,
+    "km_purity": 0.0038,
+    "kurt": 0.089,
+    "k_topo": 1,
+    "topo_width": 0.11,
+    "l_topo": 999.0,
+    "within_rms": 5.60814,
+    "nn_dist": 0.0,
+    "g_add_r2": 0.71025,
+    "g_overlap": 0.0087,
+    "g_overlap_max": 0.01362,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 3.705,
+    "norm_cv": 0.0435,
+    "plan_succ": 0.6016,
+    "plan_ham": 1.1094
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts400_s0",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 400,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 189.6,
+    "track": [
+      {
+        "z_readout": 0.1811,
+        "same_state_cos": 0.9937,
+        "step": 400,
+        "loss": 4.50809
+      },
+      {
+        "z_readout": 0.537,
+        "same_state_cos": 0.9423,
+        "step": 858,
+        "loss": 0.91161
+      },
+      {
+        "z_readout": 0.6337,
+        "same_state_cos": 0.9344,
+        "step": 1742,
+        "loss": 0.86738
+      },
+      {
+        "z_readout": 0.6029,
+        "same_state_cos": 0.8671,
+        "step": 2600,
+        "loss": 0.84341
+      }
+    ],
+    "z_readout": 0.6065,
+    "factor_acc": 0.9861,
+    "zstd": 1.0131,
+    "erank": 26.775,
+    "erank_centroid": 22.57,
+    "same_state_cos": 0.8732,
+    "km_ari": 0.0839,
+    "km_purity": 0.0035,
+    "kurt": 0.023,
+    "k_topo": 1,
+    "topo_width": 0.11,
+    "l_topo": 999.0,
+    "within_rms": 5.73602,
+    "nn_dist": 0.0,
+    "g_add_r2": 0.76425,
+    "g_overlap": 0.00786,
+    "g_overlap_max": 0.02846,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 5.283,
+    "norm_cv": 0.063,
+    "plan_succ": 0.2344,
+    "plan_ham": 1.8672
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts400_s2",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 400,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 189.23,
+    "track": [
+      {
+        "z_readout": 0.1193,
+        "same_state_cos": 0.124,
+        "step": 400,
+        "loss": 6.33844
+      },
+      {
+        "z_readout": 0.2922,
+        "same_state_cos": 0.8387,
+        "step": 858,
+        "loss": 1.04456
+      },
+      {
+        "z_readout": 0.4321,
+        "same_state_cos": 0.8272,
+        "step": 1742,
+        "loss": 0.94201
+      },
+      {
+        "z_readout": 0.5988,
+        "same_state_cos": 0.8454,
+        "step": 2600,
+        "loss": 0.86003
+      }
+    ],
+    "z_readout": 0.6096,
+    "factor_acc": 0.9842,
+    "zstd": 1.0297,
+    "erank": 29.673,
+    "erank_centroid": 25.215,
+    "same_state_cos": 0.8517,
+    "km_ari": 0.105,
+    "km_purity": 0.0038,
+    "kurt": 0.143,
+    "k_topo": 2,
+    "topo_width": 0.115,
+    "l_topo": 0.67374,
+    "within_rms": 5.82608,
+    "nn_dist": 8.64737,
+    "g_add_r2": 0.70645,
+    "g_overlap": 0.00496,
+    "g_overlap_max": 0.01096,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 4.378,
+    "norm_cv": 0.0509,
+    "plan_succ": 0.0859,
+    "plan_ham": 2.3594
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts400_s1",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 400,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 189.6,
+    "track": [
+      {
+        "z_readout": 0.0864,
+        "same_state_cos": 0.6462,
+        "step": 400,
+        "loss": 6.34044
+      },
+      {
+        "z_readout": 0.3333,
+        "same_state_cos": 0.8019,
+        "step": 858,
+        "loss": 0.99651
+      },
+      {
+        "z_readout": 0.4568,
+        "same_state_cos": 0.7736,
+        "step": 1742,
+        "loss": 0.92253
+      },
+      {
+        "z_readout": 0.5597,
+        "same_state_cos": 0.7671,
+        "step": 2600,
+        "loss": 0.87306
+      }
+    ],
+    "z_readout": 0.5664,
+    "factor_acc": 0.9653,
+    "zstd": 1.0256,
+    "erank": 29.045,
+    "erank_centroid": 24.728,
+    "same_state_cos": 0.7766,
+    "km_ari": 0.1031,
+    "km_purity": 0.0038,
+    "kurt": 0.131,
+    "k_topo": 3,
+    "topo_width": 0.16,
+    "l_topo": 0.64557,
+    "within_rms": 5.78488,
+    "nn_dist": 8.96083,
+    "g_add_r2": 0.71464,
+    "g_overlap": 0.00722,
+    "g_overlap_max": 0.01309,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 6.935,
+    "norm_cv": 0.0888,
+    "plan_succ": 0.4531,
+    "plan_ham": 1.5469
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts800_s0",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 800,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 189.31,
+    "track": [
+      {
+        "z_readout": 0.2222,
+        "same_state_cos": 0.9966,
+        "step": 800,
+        "loss": 3.83856
+      },
+      {
+        "z_readout": 0.4136,
+        "same_state_cos": 0.8837,
+        "step": 726,
+        "loss": 0.98763
+      },
+      {
+        "z_readout": 0.5741,
+        "same_state_cos": 0.803,
+        "step": 1474,
+        "loss": 0.85378
+      },
+      {
+        "z_readout": 0.6276,
+        "same_state_cos": 0.7769,
+        "step": 2200,
+        "loss": 0.85496
+      }
+    ],
+    "z_readout": 0.6312,
+    "factor_acc": 0.983,
+    "zstd": 1.0094,
+    "erank": 27.021,
+    "erank_centroid": 22.932,
+    "same_state_cos": 0.7856,
+    "km_ari": 0.1142,
+    "km_purity": 0.004,
+    "kurt": 0.026,
+    "k_topo": 1,
+    "topo_width": 0.105,
+    "l_topo": 999.0,
+    "within_rms": 5.71776,
+    "nn_dist": 0.0,
+    "g_add_r2": 0.7574,
+    "g_overlap": 0.00904,
+    "g_overlap_max": 0.02963,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 2.75,
+    "norm_cv": 0.0324,
+    "plan_succ": 0.7109,
+    "plan_ham": 0.6406
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts800_s1",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 800,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 188.88,
+    "track": [
+      {
+        "z_readout": 0.1646,
+        "same_state_cos": 0.2159,
+        "step": 800,
+        "loss": 6.08334
+      },
+      {
+        "z_readout": 0.4321,
+        "same_state_cos": 0.9517,
+        "step": 726,
+        "loss": 0.9792
+      },
+      {
+        "z_readout": 0.6173,
+        "same_state_cos": 0.9606,
+        "step": 1474,
+        "loss": 0.8894
+      },
+      {
+        "z_readout": 0.6337,
+        "same_state_cos": 0.9724,
+        "step": 2200,
+        "loss": 0.84929
+      }
+    ],
+    "z_readout": 0.6451,
+    "factor_acc": 0.9888,
+    "zstd": 0.9785,
+    "erank": 26.973,
+    "erank_centroid": 22.448,
+    "same_state_cos": 0.9736,
+    "km_ari": 0.1148,
+    "km_purity": 0.0041,
+    "kurt": 0.101,
+    "k_topo": 1,
+    "topo_width": 0.105,
+    "l_topo": 999.0,
+    "within_rms": 5.54469,
+    "nn_dist": 0.0,
+    "g_add_r2": 0.77602,
+    "g_overlap": 0.00504,
+    "g_overlap_max": 0.00864,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 3.68,
+    "norm_cv": 0.0422,
+    "plan_succ": 0.0156,
+    "plan_ham": 2.6328
+  },
+  {
+    "tag": "nucleus_sigreg_w0.03_ts800_s2",
+    "part": "nucleation",
+    "reg": "sigreg",
+    "w": 0.03,
+    "proto": "nucleation_sweep",
+    "t_seed": 800,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 188.0,
+    "track": [
+      {
+        "z_readout": 0.1687,
+        "same_state_cos": 0.9931,
+        "step": 800,
+        "loss": 4.11142
+      },
+      {
+        "z_readout": 0.2984,
+        "same_state_cos": 0.8843,
+        "step": 726,
+        "loss": 1.04846
+      },
+      {
+        "z_readout": 0.4321,
+        "same_state_cos": 0.8282,
+        "step": 1474,
+        "loss": 0.93104
+      },
+      {
+        "z_readout": 0.6173,
+        "same_state_cos": 0.8262,
+        "step": 2200,
+        "loss": 0.88447
+      }
+    ],
+    "z_readout": 0.6019,
+    "factor_acc": 0.9819,
+    "zstd": 1.0273,
+    "erank": 26.97,
+    "erank_centroid": 22.921,
+    "same_state_cos": 0.8316,
+    "km_ari": 0.0896,
+    "km_purity": 0.0038,
+    "kurt": 0.02,
+    "k_topo": 5,
+    "topo_width": 0.115,
+    "l_topo": 0.69017,
+    "within_rms": 5.77395,
+    "nn_dist": 8.36592,
+    "g_add_r2": 0.75044,
+    "g_overlap": 0.00785,
+    "g_overlap_max": 0.01718,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 3.852,
+    "norm_cv": 0.0453,
+    "plan_succ": 0.5469,
+    "plan_ham": 1.0312
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts50_s1",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 50,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 178.67,
+    "track": [
+      {
+        "z_readout": 0.1852,
+        "same_state_cos": 0.428,
+        "step": 50,
+        "loss": 6.80554
+      },
+      {
+        "z_readout": 0.1502,
+        "same_state_cos": 0.995,
+        "step": 973,
+        "loss": 0.05988
+      },
+      {
+        "z_readout": 0.1481,
+        "same_state_cos": 0.9966,
+        "step": 1976,
+        "loss": 0.01127
+      },
+      {
+        "z_readout": 0.1646,
+        "same_state_cos": 0.9976,
+        "step": 2950,
+        "loss": 0.0087
+      }
+    ],
+    "z_readout": 0.1543,
+    "factor_acc": 0.7369,
+    "zstd": 0.9645,
+    "erank": 3.272,
+    "erank_centroid": 2.542,
+    "same_state_cos": 0.9976,
+    "km_ari": 0.038,
+    "km_purity": 0.0028,
+    "kurt": -1.433,
+    "k_topo": 3,
+    "topo_width": 0.43,
+    "l_topo": 0.08237,
+    "within_rms": 0.56403,
+    "nn_dist": 6.84754,
+    "g_add_r2": 0.9988,
+    "g_overlap": 0.50349,
+    "g_overlap_max": 0.75946,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 24.275,
+    "norm_cv": 0.224,
+    "plan_succ": 0.1562,
+    "plan_ham": 2.0469
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts0_s2",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 0,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 180.0,
+    "track": [
+      {
+        "z_readout": 0.216,
+        "same_state_cos": 0.9814,
+        "step": 990,
+        "loss": 0.81675
+      },
+      {
+        "z_readout": 0.1934,
+        "same_state_cos": 0.998,
+        "step": 2010,
+        "loss": 0.01701
+      },
+      {
+        "z_readout": 0.2078,
+        "same_state_cos": 0.9979,
+        "step": 3000,
+        "loss": 0.00778
+      }
+    ],
+    "z_readout": 0.1991,
+    "factor_acc": 0.7859,
+    "zstd": 0.9525,
+    "erank": 3.071,
+    "erank_centroid": 2.488,
+    "same_state_cos": 0.9978,
+    "km_ari": 0.0411,
+    "km_purity": 0.0028,
+    "kurt": -1.444,
+    "k_topo": 3,
+    "topo_width": 0.39,
+    "l_topo": 0.06231,
+    "within_rms": 0.48152,
+    "nn_dist": 7.72771,
+    "g_add_r2": 0.99908,
+    "g_overlap": 0.3031,
+    "g_overlap_max": 0.50875,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 27.352,
+    "norm_cv": 0.2681,
+    "plan_succ": 0.1562,
+    "plan_ham": 2.0938
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts0_s0",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 0,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 180.74,
+    "track": [
+      {
+        "z_readout": 0.1173,
+        "same_state_cos": 0.0432,
+        "step": 990,
+        "loss": 1.0511
+      },
+      {
+        "z_readout": 0.1255,
+        "same_state_cos": 0.9952,
+        "step": 2010,
+        "loss": 0.08265
+      },
+      {
+        "z_readout": 0.1667,
+        "same_state_cos": 0.9919,
+        "step": 3000,
+        "loss": 0.01558
+      }
+    ],
+    "z_readout": 0.1651,
+    "factor_acc": 0.7164,
+    "zstd": 0.9372,
+    "erank": 3.298,
+    "erank_centroid": 2.515,
+    "same_state_cos": 0.9914,
+    "km_ari": 0.026,
+    "km_purity": 0.0026,
+    "kurt": -1.448,
+    "k_topo": 3,
+    "topo_width": 0.41,
+    "l_topo": 0.09408,
+    "within_rms": 0.65203,
+    "nn_dist": 6.93061,
+    "g_add_r2": 0.99817,
+    "g_overlap": 0.43147,
+    "g_overlap_max": 0.78985,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 21.615,
+    "norm_cv": 0.1971,
+    "plan_succ": 0.125,
+    "plan_ham": 2.1094
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts50_s0",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 50,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 180.88,
+    "track": [
+      {
+        "z_readout": 0.1379,
+        "same_state_cos": 0.432,
+        "step": 50,
+        "loss": 6.81236
+      },
+      {
+        "z_readout": 0.142,
+        "same_state_cos": 0.129,
+        "step": 973,
+        "loss": 1.07216
+      },
+      {
+        "z_readout": 0.1358,
+        "same_state_cos": 0.0176,
+        "step": 1976,
+        "loss": 1.01095
+      },
+      {
+        "z_readout": 0.1379,
+        "same_state_cos": 0.0298,
+        "step": 2950,
+        "loss": 1.00989
+      }
+    ],
+    "z_readout": 0.1404,
+    "factor_acc": 0.7064,
+    "zstd": 1.0184,
+    "erank": 1.464,
+    "erank_centroid": 1.513,
+    "same_state_cos": -0.0113,
+    "km_ari": 0.0011,
+    "km_purity": 0.0021,
+    "kurt": 0.011,
+    "k_topo": 4,
+    "topo_width": 0.24,
+    "l_topo": 0.69822,
+    "within_rms": 5.59347,
+    "nn_dist": 8.01109,
+    "g_add_r2": 0.21404,
+    "g_overlap": 0.742,
+    "g_overlap_max": 0.85342,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 57.905,
+    "norm_cv": 0.6341,
+    "plan_succ": 0.0312,
+    "plan_ham": 2.5859
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts50_s2",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 50,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 181.8,
+    "track": [
+      {
+        "z_readout": 0.0885,
+        "same_state_cos": 0.4113,
+        "step": 50,
+        "loss": 6.83013
+      },
+      {
+        "z_readout": 0.1667,
+        "same_state_cos": 0.9732,
+        "step": 973,
+        "loss": 0.78489
+      },
+      {
+        "z_readout": 0.1461,
+        "same_state_cos": 0.9974,
+        "step": 1976,
+        "loss": 0.01735
+      },
+      {
+        "z_readout": 0.1831,
+        "same_state_cos": 0.9976,
+        "step": 2950,
+        "loss": 0.00777
+      }
+    ],
+    "z_readout": 0.1806,
+    "factor_acc": 0.7616,
+    "zstd": 0.9407,
+    "erank": 3.29,
+    "erank_centroid": 2.536,
+    "same_state_cos": 0.9978,
+    "km_ari": 0.0477,
+    "km_purity": 0.0029,
+    "kurt": -1.466,
+    "k_topo": 3,
+    "topo_width": 0.45,
+    "l_topo": 0.07514,
+    "within_rms": 0.44504,
+    "nn_dist": 5.92305,
+    "g_add_r2": 0.99925,
+    "g_overlap": 0.44714,
+    "g_overlap_max": 0.67658,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 23.1,
+    "norm_cv": 0.219,
+    "plan_succ": 0.1328,
+    "plan_ham": 2.0234
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts100_s1",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 100,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 182.05,
+    "track": [
+      {
+        "z_readout": 0.1379,
+        "same_state_cos": 0.2412,
+        "step": 100,
+        "loss": 6.7113
+      },
+      {
+        "z_readout": 0.1687,
+        "same_state_cos": 0.9932,
+        "step": 957,
+        "loss": 0.08774
+      },
+      {
+        "z_readout": 0.1749,
+        "same_state_cos": 0.9968,
+        "step": 1943,
+        "loss": 0.01087
+      },
+      {
+        "z_readout": 0.1728,
+        "same_state_cos": 0.9976,
+        "step": 2900,
+        "loss": 0.01128
+      }
+    ],
+    "z_readout": 0.179,
+    "factor_acc": 0.7639,
+    "zstd": 0.9155,
+    "erank": 3.252,
+    "erank_centroid": 2.532,
+    "same_state_cos": 0.9975,
+    "km_ari": 0.039,
+    "km_purity": 0.0029,
+    "kurt": -1.447,
+    "k_topo": 3,
+    "topo_width": 0.52,
+    "l_topo": 0.07,
+    "within_rms": 0.49233,
+    "nn_dist": 7.03287,
+    "g_add_r2": 0.9988,
+    "g_overlap": 0.29441,
+    "g_overlap_max": 0.63907,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 19.2,
+    "norm_cv": 0.1743,
+    "plan_succ": 0.1406,
+    "plan_ham": 2.0547
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts100_s2",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 100,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 182.54,
+    "track": [
+      {
+        "z_readout": 0.0967,
+        "same_state_cos": 0.3203,
+        "step": 100,
+        "loss": 6.72484
+      },
+      {
+        "z_readout": 0.177,
+        "same_state_cos": 0.9938,
+        "step": 957,
+        "loss": 0.02569
+      },
+      {
+        "z_readout": 0.1667,
+        "same_state_cos": 0.9944,
+        "step": 1943,
+        "loss": 0.01682
+      },
+      {
+        "z_readout": 0.1523,
+        "same_state_cos": 0.9958,
+        "step": 2900,
+        "loss": 0.00957
+      }
+    ],
+    "z_readout": 0.1605,
+    "factor_acc": 0.7373,
+    "zstd": 0.9304,
+    "erank": 5.966,
+    "erank_centroid": 4.9,
+    "same_state_cos": 0.9961,
+    "km_ari": 0.107,
+    "km_purity": 0.0035,
+    "kurt": -1.091,
+    "k_topo": 9,
+    "topo_width": 0.21,
+    "l_topo": 0.1068,
+    "within_rms": 0.50912,
+    "nn_dist": 4.76687,
+    "g_add_r2": 0.99698,
+    "g_overlap": 0.29797,
+    "g_overlap_max": 0.64769,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 16.685,
+    "norm_cv": 0.1624,
+    "plan_succ": 0.4688,
+    "plan_ham": 1.3281
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts100_s0",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 100,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 182.74,
+    "track": [
+      {
+        "z_readout": 0.1235,
+        "same_state_cos": 0.0578,
+        "step": 100,
+        "loss": 6.71307
+      },
+      {
+        "z_readout": 0.1358,
+        "same_state_cos": 0.0636,
+        "step": 957,
+        "loss": 1.02211
+      },
+      {
+        "z_readout": 0.1379,
+        "same_state_cos": 0.0639,
+        "step": 1943,
+        "loss": 0.95215
+      },
+      {
+        "z_readout": 0.1337,
+        "same_state_cos": 0.0793,
+        "step": 2900,
+        "loss": 0.95233
+      }
+    ],
+    "z_readout": 0.1265,
+    "factor_acc": 0.716,
+    "zstd": 1.2336,
+    "erank": 2.333,
+    "erank_centroid": 2.306,
+    "same_state_cos": 0.089,
+    "km_ari": 0.0058,
+    "km_purity": 0.0022,
+    "kurt": 31.285,
+    "k_topo": 2,
+    "topo_width": 0.285,
+    "l_topo": 0.09212,
+    "within_rms": 6.42186,
+    "nn_dist": 69.70985,
+    "g_add_r2": 0.10909,
+    "g_overlap": 0.55865,
+    "g_overlap_max": 0.64686,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 58.354,
+    "norm_cv": 0.4629,
+    "plan_succ": 0.0391,
+    "plan_ham": 2.7812
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts200_s0",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 200,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 184.7,
+    "track": [
+      {
+        "z_readout": 0.142,
+        "same_state_cos": 0.3805,
+        "step": 200,
+        "loss": 6.55864
+      },
+      {
+        "z_readout": 0.2119,
+        "same_state_cos": 0.9966,
+        "step": 924,
+        "loss": 0.0317
+      },
+      {
+        "z_readout": 0.2469,
+        "same_state_cos": 0.998,
+        "step": 1876,
+        "loss": 0.00801
+      },
+      {
+        "z_readout": 0.3251,
+        "same_state_cos": 0.9982,
+        "step": 2800,
+        "loss": 0.00715
+      }
+    ],
+    "z_readout": 0.3241,
+    "factor_acc": 0.8441,
+    "zstd": 0.9388,
+    "erank": 2.924,
+    "erank_centroid": 2.403,
+    "same_state_cos": 0.9981,
+    "km_ari": 0.0407,
+    "km_purity": 0.0028,
+    "kurt": -1.457,
+    "k_topo": 3,
+    "topo_width": 0.48,
+    "l_topo": 0.05942,
+    "within_rms": 0.43132,
+    "nn_dist": 7.25941,
+    "g_add_r2": 0.9993,
+    "g_overlap": 0.39322,
+    "g_overlap_max": 0.50568,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 22.196,
+    "norm_cv": 0.2536,
+    "plan_succ": 0.1484,
+    "plan_ham": 2.0547
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts0_s1",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 0,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 187.99,
+    "track": [
+      {
+        "z_readout": 0.1379,
+        "same_state_cos": 0.1726,
+        "step": 990,
+        "loss": 1.05014
+      },
+      {
+        "z_readout": 0.1728,
+        "same_state_cos": 0.9958,
+        "step": 2010,
+        "loss": 0.05784
+      },
+      {
+        "z_readout": 0.1996,
+        "same_state_cos": 0.997,
+        "step": 3000,
+        "loss": 0.01396
+      }
+    ],
+    "z_readout": 0.1806,
+    "factor_acc": 0.7847,
+    "zstd": 0.9957,
+    "erank": 3.382,
+    "erank_centroid": 2.634,
+    "same_state_cos": 0.9972,
+    "km_ari": 0.0593,
+    "km_purity": 0.003,
+    "kurt": -1.429,
+    "k_topo": 3,
+    "topo_width": 0.48,
+    "l_topo": 0.07877,
+    "within_rms": 0.65901,
+    "nn_dist": 8.3667,
+    "g_add_r2": 0.9985,
+    "g_overlap": 0.43666,
+    "g_overlap_max": 0.68561,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 26.127,
+    "norm_cv": 0.2944,
+    "plan_succ": 0.1719,
+    "plan_ham": 2.0703
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts200_s1",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 200,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 169.54,
+    "track": [
+      {
+        "z_readout": 0.1276,
+        "same_state_cos": 0.4287,
+        "step": 200,
+        "loss": 6.57751
+      },
+      {
+        "z_readout": 0.0905,
+        "same_state_cos": 0.039,
+        "step": 924,
+        "loss": 0.99191
+      },
+      {
+        "z_readout": 0.1008,
+        "same_state_cos": -0.0344,
+        "step": 1876,
+        "loss": 0.97066
+      },
+      {
+        "z_readout": 0.1091,
+        "same_state_cos": -0.0383,
+        "step": 2800,
+        "loss": 0.97096
+      }
+    ],
+    "z_readout": 0.1003,
+    "factor_acc": 0.6327,
+    "zstd": 1.117,
+    "erank": 1.732,
+    "erank_centroid": 1.848,
+    "same_state_cos": 0.0121,
+    "km_ari": 0.0047,
+    "km_purity": 0.0021,
+    "kurt": 0.941,
+    "k_topo": 2,
+    "topo_width": 0.18,
+    "l_topo": 0.27505,
+    "within_rms": 6.25984,
+    "nn_dist": 22.75897,
+    "g_add_r2": 0.07757,
+    "g_overlap": 0.61646,
+    "g_overlap_max": 0.88663,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 63.194,
+    "norm_cv": 0.3348,
+    "plan_succ": 0.0781,
+    "plan_ham": 2.7422
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts200_s2",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 200,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 169.78,
+    "track": [
+      {
+        "z_readout": 0.0967,
+        "same_state_cos": 0.1404,
+        "step": 200,
+        "loss": 6.54319
+      },
+      {
+        "z_readout": 0.1872,
+        "same_state_cos": 0.9974,
+        "step": 924,
+        "loss": 0.6612
+      },
+      {
+        "z_readout": 0.1708,
+        "same_state_cos": 0.9954,
+        "step": 1876,
+        "loss": 0.02251
+      },
+      {
+        "z_readout": 0.1914,
+        "same_state_cos": 0.99,
+        "step": 2800,
+        "loss": 0.02804
+      }
+    ],
+    "z_readout": 0.1852,
+    "factor_acc": 0.7774,
+    "zstd": 0.921,
+    "erank": 5.364,
+    "erank_centroid": 4.293,
+    "same_state_cos": 0.9903,
+    "km_ari": 0.1039,
+    "km_purity": 0.0034,
+    "kurt": -1.2,
+    "k_topo": 5,
+    "topo_width": 0.19,
+    "l_topo": 0.38146,
+    "within_rms": 1.49865,
+    "nn_dist": 3.9287,
+    "g_add_r2": 0.99669,
+    "g_overlap": 0.2873,
+    "g_overlap_max": 0.56786,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 20.038,
+    "norm_cv": 0.187,
+    "plan_succ": 0.3203,
+    "plan_ham": 1.5781
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts400_s1",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 400,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 172.7,
+    "track": [
+      {
+        "z_readout": 0.1481,
+        "same_state_cos": 0.4879,
+        "step": 400,
+        "loss": 6.31594
+      },
+      {
+        "z_readout": 0.1811,
+        "same_state_cos": 0.9937,
+        "step": 858,
+        "loss": 0.90582
+      },
+      {
+        "z_readout": 0.179,
+        "same_state_cos": 0.9905,
+        "step": 1742,
+        "loss": 0.02377
+      },
+      {
+        "z_readout": 0.1605,
+        "same_state_cos": 0.9948,
+        "step": 2600,
+        "loss": 0.00916
+      }
+    ],
+    "z_readout": 0.162,
+    "factor_acc": 0.7257,
+    "zstd": 0.9282,
+    "erank": 5.454,
+    "erank_centroid": 4.439,
+    "same_state_cos": 0.9951,
+    "km_ari": 0.099,
+    "km_purity": 0.0035,
+    "kurt": -1.109,
+    "k_topo": 9,
+    "topo_width": 0.32,
+    "l_topo": 0.11367,
+    "within_rms": 0.50763,
+    "nn_dist": 4.46593,
+    "g_add_r2": 0.99793,
+    "g_overlap": 0.29115,
+    "g_overlap_max": 0.64405,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 24.212,
+    "norm_cv": 0.2201,
+    "plan_succ": 0.3984,
+    "plan_ham": 1.3281
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts400_s0",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 400,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 173.44,
+    "track": [
+      {
+        "z_readout": 0.2675,
+        "same_state_cos": 0.996,
+        "step": 400,
+        "loss": 4.82721
+      },
+      {
+        "z_readout": 0.1605,
+        "same_state_cos": 0.9987,
+        "step": 858,
+        "loss": 0.00696
+      },
+      {
+        "z_readout": 0.2078,
+        "same_state_cos": 0.9992,
+        "step": 1742,
+        "loss": 0.00357
+      },
+      {
+        "z_readout": 0.2325,
+        "same_state_cos": 0.9994,
+        "step": 2600,
+        "loss": 0.00147
+      }
+    ],
+    "z_readout": 0.2469,
+    "factor_acc": 0.8029,
+    "zstd": 0.9661,
+    "erank": 2.613,
+    "erank_centroid": 2.221,
+    "same_state_cos": 0.9994,
+    "km_ari": 0.0409,
+    "km_purity": 0.0027,
+    "kurt": -1.48,
+    "k_topo": 3,
+    "topo_width": 0.54,
+    "l_topo": 0.03611,
+    "within_rms": 0.29304,
+    "nn_dist": 8.1142,
+    "g_add_r2": 0.99975,
+    "g_overlap": 0.36984,
+    "g_overlap_max": 0.5488,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 19.26,
+    "norm_cv": 0.2198,
+    "plan_succ": 0.1016,
+    "plan_ham": 2.1016
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts400_s2",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 400,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 173.41,
+    "track": [
+      {
+        "z_readout": 0.1193,
+        "same_state_cos": 0.124,
+        "step": 400,
+        "loss": 6.33844
+      },
+      {
+        "z_readout": 0.1358,
+        "same_state_cos": -0.0104,
+        "step": 858,
+        "loss": 1.0074
+      },
+      {
+        "z_readout": 0.1379,
+        "same_state_cos": 0.0307,
+        "step": 1742,
+        "loss": 0.98831
+      },
+      {
+        "z_readout": 0.1317,
+        "same_state_cos": 0.6104,
+        "step": 2600,
+        "loss": 0.98604
+      }
+    ],
+    "z_readout": 0.1296,
+    "factor_acc": 0.6887,
+    "zstd": 1.0369,
+    "erank": 2.829,
+    "erank_centroid": 3.086,
+    "same_state_cos": 0.6289,
+    "km_ari": 0.005,
+    "km_purity": 0.0021,
+    "kurt": 0.916,
+    "k_topo": 2,
+    "topo_width": 0.36,
+    "l_topo": 0.22632,
+    "within_rms": 5.78211,
+    "nn_dist": 25.54834,
+    "g_add_r2": 0.15778,
+    "g_overlap": 0.81615,
+    "g_overlap_max": 0.93154,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 50.905,
+    "norm_cv": 0.3844,
+    "plan_succ": 0.0469,
+    "plan_ham": 2.7891
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts800_s0",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 800,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 176.38,
+    "track": [
+      {
+        "z_readout": 0.2263,
+        "same_state_cos": 0.9964,
+        "step": 800,
+        "loss": 3.82836
+      },
+      {
+        "z_readout": 0.3292,
+        "same_state_cos": 0.9987,
+        "step": 726,
+        "loss": 0.00538
+      },
+      {
+        "z_readout": 0.2881,
+        "same_state_cos": 0.9944,
+        "step": 1474,
+        "loss": 0.01302
+      },
+      {
+        "z_readout": 0.3786,
+        "same_state_cos": 0.9969,
+        "step": 2200,
+        "loss": 0.00557
+      }
+    ],
+    "z_readout": 0.3704,
+    "factor_acc": 0.8727,
+    "zstd": 0.9327,
+    "erank": 5.598,
+    "erank_centroid": 4.79,
+    "same_state_cos": 0.9971,
+    "km_ari": 0.11,
+    "km_purity": 0.0036,
+    "kurt": -1.073,
+    "k_topo": 7,
+    "topo_width": 0.17,
+    "l_topo": 0.38228,
+    "within_rms": 1.68336,
+    "nn_dist": 4.4035,
+    "g_add_r2": 0.99878,
+    "g_overlap": 0.18842,
+    "g_overlap_max": 0.33777,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 14.557,
+    "norm_cv": 0.163,
+    "plan_succ": 0.3828,
+    "plan_ham": 1.4609
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts800_s2",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 800,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 176.49,
+    "track": [
+      {
+        "z_readout": 0.1687,
+        "same_state_cos": 0.9931,
+        "step": 800,
+        "loss": 4.11142
+      },
+      {
+        "z_readout": 0.1831,
+        "same_state_cos": 0.9986,
+        "step": 726,
+        "loss": 0.00982
+      },
+      {
+        "z_readout": 0.2058,
+        "same_state_cos": 0.999,
+        "step": 1474,
+        "loss": 0.00375
+      },
+      {
+        "z_readout": 0.1646,
+        "same_state_cos": 0.9982,
+        "step": 2200,
+        "loss": 0.00418
+      }
+    ],
+    "z_readout": 0.1713,
+    "factor_acc": 0.735,
+    "zstd": 0.951,
+    "erank": 5.343,
+    "erank_centroid": 4.541,
+    "same_state_cos": 0.9983,
+    "km_ari": 0.0993,
+    "km_purity": 0.0034,
+    "kurt": -1.075,
+    "k_topo": 9,
+    "topo_width": 0.365,
+    "l_topo": 0.07378,
+    "within_rms": 0.34185,
+    "nn_dist": 4.63348,
+    "g_add_r2": 0.99919,
+    "g_overlap": 0.25027,
+    "g_overlap_max": 0.49338,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 16.004,
+    "norm_cv": 0.145,
+    "plan_succ": 0.4531,
+    "plan_ham": 1.3203
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts800_s1",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 800,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 177.06,
+    "track": [
+      {
+        "z_readout": 0.2037,
+        "same_state_cos": 0.9968,
+        "step": 800,
+        "loss": 4.00881
+      },
+      {
+        "z_readout": 0.1708,
+        "same_state_cos": 0.9988,
+        "step": 726,
+        "loss": 0.00522
+      },
+      {
+        "z_readout": 0.214,
+        "same_state_cos": 0.9982,
+        "step": 1474,
+        "loss": 0.00642
+      },
+      {
+        "z_readout": 0.1502,
+        "same_state_cos": 0.999,
+        "step": 2200,
+        "loss": 0.00291
+      }
+    ],
+    "z_readout": 0.162,
+    "factor_acc": 0.7323,
+    "zstd": 0.9625,
+    "erank": 4.903,
+    "erank_centroid": 4.253,
+    "same_state_cos": 0.999,
+    "km_ari": 0.112,
+    "km_purity": 0.0036,
+    "kurt": -1.235,
+    "k_topo": 9,
+    "topo_width": 0.355,
+    "l_topo": 0.07559,
+    "within_rms": 0.28762,
+    "nn_dist": 3.80515,
+    "g_add_r2": 0.99946,
+    "g_overlap": 0.24997,
+    "g_overlap_max": 0.40748,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 13.94,
+    "norm_cv": 0.1367,
+    "plan_succ": 0.4609,
+    "plan_ham": 1.3359
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts1500_s0",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 1500,
+    "seed": 0,
+    "steps": 3000,
+    "elapsed_s": 178.49,
+    "track": [
+      {
+        "z_readout": 0.2901,
+        "same_state_cos": 0.9906,
+        "step": 1500,
+        "loss": 2.71649
+      },
+      {
+        "z_readout": 0.356,
+        "same_state_cos": 0.9941,
+        "step": 495,
+        "loss": 0.01149
+      },
+      {
+        "z_readout": 0.4177,
+        "same_state_cos": 0.9948,
+        "step": 1005,
+        "loss": 0.00892
+      },
+      {
+        "z_readout": 0.4527,
+        "same_state_cos": 0.9934,
+        "step": 1500,
+        "loss": 0.00996
+      }
+    ],
+    "z_readout": 0.4614,
+    "factor_acc": 0.9028,
+    "zstd": 0.927,
+    "erank": 5.927,
+    "erank_centroid": 4.99,
+    "same_state_cos": 0.994,
+    "km_ari": 0.1296,
+    "km_purity": 0.004,
+    "kurt": -0.996,
+    "k_topo": 7,
+    "topo_width": 0.165,
+    "l_topo": 0.37951,
+    "within_rms": 2.32272,
+    "nn_dist": 6.1203,
+    "g_add_r2": 0.99777,
+    "g_overlap": 0.31825,
+    "g_overlap_max": 0.70248,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 9.712,
+    "norm_cv": 0.1172,
+    "plan_succ": 0.4141,
+    "plan_ham": 1.5156
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts1500_s1",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 1500,
+    "seed": 1,
+    "steps": 3000,
+    "elapsed_s": 177.74,
+    "track": [
+      {
+        "z_readout": 0.1543,
+        "same_state_cos": 0.9908,
+        "step": 1500,
+        "loss": 3.33141
+      },
+      {
+        "z_readout": 0.1646,
+        "same_state_cos": 0.997,
+        "step": 495,
+        "loss": 0.00958
+      },
+      {
+        "z_readout": 0.1543,
+        "same_state_cos": 0.9977,
+        "step": 1005,
+        "loss": 0.00496
+      },
+      {
+        "z_readout": 0.1584,
+        "same_state_cos": 0.9981,
+        "step": 1500,
+        "loss": 0.0039
+      }
+    ],
+    "z_readout": 0.1698,
+    "factor_acc": 0.745,
+    "zstd": 0.9504,
+    "erank": 5.586,
+    "erank_centroid": 4.714,
+    "same_state_cos": 0.9981,
+    "km_ari": 0.1171,
+    "km_purity": 0.0037,
+    "kurt": -1.05,
+    "k_topo": 9,
+    "topo_width": 0.42,
+    "l_topo": 0.06091,
+    "within_rms": 0.34472,
+    "nn_dist": 5.65913,
+    "g_add_r2": 0.9991,
+    "g_overlap": 0.18832,
+    "g_overlap_max": 0.40256,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 11.877,
+    "norm_cv": 0.1483,
+    "plan_succ": 0.4922,
+    "plan_ham": 1.3438
+  },
+  {
+    "tag": "nucleus_bare_w0.0_ts1500_s2",
+    "part": "nucleation",
+    "reg": "bare",
+    "w": 0.0,
+    "proto": "nucleation_sweep",
+    "t_seed": 1500,
+    "seed": 2,
+    "steps": 3000,
+    "elapsed_s": 40.26,
+    "track": [
+      {
+        "z_readout": 0.1687,
+        "same_state_cos": 0.992,
+        "step": 1500,
+        "loss": 3.05362
+      },
+      {
+        "z_readout": 0.1461,
+        "same_state_cos": 0.9961,
+        "step": 495,
+        "loss": 0.01117
+      },
+      {
+        "z_readout": 0.1605,
+        "same_state_cos": 0.9975,
+        "step": 1005,
+        "loss": 0.00699
+      },
+      {
+        "z_readout": 0.1975,
+        "same_state_cos": 0.9977,
+        "step": 1500,
+        "loss": 0.00527
+      }
+    ],
+    "z_readout": 0.2022,
+    "factor_acc": 0.7361,
+    "zstd": 0.9216,
+    "erank": 5.385,
+    "erank_centroid": 4.617,
+    "same_state_cos": 0.9978,
+    "km_ari": 0.1043,
+    "km_purity": 0.0035,
+    "kurt": -1.165,
+    "k_topo": 9,
+    "topo_width": 0.36,
+    "l_topo": 0.07356,
+    "within_rms": 0.36409,
+    "nn_dist": 4.94936,
+    "g_add_r2": 0.99889,
+    "g_overlap": 0.26819,
+    "g_overlap_max": 0.45577,
+    "angle_mean_deg": 120.0,
+    "angle_dev_deg": 11.999,
+    "norm_cv": 0.1143,
+    "plan_succ": 0.4219,
+    "plan_ham": 1.3906
+  }
+]

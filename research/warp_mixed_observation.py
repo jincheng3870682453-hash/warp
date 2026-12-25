@@ -151,13 +151,13 @@ class MixedWARP(nn.Module):
 
 
 class BilinearMixedWARP(MixedWARP):
-    def __init__(self, k, obs_dim, latent_dim=N_STATE, ema=0.99, action_head=False):
+    def __init__(self, k, obs_dim, latent_dim=N_STATE, ema=0.99, action_head=False, action_bias=False):
         super().__init__(k, obs_dim, latent_dim=latent_dim, hidden=1, ema=ema, action_head=action_head)
         self.encoders = nn.ModuleList([nn.Linear(obs_dim, latent_dim, bias=False) for _ in range(k)])
         self.target_encoders = copy.deepcopy(self.encoders)
         for p in self.target_encoders.parameters():
             p.requires_grad_(False)
-        self.cell = BilinearActionCell(k, latent_dim)
+        self.cell = BilinearActionCell(k, latent_dim, action_bias=action_bias)
         self.decoder = nn.Linear(k * latent_dim, obs_dim, bias=False)
         if getattr(self, 'use_action_head', False):
             self.action_head = nn.Sequential(nn.Linear(2 * k * latent_dim, 32), nn.GELU(),
@@ -208,6 +208,10 @@ def make_model(name, k, q, seed):
     if name.startswith('warp_'):
         variant = name[len('warp_'):]
         return MixedWARP(k, obs_dim), LOSS_VARIANTS[variant]
+    if name.startswith('bilinear_bias_'):
+        variant = name[len('bilinear_bias_'):]
+        w = LOSS_VARIANTS[variant]
+        return BilinearMixedWARP(k, obs_dim, action_head=bool(w.get('action_aux')), action_bias=True), w
     if name.startswith('bilinear_'):
         variant = name[len('bilinear_'):]
         w = LOSS_VARIANTS[variant]
@@ -280,29 +284,44 @@ def probe_slots(model, train, test, k):
 
 
 @torch.no_grad()
-def readout_probe(model, train_data, test_data, k):
-    """Post-hoc linear readout from PREDICTED latent z_hat to next factor one-hots.
-
-    Fitted by ridge regression on train, evaluated on held-out test. Used only for
-    pure-JEPA models whose training loss never touched state labels or reconstruction.
-    """
-    def features(data):
-        z = model.encode(data['x'])
-        z_hat = model.cell(z, data['a'])
-        return z_hat.reshape(len(z_hat), -1).numpy()
-    ftr, fte = features(train_data), features(test_data)
-    ytr = F.one_hot(train_data['y'], N_STATE).reshape(len(ftr), -1).numpy().astype(np.float64)
-    yte = F.one_hot(test_data['y'], N_STATE).reshape(len(fte), -1).numpy().astype(np.float64)
-    # append intercept and small ridge
-    atr = np.concatenate([ftr.astype(np.float64), np.ones((len(ftr), 1))], axis=1)
-    ate = np.concatenate([fte.astype(np.float64), np.ones((len(fte), 1))], axis=1)
+def _ridge_exact(ftr, ytr_cls, fte, yte_cls, k):
+    ytr = F.one_hot(ytr_cls, N_STATE).reshape(len(ftr), -1).numpy().astype(np.float64)
+    ftr_np = ftr.numpy() if torch.is_tensor(ftr) else np.asarray(ftr)
+    fte_np = fte.numpy() if torch.is_tensor(fte) else np.asarray(fte)
+    atr = np.concatenate([ftr_np.astype(np.float64), np.ones((len(ftr_np), 1))], axis=1)
+    ate = np.concatenate([fte_np.astype(np.float64), np.ones((len(fte_np), 1))], axis=1)
     reg = 1e-3 * np.eye(atr.shape[1]); reg[-1, -1] = 0.0
     coef = np.linalg.solve(atr.T @ atr + reg, atr.T @ ytr)
-    pred = (ate @ coef).reshape(len(fte), k, N_STATE).argmax(-1)
-    ytrue = test_data['y'].numpy()
-    per_factor = (pred == ytrue).mean(axis=0).tolist()
-    return dict(readout_all_exact=float((pred == ytrue).all(axis=1).mean()),
-                readout_per_factor=per_factor)
+    pred = (ate @ coef).reshape(len(ate), k, N_STATE).argmax(-1)
+    return float((pred == yte_cls.numpy()).all(axis=1).mean()), (pred == yte_cls.numpy()).mean(axis=0).tolist()
+
+
+@torch.no_grad()
+def readout_probe(model, train_data, test_data, k):
+    """Diagnostic ridge probes on pure-JEPA latents (never used in training loss).
+
+    Separates three questions that a single 'readout' number conflates:
+      - z_readout_all_exact:    current latent z_t -> current factors s_t (representation information);
+      - znext_readout_all_exact: EMA target z_{t+1} -> next factors y (target-encoder information);
+      - readout_all_exact:      predicted latent z_hat -> next factors y (predictor generalization).
+    """
+    ztr = model.encode(train_data['x'])
+    zte = model.encode(test_data['x'])
+    zhat_tr = model.cell(ztr, train_data['a'])
+    zhat_te = model.cell(zte, test_data['a'])
+    znext_tr = model.encode(train_data['x_next'], target=True)
+    znext_te = model.encode(test_data['x_next'], target=True)
+    exact, per_factor = _ridge_exact(
+        zhat_tr.reshape(len(zhat_tr), -1), train_data['y'],
+        zhat_te.reshape(len(zhat_te), -1), test_data['y'], k)
+    z_exact, _ = _ridge_exact(
+        ztr.reshape(len(ztr), -1), train_data['s'],
+        zte.reshape(len(zte), -1), test_data['s'], k)
+    zn_exact, _ = _ridge_exact(
+        znext_tr.reshape(len(znext_tr), -1), train_data['y'],
+        znext_te.reshape(len(znext_te), -1), test_data['y'], k)
+    return dict(readout_all_exact=exact, readout_per_factor=per_factor,
+                z_readout_all_exact=z_exact, znext_readout_all_exact=zn_exact)
 
 
 @torch.no_grad()

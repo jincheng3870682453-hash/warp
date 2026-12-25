@@ -12,7 +12,37 @@ def _dataset(cfg, split):
     n = cfg.get('n_train', 512) if split == 'train' else cfg.get('n_eval', 200)
     seed = cfg.get('seed', 0) if split == 'train' else cfg.get('seed', 0) + 999
     return SyntheticMultimodalDataset(n=n, seed=seed, vocab=cfg.get('vocab', 64), seq_len=cfg.get('seq_len', 8),
-                                      audio_len=cfg.get('audio_len', 400))
+                                      audio_len=cfg.get('audio_len', 400),
+                                      prototype_seed=cfg.get('prototype_seed', 12345),
+                                      prototype_shared=cfg.get('prototype_shared', True))
+
+
+def cross_modal_nce(preds, targets, temp=0.1, mode='instance'):
+    """Symmetric InfoNCE across predicted and target latents.
+
+    mode='instance' uses hard diagonal indices (legacy). With few semantic classes and a
+    large batch, different samples of the same class are pushed apart as false negatives.
+    mode='soft_target' replaces hard labels with a similarity kernel computed on detached
+    target-encoder embeddings (label-free soft positives).
+    """
+    nce_terms = []
+    bsz = next(iter(preds.values())).shape[0] if preds else 0
+    for key, pred in preds.items():
+        dst = key.split('->')[1]
+        a = F.normalize(pred, dim=-1); b = F.normalize(targets[dst].detach(), dim=-1)
+        if mode == 'soft_target':
+            logits = a @ b.T / temp
+            with torch.no_grad():
+                w = torch.softmax((b @ b.T) / (temp * 0.5), dim=1)
+            nce_terms.append(0.5 * (-(w * F.log_softmax(logits, dim=1)).sum(1)).mean() +
+                             0.5 * (-(w * F.log_softmax(logits.T, dim=1)).sum(1)).mean())
+        else:
+            logits = a @ b.T / temp
+            labels = torch.arange(bsz, device=pred.device)
+            nce_terms.append(0.5 * (F.cross_entropy(logits, labels) + F.cross_entropy(logits.T, labels)))
+    if not nce_terms:
+        return torch.zeros(())
+    return torch.stack(nce_terms).mean()
 
 
 def train(cfg, resume=None):
@@ -37,14 +67,7 @@ def train(cfg, resume=None):
             batch = make_batch(ds, perm[s:s + bs]); bsz = len(batch['vision'])
             out = model(batch)
             # symmetric InfoNCE: predicted target embedding must retrieve the true paired target among batch
-            nce_terms = []
-            for key, pred in out['preds'].items():
-                dst = key.split('->')[1]
-                a = F.normalize(pred, dim=-1); b = F.normalize(out['targets'][dst].detach(), dim=-1)
-                logits = a @ b.T / temp
-                labels = torch.arange(bsz)
-                nce_terms.append(0.5 * (F.cross_entropy(logits, labels) + F.cross_entropy(logits.T, labels)))
-            nce = torch.stack(nce_terms).mean() if nce_terms else torch.zeros(())
+            nce = cross_modal_nce(out['preds'], out['targets'], temp=temp, mode=cfg.get('nce_mode', 'instance'))
             loss = out['jepa'] + reg_w * out['vicreg'] + nce_w * nce
             opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
             opt.step(); sched.step(); model.update_target(); step += 1
@@ -62,12 +85,12 @@ def train(cfg, resume=None):
 
 
 @torch.no_grad()
-def _extract(model, ds, bs=256):
+def _extract(model, ds, bs=256, target=False):
     model.eval(); all_z = {m: [] for m in MODALITIES}; labels = []
     for s in range(0, len(ds), bs):
         idx = torch.arange(s, min(s + bs, len(ds)))
         b = make_batch(ds, idx)
-        z = model.encode(b, target=False)
+        z = model.encode(b, target=target)
         for m in MODALITIES: all_z[m].append(z[m])
         if 'label' in b: labels.append(b['label'])
     z = {m: torch.cat(v) for m, v in all_z.items()}
@@ -101,7 +124,8 @@ def _retrieval(zsrc, ztgt, labels=None):
 def evaluate_model(model, cfg):
     ds = _dataset(cfg, 'eval')
     z, y = _extract(model, ds)
-    out = {'retrieval': {}}
+    zt, _ = _extract(model, ds, target=True)
+    out = {'retrieval': {}, 'retrieval_target': {}, 'retrieval_raw': {}}
     for src in MODALITIES:
         for dst in MODALITIES:
             if src != dst:
@@ -110,6 +134,15 @@ def evaluate_model(model, cfg):
                     q = model.mod_emb.weight[model.target_id[dst]].unsqueeze(0).expand(len(z[src]), -1)
                     pred = model.pred_norm(model.predictor(torch.cat([z[src], q], dim=-1)))
                 out['retrieval'][f'{src}->{dst}'] = _retrieval(pred, z[dst], y)
+                # Predictor is trained against the EMA target encoder; also evaluate against that target.
+                out['retrieval_target'][f'{src}->{dst}'] = _retrieval(pred, zt[dst], y)
+                # Direct encoder-space retrieval without the predictor (measures shared-space alignment).
+                out['retrieval_raw'][f'{src}->{dst}'] = _retrieval(z[src], z[dst], y)
+    out['retrieval_summary'] = {
+        'mean_pred_to_online': sum(out['retrieval'].values()) / max(1, len(out['retrieval'])),
+        'mean_pred_to_target': sum(out['retrieval_target'].values()) / max(1, len(out['retrieval_target'])),
+        'mean_raw_online': sum(out['retrieval_raw'].values()) / max(1, len(out['retrieval_raw'])),
+    }
     if y is not None:
         # linear probe using a disjoint synthetic train split if available
         if not cfg.get('data_path'):

@@ -1,0 +1,7 @@
+# Non-torch dependencies for local PC runs.
+# Install PyTorch + torchvision FIRST from the CUDA wheel index so pip does not
+# overwrite your CUDA build (see scripts/local_pc/setup_windows.ps1).
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+matplotlib>=3.7

@@ -14,6 +14,9 @@
   "reg_weight": 0.5,
   "nce_weight": 1.0,
   "temperature": 0.1,
+  "prototype_shared": true,
+  "prototype_seed": 12345,
+  "nce_mode": "instance",
   "threads": 4,
   "seed": 0,
   "checkpoint": "checkpoints/omni_jepa_smoke.pt"
