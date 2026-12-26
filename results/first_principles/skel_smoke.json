@@ -1,0 +1,156 @@
+[
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 447, in _worker\n    r = run_gate_job(job)\n        ^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 155, in run_gate_job\n    cands = to_torus(cands.reshape(C * bs, dz)).view(C, bs, dz)\n                                   ^\nNameError: name 'C' is not defined\n",
+  "job_cfg": {
+   "beta": 0.05,
+   "ws": 777,
+   "T": 2000,
+   "seed": 0,
+   "K": 4,
+   "circle": true
+  },
+  "bench": "gate"
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 447, in _worker\n    r = run_gate_job(job)\n        ^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 155, in run_gate_job\n    cands = to_torus(cands.reshape(C * bs, dz)).view(C, bs, dz)\n                                   ^\nNameError: name 'C' is not defined\n",
+  "job_cfg": {
+   "beta": 0.05,
+   "ws": 777,
+   "T": 2000,
+   "seed": 0,
+   "K": 1,
+   "circle": true
+  },
+  "bench": "gate"
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 449, in _worker\n    r = run_slots_job(job)\n        ^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 384, in run_slots_job\n    c_all = model.all_cands(z, a_t)  # (C,B,k,l)\n            ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 302, in all_cands\n    c = self.cpred.forward_all(z, a)  # (C,B,k,l)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 280, in forward_all\n    return b_out + ((per_a + off) * a[:, None, None, :, None]).sum(dim=3)\n                    ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~\nRuntimeError: The size of tensor a (4) must match the size of tensor b (128) at non-singleton dimension 0\n",
+  "job_cfg": {
+   "l": 8,
+   "n_train": 64,
+   "T": 1500,
+   "train_h": 1,
+   "seed": 0,
+   "K": 4,
+   "circle": false
+  },
+  "bench": "slots"
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 449, in _worker\n    r = run_slots_job(job)\n        ^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 406, in run_slots_job\n    z = model.pred(z, a_t).detach()\n        ^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 324, in pred\n    c_all = self.all_cands(z, a)  # (C,B,k,l)\n            ^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 302, in all_cands\n    c = self.cpred.forward_all(z, a)  # (C,B,k,l)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 278, in forward_all\n    per_a = torch.einsum('bkl,ckjml->cbkjm', z, self.effects)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\functional.py\", line 407, in einsum\n    return _VF.einsum(equation, operands)  # type: ignore[attr-defined]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: CUDA error: CUBLAS_STATUS_EXECUTION_FAILED when calling `cublasSgemmStridedBatched( handle, opa, opb, m, n, k, &alpha, a, lda, stridea, b, ldb, strideb, &beta, c, ldc, stridec, num_batches)`\n",
+  "job_cfg": {
+   "l": 8,
+   "n_train": 64,
+   "T": 1500,
+   "train_h": 1,
+   "seed": 0,
+   "K": 1,
+   "circle": false
+  },
+  "bench": "slots"
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 449, in _worker\n    r = run_slots_job(job)\n        ^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 342, in run_slots_job\n    torch.manual_seed(seed)\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\_compile.py\", line 32, in inner\n    return disable_fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\_dynamo\\eval_frame.py\", line 745, in _fn\n    return fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\random.py\", line 46, in manual_seed\n    torch.cuda.manual_seed_all(seed)\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\cuda\\random.py\", line 127, in manual_seed_all\n    _lazy_call(cb, seed_all=True)\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\cuda\\__init__.py\", line 249, in _lazy_call\n    callable()\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\cuda\\random.py\", line 125, in cb\n    default_generator.manual_seed(seed)\nRuntimeError: CUDA error: device-side assert triggered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n\n",
+  "job_cfg": {
+   "l": 8,
+   "n_train": 64,
+   "T": 1500,
+   "train_h": 1,
+   "seed": 0,
+   "K": 4,
+   "circle": true
+  },
+  "bench": "slots"
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 449, in _worker\n    r = run_slots_job(job)\n        ^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 384, in run_slots_job\n    c_all = model.all_cands(z, a_t)  # (C,B,k,l)\n            ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\math_skeleton_lab.py\", line 304, in all_cands\n    c = to_torus(c.reshape(-1, self.l)).view(self.C, len(z), self.k, self.l)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: shape '[1, 128, 4, 8]' is invalid for input of size 524288\n",
+  "job_cfg": {
+   "l": 8,
+   "n_train": 64,
+   "T": 1500,
+   "train_h": 1,
+   "seed": 0,
+   "K": 1,
+   "circle": true
+  },
+  "bench": "slots"
+ },
+ {
+  "bench": "gate",
+  "beta": 0.05,
+  "ws": 777,
+  "K": 1,
+  "circle": false,
+  "hor": 1,
+  "tw": 1,
+  "rho": 0.85,
+  "soft_tau0": 0.0,
+  "w_vic": 0.0,
+  "offsets": [
+   0
+  ],
+  "seed": 0,
+  "T": 2000,
+  "dz": 32,
+  "ema": 0.99,
+  "lin_M": 0.0742,
+  "km_ari": -0.0013,
+  "tight": 0.5661,
+  "erank": 8.93,
+  "z_std": 5.095,
+  "cos_score": 0.9975,
+  "cos_c0": 0.9975,
+  "cos_mean": 0.9975,
+  "cos_oracle_diag": 0.9975,
+  "sel_top_share": 1.0,
+  "win_top_share": 1.0,
+  "wall_s": 9.8,
+  "job_cfg": {
+   "beta": 0.05,
+   "ws": 777,
+   "T": 2000,
+   "seed": 0,
+   "K": 1,
+   "circle": false
+  }
+ },
+ {
+  "bench": "gate",
+  "beta": 0.05,
+  "ws": 777,
+  "K": 4,
+  "circle": false,
+  "hor": 1,
+  "tw": 1,
+  "rho": 0.85,
+  "soft_tau0": 0.0,
+  "w_vic": 0.0,
+  "offsets": [
+   0
+  ],
+  "seed": 0,
+  "T": 2000,
+  "dz": 32,
+  "ema": 0.99,
+  "lin_M": 0.1484,
+  "km_ari": -0.0006,
+  "tight": 0.9629,
+  "erank": 1.08,
+  "z_std": 2506.4792,
+  "cos_score": -0.0713,
+  "cos_c0": -0.0445,
+  "cos_mean": -0.0615,
+  "cos_oracle_diag": 0.0097,
+  "sel_top_share": 0.851,
+  "win_top_share": 0.753,
+  "wall_s": 11.8,
+  "job_cfg": {
+   "beta": 0.05,
+   "ws": 777,
+   "T": 2000,
+   "seed": 0,
+   "K": 4,
+   "circle": false
+  }
+ }
+]

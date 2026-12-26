@@ -1,0 +1,357 @@
+[
+  {
+    "mech": "baseline",
+    "kw": {
+      "lags": [
+        1
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {}
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 4000,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.1445,
+      "km_ari": -0.002,
+      "erank": 21.3,
+      "z_std": 2.9346,
+      "top1_var": 0.0907,
+      "loss": 0.14123
+    },
+    "trace": {},
+    "sec": 16.2,
+    "run_tag": "smoke"
+  },
+  {
+    "mech": "precision_gate",
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {
+        "alpha": 0.5
+      }
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 400,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.1348,
+      "km_ari": -0.0013,
+      "erank": 10.11,
+      "z_std": 11.7751,
+      "top1_var": 0.1868,
+      "loss": 0.35273
+    },
+    "trace": {},
+    "sec": 2.1,
+    "run_tag": "smoke"
+  },
+  {
+    "mech": "consensus_gate",
+    "kw": {
+      "lags": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {
+        "power": 1.0
+      }
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 400,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.1436,
+      "km_ari": -0.0007,
+      "erank": 12.02,
+      "z_std": 9.4238,
+      "top1_var": 0.1817,
+      "loss": 0.42524
+    },
+    "trace": {},
+    "sec": 3.5,
+    "run_tag": "smoke"
+  },
+  {
+    "mech": "budget_gain",
+    "kw": {
+      "lags": [
+        1
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {
+        "tau": 1.0
+      }
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 800,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.1533,
+      "km_ari": -0.0017,
+      "erank": 13.34,
+      "z_std": 2.9739,
+      "top1_var": 0.1545,
+      "loss": 0.11742
+    },
+    "trace": {},
+    "sec": 0.5,
+    "run_tag": "smoke3"
+  },
+  {
+    "mech": "hysteretic_routing",
+    "kw": {
+      "lags": [
+        1
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {
+        "decay": 0.9,
+        "hard": false
+      }
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 800,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.1709,
+      "km_ari": -0.0016,
+      "erank": 9.3,
+      "z_std": 7.6929,
+      "top1_var": 0.2197,
+      "route_ari_direct": 0.0161,
+      "route_max_share": 0.2612,
+      "loss": 0.28609
+    },
+    "trace": {},
+    "sec": 2.4,
+    "run_tag": "smoke3"
+  },
+  {
+    "mech": "temporal_target",
+    "kw": {
+      "lags": [
+        1
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {
+        "tw": 8
+      }
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 800,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.7969,
+      "km_ari": 0.1762,
+      "erank": 8.14,
+      "z_std": 1.7707,
+      "top1_var": 0.4303,
+      "loss": 0.30559
+    },
+    "trace": {},
+    "sec": 0.6,
+    "run_tag": "smoke4"
+  },
+  {
+    "mech": "leaky_state",
+    "kw": {
+      "lags": [
+        1
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {
+        "decay": 0.9
+      }
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 800,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.1396,
+      "km_ari": -0.0019,
+      "erank": 6.67,
+      "z_std": 68.2975,
+      "top1_var": 0.2595,
+      "loss": 31.61537
+    },
+    "trace": {},
+    "sec": 0.7,
+    "run_tag": "smoke4"
+  },
+  {
+    "mech": "error_state",
+    "kw": {
+      "lags": [
+        1
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {
+        "decay": 0.9
+      }
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 800,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.1562,
+      "km_ari": -0.0025,
+      "erank": 11.51,
+      "z_std": 3.2997,
+      "top1_var": 0.2064,
+      "loss": 0.65257
+    },
+    "trace": {},
+    "sec": 1.1,
+    "run_tag": "smoke4"
+  },
+  {
+    "mech": "precision_gate",
+    "kw": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {
+        "alpha": 0.5
+      }
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 800,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.1367,
+      "km_ari": -0.0015,
+      "erank": 10.98,
+      "z_std": 14.9426,
+      "top1_var": 0.1784,
+      "loss": 0.81343
+    },
+    "trace": {},
+    "sec": 0.4,
+    "run_tag": "smoke4"
+  },
+  {
+    "mech": "consensus_gate",
+    "kw": {
+      "lags": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {
+        "power": 1.0
+      }
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 800,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.1143,
+      "km_ari": -0.0016,
+      "erank": 12.85,
+      "z_std": 11.8004,
+      "top1_var": 0.1541,
+      "loss": 0.85095
+    },
+    "trace": {},
+    "sec": 0.5,
+    "run_tag": "smoke4"
+  }
+]

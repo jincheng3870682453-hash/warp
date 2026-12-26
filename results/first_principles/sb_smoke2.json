@@ -1,0 +1,98 @@
+[
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 326, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 231, in run_sb_job\n    zA = model.encode_view(xA[idx], 'A')\n         ^^^^^^^^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1928, in __getattr__\n    raise AttributeError(\nAttributeError: 'LearnableBodyModel' object has no attribute 'encode_view'\n",
+  "job": {
+   "mode": "self",
+   "src_kind": "ownZ",
+   "beta_bg": 1.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 326, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 231, in run_sb_job\n    zA = model.encode_view(xA[idx], 'A')\n         ^^^^^^^^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1928, in __getattr__\n    raise AttributeError(\nAttributeError: 'LearnableBodyModel' object has no attribute 'encode_view'\n",
+  "job": {
+   "mode": "self",
+   "src_kind": "allZ",
+   "beta_bg": 1.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 326, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 231, in run_sb_job\n    zA = model.encode_view(xA[idx], 'A')\n         ^^^^^^^^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1928, in __getattr__\n    raise AttributeError(\nAttributeError: 'LearnableBodyModel' object has no attribute 'encode_view'\n",
+  "job": {
+   "mode": "self",
+   "src_kind": "ownZ",
+   "beta_bg": 0.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 326, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 231, in run_sb_job\n    zA = model.encode_view(xA[idx], 'A')\n         ^^^^^^^^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1928, in __getattr__\n    raise AttributeError(\nAttributeError: 'LearnableBodyModel' object has no attribute 'encode_view'\n",
+  "job": {
+   "mode": "self",
+   "src_kind": "allZ",
+   "beta_bg": 0.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 326, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 238, in run_sb_job\n    zA = model.encode_view(xA[idx], 'A')\n         ^^^^^^^^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1928, in __getattr__\n    raise AttributeError(\nAttributeError: 'LearnableBodyModel' object has no attribute 'encode_view'\n",
+  "job": {
+   "mode": "cross",
+   "src_kind": "allZ",
+   "beta_bg": 0.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 326, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 238, in run_sb_job\n    zA = model.encode_view(xA[idx], 'A')\n         ^^^^^^^^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1928, in __getattr__\n    raise AttributeError(\nAttributeError: 'LearnableBodyModel' object has no attribute 'encode_view'\n",
+  "job": {
+   "mode": "cross",
+   "src_kind": "allZ",
+   "beta_bg": 1.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 326, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 238, in run_sb_job\n    zA = model.encode_view(xA[idx], 'A')\n         ^^^^^^^^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1928, in __getattr__\n    raise AttributeError(\nAttributeError: 'LearnableBodyModel' object has no attribute 'encode_view'\n",
+  "job": {
+   "mode": "cross",
+   "src_kind": "ownZ",
+   "beta_bg": 1.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 326, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 238, in run_sb_job\n    zA = model.encode_view(xA[idx], 'A')\n         ^^^^^^^^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1928, in __getattr__\n    raise AttributeError(\nAttributeError: 'LearnableBodyModel' object has no attribute 'encode_view'\n",
+  "job": {
+   "mode": "cross",
+   "src_kind": "ownZ",
+   "beta_bg": 0.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ }
+]

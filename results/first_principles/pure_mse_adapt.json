@@ -1,0 +1,66 @@
+[
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 271, in _ad_worker\n    return run_ad_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 257, in run_ad_job\n    pred, yt, ratios = adapt_venue(model, q, pb, S_b, A_b, Y_b, rules, n_ad, lam, gate, seed)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 221, in adapt_venue\n    model.pred = fast_pred\n    ^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1981, in __setattr__\n    raise TypeError(\nTypeError: cannot assign '__mp_main__.adapt_venue.<locals>.fast_pred' as child module 'pred' (torch.nn.Module or None expected)\n",
+  "job": {
+   "seed": 1,
+   "l": 4,
+   "T": 6000
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 271, in _ad_worker\n    return run_ad_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 257, in run_ad_job\n    pred, yt, ratios = adapt_venue(model, q, pb, S_b, A_b, Y_b, rules, n_ad, lam, gate, seed)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 221, in adapt_venue\n    model.pred = fast_pred\n    ^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1981, in __setattr__\n    raise TypeError(\nTypeError: cannot assign '__mp_main__.adapt_venue.<locals>.fast_pred' as child module 'pred' (torch.nn.Module or None expected)\n",
+  "job": {
+   "seed": 0,
+   "l": 4,
+   "T": 6000
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 271, in _ad_worker\n    return run_ad_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 257, in run_ad_job\n    pred, yt, ratios = adapt_venue(model, q, pb, S_b, A_b, Y_b, rules, n_ad, lam, gate, seed)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 221, in adapt_venue\n    model.pred = fast_pred\n    ^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1981, in __setattr__\n    raise TypeError(\nTypeError: cannot assign '__mp_main__.adapt_venue.<locals>.fast_pred' as child module 'pred' (torch.nn.Module or None expected)\n",
+  "job": {
+   "seed": 2,
+   "l": 4,
+   "T": 6000
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 271, in _ad_worker\n    return run_ad_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 257, in run_ad_job\n    pred, yt, ratios = adapt_venue(model, q, pb, S_b, A_b, Y_b, rules, n_ad, lam, gate, seed)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 221, in adapt_venue\n    model.pred = fast_pred\n    ^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1981, in __setattr__\n    raise TypeError(\nTypeError: cannot assign '__mp_main__.adapt_venue.<locals>.fast_pred' as child module 'pred' (torch.nn.Module or None expected)\n",
+  "job": {
+   "seed": 3,
+   "l": 4,
+   "T": 6000
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 271, in _ad_worker\n    return run_ad_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 257, in run_ad_job\n    pred, yt, ratios = adapt_venue(model, q, pb, S_b, A_b, Y_b, rules, n_ad, lam, gate, seed)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 221, in adapt_venue\n    model.pred = fast_pred\n    ^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1981, in __setattr__\n    raise TypeError(\nTypeError: cannot assign '__mp_main__.adapt_venue.<locals>.fast_pred' as child module 'pred' (torch.nn.Module or None expected)\n",
+  "job": {
+   "seed": 4,
+   "l": 4,
+   "T": 6000
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 271, in _ad_worker\n    return run_ad_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 257, in run_ad_job\n    pred, yt, ratios = adapt_venue(model, q, pb, S_b, A_b, Y_b, rules, n_ad, lam, gate, seed)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 221, in adapt_venue\n    model.pred = fast_pred\n    ^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1981, in __setattr__\n    raise TypeError(\nTypeError: cannot assign '__mp_main__.adapt_venue.<locals>.fast_pred' as child module 'pred' (torch.nn.Module or None expected)\n",
+  "job": {
+   "seed": 5,
+   "l": 4,
+   "T": 6000
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 271, in _ad_worker\n    return run_ad_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 257, in run_ad_job\n    pred, yt, ratios = adapt_venue(model, q, pb, S_b, A_b, Y_b, rules, n_ad, lam, gate, seed)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 221, in adapt_venue\n    model.pred = fast_pred\n    ^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1981, in __setattr__\n    raise TypeError(\nTypeError: cannot assign '__mp_main__.adapt_venue.<locals>.fast_pred' as child module 'pred' (torch.nn.Module or None expected)\n",
+  "job": {
+   "seed": 6,
+   "l": 4,
+   "T": 6000
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 271, in _ad_worker\n    return run_ad_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 257, in run_ad_job\n    pred, yt, ratios = adapt_venue(model, q, pb, S_b, A_b, Y_b, rules, n_ad, lam, gate, seed)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\pure_mse_adapt_test.py\", line 221, in adapt_venue\n    model.pred = fast_pred\n    ^^^^^^^^^^\n  File \"G:\\JPEA\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1981, in __setattr__\n    raise TypeError(\nTypeError: cannot assign '__mp_main__.adapt_venue.<locals>.fast_pred' as child module 'pred' (torch.nn.Module or None expected)\n",
+  "job": {
+   "seed": 7,
+   "l": 4,
+   "T": 6000
+  }
+ }
+]

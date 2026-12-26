@@ -1,0 +1,98 @@
+[
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 325, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 219, in run_sb_job\n    model = LearnableBodyModel(obs_dim, l, mode=mode, src_kind=src_kind).to(device)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 97, in __init__\n    self.predA_self = RoutedBilinearPredictor(K, l, src_kind, action_dim=1)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 67, in __init__\n    self.A[i, :, i * l:(i + 1) * l] = torch.eye(l)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: a view of a leaf Variable that requires grad is being used in an in-place operation.\n",
+  "job": {
+   "mode": "self",
+   "src_kind": "allZ",
+   "beta_bg": 0.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 325, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 219, in run_sb_job\n    model = LearnableBodyModel(obs_dim, l, mode=mode, src_kind=src_kind).to(device)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 97, in __init__\n    self.predA_self = RoutedBilinearPredictor(K, l, src_kind, action_dim=1)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 65, in __init__\n    self.A[i] = torch.eye(l)\n    ~~~~~~^^^\nRuntimeError: a view of a leaf Variable that requires grad is being used in an in-place operation.\n",
+  "job": {
+   "mode": "self",
+   "src_kind": "ownZ",
+   "beta_bg": 0.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 325, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 219, in run_sb_job\n    model = LearnableBodyModel(obs_dim, l, mode=mode, src_kind=src_kind).to(device)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 97, in __init__\n    self.predA_self = RoutedBilinearPredictor(K, l, src_kind, action_dim=1)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 67, in __init__\n    self.A[i, :, i * l:(i + 1) * l] = torch.eye(l)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: a view of a leaf Variable that requires grad is being used in an in-place operation.\n",
+  "job": {
+   "mode": "self",
+   "src_kind": "allZ",
+   "beta_bg": 1.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 325, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 219, in run_sb_job\n    model = LearnableBodyModel(obs_dim, l, mode=mode, src_kind=src_kind).to(device)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 97, in __init__\n    self.predA_self = RoutedBilinearPredictor(K, l, src_kind, action_dim=1)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 65, in __init__\n    self.A[i] = torch.eye(l)\n    ~~~~~~^^^\nRuntimeError: a view of a leaf Variable that requires grad is being used in an in-place operation.\n",
+  "job": {
+   "mode": "self",
+   "src_kind": "ownZ",
+   "beta_bg": 1.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 325, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 219, in run_sb_job\n    model = LearnableBodyModel(obs_dim, l, mode=mode, src_kind=src_kind).to(device)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 97, in __init__\n    self.predA_self = RoutedBilinearPredictor(K, l, src_kind, action_dim=1)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 65, in __init__\n    self.A[i] = torch.eye(l)\n    ~~~~~~^^^\nRuntimeError: a view of a leaf Variable that requires grad is being used in an in-place operation.\n",
+  "job": {
+   "mode": "cross",
+   "src_kind": "ownZ",
+   "beta_bg": 0.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 325, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 219, in run_sb_job\n    model = LearnableBodyModel(obs_dim, l, mode=mode, src_kind=src_kind).to(device)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 97, in __init__\n    self.predA_self = RoutedBilinearPredictor(K, l, src_kind, action_dim=1)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 67, in __init__\n    self.A[i, :, i * l:(i + 1) * l] = torch.eye(l)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: a view of a leaf Variable that requires grad is being used in an in-place operation.\n",
+  "job": {
+   "mode": "cross",
+   "src_kind": "allZ",
+   "beta_bg": 0.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 325, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 219, in run_sb_job\n    model = LearnableBodyModel(obs_dim, l, mode=mode, src_kind=src_kind).to(device)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 97, in __init__\n    self.predA_self = RoutedBilinearPredictor(K, l, src_kind, action_dim=1)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 67, in __init__\n    self.A[i, :, i * l:(i + 1) * l] = torch.eye(l)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: a view of a leaf Variable that requires grad is being used in an in-place operation.\n",
+  "job": {
+   "mode": "cross",
+   "src_kind": "allZ",
+   "beta_bg": 1.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ },
+ {
+  "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 325, in _worker\n    return run_sb_job(job)\n           ^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 219, in run_sb_job\n    model = LearnableBodyModel(obs_dim, l, mode=mode, src_kind=src_kind).to(device)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 97, in __init__\n    self.predA_self = RoutedBilinearPredictor(K, l, src_kind, action_dim=1)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\sinkhorn_button_lab.py\", line 65, in __init__\n    self.A[i] = torch.eye(l)\n    ~~~~~~^^^\nRuntimeError: a view of a leaf Variable that requires grad is being used in an in-place operation.\n",
+  "job": {
+   "mode": "cross",
+   "src_kind": "ownZ",
+   "beta_bg": 1.0,
+   "l": 4,
+   "T": 6000,
+   "seed": 0,
+   "n_train": 64
+  }
+ }
+]
