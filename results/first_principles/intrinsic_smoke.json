@@ -1,0 +1,38 @@
+[
+  {
+    "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\intrinsic_intent_lab.py\", line 370, in _worker\n    return run_job(job)\n           ^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\intrinsic_intent_lab.py\", line 88, in run_job\n    sig_tab_np[sid] = np.eye(3, dtype=np.float32)[np.unravel_index(sid, (3, 3, 3, 3))].reshape(-1) @ Q.T\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nIndexError: too many indices for array: array is 2-dimensional, but 4 were indexed\n",
+    "job": {
+      "arm": "intent_competence",
+      "seed": 0,
+      "steps": 1500,
+      "eval_every": 500
+    }
+  },
+  {
+    "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\intrinsic_intent_lab.py\", line 370, in _worker\n    return run_job(job)\n           ^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\intrinsic_intent_lab.py\", line 88, in run_job\n    sig_tab_np[sid] = np.eye(3, dtype=np.float32)[np.unravel_index(sid, (3, 3, 3, 3))].reshape(-1) @ Q.T\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nIndexError: too many indices for array: array is 2-dimensional, but 4 were indexed\n",
+    "job": {
+      "arm": "intent_plain",
+      "seed": 0,
+      "steps": 1500,
+      "eval_every": 500
+    }
+  },
+  {
+    "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\intrinsic_intent_lab.py\", line 370, in _worker\n    return run_job(job)\n           ^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\intrinsic_intent_lab.py\", line 88, in run_job\n    sig_tab_np[sid] = np.eye(3, dtype=np.float32)[np.unravel_index(sid, (3, 3, 3, 3))].reshape(-1) @ Q.T\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nIndexError: too many indices for array: array is 2-dimensional, but 4 were indexed\n",
+    "job": {
+      "arm": "pure_novelty",
+      "seed": 0,
+      "steps": 1500,
+      "eval_every": 500
+    }
+  },
+  {
+    "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\intrinsic_intent_lab.py\", line 370, in _worker\n    return run_job(job)\n           ^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\intrinsic_intent_lab.py\", line 88, in run_job\n    sig_tab_np[sid] = np.eye(3, dtype=np.float32)[np.unravel_index(sid, (3, 3, 3, 3))].reshape(-1) @ Q.T\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nIndexError: too many indices for array: array is 2-dimensional, but 4 were indexed\n",
+    "job": {
+      "arm": "random_explore",
+      "seed": 0,
+      "steps": 1500,
+      "eval_every": 500
+    }
+  }
+]

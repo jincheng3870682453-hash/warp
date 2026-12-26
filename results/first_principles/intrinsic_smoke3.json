@@ -1,0 +1,140 @@
+[
+  {
+    "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\intrinsic_intent_lab.py\", line 366, in _worker\n    return run_job(job)\n           ^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\intrinsic_intent_lab.py\", line 276, in run_job\n    zg_exp = episode_goal.expand(N_cand, K, l)\n             ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'expand'\n",
+    "job": {
+      "arm": "intent_competence",
+      "seed": 0,
+      "steps": 1500,
+      "eval_every": 500
+    }
+  },
+  {
+    "error": "Traceback (most recent call last):\n  File \"g:\\JPEA\\research\\intrinsic_intent_lab.py\", line 366, in _worker\n    return run_job(job)\n           ^^^^^^^^^^^^\n  File \"g:\\JPEA\\research\\intrinsic_intent_lab.py\", line 276, in run_job\n    zg_exp = episode_goal.expand(N_cand, K, l)\n             ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'expand'\n",
+    "job": {
+      "arm": "intent_plain",
+      "seed": 0,
+      "steps": 1500,
+      "eval_every": 500
+    }
+  },
+  {
+    "job": {
+      "arm": "random_explore",
+      "seed": 0,
+      "steps": 1500,
+      "eval_every": 500
+    },
+    "arm": "random_explore",
+    "seed": 0,
+    "steps": 1500,
+    "wall_s": 6.8,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.56,
+        "sens_sel": 0.1822,
+        "sens_off": 1.2328,
+        "goal_dist_ratio": 1.0307,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3281
+      },
+      {
+        "step": 500,
+        "z_exact": 0.68,
+        "sens_sel": 0.4196,
+        "sens_off": 0.5884,
+        "goal_dist_ratio": 1.0215,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3652
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.8,
+        "sens_sel": 0.7586,
+        "sens_off": 0.0748,
+        "goal_dist_ratio": 1.0314,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3418
+      },
+      {
+        "step": 1500,
+        "z_exact": 0.72,
+        "sens_sel": 0.7599,
+        "sens_off": 0.0238,
+        "goal_dist_ratio": 1.0298,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2969
+      }
+    ],
+    "summary": {
+      "z_exact_final": 0.72,
+      "z_exact_mean_late": 0.72,
+      "sens_sel_final": 0.7599,
+      "sens_sel_mean_late": 0.7599,
+      "goal_hit_first": 0.0,
+      "goal_hit_late": 0.0078,
+      "goal_factor_late": 0.2969,
+      "goal_dist_ratio_late": 1.0298
+    }
+  },
+  {
+    "job": {
+      "arm": "pure_novelty",
+      "seed": 0,
+      "steps": 1500,
+      "eval_every": 500
+    },
+    "arm": "pure_novelty",
+    "seed": 0,
+    "steps": 1500,
+    "wall_s": 10.7,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.56,
+        "sens_sel": 0.1822,
+        "sens_off": 1.2328,
+        "goal_dist_ratio": 1.0307,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3281
+      },
+      {
+        "step": 500,
+        "z_exact": 0.6,
+        "sens_sel": 0.2704,
+        "sens_off": 0.8746,
+        "goal_dist_ratio": 0.9731,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.332
+      },
+      {
+        "step": 1000,
+        "z_exact": 1.0,
+        "sens_sel": 0.5975,
+        "sens_off": 0.222,
+        "goal_dist_ratio": 1.028,
+        "goal_exact_hit": 0.0312,
+        "goal_factor_acc": 0.3828
+      },
+      {
+        "step": 1500,
+        "z_exact": 0.72,
+        "sens_sel": 0.7483,
+        "sens_off": 0.0381,
+        "goal_dist_ratio": 1.0093,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.334
+      }
+    ],
+    "summary": {
+      "z_exact_final": 0.72,
+      "z_exact_mean_late": 0.72,
+      "sens_sel_final": 0.7483,
+      "sens_sel_mean_late": 0.7483,
+      "goal_hit_first": 0.0078,
+      "goal_hit_late": 0.0,
+      "goal_factor_late": 0.334,
+      "goal_dist_ratio_late": 1.0093
+    }
+  }
+]

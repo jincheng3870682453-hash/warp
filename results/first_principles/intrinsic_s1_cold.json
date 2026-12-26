@@ -1,0 +1,1682 @@
+[
+  {
+    "job": {
+      "arm": "intent_competence",
+      "seed": 2,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "intent_competence",
+    "seed": 2,
+    "steps": 8000,
+    "wall_s": 47.3,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "sens_sel": 0.2246,
+        "sens_off": 1.0665,
+        "goal_dist_ratio": 0.9135,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.373
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.96,
+        "sens_sel": 0.7119,
+        "sens_off": 0.2072,
+        "goal_dist_ratio": 1.0557,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3105
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.96,
+        "sens_sel": 0.8607,
+        "sens_off": 0.0077,
+        "goal_dist_ratio": 0.9791,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.334
+      },
+      {
+        "step": 3000,
+        "z_exact": 1.0,
+        "sens_sel": 0.9768,
+        "sens_off": 0.0009,
+        "goal_dist_ratio": 1.0076,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3398
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "sens_sel": 0.9975,
+        "sens_off": 0.0003,
+        "goal_dist_ratio": 1.0379,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3594
+      },
+      {
+        "step": 5000,
+        "z_exact": 1.0,
+        "sens_sel": 0.9975,
+        "sens_off": 0.0003,
+        "goal_dist_ratio": 1.0447,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3262
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "sens_sel": 0.9993,
+        "sens_off": 0.0004,
+        "goal_dist_ratio": 0.9593,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3887
+      },
+      {
+        "step": 7000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0831,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3047
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.01,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.293
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0,
+      "goal_hit_late": 0.0,
+      "goal_factor_late": 0.2989,
+      "goal_dist_ratio_late": 1.0465
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_competence",
+      "seed": 0,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "intent_competence",
+    "seed": 0,
+    "steps": 8000,
+    "wall_s": 47.5,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.56,
+        "sens_sel": 0.1822,
+        "sens_off": 1.2328,
+        "goal_dist_ratio": 1.0307,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3281
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.68,
+        "sens_sel": 0.7402,
+        "sens_off": 0.1136,
+        "goal_dist_ratio": 0.9953,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3516
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.6,
+        "sens_sel": 0.7532,
+        "sens_off": 0.0266,
+        "goal_dist_ratio": 1.0914,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3027
+      },
+      {
+        "step": 3000,
+        "z_exact": 0.6,
+        "sens_sel": 0.7562,
+        "sens_off": 0.0263,
+        "goal_dist_ratio": 1.0105,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3008
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "sens_sel": 0.9992,
+        "sens_off": 0.005,
+        "goal_dist_ratio": 1.0729,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2793
+      },
+      {
+        "step": 5000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 0.9887,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3457
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 0.9955,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2969
+      },
+      {
+        "step": 7000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0347,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.291
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0608,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2812
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0156,
+      "goal_hit_late": 0.0078,
+      "goal_factor_late": 0.2861,
+      "goal_dist_ratio_late": 1.0477
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_competence",
+      "seed": 3,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "intent_competence",
+    "seed": 3,
+    "steps": 8000,
+    "wall_s": 47.7,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "sens_sel": 0.2326,
+        "sens_off": 1.0596,
+        "goal_dist_ratio": 0.9753,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3457
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.96,
+        "sens_sel": 0.8673,
+        "sens_off": 0.0671,
+        "goal_dist_ratio": 0.9992,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3398
+      },
+      {
+        "step": 2000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0014,
+        "goal_dist_ratio": 1.049,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2793
+      },
+      {
+        "step": 3000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.05,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2715
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.051,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2793
+      },
+      {
+        "step": 5000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0677,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2617
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0418,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2832
+      },
+      {
+        "step": 7000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0504,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2598
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0301,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2852
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0156,
+      "goal_hit_late": 0.0039,
+      "goal_factor_late": 0.2725,
+      "goal_dist_ratio_late": 1.0402
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_competence",
+      "seed": 1,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "intent_competence",
+    "seed": 1,
+    "steps": 8000,
+    "wall_s": 48.0,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.6,
+        "sens_sel": 0.2716,
+        "sens_off": 0.9056,
+        "goal_dist_ratio": 1.044,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.332
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.76,
+        "sens_sel": 0.68,
+        "sens_off": 0.2508,
+        "goal_dist_ratio": 1.0373,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3223
+      },
+      {
+        "step": 2000,
+        "z_exact": 1.0,
+        "sens_sel": 0.7399,
+        "sens_off": 0.1371,
+        "goal_dist_ratio": 1.0869,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.293
+      },
+      {
+        "step": 3000,
+        "z_exact": 1.0,
+        "sens_sel": 0.9999,
+        "sens_off": 0.0044,
+        "goal_dist_ratio": 1.0482,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2793
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0286,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2715
+      },
+      {
+        "step": 5000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 0.9853,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3027
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 0.9989,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3281
+      },
+      {
+        "step": 7000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0491,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2734
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0273,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2812
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0,
+      "goal_hit_late": 0.0078,
+      "goal_factor_late": 0.2773,
+      "goal_dist_ratio_late": 1.0382
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_plain",
+      "seed": 0,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "intent_plain",
+    "seed": 0,
+    "steps": 8000,
+    "wall_s": 44.0,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.56,
+        "sens_sel": 0.1822,
+        "sens_off": 1.2328,
+        "goal_dist_ratio": 1.0307,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3281
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.72,
+        "sens_sel": 0.7392,
+        "sens_off": 0.1211,
+        "goal_dist_ratio": 1.0249,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3867
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.6,
+        "sens_sel": 0.7504,
+        "sens_off": 0.0344,
+        "goal_dist_ratio": 1.0617,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3262
+      },
+      {
+        "step": 3000,
+        "z_exact": 0.88,
+        "sens_sel": 0.7575,
+        "sens_off": 0.0352,
+        "goal_dist_ratio": 1.0642,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3223
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.68,
+        "sens_sel": 0.7613,
+        "sens_off": 0.0355,
+        "goal_dist_ratio": 1.0868,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2949
+      },
+      {
+        "step": 5000,
+        "z_exact": 1.0,
+        "sens_sel": 0.9714,
+        "sens_off": 0.0195,
+        "goal_dist_ratio": 1.0844,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3105
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0461,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2852
+      },
+      {
+        "step": 7000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0307,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3086
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.017,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2949
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0078,
+      "goal_hit_late": 0.0078,
+      "goal_factor_late": 0.3017,
+      "goal_dist_ratio_late": 1.0238
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_plain",
+      "seed": 1,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "intent_plain",
+    "seed": 1,
+    "steps": 8000,
+    "wall_s": 44.0,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.6,
+        "sens_sel": 0.2716,
+        "sens_off": 0.9056,
+        "goal_dist_ratio": 1.044,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.332
+      },
+      {
+        "step": 1000,
+        "z_exact": 1.0,
+        "sens_sel": 0.6982,
+        "sens_off": 0.2175,
+        "goal_dist_ratio": 0.999,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3477
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.52,
+        "sens_sel": 0.7505,
+        "sens_off": 0.0821,
+        "goal_dist_ratio": 1.034,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3105
+      },
+      {
+        "step": 3000,
+        "z_exact": 0.64,
+        "sens_sel": 0.7513,
+        "sens_off": 0.068,
+        "goal_dist_ratio": 1.0449,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3164
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.68,
+        "sens_sel": 0.7518,
+        "sens_off": 0.0655,
+        "goal_dist_ratio": 1.0739,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3027
+      },
+      {
+        "step": 5000,
+        "z_exact": 0.56,
+        "sens_sel": 0.7515,
+        "sens_off": 0.0658,
+        "goal_dist_ratio": 1.0111,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3457
+      },
+      {
+        "step": 6000,
+        "z_exact": 0.4,
+        "sens_sel": 0.7501,
+        "sens_off": 0.066,
+        "goal_dist_ratio": 0.9931,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.332
+      },
+      {
+        "step": 7000,
+        "z_exact": 0.64,
+        "sens_sel": 0.7516,
+        "sens_off": 0.0657,
+        "goal_dist_ratio": 1.0595,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3066
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "sens_sel": 0.76,
+        "sens_off": 0.0657,
+        "goal_dist_ratio": 1.0753,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3125
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 0.82,
+      "sens_sel_final": 0.76,
+      "sens_sel_mean_late": 0.7558,
+      "goal_hit_first": 0.0078,
+      "goal_hit_late": 0.0,
+      "goal_factor_late": 0.3095,
+      "goal_dist_ratio_late": 1.0674
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_plain",
+      "seed": 3,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "intent_plain",
+    "seed": 3,
+    "steps": 8000,
+    "wall_s": 43.7,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "sens_sel": 0.2326,
+        "sens_off": 1.0596,
+        "goal_dist_ratio": 0.9753,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3457
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.76,
+        "sens_sel": 0.7593,
+        "sens_off": 0.099,
+        "goal_dist_ratio": 1.0107,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3477
+      },
+      {
+        "step": 2000,
+        "z_exact": 1.0,
+        "sens_sel": 0.8129,
+        "sens_off": 0.0308,
+        "goal_dist_ratio": 1.0643,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3086
+      },
+      {
+        "step": 3000,
+        "z_exact": 1.0,
+        "sens_sel": 0.9997,
+        "sens_off": 0.004,
+        "goal_dist_ratio": 1.06,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2812
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0612,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3125
+      },
+      {
+        "step": 5000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0369,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2832
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0844,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2656
+      },
+      {
+        "step": 7000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0359,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2871
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0163,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3145
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0078,
+      "goal_hit_late": 0.0,
+      "goal_factor_late": 0.3008,
+      "goal_dist_ratio_late": 1.0261
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_plain",
+      "seed": 2,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "intent_plain",
+    "seed": 2,
+    "steps": 8000,
+    "wall_s": 44.0,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "sens_sel": 0.2246,
+        "sens_off": 1.0665,
+        "goal_dist_ratio": 0.9135,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.373
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.64,
+        "sens_sel": 0.5838,
+        "sens_off": 0.1146,
+        "goal_dist_ratio": 1.081,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2891
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.36,
+        "sens_sel": 0.7566,
+        "sens_off": 0.0094,
+        "goal_dist_ratio": 1.0746,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3184
+      },
+      {
+        "step": 3000,
+        "z_exact": 0.4,
+        "sens_sel": 0.7575,
+        "sens_off": 0.0013,
+        "goal_dist_ratio": 1.0647,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3086
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.28,
+        "sens_sel": 0.751,
+        "sens_off": 0.0003,
+        "goal_dist_ratio": 0.9914,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3164
+      },
+      {
+        "step": 5000,
+        "z_exact": 0.28,
+        "sens_sel": 0.7514,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0984,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3047
+      },
+      {
+        "step": 6000,
+        "z_exact": 0.28,
+        "sens_sel": 0.7534,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0687,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2852
+      },
+      {
+        "step": 7000,
+        "z_exact": 0.28,
+        "sens_sel": 0.7597,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0931,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2461
+      },
+      {
+        "step": 8000,
+        "z_exact": 0.28,
+        "sens_sel": 0.7831,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0522,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2891
+      }
+    ],
+    "summary": {
+      "z_exact_final": 0.28,
+      "z_exact_mean_late": 0.28,
+      "sens_sel_final": 0.7831,
+      "sens_sel_mean_late": 0.7714,
+      "goal_hit_first": 0.0,
+      "goal_hit_late": 0.0117,
+      "goal_factor_late": 0.2676,
+      "goal_dist_ratio_late": 1.0726
+    }
+  },
+  {
+    "job": {
+      "arm": "pure_novelty",
+      "seed": 0,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "pure_novelty",
+    "seed": 0,
+    "steps": 8000,
+    "wall_s": 54.3,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.56,
+        "sens_sel": 0.1822,
+        "sens_off": 1.2328,
+        "goal_dist_ratio": 1.0307,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3281
+      },
+      {
+        "step": 1000,
+        "z_exact": 1.0,
+        "sens_sel": 0.5956,
+        "sens_off": 0.232,
+        "goal_dist_ratio": 1.0418,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3594
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.48,
+        "sens_sel": 0.7502,
+        "sens_off": 0.0207,
+        "goal_dist_ratio": 1.0473,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3242
+      },
+      {
+        "step": 3000,
+        "z_exact": 0.64,
+        "sens_sel": 0.7507,
+        "sens_off": 0.0185,
+        "goal_dist_ratio": 1.0632,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3027
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.8,
+        "sens_sel": 0.7503,
+        "sens_off": 0.0207,
+        "goal_dist_ratio": 1.0374,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3008
+      },
+      {
+        "step": 5000,
+        "z_exact": 0.56,
+        "sens_sel": 0.7501,
+        "sens_off": 0.021,
+        "goal_dist_ratio": 1.0036,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2949
+      },
+      {
+        "step": 6000,
+        "z_exact": 0.52,
+        "sens_sel": 0.7502,
+        "sens_off": 0.0244,
+        "goal_dist_ratio": 1.0863,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3262
+      },
+      {
+        "step": 7000,
+        "z_exact": 0.76,
+        "sens_sel": 0.7503,
+        "sens_off": 0.025,
+        "goal_dist_ratio": 0.9976,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3008
+      },
+      {
+        "step": 8000,
+        "z_exact": 0.96,
+        "sens_sel": 0.7505,
+        "sens_off": 0.0291,
+        "goal_dist_ratio": 1.0981,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3164
+      }
+    ],
+    "summary": {
+      "z_exact_final": 0.96,
+      "z_exact_mean_late": 0.86,
+      "sens_sel_final": 0.7505,
+      "sens_sel_mean_late": 0.7504,
+      "goal_hit_first": 0.0,
+      "goal_hit_late": 0.0078,
+      "goal_factor_late": 0.3086,
+      "goal_dist_ratio_late": 1.0478
+    }
+  },
+  {
+    "job": {
+      "arm": "pure_novelty",
+      "seed": 1,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "pure_novelty",
+    "seed": 1,
+    "steps": 8000,
+    "wall_s": 54.1,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.6,
+        "sens_sel": 0.2716,
+        "sens_off": 0.9056,
+        "goal_dist_ratio": 1.044,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.332
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.4,
+        "sens_sel": 0.2771,
+        "sens_off": 0.7614,
+        "goal_dist_ratio": 0.9461,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3594
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.48,
+        "sens_sel": 0.4728,
+        "sens_off": 0.2342,
+        "goal_dist_ratio": 0.9519,
+        "goal_exact_hit": 0.0312,
+        "goal_factor_acc": 0.3789
+      },
+      {
+        "step": 3000,
+        "z_exact": 0.56,
+        "sens_sel": 0.5056,
+        "sens_off": 0.1222,
+        "goal_dist_ratio": 1.1209,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2969
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.52,
+        "sens_sel": 0.5059,
+        "sens_off": 0.1186,
+        "goal_dist_ratio": 1.0011,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2793
+      },
+      {
+        "step": 5000,
+        "z_exact": 0.52,
+        "sens_sel": 0.5127,
+        "sens_off": 0.1218,
+        "goal_dist_ratio": 1.061,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2676
+      },
+      {
+        "step": 6000,
+        "z_exact": 0.52,
+        "sens_sel": 0.5633,
+        "sens_off": 0.1199,
+        "goal_dist_ratio": 1.0321,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3027
+      },
+      {
+        "step": 7000,
+        "z_exact": 0.52,
+        "sens_sel": 0.7446,
+        "sens_off": 0.0474,
+        "goal_dist_ratio": 1.0395,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.291
+      },
+      {
+        "step": 8000,
+        "z_exact": 0.56,
+        "sens_sel": 0.7501,
+        "sens_off": 0.0309,
+        "goal_dist_ratio": 1.084,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2734
+      }
+    ],
+    "summary": {
+      "z_exact_final": 0.56,
+      "z_exact_mean_late": 0.54,
+      "sens_sel_final": 0.7501,
+      "sens_sel_mean_late": 0.7473,
+      "goal_hit_first": 0.0078,
+      "goal_hit_late": 0.0,
+      "goal_factor_late": 0.2822,
+      "goal_dist_ratio_late": 1.0617
+    }
+  },
+  {
+    "job": {
+      "arm": "pure_novelty",
+      "seed": 2,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "pure_novelty",
+    "seed": 2,
+    "steps": 8000,
+    "wall_s": 54.9,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "sens_sel": 0.2246,
+        "sens_off": 1.0665,
+        "goal_dist_ratio": 0.9135,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.373
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.28,
+        "sens_sel": 0.658,
+        "sens_off": 0.1902,
+        "goal_dist_ratio": 0.9881,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3516
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.6,
+        "sens_sel": 0.7477,
+        "sens_off": 0.0792,
+        "goal_dist_ratio": 1.0127,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.375
+      },
+      {
+        "step": 3000,
+        "z_exact": 0.52,
+        "sens_sel": 0.7496,
+        "sens_off": 0.0543,
+        "goal_dist_ratio": 1.0063,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2988
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.6,
+        "sens_sel": 0.7503,
+        "sens_off": 0.0434,
+        "goal_dist_ratio": 1.0268,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2949
+      },
+      {
+        "step": 5000,
+        "z_exact": 0.92,
+        "sens_sel": 0.7496,
+        "sens_off": 0.0466,
+        "goal_dist_ratio": 1.1072,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2695
+      },
+      {
+        "step": 6000,
+        "z_exact": 0.88,
+        "sens_sel": 0.7449,
+        "sens_off": 0.0614,
+        "goal_dist_ratio": 1.0388,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.334
+      },
+      {
+        "step": 7000,
+        "z_exact": 0.76,
+        "sens_sel": 0.7315,
+        "sens_off": 0.0771,
+        "goal_dist_ratio": 1.0763,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2695
+      },
+      {
+        "step": 8000,
+        "z_exact": 0.68,
+        "sens_sel": 0.7217,
+        "sens_off": 0.0879,
+        "goal_dist_ratio": 1.0691,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3066
+      }
+    ],
+    "summary": {
+      "z_exact_final": 0.68,
+      "z_exact_mean_late": 0.72,
+      "sens_sel_final": 0.7217,
+      "sens_sel_mean_late": 0.7266,
+      "goal_hit_first": 0.0078,
+      "goal_hit_late": 0.0,
+      "goal_factor_late": 0.2881,
+      "goal_dist_ratio_late": 1.0727
+    }
+  },
+  {
+    "job": {
+      "arm": "pure_novelty",
+      "seed": 3,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "pure_novelty",
+    "seed": 3,
+    "steps": 8000,
+    "wall_s": 55.0,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "sens_sel": 0.2326,
+        "sens_off": 1.0596,
+        "goal_dist_ratio": 0.9753,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3457
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.4,
+        "sens_sel": 0.653,
+        "sens_off": 0.2216,
+        "goal_dist_ratio": 0.9789,
+        "goal_exact_hit": 0.0469,
+        "goal_factor_acc": 0.3633
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.32,
+        "sens_sel": 0.7514,
+        "sens_off": 0.0501,
+        "goal_dist_ratio": 1.0462,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3105
+      },
+      {
+        "step": 3000,
+        "z_exact": 0.56,
+        "sens_sel": 0.7505,
+        "sens_off": 0.0458,
+        "goal_dist_ratio": 1.0118,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3047
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.76,
+        "sens_sel": 0.791,
+        "sens_off": 0.0389,
+        "goal_dist_ratio": 0.9426,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3633
+      },
+      {
+        "step": 5000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0009,
+        "goal_dist_ratio": 0.9919,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3359
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0853,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2461
+      },
+      {
+        "step": 7000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0305,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3145
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0338,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2969
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0469,
+      "goal_hit_late": 0.0039,
+      "goal_factor_late": 0.3057,
+      "goal_dist_ratio_late": 1.0322
+    }
+  },
+  {
+    "job": {
+      "arm": "random_explore",
+      "seed": 0,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "random_explore",
+    "seed": 0,
+    "steps": 8000,
+    "wall_s": 31.1,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.56,
+        "sens_sel": 0.1822,
+        "sens_off": 1.2328,
+        "goal_dist_ratio": 1.0307,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3281
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.68,
+        "sens_sel": 0.7515,
+        "sens_off": 0.0762,
+        "goal_dist_ratio": 1.0141,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3516
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.56,
+        "sens_sel": 0.7502,
+        "sens_off": 0.0193,
+        "goal_dist_ratio": 1.0477,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3086
+      },
+      {
+        "step": 3000,
+        "z_exact": 0.32,
+        "sens_sel": 0.7503,
+        "sens_off": 0.0182,
+        "goal_dist_ratio": 1.0505,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3184
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.48,
+        "sens_sel": 0.7511,
+        "sens_off": 0.0239,
+        "goal_dist_ratio": 1.0313,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3008
+      },
+      {
+        "step": 5000,
+        "z_exact": 0.76,
+        "sens_sel": 0.7915,
+        "sens_off": 0.0293,
+        "goal_dist_ratio": 1.0291,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.291
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0443,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2695
+      },
+      {
+        "step": 7000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.065,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2695
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0688,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2773
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0234,
+      "goal_hit_late": 0.0,
+      "goal_factor_late": 0.2734,
+      "goal_dist_ratio_late": 1.0669
+    }
+  },
+  {
+    "job": {
+      "arm": "random_explore",
+      "seed": 1,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "random_explore",
+    "seed": 1,
+    "steps": 8000,
+    "wall_s": 31.4,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.6,
+        "sens_sel": 0.2716,
+        "sens_off": 0.9056,
+        "goal_dist_ratio": 1.044,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.332
+      },
+      {
+        "step": 1000,
+        "z_exact": 1.0,
+        "sens_sel": 0.7596,
+        "sens_off": 0.1786,
+        "goal_dist_ratio": 0.9734,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3379
+      },
+      {
+        "step": 2000,
+        "z_exact": 1.0,
+        "sens_sel": 0.8507,
+        "sens_off": 0.0736,
+        "goal_dist_ratio": 1.0156,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3145
+      },
+      {
+        "step": 3000,
+        "z_exact": 1.0,
+        "sens_sel": 0.9993,
+        "sens_off": 0.0091,
+        "goal_dist_ratio": 1.0607,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2773
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0016,
+        "goal_dist_ratio": 1.0159,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3223
+      },
+      {
+        "step": 5000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0003,
+        "goal_dist_ratio": 1.0953,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2598
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0212,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2832
+      },
+      {
+        "step": 7000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0281,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2695
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0107,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2988
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0078,
+      "goal_hit_late": 0.0039,
+      "goal_factor_late": 0.2842,
+      "goal_dist_ratio_late": 1.0194
+    }
+  },
+  {
+    "job": {
+      "arm": "random_explore",
+      "seed": 2,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "random_explore",
+    "seed": 2,
+    "steps": 8000,
+    "wall_s": 31.1,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "sens_sel": 0.2246,
+        "sens_off": 1.0665,
+        "goal_dist_ratio": 0.9135,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.373
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.96,
+        "sens_sel": 0.8453,
+        "sens_off": 0.0706,
+        "goal_dist_ratio": 0.992,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3379
+      },
+      {
+        "step": 2000,
+        "z_exact": 1.0,
+        "sens_sel": 0.9999,
+        "sens_off": 0.002,
+        "goal_dist_ratio": 1.0125,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3184
+      },
+      {
+        "step": 3000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0361,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3223
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0707,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2617
+      },
+      {
+        "step": 5000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0202,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2969
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0521,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2656
+      },
+      {
+        "step": 7000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0294,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3066
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0257,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2637
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0234,
+      "goal_hit_late": 0.0,
+      "goal_factor_late": 0.2852,
+      "goal_dist_ratio_late": 1.0276
+    }
+  },
+  {
+    "job": {
+      "arm": "random_explore",
+      "seed": 3,
+      "steps": 8000,
+      "eval_every": 1000
+    },
+    "arm": "random_explore",
+    "seed": 3,
+    "steps": 8000,
+    "wall_s": 31.2,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "sens_sel": 0.2326,
+        "sens_off": 1.0596,
+        "goal_dist_ratio": 0.9753,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3457
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.92,
+        "sens_sel": 0.7918,
+        "sens_off": 0.101,
+        "goal_dist_ratio": 1.0293,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3555
+      },
+      {
+        "step": 2000,
+        "z_exact": 1.0,
+        "sens_sel": 0.9717,
+        "sens_off": 0.0194,
+        "goal_dist_ratio": 1.0254,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3184
+      },
+      {
+        "step": 3000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 0.9935,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3203
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 0.9946,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3008
+      },
+      {
+        "step": 5000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0172,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3223
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0234,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3027
+      },
+      {
+        "step": 7000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0014,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2988
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0142,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.293
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0156,
+      "goal_hit_late": 0.0078,
+      "goal_factor_late": 0.2959,
+      "goal_dist_ratio_late": 1.0078
+    }
+  }
+]

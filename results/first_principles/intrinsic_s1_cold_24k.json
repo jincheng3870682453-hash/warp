@@ -1,0 +1,2674 @@
+[
+  {
+    "job": {
+      "arm": "intent_competence",
+      "seed": 2,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "intent_competence",
+    "seed": 2,
+    "steps": 24000,
+    "wall_s": 136.6,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "p_exact": 0.035,
+        "roll4_ex": 0.0125,
+        "sens_sel": 0.2246,
+        "sens_off": 1.0665,
+        "goal_dist_ratio": 0.9135,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.373
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.88,
+        "p_exact": 0.5275,
+        "roll4_ex": 0.29,
+        "sens_sel": 0.785,
+        "sens_off": 0.0086,
+        "goal_dist_ratio": 1.0066,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3398
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.6,
+        "p_exact": 0.36,
+        "roll4_ex": 0.3075,
+        "sens_sel": 0.8294,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0498,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2969
+      },
+      {
+        "step": 6000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.9345,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0839,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2871
+      },
+      {
+        "step": 8000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.923,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.046,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2695
+      },
+      {
+        "step": 10000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.7853,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0075,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3066
+      },
+      {
+        "step": 12000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.8025,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 0.993,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3281
+      },
+      {
+        "step": 14000,
+        "z_exact": 0.48,
+        "p_exact": 0.425,
+        "roll4_ex": 0.3775,
+        "sens_sel": 0.8443,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.069,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2695
+      },
+      {
+        "step": 16000,
+        "z_exact": 0.36,
+        "p_exact": 0.32,
+        "roll4_ex": 0.37,
+        "sens_sel": 0.7737,
+        "sens_off": 0.0005,
+        "goal_dist_ratio": 1.0731,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3125
+      },
+      {
+        "step": 18000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.7891,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.018,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3047
+      },
+      {
+        "step": 20000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.7854,
+        "sens_off": 0.0003,
+        "goal_dist_ratio": 1.0142,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3203
+      },
+      {
+        "step": 22000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.8482,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0109,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3262
+      },
+      {
+        "step": 24000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.8148,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0824,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2695
+      }
+    ],
+    "summary": {
+      "z_exact_final": 0.28,
+      "z_exact_mean_late": 0.28,
+      "sens_sel_final": 0.8148,
+      "sens_sel_mean_late": 0.8161,
+      "goal_hit_first": 0.0078,
+      "goal_hit_late": 0.0078,
+      "goal_factor_late": 0.3053,
+      "goal_dist_ratio_late": 1.0358
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_competence",
+      "seed": 1,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "intent_competence",
+    "seed": 1,
+    "steps": 24000,
+    "wall_s": 136.9,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.6,
+        "p_exact": 0.04,
+        "roll4_ex": 0.015,
+        "sens_sel": 0.2716,
+        "sens_off": 0.9056,
+        "goal_dist_ratio": 1.044,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.332
+      },
+      {
+        "step": 2000,
+        "z_exact": 1.0,
+        "p_exact": 0.4875,
+        "roll4_ex": 0.2925,
+        "sens_sel": 0.7789,
+        "sens_off": 0.1259,
+        "goal_dist_ratio": 1.0646,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3027
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0215,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2852
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 0.9738,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3457
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0402,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2793
+      },
+      {
+        "step": 10000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.019,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3125
+      },
+      {
+        "step": 12000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0482,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2598
+      },
+      {
+        "step": 14000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0102,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3086
+      },
+      {
+        "step": 16000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0543,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.293
+      },
+      {
+        "step": 18000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0332,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2617
+      },
+      {
+        "step": 20000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0304,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2969
+      },
+      {
+        "step": 22000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0003,
+        "goal_dist_ratio": 1.0213,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2988
+      },
+      {
+        "step": 24000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 0.9859,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3008
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0078,
+      "goal_hit_late": 0.0104,
+      "goal_factor_late": 0.2988,
+      "goal_dist_ratio_late": 1.0125
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_competence",
+      "seed": 0,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "intent_competence",
+    "seed": 0,
+    "steps": 24000,
+    "wall_s": 137.0,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.56,
+        "p_exact": 0.0325,
+        "roll4_ex": 0.01,
+        "sens_sel": 0.1822,
+        "sens_off": 1.2328,
+        "goal_dist_ratio": 1.0307,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3281
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.68,
+        "p_exact": 0.375,
+        "roll4_ex": 0.325,
+        "sens_sel": 0.7635,
+        "sens_off": 0.0262,
+        "goal_dist_ratio": 0.9864,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3242
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0182,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3066
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 0.9867,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3047
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0458,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2812
+      },
+      {
+        "step": 10000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0232,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.291
+      },
+      {
+        "step": 12000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0003,
+        "goal_dist_ratio": 1.031,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2812
+      },
+      {
+        "step": 14000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0445,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.291
+      },
+      {
+        "step": 16000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0321,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2773
+      },
+      {
+        "step": 18000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0886,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2793
+      },
+      {
+        "step": 20000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0287,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2852
+      },
+      {
+        "step": 22000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0911,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2715
+      },
+      {
+        "step": 24000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0175,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2969
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0234,
+      "goal_hit_late": 0.0,
+      "goal_factor_late": 0.2845,
+      "goal_dist_ratio_late": 1.0458
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_competence",
+      "seed": 3,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "intent_competence",
+    "seed": 3,
+    "steps": 24000,
+    "wall_s": 136.9,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "p_exact": 0.0375,
+        "roll4_ex": 0.02,
+        "sens_sel": 0.2326,
+        "sens_off": 1.0596,
+        "goal_dist_ratio": 0.9753,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3457
+      },
+      {
+        "step": 2000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0018,
+        "goal_dist_ratio": 1.0361,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2754
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0479,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2949
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.019,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.293
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0227,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3086
+      },
+      {
+        "step": 10000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0327,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2852
+      },
+      {
+        "step": 12000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0497,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.248
+      },
+      {
+        "step": 14000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0139,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3164
+      },
+      {
+        "step": 16000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0141,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.293
+      },
+      {
+        "step": 18000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0003,
+        "goal_dist_ratio": 1.0058,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.332
+      },
+      {
+        "step": 20000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0166,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2949
+      },
+      {
+        "step": 22000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0005,
+        "goal_dist_ratio": 1.0557,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2871
+      },
+      {
+        "step": 24000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0127,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2949
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0078,
+      "goal_hit_late": 0.0,
+      "goal_factor_late": 0.2923,
+      "goal_dist_ratio_late": 1.0283
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_plain",
+      "seed": 0,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "intent_plain",
+    "seed": 0,
+    "steps": 24000,
+    "wall_s": 130.2,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.56,
+        "p_exact": 0.0325,
+        "roll4_ex": 0.01,
+        "sens_sel": 0.1822,
+        "sens_off": 1.2328,
+        "goal_dist_ratio": 1.0307,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3281
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.48,
+        "p_exact": 0.37,
+        "roll4_ex": 0.3325,
+        "sens_sel": 0.7502,
+        "sens_off": 0.0325,
+        "goal_dist_ratio": 0.9809,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3555
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.92,
+        "p_exact": 0.515,
+        "roll4_ex": 0.365,
+        "sens_sel": 0.819,
+        "sens_off": 0.0317,
+        "goal_dist_ratio": 1.0707,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3027
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0641,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2773
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0523,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.2891
+      },
+      {
+        "step": 10000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0299,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3145
+      },
+      {
+        "step": 12000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0003,
+        "goal_dist_ratio": 1.0182,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2852
+      },
+      {
+        "step": 14000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0271,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2773
+      },
+      {
+        "step": 16000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0054,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3105
+      },
+      {
+        "step": 18000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.122,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2266
+      },
+      {
+        "step": 20000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0817,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2715
+      },
+      {
+        "step": 22000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.04,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2852
+      },
+      {
+        "step": 24000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0186,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2988
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0234,
+      "goal_hit_late": 0.0026,
+      "goal_factor_late": 0.2852,
+      "goal_dist_ratio_late": 1.0468
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_plain",
+      "seed": 2,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "intent_plain",
+    "seed": 2,
+    "steps": 24000,
+    "wall_s": 130.2,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "p_exact": 0.035,
+        "roll4_ex": 0.0125,
+        "sens_sel": 0.2246,
+        "sens_off": 1.0665,
+        "goal_dist_ratio": 0.9135,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.373
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.4,
+        "p_exact": 0.365,
+        "roll4_ex": 0.2825,
+        "sens_sel": 0.7565,
+        "sens_off": 0.0096,
+        "goal_dist_ratio": 1.0422,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3086
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.7547,
+        "sens_off": 0.0004,
+        "goal_dist_ratio": 1.091,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3145
+      },
+      {
+        "step": 6000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.7623,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0955,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.291
+      },
+      {
+        "step": 8000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.7665,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0779,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3301
+      },
+      {
+        "step": 10000,
+        "z_exact": 0.44,
+        "p_exact": 0.31,
+        "roll4_ex": 0.335,
+        "sens_sel": 0.8417,
+        "sens_off": 0.0003,
+        "goal_dist_ratio": 1.1144,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2676
+      },
+      {
+        "step": 12000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.8805,
+        "sens_off": 0.0004,
+        "goal_dist_ratio": 1.0064,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2754
+      },
+      {
+        "step": 14000,
+        "z_exact": 0.28,
+        "p_exact": 0.315,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.7754,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0168,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2812
+      },
+      {
+        "step": 16000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.7982,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0425,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2852
+      },
+      {
+        "step": 18000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.7875,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0875,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3203
+      },
+      {
+        "step": 20000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.8082,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0811,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2754
+      },
+      {
+        "step": 22000,
+        "z_exact": 0.28,
+        "p_exact": 0.32,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.8144,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0532,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2715
+      },
+      {
+        "step": 24000,
+        "z_exact": 0.36,
+        "p_exact": 0.36,
+        "roll4_ex": 0.2925,
+        "sens_sel": 0.7747,
+        "sens_off": 0.0005,
+        "goal_dist_ratio": 1.0533,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2969
+      }
+    ],
+    "summary": {
+      "z_exact_final": 0.36,
+      "z_exact_mean_late": 0.3067,
+      "sens_sel_final": 0.7747,
+      "sens_sel_mean_late": 0.7991,
+      "goal_hit_first": 0.0078,
+      "goal_hit_late": 0.0052,
+      "goal_factor_late": 0.2813,
+      "goal_dist_ratio_late": 1.0625
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_plain",
+      "seed": 1,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "intent_plain",
+    "seed": 1,
+    "steps": 24000,
+    "wall_s": 130.3,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.6,
+        "p_exact": 0.04,
+        "roll4_ex": 0.015,
+        "sens_sel": 0.2716,
+        "sens_off": 0.9056,
+        "goal_dist_ratio": 1.044,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.332
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.72,
+        "p_exact": 0.4825,
+        "roll4_ex": 0.3275,
+        "sens_sel": 0.7501,
+        "sens_off": 0.0814,
+        "goal_dist_ratio": 0.9838,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3301
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "p_exact": 0.4375,
+        "roll4_ex": 0.2925,
+        "sens_sel": 0.7708,
+        "sens_off": 0.0613,
+        "goal_dist_ratio": 1.0003,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3359
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 0.9926,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2949
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.046,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2695
+      },
+      {
+        "step": 10000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0551,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2422
+      },
+      {
+        "step": 12000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.035,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2949
+      },
+      {
+        "step": 14000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0003,
+        "goal_dist_ratio": 1.0271,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.2891
+      },
+      {
+        "step": 16000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0672,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2891
+      },
+      {
+        "step": 18000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0096,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3086
+      },
+      {
+        "step": 20000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0125,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3105
+      },
+      {
+        "step": 22000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0823,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2891
+      },
+      {
+        "step": 24000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0358,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3145
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0078,
+      "goal_hit_late": 0.0052,
+      "goal_factor_late": 0.3047,
+      "goal_dist_ratio_late": 1.0435
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_plain",
+      "seed": 3,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "intent_plain",
+    "seed": 3,
+    "steps": 24000,
+    "wall_s": 130.6,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "p_exact": 0.0375,
+        "roll4_ex": 0.02,
+        "sens_sel": 0.2326,
+        "sens_off": 1.0596,
+        "goal_dist_ratio": 0.9753,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3457
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.88,
+        "p_exact": 0.57,
+        "roll4_ex": 0.3325,
+        "sens_sel": 0.8016,
+        "sens_off": 0.0332,
+        "goal_dist_ratio": 0.956,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3633
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0003,
+        "goal_dist_ratio": 1.0088,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3145
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0476,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2969
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0346,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2812
+      },
+      {
+        "step": 10000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0523,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2891
+      },
+      {
+        "step": 12000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0441,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.293
+      },
+      {
+        "step": 14000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.006,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3164
+      },
+      {
+        "step": 16000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0088,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3086
+      },
+      {
+        "step": 18000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0498,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2832
+      },
+      {
+        "step": 20000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0689,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.293
+      },
+      {
+        "step": 22000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0428,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2793
+      },
+      {
+        "step": 24000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0424,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3066
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0078,
+      "goal_hit_late": 0.0,
+      "goal_factor_late": 0.293,
+      "goal_dist_ratio_late": 1.0514
+    }
+  },
+  {
+    "job": {
+      "arm": "pure_novelty",
+      "seed": 0,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "pure_novelty",
+    "seed": 0,
+    "steps": 24000,
+    "wall_s": 162.7,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.56,
+        "p_exact": 0.0325,
+        "roll4_ex": 0.01,
+        "sens_sel": 0.1822,
+        "sens_off": 1.2328,
+        "goal_dist_ratio": 1.0307,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3281
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.56,
+        "p_exact": 0.3125,
+        "roll4_ex": 0.345,
+        "sens_sel": 0.751,
+        "sens_off": 0.0204,
+        "goal_dist_ratio": 1.0072,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3262
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.36,
+        "p_exact": 0.33,
+        "roll4_ex": 0.305,
+        "sens_sel": 0.7502,
+        "sens_off": 0.0208,
+        "goal_dist_ratio": 1.053,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2773
+      },
+      {
+        "step": 6000,
+        "z_exact": 0.68,
+        "p_exact": 0.3275,
+        "roll4_ex": 0.3475,
+        "sens_sel": 0.7505,
+        "sens_off": 0.0251,
+        "goal_dist_ratio": 1.042,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3047
+      },
+      {
+        "step": 8000,
+        "z_exact": 0.72,
+        "p_exact": 0.4075,
+        "roll4_ex": 0.32,
+        "sens_sel": 0.7503,
+        "sens_off": 0.0303,
+        "goal_dist_ratio": 1.0827,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2871
+      },
+      {
+        "step": 10000,
+        "z_exact": 0.6,
+        "p_exact": 0.33,
+        "roll4_ex": 0.3275,
+        "sens_sel": 0.7503,
+        "sens_off": 0.0355,
+        "goal_dist_ratio": 1.0308,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3086
+      },
+      {
+        "step": 12000,
+        "z_exact": 0.6,
+        "p_exact": 0.2775,
+        "roll4_ex": 0.37,
+        "sens_sel": 0.7506,
+        "sens_off": 0.0424,
+        "goal_dist_ratio": 1.1143,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2793
+      },
+      {
+        "step": 14000,
+        "z_exact": 0.72,
+        "p_exact": 0.3425,
+        "roll4_ex": 0.3275,
+        "sens_sel": 0.7501,
+        "sens_off": 0.0465,
+        "goal_dist_ratio": 1.0429,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3086
+      },
+      {
+        "step": 16000,
+        "z_exact": 0.36,
+        "p_exact": 0.4325,
+        "roll4_ex": 0.28,
+        "sens_sel": 0.7502,
+        "sens_off": 0.0509,
+        "goal_dist_ratio": 1.07,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3027
+      },
+      {
+        "step": 18000,
+        "z_exact": 0.72,
+        "p_exact": 0.2775,
+        "roll4_ex": 0.3025,
+        "sens_sel": 0.7503,
+        "sens_off": 0.0559,
+        "goal_dist_ratio": 1.0295,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2949
+      },
+      {
+        "step": 20000,
+        "z_exact": 0.48,
+        "p_exact": 0.4025,
+        "roll4_ex": 0.3425,
+        "sens_sel": 0.7501,
+        "sens_off": 0.0589,
+        "goal_dist_ratio": 1.0834,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2734
+      },
+      {
+        "step": 22000,
+        "z_exact": 0.64,
+        "p_exact": 0.375,
+        "roll4_ex": 0.34,
+        "sens_sel": 0.7503,
+        "sens_off": 0.0627,
+        "goal_dist_ratio": 1.0622,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3379
+      },
+      {
+        "step": 24000,
+        "z_exact": 0.88,
+        "p_exact": 0.275,
+        "roll4_ex": 0.3325,
+        "sens_sel": 0.7502,
+        "sens_off": 0.0643,
+        "goal_dist_ratio": 1.0232,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3125
+      }
+    ],
+    "summary": {
+      "z_exact_final": 0.88,
+      "z_exact_mean_late": 0.6667,
+      "sens_sel_final": 0.7502,
+      "sens_sel_mean_late": 0.7502,
+      "goal_hit_first": 0.0078,
+      "goal_hit_late": 0.0052,
+      "goal_factor_late": 0.3079,
+      "goal_dist_ratio_late": 1.0563
+    }
+  },
+  {
+    "job": {
+      "arm": "pure_novelty",
+      "seed": 3,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "pure_novelty",
+    "seed": 3,
+    "steps": 24000,
+    "wall_s": 162.2,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "p_exact": 0.0375,
+        "roll4_ex": 0.02,
+        "sens_sel": 0.2326,
+        "sens_off": 1.0596,
+        "goal_dist_ratio": 0.9753,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3457
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.44,
+        "p_exact": 0.3625,
+        "roll4_ex": 0.36,
+        "sens_sel": 0.7498,
+        "sens_off": 0.0483,
+        "goal_dist_ratio": 0.9774,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3203
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "p_exact": 0.9775,
+        "roll4_ex": 0.5725,
+        "sens_sel": 0.9909,
+        "sens_off": 0.0148,
+        "goal_dist_ratio": 1.0008,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3145
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0574,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3145
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.052,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2988
+      },
+      {
+        "step": 10000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0395,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2754
+      },
+      {
+        "step": 12000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0155,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3008
+      },
+      {
+        "step": 14000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0521,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2891
+      },
+      {
+        "step": 16000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.022,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2773
+      },
+      {
+        "step": 18000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0316,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2754
+      },
+      {
+        "step": 20000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.014,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3281
+      },
+      {
+        "step": 22000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0456,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.248
+      },
+      {
+        "step": 24000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0575,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2832
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0234,
+      "goal_hit_late": 0.0052,
+      "goal_factor_late": 0.2864,
+      "goal_dist_ratio_late": 1.039
+    }
+  },
+  {
+    "job": {
+      "arm": "pure_novelty",
+      "seed": 2,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "pure_novelty",
+    "seed": 2,
+    "steps": 24000,
+    "wall_s": 162.8,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "p_exact": 0.035,
+        "roll4_ex": 0.0125,
+        "sens_sel": 0.2246,
+        "sens_off": 1.0665,
+        "goal_dist_ratio": 0.9135,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.373
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.4,
+        "p_exact": 0.1475,
+        "roll4_ex": 0.095,
+        "sens_sel": 0.7476,
+        "sens_off": 0.0775,
+        "goal_dist_ratio": 1.0893,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3262
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.92,
+        "p_exact": 0.15,
+        "roll4_ex": 0.1075,
+        "sens_sel": 0.75,
+        "sens_off": 0.0489,
+        "goal_dist_ratio": 1.0312,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2949
+      },
+      {
+        "step": 6000,
+        "z_exact": 0.76,
+        "p_exact": 0.1575,
+        "roll4_ex": 0.1325,
+        "sens_sel": 0.744,
+        "sens_off": 0.0638,
+        "goal_dist_ratio": 1.0352,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2637
+      },
+      {
+        "step": 8000,
+        "z_exact": 0.84,
+        "p_exact": 0.1525,
+        "roll4_ex": 0.0925,
+        "sens_sel": 0.7309,
+        "sens_off": 0.0825,
+        "goal_dist_ratio": 1.0537,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2871
+      },
+      {
+        "step": 10000,
+        "z_exact": 0.72,
+        "p_exact": 0.1475,
+        "roll4_ex": 0.1275,
+        "sens_sel": 0.7229,
+        "sens_off": 0.0912,
+        "goal_dist_ratio": 1.0086,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3125
+      },
+      {
+        "step": 12000,
+        "z_exact": 0.8,
+        "p_exact": 0.17,
+        "roll4_ex": 0.1175,
+        "sens_sel": 0.7168,
+        "sens_off": 0.097,
+        "goal_dist_ratio": 1.0265,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2754
+      },
+      {
+        "step": 14000,
+        "z_exact": 0.84,
+        "p_exact": 0.1475,
+        "roll4_ex": 0.125,
+        "sens_sel": 0.7142,
+        "sens_off": 0.0988,
+        "goal_dist_ratio": 0.9775,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3496
+      },
+      {
+        "step": 16000,
+        "z_exact": 0.84,
+        "p_exact": 0.155,
+        "roll4_ex": 0.11,
+        "sens_sel": 0.7069,
+        "sens_off": 0.109,
+        "goal_dist_ratio": 0.9819,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3164
+      },
+      {
+        "step": 18000,
+        "z_exact": 0.68,
+        "p_exact": 0.18,
+        "roll4_ex": 0.105,
+        "sens_sel": 0.7015,
+        "sens_off": 0.1105,
+        "goal_dist_ratio": 1.0162,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3086
+      },
+      {
+        "step": 20000,
+        "z_exact": 0.76,
+        "p_exact": 0.1875,
+        "roll4_ex": 0.085,
+        "sens_sel": 0.7101,
+        "sens_off": 0.1077,
+        "goal_dist_ratio": 1.0762,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2871
+      },
+      {
+        "step": 22000,
+        "z_exact": 0.84,
+        "p_exact": 0.1675,
+        "roll4_ex": 0.1175,
+        "sens_sel": 0.7085,
+        "sens_off": 0.1121,
+        "goal_dist_ratio": 0.9993,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3203
+      },
+      {
+        "step": 24000,
+        "z_exact": 0.76,
+        "p_exact": 0.1625,
+        "roll4_ex": 0.1,
+        "sens_sel": 0.7064,
+        "sens_off": 0.1166,
+        "goal_dist_ratio": 1.0579,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2891
+      }
+    ],
+    "summary": {
+      "z_exact_final": 0.76,
+      "z_exact_mean_late": 0.7867,
+      "sens_sel_final": 0.7064,
+      "sens_sel_mean_late": 0.7083,
+      "goal_hit_first": 0.0156,
+      "goal_hit_late": 0.0026,
+      "goal_factor_late": 0.2988,
+      "goal_dist_ratio_late": 1.0445
+    }
+  },
+  {
+    "job": {
+      "arm": "pure_novelty",
+      "seed": 1,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "pure_novelty",
+    "seed": 1,
+    "steps": 24000,
+    "wall_s": 163.0,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.6,
+        "p_exact": 0.04,
+        "roll4_ex": 0.015,
+        "sens_sel": 0.2716,
+        "sens_off": 0.9056,
+        "goal_dist_ratio": 1.044,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.332
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.48,
+        "p_exact": 0.1075,
+        "roll4_ex": 0.045,
+        "sens_sel": 0.4613,
+        "sens_off": 0.248,
+        "goal_dist_ratio": 1.0379,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3223
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.52,
+        "p_exact": 0.1475,
+        "roll4_ex": 0.1225,
+        "sens_sel": 0.5562,
+        "sens_off": 0.1034,
+        "goal_dist_ratio": 1.0498,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2949
+      },
+      {
+        "step": 6000,
+        "z_exact": 0.52,
+        "p_exact": 0.1475,
+        "roll4_ex": 0.095,
+        "sens_sel": 0.7504,
+        "sens_off": 0.0192,
+        "goal_dist_ratio": 1.0237,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.293
+      },
+      {
+        "step": 8000,
+        "z_exact": 0.24,
+        "p_exact": 0.33,
+        "roll4_ex": 0.37,
+        "sens_sel": 0.7504,
+        "sens_off": 0.0259,
+        "goal_dist_ratio": 1.0688,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2891
+      },
+      {
+        "step": 10000,
+        "z_exact": 0.96,
+        "p_exact": 0.3025,
+        "roll4_ex": 0.37,
+        "sens_sel": 0.7549,
+        "sens_off": 0.0302,
+        "goal_dist_ratio": 0.9892,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2676
+      },
+      {
+        "step": 12000,
+        "z_exact": 0.64,
+        "p_exact": 0.3375,
+        "roll4_ex": 0.3475,
+        "sens_sel": 0.7671,
+        "sens_off": 0.0343,
+        "goal_dist_ratio": 1.0509,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2988
+      },
+      {
+        "step": 14000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0017,
+        "goal_dist_ratio": 1.0443,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2773
+      },
+      {
+        "step": 16000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 0.9806,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3164
+      },
+      {
+        "step": 18000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0153,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2832
+      },
+      {
+        "step": 20000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0286,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.293
+      },
+      {
+        "step": 22000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 0.9909,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3086
+      },
+      {
+        "step": 24000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 0.9994,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2871
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0156,
+      "goal_hit_late": 0.0052,
+      "goal_factor_late": 0.2962,
+      "goal_dist_ratio_late": 1.0063
+    }
+  },
+  {
+    "job": {
+      "arm": "random_explore",
+      "seed": 1,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "random_explore",
+    "seed": 1,
+    "steps": 24000,
+    "wall_s": 95.3,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.6,
+        "p_exact": 0.04,
+        "roll4_ex": 0.015,
+        "sens_sel": 0.2716,
+        "sens_off": 0.9056,
+        "goal_dist_ratio": 1.044,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.332
+      },
+      {
+        "step": 2000,
+        "z_exact": 1.0,
+        "p_exact": 0.68,
+        "roll4_ex": 0.3275,
+        "sens_sel": 0.8518,
+        "sens_off": 0.0745,
+        "goal_dist_ratio": 1.0739,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2695
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 0.9999,
+        "sens_off": 0.0022,
+        "goal_dist_ratio": 1.0529,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2852
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0275,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.291
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0058,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3125
+      },
+      {
+        "step": 10000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0673,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2734
+      },
+      {
+        "step": 12000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0329,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2832
+      },
+      {
+        "step": 14000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0437,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2637
+      },
+      {
+        "step": 16000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0353,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3008
+      },
+      {
+        "step": 18000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0283,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2871
+      },
+      {
+        "step": 20000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0097,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.291
+      },
+      {
+        "step": 22000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0204,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2949
+      },
+      {
+        "step": 24000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0568,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2871
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0,
+      "goal_hit_late": 0.0104,
+      "goal_factor_late": 0.291,
+      "goal_dist_ratio_late": 1.029
+    }
+  },
+  {
+    "job": {
+      "arm": "random_explore",
+      "seed": 0,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "random_explore",
+    "seed": 0,
+    "steps": 24000,
+    "wall_s": 95.7,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.56,
+        "p_exact": 0.0325,
+        "roll4_ex": 0.01,
+        "sens_sel": 0.1822,
+        "sens_off": 1.2328,
+        "goal_dist_ratio": 1.0307,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3281
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.36,
+        "p_exact": 0.325,
+        "roll4_ex": 0.3275,
+        "sens_sel": 0.7501,
+        "sens_off": 0.021,
+        "goal_dist_ratio": 1.0153,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3184
+      },
+      {
+        "step": 4000,
+        "z_exact": 0.8,
+        "p_exact": 0.3925,
+        "roll4_ex": 0.3275,
+        "sens_sel": 0.7868,
+        "sens_off": 0.0207,
+        "goal_dist_ratio": 1.0318,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3125
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0518,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3105
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.072,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2344
+      },
+      {
+        "step": 10000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 0.9856,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3574
+      },
+      {
+        "step": 12000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.033,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2871
+      },
+      {
+        "step": 14000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 0.9922,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3164
+      },
+      {
+        "step": 16000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0178,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.291
+      },
+      {
+        "step": 18000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0322,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.291
+      },
+      {
+        "step": 20000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.007,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2773
+      },
+      {
+        "step": 22000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.021,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3184
+      },
+      {
+        "step": 24000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0004,
+        "goal_dist_ratio": 0.9859,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3105
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0156,
+      "goal_hit_late": 0.013,
+      "goal_factor_late": 0.3021,
+      "goal_dist_ratio_late": 1.0046
+    }
+  },
+  {
+    "job": {
+      "arm": "random_explore",
+      "seed": 2,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "random_explore",
+    "seed": 2,
+    "steps": 24000,
+    "wall_s": 95.5,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "p_exact": 0.035,
+        "roll4_ex": 0.0125,
+        "sens_sel": 0.2246,
+        "sens_off": 1.0665,
+        "goal_dist_ratio": 0.9135,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.373
+      },
+      {
+        "step": 2000,
+        "z_exact": 1.0,
+        "p_exact": 0.825,
+        "roll4_ex": 0.54,
+        "sens_sel": 0.9998,
+        "sens_off": 0.0022,
+        "goal_dist_ratio": 1.0338,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3242
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 0.985,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3008
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0007,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.3262
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 0.9911,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3008
+      },
+      {
+        "step": 10000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0334,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2969
+      },
+      {
+        "step": 12000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 0.9888,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2988
+      },
+      {
+        "step": 14000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0073,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3145
+      },
+      {
+        "step": 16000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0004,
+        "goal_dist_ratio": 1.0068,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3008
+      },
+      {
+        "step": 18000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0471,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2637
+      },
+      {
+        "step": 20000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0003,
+        "goal_dist_ratio": 1.0083,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2852
+      },
+      {
+        "step": 22000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0003,
+        "goal_dist_ratio": 1.0518,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2773
+      },
+      {
+        "step": 24000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0623,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2734
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0,
+      "goal_hit_late": 0.0078,
+      "goal_factor_late": 0.2786,
+      "goal_dist_ratio_late": 1.0408
+    }
+  },
+  {
+    "job": {
+      "arm": "random_explore",
+      "seed": 3,
+      "steps": 24000,
+      "eval_every": 2000
+    },
+    "arm": "random_explore",
+    "seed": 3,
+    "steps": 24000,
+    "wall_s": 95.3,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.44,
+        "p_exact": 0.0375,
+        "roll4_ex": 0.02,
+        "sens_sel": 0.2326,
+        "sens_off": 1.0596,
+        "goal_dist_ratio": 0.9753,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3457
+      },
+      {
+        "step": 2000,
+        "z_exact": 1.0,
+        "p_exact": 0.8,
+        "roll4_ex": 0.46,
+        "sens_sel": 0.9734,
+        "sens_off": 0.0189,
+        "goal_dist_ratio": 1.0321,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3184
+      },
+      {
+        "step": 4000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0344,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.291
+      },
+      {
+        "step": 6000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0478,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2617
+      },
+      {
+        "step": 8000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.0586,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.291
+      },
+      {
+        "step": 10000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 0.9977,
+        "goal_exact_hit": 0.0234,
+        "goal_factor_acc": 0.3262
+      },
+      {
+        "step": 12000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0001,
+        "goal_dist_ratio": 1.056,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.2695
+      },
+      {
+        "step": 14000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0296,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3047
+      },
+      {
+        "step": 16000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0086,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.3066
+      },
+      {
+        "step": 18000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.0441,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2598
+      },
+      {
+        "step": 20000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0064,
+        "goal_exact_hit": 0.0156,
+        "goal_factor_acc": 0.2871
+      },
+      {
+        "step": 22000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0,
+        "goal_dist_ratio": 1.0201,
+        "goal_exact_hit": 0.0078,
+        "goal_factor_acc": 0.3242
+      },
+      {
+        "step": 24000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "roll4_ex": 1.0,
+        "sens_sel": 1.0,
+        "sens_off": 0.0002,
+        "goal_dist_ratio": 1.02,
+        "goal_exact_hit": 0.0,
+        "goal_factor_acc": 0.2715
+      }
+    ],
+    "summary": {
+      "z_exact_final": 1.0,
+      "z_exact_mean_late": 1.0,
+      "sens_sel_final": 1.0,
+      "sens_sel_mean_late": 1.0,
+      "goal_hit_first": 0.0156,
+      "goal_hit_late": 0.0078,
+      "goal_factor_late": 0.2943,
+      "goal_dist_ratio_late": 1.0155
+    }
+  }
+]
