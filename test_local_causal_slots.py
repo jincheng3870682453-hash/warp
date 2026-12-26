@@ -9,6 +9,13 @@ from research.pure_mse_adapt_test import (
 )
 
 
+def test_purifier_zero_init_is_exact_identity():
+    from research.latent_purifier_lab import PerSlotPurifier
+    pur = PerSlotPurifier(k=4, l=4, nonlin=True)
+    z = torch.randn(32, 4, 4)
+    assert torch.equal(pur(z), z)
+
+
 def test_local_predictor_near_identity_and_action_isolation():
     torch.manual_seed(0)
     k, l = 4, 4
