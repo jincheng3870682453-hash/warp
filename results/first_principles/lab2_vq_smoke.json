@@ -1,0 +1,76 @@
+[
+ {
+  "tag": "vqsmoke2",
+  "kind": "vq_corr2",
+  "beta": 4.0,
+  "ws": 4242,
+  "W": 16,
+  "dz": 64,
+  "hor": 4,
+  "T": 500,
+  "seed": 0,
+  "ema": 0.99,
+  "wd": 0.0,
+  "kw": {
+   "lr": 0.0006,
+   "mkw": {
+    "K_cb": 32,
+    "dh": 32,
+    "dc": 24,
+    "lags": [
+     -4,
+     -3,
+     -2,
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "final": {
+   "lin_M": 0.1523,
+   "km_ari": 0.0453,
+   "erank": 5.74,
+   "R2_D": -0.6944,
+   "code_ari_direct": 0.0472,
+   "code_used": 15,
+   "lin_M_quant": 0.1426
+  },
+  "trace": {},
+  "sec": 0.5
+ },
+ {
+  "tag": "vqsmoke2",
+  "kind": "vq_mlp",
+  "beta": 4.0,
+  "ws": 4242,
+  "W": 16,
+  "dz": 64,
+  "hor": 4,
+  "T": 500,
+  "seed": 0,
+  "ema": 0.99,
+  "wd": 0.0,
+  "kw": {
+   "lr": 0.0006,
+   "mkw": {
+    "K_cb": 32,
+    "dh": 32
+   }
+  },
+  "final": {
+   "lin_M": 0.1299,
+   "km_ari": 0.0418,
+   "erank": 1.34,
+   "R2_D": -1.7689,
+   "code_ari_direct": 0.0304,
+   "code_used": 13,
+   "lin_M_quant": 0.2646
+  },
+  "trace": {},
+  "sec": 0.2
+ }
+]

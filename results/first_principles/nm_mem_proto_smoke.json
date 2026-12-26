@@ -1,0 +1,142 @@
+[
+  {
+    "mech": "prototype_dict",
+    "kw": {
+      "lags": [
+        1
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {
+        "Kp": 16,
+        "alpha_loo": 1.0
+      }
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 2000,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.1152,
+      "km_ari": 0.0023,
+      "erank": 1.08,
+      "z_std": 2.1447,
+      "top1_var": 0.9862,
+      "route_ari_direct": 0.0013,
+      "route_max_share": 0.6973,
+      "loss": 0.16311
+    },
+    "trace": {},
+    "sec": 0.9,
+    "run_tag": "mpsmoke"
+  },
+  {
+    "mech": "prototype_dict",
+    "kw": {
+      "lags": [
+        1
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {
+        "Kp": 32,
+        "alpha_loo": 0.0
+      }
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 2000,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.1572,
+      "km_ari": -0.003,
+      "erank": 1.0,
+      "z_std": 0.1015,
+      "top1_var": 1.0,
+      "route_ari_direct": 0.0,
+      "route_max_share": 1.0,
+      "loss": 0.0
+    },
+    "trace": {},
+    "sec": 0.8,
+    "run_tag": "mpsmoke"
+  },
+  {
+    "mech": "mem_retrieval",
+    "kw": {
+      "lags": [
+        1
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {
+        "temp": 0.1,
+        "beta_r": 0.7
+      }
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 2000,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.1182,
+      "km_ari": -0.0011,
+      "erank": 12.31,
+      "z_std": 2.647,
+      "top1_var": 0.1668,
+      "loss": 0.01013
+    },
+    "trace": {},
+    "sec": 0.9,
+    "run_tag": "mpsmoke"
+  },
+  {
+    "mech": "mem_retrieval",
+    "kw": {
+      "lags": [
+        1
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {
+        "temp": 0.05,
+        "beta_r": 1.0
+      }
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 2000,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.1426,
+      "km_ari": 0.0023,
+      "erank": 5.72,
+      "z_std": 4.8104,
+      "top1_var": 0.3453,
+      "loss": 0.16103
+    },
+    "trace": {},
+    "sec": 0.9,
+    "run_tag": "mpsmoke"
+  }
+]

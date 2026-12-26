@@ -1,0 +1,36 @@
+[
+  {
+    "mech": "baseline",
+    "kw": {
+      "lags": [
+        1
+      ],
+      "dz": 64,
+      "hid": 256,
+      "ema": 0.99,
+      "lr": 0.0015,
+      "wd": 0.0,
+      "hor": 4,
+      "bs": 128,
+      "mkw": {
+        "muon_lr": 0.01,
+        "opt_kind": "muon"
+      }
+    },
+    "beta": 0.05,
+    "world_seed": 4242,
+    "T": 1000,
+    "seed": 0,
+    "final": {
+      "lin_M": 0.168,
+      "km_ari": -0.001,
+      "erank": 24.3,
+      "z_std": 589.1547,
+      "top1_var": 0.0996,
+      "loss": 6360.75781
+    },
+    "trace": {},
+    "sec": 0.7,
+    "run_tag": "musmoke"
+  }
+]
