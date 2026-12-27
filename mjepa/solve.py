@@ -1,4 +1,5 @@
-"""根问题修复后的完整复验：纹理抑制前端 + 宽钥匙岭回归头。python -m mjepa.solve 新目录名"""
+"""根问题修复后的完整复验：纹理抑制前端 + 宽钥匙岭回归头。python -m mjepa.solve 新目录名
+wide 组走 core.WideMJEPA 的正式路径，权重与 per 组相同，两组数字应当一致。"""
 import json
 import sys
 import time
@@ -7,6 +8,7 @@ from pathlib import Path
 import torch
 
 from mjepa.bgfit import ridge, static, suppress
+from mjepa.core import WideMJEPA
 from mjepa.forks import ROOT, SHORT, bank, frames, metrics
 from mjepa.innovation import SEEDS, TRAIN, digest, load
 from mjepa.keypath import make_keys
@@ -32,6 +34,13 @@ def predict_head(k, heads, c):
     if isinstance(heads, list):
         return torch.stack([c + k[:, j] @ heads[j].T for j in range(len(SHORT))], 1)
     return c[:, None] + k @ heads.T
+
+
+def predict_model(m, past, heads, c):
+    """heads 是岭回归权重时走本地头；是装好头的 WideMJEPA 时走 core 的正式路径。两条路应当给出同一组数。"""
+    if isinstance(heads, WideMJEPA):
+        return heads.predict_from_past(past)
+    return predict_head(KEYS(m, past), heads, c)
 
 
 @torch.no_grad()
@@ -71,7 +80,7 @@ def holdout(m, heads, linear, read, task, seed, one_ball, on):
         blocks.append([*past, current, torch.stack(target, 1), torch.stack(truth, 1)])
     a, b, c, now, target, xy = [torch.cat([v.unflatten(0, (2, 256)) for v in vs], 1).flatten(0, 1)
                                 for vs in zip(*blocks)]
-    preds = {'model': predict_head(KEYS(m, [a, b, c]), heads, c),
+    preds = {'model': predict_model(m, [a, b, c], heads, c),
              'three_frame': linear(torch.cat([a, b, c], 1)).view_as(target),
              'copy': now[:, None].expand_as(target), 'real': target}
     out = {}
@@ -93,7 +102,7 @@ def stress(m, heads, linear, clean_read, matched_read, mu, bg, on):
         obs, future = clean(obs, on), clean(future, on)
         past = m.encode(obs.flatten(0, 1)).view(len(obs), 3, -1)
         lin = linear(past.flatten(1)).view(len(obs), 4, -1)[:, SHORT.index(4)]
-        model = predict_head(KEYS(m, list(past.unbind(1))), heads, past[:, 2])[:, SHORT.index(4)]
+        model = predict_model(m, list(past.unbind(1)), heads, past[:, 2])[:, SHORT.index(4)]
         parts = [m.target_encode(future), m.target_encode(obs[:, 2]), lin, model, xy]
         blocks.append([p.view(2, -1, p.shape[-1]) for p in parts])
     values = [torch.cat(v, 1) for v in zip(*blocks)]
@@ -116,7 +125,8 @@ def main(dest):
     start = time.perf_counter()
     report = {'config': dict(source=SOURCE.name, seeds=SEEDS, stress=STRESS, test_seeds=list(range(TEST, TEST + 4)),
                              head='wide key (raw three embeddings + relu(phi)), ridge 0.01',
-                             front='single-frame robust bilinear texture suppression'), 'runs': []}
+                             front='single-frame robust bilinear texture suppression',
+                             wide='per-span head loaded into core.WideMJEPA (wide_s{seed}.pt)'), 'runs': []}
     for row in [next(r for r in json.loads((SOURCE / 'scores.json').read_text(encoding='utf-8'))['runs']
                      if r.get('checkpoint') == f'signed_s{s}.pt') for s in SEEDS]:
         path = SOURCE / row['checkpoint']
@@ -129,15 +139,26 @@ def main(dest):
         head = out / f'head_s{seed}.pt'
         torch.save({'shared': heads['shared'].cpu(), 'per': [h.cpu() for h in heads['per']],
                     'seed': seed, 'horizons': SHORT}, head)
-        for name, on in (('shared', False), ('shared', True), ('per', True)):
+        # 正式路径：同一组末层装进 WideMJEPA，存成单文件检查点，并确认读回后预测逐位相同。
+        wide = WideMJEPA.from_base(m).set_head(heads['per'])
+        wide_path = out / f'wide_s{seed}.pt'
+        torch.save(dict(model=wide.state_dict(), horizons=SHORT, mode='signed', seed=seed,
+                        parent_sha256=row['sha256']), wide_path)
+        probe = torch.rand(16, 3, 1, 64, 64, generator=torch.Generator().manual_seed(seed)).to(DEV)
+        probe = list(m.encode(probe.flatten(0, 1)).unflatten(0, (16, 3)).unbind(1))
+        assert torch.equal(WideMJEPA.load(wide_path, DEV).predict_from_past(probe), wide.predict_from_past(probe))
+        wide_digest = digest(wide_path)
+        for name, weights, on in (('shared', heads['shared'], False), ('shared', heads['shared'], True),
+                                  ('per', heads['per'], True), ('wide', wide, True)):
             clean_read, matched_read = readout(m, 0., on), readout(m, .15, on)
-            tests = {task + suffix: holdout(m, heads[name], linear, clean_read, task, TEST + 2 * i + j, bool(j), on)
+            tests = {task + suffix: holdout(m, weights, linear, clean_read, task, TEST + 2 * i + j, bool(j), on)
                      for i, task in enumerate(TASKS) for j, suffix in enumerate(('', '_one'))}
-            transfer = {f'mu={mu},bg={bg}': stress(m, heads[name], linear, clean_read,
+            transfer = {f'mu={mu},bg={bg}': stress(m, weights, linear, clean_read,
                                                    matched_read if bg else clean_read, mu, bg, on)
                         for mu, bg in STRESS}
             report['runs'].append({'seed': seed, 'head_kind': name, 'suppress': on, 'tests': tests, 'transfer': transfer,
-                                   'head': head.name, 'head_sha256': digest(head)})
+                                   'head': head.name, 'head_sha256': digest(head),
+                                   'wide': wide_path.name, 'wide_sha256': wide_digest})
             print(f'== seed {seed}  头={name}  抑制={on}  {round(time.perf_counter() - start, 1)}s', flush=True)
             for task, rows in tests.items():
                 print('  ', task, ' | '.join(
