@@ -37,12 +37,11 @@ def decoder(m):
     return ridge(torch.cat(samples), torch.cat(labels))
 
 
-def physics(m, mu=.08, bg=0.):
-    w = World(seed=60117, mu=mu, e=1, bg_persist=bg, bg_fresh=0, vscale=1)
+def physics_frames(mu, bg, seed):
+    w = World(seed=seed, mu=mu, e=1, bg_persist=bg, bg_fresh=0, vscale=1)
     # 用原模拟器的衰减和子步积分逆推历史；t=0 之后实际调用 step，不用解析未来。
     q = 1 - mu/SUB
     stride = sum(q**i for i in range(1, SUB+1))/SUB
-    parts = []
     for _ in range(PAIRS//256):
         n = 256
         w.reset(2*n)
@@ -62,14 +61,21 @@ def physics(m, mu=.08, bg=0.):
         inputs = torch.stack([past.render(), past.step(zero), current], 1).to(DEV)
         past.step(zero)
         assert np.allclose(past.st, w.st, atol=5e-5)
+        for _ in range(4):
+            future = w.step(zero)
+        yield inputs, future.to(DEV), center(w)
+
+
+def physics(m, mu=.08, bg=0.):
+    parts = []
+    for inputs, future, xy in physics_frames(mu, bg, 60117):
+        n = len(inputs)//2
         z = m.encode(inputs.flatten(0,1)).view(2,n,3,-1)
         p4 = forecast(m, inputs, 'signed', 'direct')[4]
         s = predict(m, [u.flatten(0,1) for u in z.unbind(2)],
                     torch.full((2*n,), SHORT.index(4), device=DEV), 'signed', True)
         assert torch.allclose(p4, s, atol=2e-6)
-        for _ in range(4):
-            future = w.step(zero)
-        parts.append([*z.unbind(2), m.encode(future.to(DEV)).view(2,n,-1), center(w).view(2,n,2)])
+        parts.append([*z.unbind(2), m.encode(future).view(2,n,-1), xy.view(2,n,2)])
     return dict(zip((-2,-1,0,4,'xy'), (torch.cat(seq, 1) for seq in zip(*parts))))
 
 
