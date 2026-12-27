@@ -1,0 +1,933 @@
+{
+  "config": {
+    "task": "velocity",
+    "train": 16384,
+    "pairs": 2048,
+    "test_seed": 81017,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "steps": 600,
+    "batch": 128,
+    "lr": 0.001,
+    "times": [
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      4,
+      8,
+      16,
+      64
+    ],
+    "train_seeds": [
+      21000,
+      21001,
+      21002
+    ],
+    "history": [
+      -2,
+      -1,
+      0
+    ],
+    "input": "frozen single-frame student (memory off)",
+    "physics": "analytic, zero action, elastic walls, no friction/noise",
+    "optimizer": "AdamW wd=1e-4 clip=2",
+    "loss": "joint four-horizon MSE",
+    "device": "NVIDIA GeForce RTX 4060",
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.6",
+    "files": {
+      "core.py": "d72177ee5ba0d1ed9bd90d6536b51a1d21693ba9a533abdadf9c6393f47a41bb",
+      "forks.py": "50b9299c0d9e2616613ffd82e20ee22980428b9cc60ba7df3475593d259dbf03",
+      "innovation.py": "a3f8625756302cfaa091b88e8db8c4ddad75b8311334e289a2cd1c462b488aa9",
+      "selfcheck.py": "ce2f0d931d8da247626432003c4cc10ff145232ef9841f1d29e14427fedef229",
+      "train.py": "aa8eda4bf3e779c59954ab7395f3cd5522752a790d7d861f7df6889c0d2cd8f3",
+      "world.py": "b19eb7754acc21b919bec0897e0a6d348ab91057bf315a51093c5bd523f521ad",
+      "world_check.py": "4d359541f87a11b32d46554001262b4120a5f6b2d947cd4be6f2a54a9e65f129",
+      "mjepa_失忆对照.pt": "998f03d4f01b468068ae2526aa525e2b82867b37cd7de1780ca2aced918d0406",
+      "mjepa_有记忆.pt": "bcbfecc447748fc62cf349fc6f4459866dd048d162d857e9fdc32bbea9c67592"
+    }
+  },
+  "copy": {
+    "choice": 0.5,
+    "match": 0.5,
+    "delta_skill": 0.0,
+    "mse": 0.007426209675645265,
+    "swapped_mse": 0.007426209675645265,
+    "equal_target_pairs": 0
+  },
+  "linear": {
+    "choice": 0.919189453125,
+    "match": 0.98828125,
+    "delta_skill": 0.01106602068460305,
+    "mse": 0.008967543986361834,
+    "swapped_mse": 0.018781104564396647,
+    "equal_target_pairs": 0
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "repeat",
+      "skip": false,
+      "h4": {
+        "choice": 0.5,
+        "match": 0.5,
+        "delta_skill": 0.0,
+        "mse": 0.0060576808688152,
+        "swapped_mse": 0.0060576808688152,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.5,
+        "match": 0.5,
+        "delta_skill": 0.0,
+        "mse": 0.011002317211655316,
+        "swapped_mse": 0.011002317211655316,
+        "equal_target_pairs": 0
+      },
+      "checkpoint": "repeat_0.pt",
+      "sha256": "269f3826c233ea35836a29c8c278b88fec59207cec58730e40e877957a52eb94"
+    },
+    {
+      "seed": 0,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "raw",
+      "skip": false,
+      "h4": {
+        "choice": 0.861328125,
+        "match": 0.99658203125,
+        "delta_skill": 0.4015089633914305,
+        "mse": 0.003918461998762486,
+        "swapped_mse": 0.007729748967212439,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.819580078125,
+        "match": 0.9873046875,
+        "delta_skill": -1.126369885705496,
+        "mse": 0.04582018812113745,
+        "swapped_mse": 0.05991338541554846,
+        "equal_target_pairs": 0
+      },
+      "checkpoint": "raw_0.pt",
+      "sha256": "1886ceb8238b4ff61bbc671852f2206aba43b0e1e69cd2e8cce71243e179c300"
+    },
+    {
+      "seed": 0,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "delta",
+      "skip": false,
+      "h4": {
+        "choice": 0.9765625,
+        "match": 0.998046875,
+        "delta_skill": 0.6682211307437445,
+        "mse": 0.002134107976715,
+        "swapped_mse": 0.009578610622388292,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.827392578125,
+        "match": 0.908203125,
+        "delta_skill": -5.126524754679587,
+        "mse": 0.05646145751020326,
+        "swapped_mse": 0.06393652954221055,
+        "equal_target_pairs": 0
+      },
+      "checkpoint": "delta_0.pt",
+      "sha256": "757c10c38c1116f3b60bdce895aec1444614f69baa9a4e48fc3836aa45faf3e2"
+    },
+    {
+      "seed": 0,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "raw",
+      "skip": true,
+      "h4": {
+        "choice": 0.8828125,
+        "match": 0.99609375,
+        "delta_skill": 0.42991183780771736,
+        "mse": 0.003785546721368673,
+        "swapped_mse": 0.008053873887586827,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.7578125,
+        "match": 0.9833984375,
+        "delta_skill": 0.2797775081754226,
+        "mse": 0.009019891959746907,
+        "swapped_mse": 0.013879453472071038,
+        "equal_target_pairs": 0
+      },
+      "checkpoint": "raw_1.pt",
+      "sha256": "b23773ac1ee67914b9a0767b22c21410a0f04364441a6aca53eec84eb02195c7"
+    },
+    {
+      "seed": 0,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "delta",
+      "skip": true,
+      "h4": {
+        "choice": 0.98193359375,
+        "match": 0.99853515625,
+        "delta_skill": 0.6964674024305453,
+        "mse": 0.001977453263491851,
+        "swapped_mse": 0.009863706678708027,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.91357421875,
+        "match": 0.96484375,
+        "delta_skill": -4.911357771253524,
+        "mse": 0.04655178290649088,
+        "swapped_mse": 0.05573421726909811,
+        "equal_target_pairs": 0
+      },
+      "checkpoint": "delta_1.pt",
+      "sha256": "bcc0e226993f6e89623bf5c13f482f1a3ee1012f8a7adc8a9933552c2becb253"
+    },
+    {
+      "seed": 0,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "repeat",
+      "skip": false,
+      "h4": {
+        "choice": 0.5,
+        "match": 0.5,
+        "delta_skill": 0.0,
+        "mse": 0.0060564984180903015,
+        "swapped_mse": 0.0060564984180903015,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.5,
+        "match": 0.5,
+        "delta_skill": 0.0,
+        "mse": 0.01134001926691291,
+        "swapped_mse": 0.01134001926691291,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 0,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "raw",
+      "skip": false,
+      "h4": {
+        "choice": 0.825927734375,
+        "match": 0.99560546875,
+        "delta_skill": 0.35841252132719126,
+        "mse": 0.004219940858404537,
+        "swapped_mse": 0.007439500174063083,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.785400390625,
+        "match": 0.9833984375,
+        "delta_skill": -0.6815008290633939,
+        "mse": 0.04356369266991092,
+        "swapped_mse": 0.05465767748542503,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 0,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "delta",
+      "skip": false,
+      "h4": {
+        "choice": 0.96875,
+        "match": 0.99853515625,
+        "delta_skill": 0.5956804043522124,
+        "mse": 0.002549478074340657,
+        "swapped_mse": 0.009142010025844447,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.849853515625,
+        "match": 0.93701171875,
+        "delta_skill": -9.114047771851688,
+        "mse": 0.08491889763103494,
+        "swapped_mse": 0.09289002087850635,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 0,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "raw",
+      "skip": true,
+      "h4": {
+        "choice": 0.79736328125,
+        "match": 0.99462890625,
+        "delta_skill": 0.32855798438338324,
+        "mse": 0.004394387963769906,
+        "swapped_mse": 0.0073038422997337826,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.685791015625,
+        "match": 0.96923828125,
+        "delta_skill": 0.2117555812064329,
+        "mse": 0.010256410694526413,
+        "swapped_mse": 0.013819075456942626,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 0,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "delta",
+      "skip": true,
+      "h4": {
+        "choice": 0.961181640625,
+        "match": 0.9990234375,
+        "delta_skill": 0.5762329327614555,
+        "mse": 0.0027284700944594335,
+        "swapped_mse": 0.009104596800489674,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.90087890625,
+        "match": 0.9677734375,
+        "delta_skill": -4.335632862825181,
+        "mse": 0.042296903834219794,
+        "swapped_mse": 0.051898575995859675,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 1,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "repeat",
+      "skip": false,
+      "h4": {
+        "choice": 0.5,
+        "match": 0.5,
+        "delta_skill": 0.0,
+        "mse": 0.006044998815019068,
+        "swapped_mse": 0.006044998815019068,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.5,
+        "match": 0.5,
+        "delta_skill": 0.0,
+        "mse": 0.011054293104298382,
+        "swapped_mse": 0.011054293104298382,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 1,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "raw",
+      "skip": false,
+      "h4": {
+        "choice": 0.867919921875,
+        "match": 0.99658203125,
+        "delta_skill": 0.3979230686347739,
+        "mse": 0.0038554609706809594,
+        "swapped_mse": 0.007695592633503712,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.831298828125,
+        "match": 0.98876953125,
+        "delta_skill": -1.2160842552653057,
+        "mse": 0.03720610530804794,
+        "swapped_mse": 0.05158052202118367,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 1,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "delta",
+      "skip": false,
+      "h4": {
+        "choice": 0.9775390625,
+        "match": 0.998046875,
+        "delta_skill": 0.6650036267715611,
+        "mse": 0.0021319935793943003,
+        "swapped_mse": 0.009473454763553282,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.82763671875,
+        "match": 0.8955078125,
+        "delta_skill": -5.034249178238247,
+        "mse": 0.053284461424933295,
+        "swapped_mse": 0.06071335356350041,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 1,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "raw",
+      "skip": true,
+      "h4": {
+        "choice": 0.880859375,
+        "match": 0.99560546875,
+        "delta_skill": 0.41940794775689116,
+        "mse": 0.0037972676382904773,
+        "swapped_mse": 0.007929564553922953,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.73583984375,
+        "match": 0.984375,
+        "delta_skill": 0.2670047555204773,
+        "mse": 0.009090754107012988,
+        "swapped_mse": 0.013744237560974128,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 1,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "delta",
+      "skip": true,
+      "h4": {
+        "choice": 0.981201171875,
+        "match": 0.99853515625,
+        "delta_skill": 0.6992481560882169,
+        "mse": 0.0019804752319458707,
+        "swapped_mse": 0.009857482170909279,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.90087890625,
+        "match": 0.9599609375,
+        "delta_skill": -6.443213235321619,
+        "mse": 0.05824806246743172,
+        "swapped_mse": 0.0669890060849491,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 1,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "repeat",
+      "skip": false,
+      "h4": {
+        "choice": 0.5,
+        "match": 0.5,
+        "delta_skill": 0.0,
+        "mse": 0.006034312356707334,
+        "swapped_mse": 0.006034312356707334,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.5,
+        "match": 0.5,
+        "delta_skill": 0.0,
+        "mse": 0.01112010412158736,
+        "swapped_mse": 0.01112010412158736,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 1,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "raw",
+      "skip": false,
+      "h4": {
+        "choice": 0.828125,
+        "match": 0.9951171875,
+        "delta_skill": 0.3544798935455217,
+        "mse": 0.0041032578949678,
+        "swapped_mse": 0.00736621412874515,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.82373046875,
+        "match": 0.9853515625,
+        "delta_skill": -2.836953698512505,
+        "mse": 0.062269611546933626,
+        "swapped_mse": 0.07648967512027657,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 1,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "delta",
+      "skip": false,
+      "h4": {
+        "choice": 0.966552734375,
+        "match": 0.99853515625,
+        "delta_skill": 0.5916096425633695,
+        "mse": 0.0025716162114321557,
+        "swapped_mse": 0.00902183628889787,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.832275390625,
+        "match": 0.92822265625,
+        "delta_skill": -3.7483064950193787,
+        "mse": 0.04437353458101723,
+        "swapped_mse": 0.05194049066322254,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 1,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "raw",
+      "skip": true,
+      "h4": {
+        "choice": 0.79638671875,
+        "match": 0.9951171875,
+        "delta_skill": 0.30839751196180465,
+        "mse": 0.004415173917008611,
+        "swapped_mse": 0.007163278708334171,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.69970703125,
+        "match": 0.97314453125,
+        "delta_skill": 0.1853153869101919,
+        "mse": 0.010004466573586099,
+        "swapped_mse": 0.0136615361829495,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 1,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "delta",
+      "skip": true,
+      "h4": {
+        "choice": 0.956787109375,
+        "match": 0.9990234375,
+        "delta_skill": 0.5643170629908223,
+        "mse": 0.002794646477337137,
+        "swapped_mse": 0.008961790683272214,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.89013671875,
+        "match": 0.962890625,
+        "delta_skill": -4.378216442947247,
+        "mse": 0.04373355947835039,
+        "swapped_mse": 0.05248268538394548,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 2,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "repeat",
+      "skip": false,
+      "h4": {
+        "choice": 0.5,
+        "match": 0.5,
+        "delta_skill": 0.0,
+        "mse": 0.006048362056784622,
+        "swapped_mse": 0.006048362056784622,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.5,
+        "match": 0.5,
+        "delta_skill": 0.0,
+        "mse": 0.010860749770367639,
+        "swapped_mse": 0.010860749770367639,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 2,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "raw",
+      "skip": false,
+      "h4": {
+        "choice": 0.87158203125,
+        "match": 0.99609375,
+        "delta_skill": 0.4011684396157673,
+        "mse": 0.0038738188981376335,
+        "swapped_mse": 0.007775927503326776,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.849609375,
+        "match": 0.98828125,
+        "delta_skill": -1.3091600508717351,
+        "mse": 0.04296758519159869,
+        "swapped_mse": 0.05820017283736703,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 2,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "delta",
+      "skip": false,
+      "h4": {
+        "choice": 0.97802734375,
+        "match": 0.998046875,
+        "delta_skill": 0.6695405039897708,
+        "mse": 0.002139317709993437,
+        "swapped_mse": 0.009581238985937233,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.798095703125,
+        "match": 0.869140625,
+        "delta_skill": -6.712143830943138,
+        "mse": 0.06743049704983167,
+        "swapped_mse": 0.07342427877090431,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 2,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "raw",
+      "skip": true,
+      "h4": {
+        "choice": 0.888916015625,
+        "match": 0.99609375,
+        "delta_skill": 0.4208550696359138,
+        "mse": 0.0038296065297064924,
+        "swapped_mse": 0.008017115959088767,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.774169921875,
+        "match": 0.984375,
+        "delta_skill": 0.2572282867761465,
+        "mse": 0.009452180458272858,
+        "swapped_mse": 0.014614964761740387,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 2,
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "mode": "delta",
+      "skip": true,
+      "h4": {
+        "choice": 0.979736328125,
+        "match": 0.99853515625,
+        "delta_skill": 0.695109654663278,
+        "mse": 0.002002620508665693,
+        "swapped_mse": 0.009924941797636254,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.9130859375,
+        "match": 0.94921875,
+        "delta_skill": -6.282889162844076,
+        "mse": 0.05708291566390261,
+        "swapped_mse": 0.06589295066804843,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 2,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "repeat",
+      "skip": false,
+      "h4": {
+        "choice": 0.5,
+        "match": 0.5,
+        "delta_skill": 0.0,
+        "mse": 0.006060794486268142,
+        "swapped_mse": 0.006060794486268142,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.5,
+        "match": 0.5,
+        "delta_skill": 0.0,
+        "mse": 0.011255480048310859,
+        "swapped_mse": 0.011255480048310859,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 2,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "raw",
+      "skip": false,
+      "h4": {
+        "choice": 0.835205078125,
+        "match": 0.99658203125,
+        "delta_skill": 0.3519952430314123,
+        "mse": 0.004138642899670062,
+        "swapped_mse": 0.00738521107080173,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.815185546875,
+        "match": 0.98291015625,
+        "delta_skill": -1.4097566792573812,
+        "mse": 0.03925557548869707,
+        "swapped_mse": 0.05179488010261244,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 2,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "delta",
+      "skip": false,
+      "h4": {
+        "choice": 0.9697265625,
+        "match": 0.9990234375,
+        "delta_skill": 0.5956984531153457,
+        "mse": 0.002566796666578903,
+        "swapped_mse": 0.0091962753021087,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.813232421875,
+        "match": 0.9033203125,
+        "delta_skill": -12.075094756611506,
+        "mse": 0.11358248430924366,
+        "swapped_mse": 0.12071827303202673,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 2,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "raw",
+      "skip": true,
+      "h4": {
+        "choice": 0.787841796875,
+        "match": 0.994140625,
+        "delta_skill": 0.3003456498650965,
+        "mse": 0.0045216270538515025,
+        "swapped_mse": 0.007207666156722656,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.685546875,
+        "match": 0.96826171875,
+        "delta_skill": 0.17281296661919965,
+        "mse": 0.010603151816529408,
+        "swapped_mse": 0.013972166947739666,
+        "equal_target_pairs": 0
+      }
+    },
+    {
+      "seed": 2,
+      "horizons": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "mode": "delta",
+      "skip": true,
+      "h4": {
+        "choice": 0.964599609375,
+        "match": 0.99853515625,
+        "delta_skill": 0.5685745333522605,
+        "mse": 0.0027915914268540026,
+        "swapped_mse": 0.009180719084654721,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.886474609375,
+        "match": 0.9609375,
+        "delta_skill": -6.456050646727857,
+        "mse": 0.0667690800636023,
+        "swapped_mse": 0.0763742526019535,
+        "equal_target_pairs": 0
+      }
+    }
+  ],
+  "legacy": {
+    "off": {
+      "h4": {
+        "choice": 0.5,
+        "match": 0.5,
+        "delta_skill": 0.0,
+        "mse": 0.012551241440283219,
+        "swapped_mse": 0.012551241440283219,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.5,
+        "match": 0.5,
+        "delta_skill": 0.0,
+        "mse": 0.024255375459197356,
+        "swapped_mse": 0.024255375459197356,
+        "equal_target_pairs": 0
+      }
+    },
+    "on": {
+      "h4": {
+        "choice": 0.7197265625,
+        "match": 0.99462890625,
+        "delta_skill": 0.3518464006604499,
+        "mse": 0.010055089211806135,
+        "swapped_mse": 0.012173674600609476,
+        "equal_target_pairs": 0
+      },
+      "roll5": {
+        "choice": 0.687744140625,
+        "match": 0.98291015625,
+        "delta_skill": -0.21696333036648818,
+        "mse": 0.09645606505343851,
+        "swapped_mse": 0.10681109085164589,
+        "equal_target_pairs": 0
+      }
+    }
+  },
+  "elapsed_s": 73.05,
+  "peak_allocated_MiB": 254.6
+}

@@ -1,0 +1,1293 @@
+{
+  "config": {
+    "task": "mixed motion from random init",
+    "steps": 600,
+    "batch": 64,
+    "train": 16384,
+    "pairs": 2048,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "test_seeds": [
+      230019,
+      230020
+    ],
+    "horizons": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "physical_seeds": [
+      55192,
+      55193
+    ],
+    "decoder_seed": 55191,
+    "decoder_n": 8192,
+    "physical_pairs": 1024,
+    "optimizer": "AdamW lr=.001 wd=.0001 clip=2",
+    "ema": 0.99,
+    "loss": "MSE + 0.1*relu(.1-std)",
+    "actions": 0,
+    "bg": 0,
+    "vscale": 1,
+    "mu": 0,
+    "history": [
+      -2,
+      -1,
+      0
+    ],
+    "device": "NVIDIA GeForce RTX 4060",
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.6",
+    "sources": {
+      "core.py": "aa307943a46bdaf95df26a2d1974b869da7aa82f780e8323e7ddbb63dc38b3ac",
+      "evidence.py": "1decb2d2ed3547cc950cdc142dbecc8226501020256ec16d3cb27be518144ae7",
+      "forks.py": "39fa8b5657af2265652867bfba78755d45cf13fc99d062c91f2c5301863fe0a5",
+      "forks_check.py": "eb5bd7dba27d6a5073e3eb9e080be2abba1ad66e9640c43d87bf73b18a8f7bbd",
+      "innovation.py": "3cba5d9a13406d865d5298d669a40b177568621b3f4e0ce9e6064d08b7cef7ab",
+      "scratch.py": "d3014c50ac1c712c0bb57c021bfa0e749f6657facfb243fb6ffc364d8f8e46b8",
+      "selfcheck.py": "ce2f0d931d8da247626432003c4cc10ff145232ef9841f1d29e14427fedef229",
+      "train.py": "aa8eda4bf3e779c59954ab7395f3cd5522752a790d7d861f7df6889c0d2cd8f3",
+      "transfer.py": "5429de1710d249bfc4db44b0cecfccfd7e7c6a6e5246fdf36b7f531fb2136c41",
+      "world.py": "b19eb7754acc21b919bec0897e0a6d348ab91057bf315a51093c5bd523f521ad",
+      "world_check.py": "4d359541f87a11b32d46554001262b4120a5f6b2d947cd4be6f2a54a9e65f129"
+    }
+  },
+  "runs": [
+    {
+      "mode": "stack",
+      "physical": {
+        "velocity": {
+          "model": {
+            "rmse_px_per_axis": 2.8760580640757922,
+            "choice_xy": 0.5751953125
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 8.933769317180364,
+            "choice_xy": 0.62353515625
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.4326112058968468,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.8523310259971126,
+            "choice_xy": 0.9345703125
+          }
+        },
+        "acceleration": {
+          "model": {
+            "rmse_px_per_axis": 2.8823601304770046,
+            "choice_xy": 0.4921875
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 6.511082689554774,
+            "choice_xy": 0.6162109375
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.2999154126949795,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.8444358399723407,
+            "choice_xy": 0.91455078125
+          }
+        }
+      },
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.907470703125,
+            "match": 0.998046875,
+            "delta_skill": 0.7317397657048581,
+            "mse": 0.00039072819671721697,
+            "swapped_mse": 0.0013344041298236288,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.901123046875,
+            "match": 0.99462890625,
+            "delta_skill": 0.7066626975775343,
+            "mse": 0.0009869093111017431,
+            "swapped_mse": 0.0038273589202601852,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.83203125,
+            "match": 0.9677734375,
+            "delta_skill": 0.5379575818292981,
+            "mse": 0.003774974594545181,
+            "swapped_mse": 0.010019724589309673,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.656005859375,
+            "match": 0.8583984375,
+            "delta_skill": 0.219847602564902,
+            "mse": 0.011236253335305956,
+            "swapped_mse": 0.01593386996356496,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.453857421875,
+            "match": 0.00732421875,
+            "delta_skill": -0.46894642106952733,
+            "mse": 0.0003670442160382703,
+            "swapped_mse": 0.0003475053335548181,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.45458984375,
+            "match": 0.01318359375,
+            "delta_skill": -0.24196405326637382,
+            "mse": 0.001067403142395262,
+            "swapped_mse": 0.0009736710618395892,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.4755859375,
+            "match": 0.0478515625,
+            "delta_skill": -0.08255775642695284,
+            "mse": 0.005557325303763754,
+            "swapped_mse": 0.005248291161096321,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.4951171875,
+            "match": 0.38037109375,
+            "delta_skill": -0.008939900060026318,
+            "mse": 0.015014948230561048,
+            "swapped_mse": 0.014909627735639157,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "velocity": {
+        "std": 0.13742898404598236,
+        "rank": 4.417215347290039,
+        "skill_vs_copy": 0.581933855061774
+      },
+      "acceleration": {
+        "std": 0.13872893154621124,
+        "rank": 4.448194980621338,
+        "skill_vs_copy": 0.343087476294172
+      },
+      "seed": 0,
+      "trainable": 526084
+    },
+    {
+      "mode": "delta",
+      "physical": {
+        "velocity": {
+          "model": {
+            "rmse_px_per_axis": 2.2872305386762095,
+            "choice_xy": 0.6875
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 9.39243197451232,
+            "choice_xy": 0.58984375
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.4413231641145416,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.9143122560969332,
+            "choice_xy": 0.92626953125
+          }
+        },
+        "acceleration": {
+          "model": {
+            "rmse_px_per_axis": 2.5707132081046304,
+            "choice_xy": 0.48046875
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 6.750653048273513,
+            "choice_xy": 0.60693359375
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.3265691980179444,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.916581948695045,
+            "choice_xy": 0.8955078125
+          }
+        }
+      },
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.9580078125,
+            "match": 1.0,
+            "delta_skill": 0.642826625931675,
+            "mse": 0.00025357979445545,
+            "swapped_mse": 0.0008721150623625883,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.9658203125,
+            "match": 0.99951171875,
+            "delta_skill": 0.7934023343252946,
+            "mse": 0.0004053661486068383,
+            "swapped_mse": 0.0022907717425216453,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.93896484375,
+            "match": 0.99560546875,
+            "delta_skill": 0.7232434726968222,
+            "mse": 0.0012542805072406908,
+            "swapped_mse": 0.006238092023857592,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.79833984375,
+            "match": 0.9521484375,
+            "delta_skill": 0.45174239650010517,
+            "mse": 0.005038679965454063,
+            "swapped_mse": 0.011328069052383278,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.431640625,
+            "match": 0.0068359375,
+            "delta_skill": -0.5846528202681145,
+            "mse": 0.00022749861543960788,
+            "swapped_mse": 0.00021500603108445644,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.433349609375,
+            "match": 0.0087890625,
+            "delta_skill": -0.3035530544467686,
+            "mse": 0.0005322630297416198,
+            "swapped_mse": 0.00047275484743188414,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.452880859375,
+            "match": 0.017578125,
+            "delta_skill": -0.14469698780062767,
+            "mse": 0.002801788873963363,
+            "swapped_mse": 0.002521587919940724,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.482666015625,
+            "match": 0.1357421875,
+            "delta_skill": -0.04700163182329886,
+            "mse": 0.010806333431357482,
+            "swapped_mse": 0.010377139893498198,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "velocity": {
+        "std": 0.12267319858074188,
+        "rank": 3.568380832672119,
+        "skill_vs_copy": 0.7280287485754233
+      },
+      "acceleration": {
+        "std": 0.12337997555732727,
+        "rank": 3.5728349685668945,
+        "skill_vs_copy": 0.34336447471646314
+      },
+      "seed": 0,
+      "trainable": 526128
+    },
+    {
+      "mode": "signed",
+      "physical": {
+        "velocity": {
+          "model": {
+            "rmse_px_per_axis": 2.5234000969900685,
+            "choice_xy": 0.6923828125
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 6.672727171818078,
+            "choice_xy": 0.64111328125
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.41699103287584,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.8346624258331135,
+            "choice_xy": 0.9453125
+          }
+        },
+        "acceleration": {
+          "model": {
+            "rmse_px_per_axis": 2.287321225990253,
+            "choice_xy": 0.63623046875
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 4.807262032101348,
+            "choice_xy": 0.63427734375
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.29360193435162,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.8239464078625276,
+            "choice_xy": 0.921875
+          }
+        }
+      },
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.98095703125,
+            "match": 0.99951171875,
+            "delta_skill": 0.6494929609497568,
+            "mse": 0.0002931198810051707,
+            "swapped_mse": 0.0011609626861262736,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.9873046875,
+            "match": 0.99658203125,
+            "delta_skill": 0.8173805253016745,
+            "mse": 0.00045743528237878167,
+            "swapped_mse": 0.0034043675547982435,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.98193359375,
+            "match": 0.9931640625,
+            "delta_skill": 0.7980081640084827,
+            "mse": 0.001336592119491126,
+            "swapped_mse": 0.010092276615220594,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.8857421875,
+            "match": 0.97607421875,
+            "delta_skill": 0.5233484734097584,
+            "mse": 0.006359721539970363,
+            "swapped_mse": 0.01726473342761759,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.859130859375,
+            "match": 0.9990234375,
+            "delta_skill": -0.10508703693520083,
+            "mse": 0.00021115071410514238,
+            "swapped_mse": 0.0002992877029989169,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.89697265625,
+            "match": 0.99658203125,
+            "delta_skill": 0.6789054577454992,
+            "mse": 0.0003569661477262847,
+            "swapped_mse": 0.0008672571370880395,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.8427734375,
+            "match": 0.984375,
+            "delta_skill": 0.577916109938197,
+            "mse": 0.001813001947041079,
+            "swapped_mse": 0.0046548151599185815,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.644287109375,
+            "match": 0.83935546875,
+            "delta_skill": 0.2239513971213446,
+            "mse": 0.011597205854537666,
+            "swapped_mse": 0.016119056620497018,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "velocity": {
+        "std": 0.13597948849201202,
+        "rank": 4.237542152404785,
+        "skill_vs_copy": 0.7996709205423694
+      },
+      "acceleration": {
+        "std": 0.1365402638912201,
+        "rank": 4.239094257354736,
+        "skill_vs_copy": 0.7066543982181768
+      },
+      "ablate": {
+        "zero": {
+          "velocity": {
+            "choice": 0.956298828125,
+            "match": 0.9970703125,
+            "delta_skill": -0.6168127498173843,
+            "mse": 0.009517504959037675,
+            "swapped_mse": 0.02813873890022018,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0077530954180892895,
+            "swapped_mse": 0.0077530954180892895,
+            "equal_target_pairs": 0
+          }
+        },
+        "abs": {
+          "velocity": {
+            "choice": 0.93310546875,
+            "match": 0.99560546875,
+            "delta_skill": -4.812090545372772,
+            "mse": 0.03370075516396328,
+            "swapped_mse": 0.061461738817140774,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.41748046875,
+            "match": 0.01220703125,
+            "delta_skill": -1.11456429941971,
+            "mse": 0.022557427546476813,
+            "swapped_mse": 0.02016778847703851,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "gain_mean": -0.6435602307319641,
+      "checkpoint": "signed_s0.pt",
+      "sha256": "85a7a206110d71613078cc2d17de7e5b6540a2419f5d608a700212279e227a59",
+      "seed": 0,
+      "trainable": 526128
+    },
+    {
+      "mode": "stack",
+      "physical": {
+        "velocity": {
+          "model": {
+            "rmse_px_per_axis": 3.258174090977981,
+            "choice_xy": 0.5986328125
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 10.68014498407823,
+            "choice_xy": 0.61279296875
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.463147254898579,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 1.064547609832877,
+            "choice_xy": 0.91259765625
+          }
+        },
+        "acceleration": {
+          "model": {
+            "rmse_px_per_axis": 3.318827732356113,
+            "choice_xy": 0.48876953125
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 7.616616307277429,
+            "choice_xy": 0.58837890625
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.3846759016559367,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 1.0500397914687007,
+            "choice_xy": 0.86962890625
+          }
+        }
+      },
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.904052734375,
+            "match": 0.99951171875,
+            "delta_skill": 0.7344633108272609,
+            "mse": 0.0004181343530075087,
+            "swapped_mse": 0.0013087752956446048,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.90283203125,
+            "match": 0.998046875,
+            "delta_skill": 0.7334093553869006,
+            "mse": 0.0008794631049127828,
+            "swapped_mse": 0.003421407417716813,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.860107421875,
+            "match": 0.99072265625,
+            "delta_skill": 0.6191631263663139,
+            "mse": 0.003108961032858705,
+            "swapped_mse": 0.009703746390091025,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.777099609375,
+            "match": 0.9287109375,
+            "delta_skill": 0.38174463017185933,
+            "mse": 0.010751984901224256,
+            "swapped_mse": 0.02125931081152853,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.442138671875,
+            "match": 0.00732421875,
+            "delta_skill": -0.6549220291662432,
+            "mse": 0.0004010708742769195,
+            "swapped_mse": 0.0003778858809096151,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.447265625,
+            "match": 0.0078125,
+            "delta_skill": -0.3116296447357165,
+            "mse": 0.0010026686961031915,
+            "swapped_mse": 0.0008994181996905222,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.466552734375,
+            "match": 0.02197265625,
+            "delta_skill": -0.13069502077374118,
+            "mse": 0.005215560740339187,
+            "swapped_mse": 0.004776687209095997,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.48291015625,
+            "match": 0.162109375,
+            "delta_skill": -0.04625791052154704,
+            "mse": 0.020333400686642335,
+            "swapped_mse": 0.019562958101647807,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "velocity": {
+        "std": 0.1639847308397293,
+        "rank": 4.316749095916748,
+        "skill_vs_copy": 0.6468162763199483
+      },
+      "acceleration": {
+        "std": 0.1645924597978592,
+        "rank": 4.316559314727783,
+        "skill_vs_copy": 0.3414818794818587
+      },
+      "seed": 1,
+      "trainable": 526084
+    },
+    {
+      "mode": "delta",
+      "physical": {
+        "velocity": {
+          "model": {
+            "rmse_px_per_axis": 2.2394491467648354,
+            "choice_xy": 0.7099609375
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 8.721162565920528,
+            "choice_xy": 0.60595703125
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.443794493644185,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.9222669088313988,
+            "choice_xy": 0.93115234375
+          }
+        },
+        "acceleration": {
+          "model": {
+            "rmse_px_per_axis": 2.4932921934516123,
+            "choice_xy": 0.48486328125
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 6.092188846041829,
+            "choice_xy": 0.59326171875
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.3470304286681256,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.9218256039994739,
+            "choice_xy": 0.890625
+          }
+        }
+      },
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.928466796875,
+            "match": 1.0,
+            "delta_skill": 0.7020400948365866,
+            "mse": 0.0003278418266353719,
+            "swapped_mse": 0.0009845460640382562,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.956787109375,
+            "match": 0.99951171875,
+            "delta_skill": 0.8148674495489047,
+            "mse": 0.0004767655759734227,
+            "swapped_mse": 0.0025567032379417327,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.947021484375,
+            "match": 0.9951171875,
+            "delta_skill": 0.7628506831993169,
+            "mse": 0.0012981886903683328,
+            "swapped_mse": 0.0071849595637349575,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.84228515625,
+            "match": 0.96826171875,
+            "delta_skill": 0.4969676739890143,
+            "mse": 0.0056031537405600625,
+            "swapped_mse": 0.013704466693227557,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.452880859375,
+            "match": 0.0048828125,
+            "delta_skill": -0.5469838846887023,
+            "mse": 0.00030565341020192193,
+            "swapped_mse": 0.0002932484291633665,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.445068359375,
+            "match": 0.0068359375,
+            "delta_skill": -0.2974509637691669,
+            "mse": 0.0006434490698304766,
+            "swapped_mse": 0.0005816066634846848,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.457275390625,
+            "match": 0.01123046875,
+            "delta_skill": -0.150801071856701,
+            "mse": 0.0030875616801480047,
+            "swapped_mse": 0.002773108861462245,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.480224609375,
+            "match": 0.119140625,
+            "delta_skill": -0.049947740624411985,
+            "mse": 0.012664289644705746,
+            "swapped_mse": 0.01213029156750331,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "velocity": {
+        "std": 0.1310717761516571,
+        "rank": 4.406582355499268,
+        "skill_vs_copy": 0.7333536264004243
+      },
+      "acceleration": {
+        "std": 0.1313646137714386,
+        "rank": 4.32100248336792,
+        "skill_vs_copy": 0.3037110573563012
+      },
+      "seed": 1,
+      "trainable": 526128
+    },
+    {
+      "mode": "signed",
+      "physical": {
+        "velocity": {
+          "model": {
+            "rmse_px_per_axis": 2.3095032568067944,
+            "choice_xy": 0.69384765625
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 6.2501836212973885,
+            "choice_xy": 0.63525390625
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.414133942783684,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.8273393269735752,
+            "choice_xy": 0.9482421875
+          }
+        },
+        "acceleration": {
+          "model": {
+            "rmse_px_per_axis": 2.1624799851033787,
+            "choice_xy": 0.64599609375
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 4.303199943900871,
+            "choice_xy": 0.64990234375
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.3133995623393115,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.8245658605205324,
+            "choice_xy": 0.91162109375
+          }
+        }
+      },
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.9638671875,
+            "match": 0.99951171875,
+            "delta_skill": 0.6533972542904251,
+            "mse": 0.00033788318431301307,
+            "swapped_mse": 0.0012627878490919858,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.984375,
+            "match": 0.99951171875,
+            "delta_skill": 0.821650006438575,
+            "mse": 0.0005092436965853076,
+            "swapped_mse": 0.003805414316269843,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.984375,
+            "match": 0.99462890625,
+            "delta_skill": 0.828601876265683,
+            "mse": 0.0013027751047570767,
+            "swapped_mse": 0.011913123374188601,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.921630859375,
+            "match": 0.98291015625,
+            "delta_skill": 0.5886603158915399,
+            "mse": 0.006485534783715052,
+            "swapped_mse": 0.021299589770601146,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.8095703125,
+            "match": 0.99755859375,
+            "delta_skill": -0.17672718276866162,
+            "mse": 0.0002561900525624395,
+            "swapped_mse": 0.00034803678381490754,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.888916015625,
+            "match": 0.998046875,
+            "delta_skill": 0.6930557908197401,
+            "mse": 0.00040258293423617287,
+            "swapped_mse": 0.0009937199226678858,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.8681640625,
+            "match": 0.9912109375,
+            "delta_skill": 0.6270143308964008,
+            "mse": 0.0018547094144178598,
+            "swapped_mse": 0.005403557897455185,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.675537109375,
+            "match": 0.86328125,
+            "delta_skill": 0.24980514940184584,
+            "mse": 0.013908551619592476,
+            "swapped_mse": 0.020225905070988325,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "velocity": {
+        "std": 0.1475599855184555,
+        "rank": 5.247226715087891,
+        "skill_vs_copy": 0.8265245951860327
+      },
+      "acceleration": {
+        "std": 0.1476726084947586,
+        "rank": 5.170692443847656,
+        "skill_vs_copy": 0.7291152625367612
+      },
+      "ablate": {
+        "zero": {
+          "velocity": {
+            "choice": 0.962646484375,
+            "match": 0.9970703125,
+            "delta_skill": -1.0876648534992674,
+            "mse": 0.013799573258239212,
+            "swapped_mse": 0.03807327342646366,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.009965273585638968,
+            "swapped_mse": 0.009965273585638968,
+            "equal_target_pairs": 0
+          }
+        },
+        "abs": {
+          "velocity": {
+            "choice": 0.940185546875,
+            "match": 0.9931640625,
+            "delta_skill": -7.035601473414783,
+            "mse": 0.052879091327178426,
+            "swapped_mse": 0.09036140082702013,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.409423828125,
+            "match": 0.01171875,
+            "delta_skill": -1.3748306580606982,
+            "mse": 0.03190251713727488,
+            "swapped_mse": 0.028737184631106368,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "gain_mean": -0.670592188835144,
+      "checkpoint": "signed_s1.pt",
+      "sha256": "6b9c9e7f7359f8fd6e1e405f23fa1c94bc0fdf8b9decef9837d06344fbbe57cd",
+      "seed": 1,
+      "trainable": 526128
+    },
+    {
+      "mode": "stack",
+      "physical": {
+        "velocity": {
+          "model": {
+            "rmse_px_per_axis": 2.8691914456256598,
+            "choice_xy": 0.6142578125
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 9.657127413560499,
+            "choice_xy": 0.59521484375
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.463502577777966,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.9694217717452396,
+            "choice_xy": 0.9267578125
+          }
+        },
+        "acceleration": {
+          "model": {
+            "rmse_px_per_axis": 2.9346626695705154,
+            "choice_xy": 0.4833984375
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 6.721716085077163,
+            "choice_xy": 0.59814453125
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.3378834725217046,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.9397416278553543,
+            "choice_xy": 0.89697265625
+          }
+        }
+      },
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.898681640625,
+            "match": 1.0,
+            "delta_skill": 0.7018212557036296,
+            "mse": 0.00046006329874206605,
+            "swapped_mse": 0.0012524841431199702,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.89208984375,
+            "match": 1.0,
+            "delta_skill": 0.6778036823221343,
+            "mse": 0.0010743742860333232,
+            "swapped_mse": 0.0034721403976503084,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.850341796875,
+            "match": 0.99169921875,
+            "delta_skill": 0.5664065991591045,
+            "mse": 0.003690218502755268,
+            "swapped_mse": 0.009847232183763478,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.751953125,
+            "match": 0.92236328125,
+            "delta_skill": 0.3350145787619736,
+            "mse": 0.011301493681469283,
+            "swapped_mse": 0.019801618092892097,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.44580078125,
+            "match": 0.00439453125,
+            "delta_skill": -0.506334032899197,
+            "mse": 0.00044391805328956776,
+            "swapped_mse": 0.0004237929095188138,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.448974609375,
+            "match": 0.00537109375,
+            "delta_skill": -0.2589941429202054,
+            "mse": 0.0011919931227497753,
+            "swapped_mse": 0.0010966427748202068,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.467529296875,
+            "match": 0.01611328125,
+            "delta_skill": -0.10931383121419413,
+            "mse": 0.005750239403991111,
+            "swapped_mse": 0.0053532990294830815,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.48779296875,
+            "match": 0.14794921875,
+            "delta_skill": -0.035972501820159763,
+            "mse": 0.019794095957135792,
+            "swapped_mse": 0.01921563043873989,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "velocity": {
+        "std": 0.15591922402381897,
+        "rank": 5.490588188171387,
+        "skill_vs_copy": 0.5656653041686822
+      },
+      "acceleration": {
+        "std": 0.1560346633195877,
+        "rank": 5.469927787780762,
+        "skill_vs_copy": 0.2652937954556963
+      },
+      "seed": 2,
+      "trainable": 526084
+    },
+    {
+      "mode": "delta",
+      "physical": {
+        "velocity": {
+          "model": {
+            "rmse_px_per_axis": 2.2419971755417523,
+            "choice_xy": 0.7314453125
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 9.912842097652776,
+            "choice_xy": 0.599609375
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.470923808130916,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.9659861532950386,
+            "choice_xy": 0.919921875
+          }
+        },
+        "acceleration": {
+          "model": {
+            "rmse_px_per_axis": 2.4603505125240104,
+            "choice_xy": 0.47509765625
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 6.956674799837625,
+            "choice_xy": 0.60009765625
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.3480314267339644,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.9544013726912757,
+            "choice_xy": 0.888671875
+          }
+        }
+      },
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.969482421875,
+            "match": 1.0,
+            "delta_skill": 0.6794578065222816,
+            "mse": 0.0002445187020761829,
+            "swapped_mse": 0.0008897013039577972,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.973388671875,
+            "match": 1.0,
+            "delta_skill": 0.8038878969210997,
+            "mse": 0.0004046628479015688,
+            "swapped_mse": 0.002394614105961632,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.9521484375,
+            "match": 0.9970703125,
+            "delta_skill": 0.7430113872564561,
+            "mse": 0.0012662095091151976,
+            "swapped_mse": 0.0066984646636396045,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.8291015625,
+            "match": 0.9658203125,
+            "delta_skill": 0.4672502143493861,
+            "mse": 0.005304371431348693,
+            "swapped_mse": 0.012225095326733965,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.43359375,
+            "match": 0.00390625,
+            "delta_skill": -0.5527130473466466,
+            "mse": 0.00021502854014692572,
+            "swapped_mse": 0.0002024664092385508,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.43505859375,
+            "match": 0.00732421875,
+            "delta_skill": -0.2923828553661696,
+            "mse": 0.0005396619396415142,
+            "swapped_mse": 0.0004790778242421966,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.45458984375,
+            "match": 0.013671875,
+            "delta_skill": -0.14537740594830284,
+            "mse": 0.002951826063414071,
+            "swapped_mse": 0.002655777348833718,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.476806640625,
+            "match": 0.1064453125,
+            "delta_skill": -0.04677680230501813,
+            "mse": 0.011545097534054369,
+            "swapped_mse": 0.011096724188525964,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "velocity": {
+        "std": 0.12423726916313171,
+        "rank": 4.752355098724365,
+        "skill_vs_copy": 0.7377548697485827
+      },
+      "acceleration": {
+        "std": 0.124788299202919,
+        "rank": 4.678454875946045,
+        "skill_vs_copy": 0.32705406696822703
+      },
+      "seed": 2,
+      "trainable": 526128
+    },
+    {
+      "mode": "signed",
+      "physical": {
+        "velocity": {
+          "model": {
+            "rmse_px_per_axis": 2.3722153419683134,
+            "choice_xy": 0.68896484375
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 6.173697141229366,
+            "choice_xy": 0.6474609375
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.4222185319066583,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.8256222049803732,
+            "choice_xy": 0.93408203125
+          }
+        },
+        "acceleration": {
+          "model": {
+            "rmse_px_per_axis": 2.204975995542642,
+            "choice_xy": 0.61376953125
+          },
+          "quadratic": {
+            "rmse_px_per_axis": 4.25322307700025,
+            "choice_xy": 0.66357421875
+          },
+          "copy": {
+            "rmse_px_per_axis": 2.314428100277444,
+            "choice_xy": 0.5
+          },
+          "actual_image": {
+            "rmse_px_per_axis": 0.8152210843498262,
+            "choice_xy": 0.9140625
+          }
+        }
+      },
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.970458984375,
+            "match": 0.99853515625,
+            "delta_skill": 0.6980531202817032,
+            "mse": 0.0003082403865491846,
+            "swapped_mse": 0.0011795081394321341,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.98828125,
+            "match": 0.99755859375,
+            "delta_skill": 0.8307600452555958,
+            "mse": 0.00046754309037688507,
+            "swapped_mse": 0.0034509774206575826,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.984375,
+            "match": 0.99560546875,
+            "delta_skill": 0.8126389675994902,
+            "mse": 0.0013020136282175126,
+            "swapped_mse": 0.010458416503439216,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.90185546875,
+            "match": 0.97802734375,
+            "delta_skill": 0.5220833383080974,
+            "mse": 0.006393363140793229,
+            "swapped_mse": 0.017371757315922158,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.83984375,
+            "match": 0.99853515625,
+            "delta_skill": 0.07247958838276614,
+            "mse": 0.00022991290003566007,
+            "swapped_mse": 0.00031815202847847125,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.8955078125,
+            "match": 0.9990234375,
+            "delta_skill": 0.7055161147053053,
+            "mse": 0.00036672638734861846,
+            "swapped_mse": 0.0008787445108444966,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.850341796875,
+            "match": 0.98388671875,
+            "delta_skill": 0.5760792053493182,
+            "mse": 0.0018516201134399402,
+            "swapped_mse": 0.004771362414905483,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.645751953125,
+            "match": 0.8408203125,
+            "delta_skill": 0.2073097177171458,
+            "mse": 0.01207891213639415,
+            "swapped_mse": 0.016374237887679957,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "velocity": {
+        "std": 0.136009082198143,
+        "rank": 5.47463321685791,
+        "skill_vs_copy": 0.8053148377064347
+      },
+      "acceleration": {
+        "std": 0.13661904633045197,
+        "rank": 5.379393100738525,
+        "skill_vs_copy": 0.6961453712812457
+      },
+      "ablate": {
+        "zero": {
+          "velocity": {
+            "choice": 0.963623046875,
+            "match": 0.99755859375,
+            "delta_skill": -0.6819361572174996,
+            "mse": 0.010265618495167035,
+            "swapped_mse": 0.03000378706038739,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.008103735130991361,
+            "swapped_mse": 0.008103735130991361,
+            "equal_target_pairs": 0
+          }
+        },
+        "abs": {
+          "velocity": {
+            "choice": 0.94140625,
+            "match": 0.99365234375,
+            "delta_skill": -5.244722804960152,
+            "mse": 0.03768895606948407,
+            "swapped_mse": 0.06755185220492271,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.41845703125,
+            "match": 0.01611328125,
+            "delta_skill": -1.1403059748745052,
+            "mse": 0.02432711927359512,
+            "swapped_mse": 0.02177894138392067,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "gain_mean": -0.6581926345825195,
+      "checkpoint": "signed_s2.pt",
+      "sha256": "20a584cf24e683c03e44d43915ead1786f08f17357dbad9f7de4e245fb4e4b32",
+      "seed": 2,
+      "trainable": 526128
+    }
+  ],
+  "elapsed_s": 81.56,
+  "peak_allocated_MiB": 1987.6
+}

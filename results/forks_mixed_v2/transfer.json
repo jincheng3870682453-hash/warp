@@ -1,0 +1,543 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "pairs": 2048,
+  "ridge": 0.01,
+  "decoder_train_images": 8192,
+  "physics": {
+    "mu": 0.08,
+    "bg": [
+      0,
+      0.15
+    ],
+    "steps": 4
+  },
+  "script": "5429de1710d249bfc4db44b0cecfccfd7e7c6a6e5246fdf36b7f531fb2136c41",
+  "runs": [
+    {
+      "seed": 0,
+      "sha256": "e4ead6454db599385c6ac6143eaf632f57102fb2af9803670f4b187114578b79",
+      "scores": {
+        "velocity_all": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0075492210212766446,
+            "swapped_mse": 0.0075492210212766446,
+            "equal_target_pairs": 0
+          },
+          "linear_fit": {
+            "choice": 0.977783203125,
+            "match": 0.9951171875,
+            "delta_skill": 0.605498856704858,
+            "mse": 0.0025168464066087615,
+            "swapped_mse": 0.010002932391471852,
+            "equal_target_pairs": 0
+          },
+          "signed": {
+            "choice": 0.982421875,
+            "match": 0.99658203125,
+            "delta_skill": 0.6546383573276161,
+            "mse": 0.0023218012523663067,
+            "swapped_mse": 0.010233799577819768,
+            "equal_target_pairs": 0
+          }
+        },
+        "velocity_one": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.007450852387052385,
+            "swapped_mse": 0.007450852387052385,
+            "equal_target_pairs": 0
+          },
+          "linear_fit": {
+            "choice": 0.878173828125,
+            "match": 0.990234375,
+            "delta_skill": 0.6141162219997035,
+            "mse": 0.0024261003416006315,
+            "swapped_mse": 0.004907735889871034,
+            "equal_target_pairs": 0
+          },
+          "signed": {
+            "choice": 0.87939453125,
+            "match": 0.99365234375,
+            "delta_skill": 0.6384389742843877,
+            "mse": 0.0022722290218710976,
+            "swapped_mse": 0.004874683365535417,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration_all": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.006798062923622372,
+            "swapped_mse": 0.006798062923622372,
+            "equal_target_pairs": 0
+          },
+          "linear_fit": {
+            "choice": 0.70849609375,
+            "match": 0.9482421875,
+            "delta_skill": 0.22080960189296572,
+            "mse": 0.0033484711226814496,
+            "swapped_mse": 0.00450794652380468,
+            "equal_target_pairs": 0
+          },
+          "signed": {
+            "choice": 0.7763671875,
+            "match": 0.99267578125,
+            "delta_skill": 0.35251715877667034,
+            "mse": 0.002960493450158904,
+            "swapped_mse": 0.004681054990160678,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration_one": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.006690208212811493,
+            "swapped_mse": 0.006690208212811493,
+            "equal_target_pairs": 0
+          },
+          "linear_fit": {
+            "choice": 0.618896484375,
+            "match": 0.8935546875,
+            "delta_skill": 0.21465018602944008,
+            "mse": 0.003250645188117101,
+            "swapped_mse": 0.003617962564399272,
+            "equal_target_pairs": 0
+          },
+          "signed": {
+            "choice": 0.653564453125,
+            "match": 0.9755859375,
+            "delta_skill": 0.34876254125123973,
+            "mse": 0.002877245164197477,
+            "swapped_mse": 0.0034280883175649753,
+            "equal_target_pairs": 0
+          }
+        },
+        "friction": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.00606435804914116,
+            "swapped_mse": 0.00606435804914116,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 2.055342197418213
+          },
+          "linear_fit": {
+            "choice": 0.9814453125,
+            "match": 0.99560546875,
+            "delta_skill": 0.5853027209968708,
+            "mse": 0.002623696647422213,
+            "swapped_mse": 0.00941807993122758,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 1.6353249549865723
+          },
+          "signed": {
+            "choice": 0.974853515625,
+            "match": 0.9970703125,
+            "delta_skill": 0.6154472741085302,
+            "mse": 0.0024900624965620106,
+            "swapped_mse": 0.0091010050210499,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 1.5965299606323242
+          },
+          "actual_image": {
+            "centroid_rmse_px_per_axis": 0.9346083402633667
+          }
+        },
+        "friction_bg": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.00538961887057581,
+            "swapped_mse": 0.00538961887057581,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 8.263422966003418
+          },
+          "linear_fit": {
+            "choice": 0.9462890625,
+            "match": 0.9951171875,
+            "delta_skill": 0.5690044448087925,
+            "mse": 0.006301532205756277,
+            "swapped_mse": 0.011728873269460358,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 7.093883037567139
+          },
+          "signed": {
+            "choice": 0.958984375,
+            "match": 0.99609375,
+            "delta_skill": 0.5662786594838491,
+            "mse": 0.0034151733896355626,
+            "swapped_mse": 0.008414630966243366,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 7.916007995605469
+          },
+          "actual_image": {
+            "centroid_rmse_px_per_axis": 8.117599487304688
+          }
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "sha256": "0463bdc4ca30521494c74bcd54fd9037b414bc368a84b6eceb300b732fa39205",
+      "scores": {
+        "velocity_all": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0075492210212766446,
+            "swapped_mse": 0.0075492210212766446,
+            "equal_target_pairs": 0
+          },
+          "linear_fit": {
+            "choice": 0.978759765625,
+            "match": 0.99462890625,
+            "delta_skill": 0.6043222517526521,
+            "mse": 0.0025167930133833307,
+            "swapped_mse": 0.010077301362813814,
+            "equal_target_pairs": 0
+          },
+          "signed": {
+            "choice": 0.98291015625,
+            "match": 0.99658203125,
+            "delta_skill": 0.6509791999586834,
+            "mse": 0.002320156295977214,
+            "swapped_mse": 0.010392756558959534,
+            "equal_target_pairs": 0
+          }
+        },
+        "velocity_one": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.007450852387052385,
+            "swapped_mse": 0.007450852387052385,
+            "equal_target_pairs": 0
+          },
+          "linear_fit": {
+            "choice": 0.8818359375,
+            "match": 0.990234375,
+            "delta_skill": 0.6117467027742682,
+            "mse": 0.0024329439244120668,
+            "swapped_mse": 0.004942341446322215,
+            "equal_target_pairs": 0
+          },
+          "signed": {
+            "choice": 0.882080078125,
+            "match": 0.99462890625,
+            "delta_skill": 0.6377538051888937,
+            "mse": 0.0022617826641030494,
+            "swapped_mse": 0.004927179608631122,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration_all": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.006798062923622372,
+            "swapped_mse": 0.006798062923622372,
+            "equal_target_pairs": 0
+          },
+          "linear_fit": {
+            "choice": 0.7080078125,
+            "match": 0.947265625,
+            "delta_skill": 0.2249780886777295,
+            "mse": 0.0033380153163896373,
+            "swapped_mse": 0.004529852055571871,
+            "equal_target_pairs": 0
+          },
+          "signed": {
+            "choice": 0.777587890625,
+            "match": 0.99169921875,
+            "delta_skill": 0.3561591638218017,
+            "mse": 0.002954042198017045,
+            "swapped_mse": 0.004702383022414339,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration_one": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.006690208212811493,
+            "swapped_mse": 0.006690208212811493,
+            "equal_target_pairs": 0
+          },
+          "linear_fit": {
+            "choice": 0.619140625,
+            "match": 0.8974609375,
+            "delta_skill": 0.2184749310054268,
+            "mse": 0.0032331384336585266,
+            "swapped_mse": 0.0036099086305006866,
+            "equal_target_pairs": 0
+          },
+          "signed": {
+            "choice": 0.65283203125,
+            "match": 0.9736328125,
+            "delta_skill": 0.3482702024059391,
+            "mse": 0.002856771369945628,
+            "swapped_mse": 0.003410800106729424,
+            "equal_target_pairs": 0
+          }
+        },
+        "friction": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.00606435804914116,
+            "swapped_mse": 0.00606435804914116,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 2.055342197418213
+          },
+          "linear_fit": {
+            "choice": 0.982177734375,
+            "match": 0.99560546875,
+            "delta_skill": 0.5855189552209541,
+            "mse": 0.0026056850787613906,
+            "swapped_mse": 0.009484521303606813,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 1.5955396890640259
+          },
+          "signed": {
+            "choice": 0.976806640625,
+            "match": 0.9951171875,
+            "delta_skill": 0.6058163943152843,
+            "mse": 0.002501660282635507,
+            "swapped_mse": 0.009260069270494347,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 1.7283105850219727
+          },
+          "actual_image": {
+            "centroid_rmse_px_per_axis": 0.9346083402633667
+          }
+        },
+        "friction_bg": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.00538961887057581,
+            "swapped_mse": 0.00538961887057581,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 8.263422966003418
+          },
+          "linear_fit": {
+            "choice": 0.958740234375,
+            "match": 0.99609375,
+            "delta_skill": 0.567753520138705,
+            "mse": 0.005841753630218329,
+            "swapped_mse": 0.011336051383894015,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 7.308691501617432
+          },
+          "signed": {
+            "choice": 0.96142578125,
+            "match": 0.99609375,
+            "delta_skill": 0.5556675943560466,
+            "mse": 0.0033821725289174993,
+            "swapped_mse": 0.008571972806445147,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 7.860692024230957
+          },
+          "actual_image": {
+            "centroid_rmse_px_per_axis": 8.117599487304688
+          }
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "sha256": "74515247f7354112ac45af22b7aaeb58096d289291511253b274be55cffcf383",
+      "scores": {
+        "velocity_all": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0075492210212766446,
+            "swapped_mse": 0.0075492210212766446,
+            "equal_target_pairs": 0
+          },
+          "linear_fit": {
+            "choice": 0.980712890625,
+            "match": 0.994140625,
+            "delta_skill": 0.6046019355615236,
+            "mse": 0.0025218919811008816,
+            "swapped_mse": 0.010051738280995171,
+            "equal_target_pairs": 0
+          },
+          "signed": {
+            "choice": 0.982421875,
+            "match": 0.99560546875,
+            "delta_skill": 0.6532289205608984,
+            "mse": 0.0023306547389512844,
+            "swapped_mse": 0.010310764529782157,
+            "equal_target_pairs": 0
+          }
+        },
+        "velocity_one": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.007450852387052385,
+            "swapped_mse": 0.007450852387052385,
+            "equal_target_pairs": 0
+          },
+          "linear_fit": {
+            "choice": 0.882080078125,
+            "match": 0.9892578125,
+            "delta_skill": 0.613568497894472,
+            "mse": 0.0024325786411201057,
+            "swapped_mse": 0.004938810392962473,
+            "equal_target_pairs": 0
+          },
+          "signed": {
+            "choice": 0.884765625,
+            "match": 0.9951171875,
+            "delta_skill": 0.6405402883827724,
+            "mse": 0.002270892628597679,
+            "swapped_mse": 0.004912372345301352,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration_all": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.006798062923622372,
+            "swapped_mse": 0.006798062923622372,
+            "equal_target_pairs": 0
+          },
+          "linear_fit": {
+            "choice": 0.71044921875,
+            "match": 0.94921875,
+            "delta_skill": 0.22372519519266287,
+            "mse": 0.0033488831042290433,
+            "swapped_mse": 0.004534285682557317,
+            "equal_target_pairs": 0
+          },
+          "signed": {
+            "choice": 0.7822265625,
+            "match": 0.9912109375,
+            "delta_skill": 0.3589417344991793,
+            "mse": 0.002956396031591903,
+            "swapped_mse": 0.004712381861675124,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration_one": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.006690208212811493,
+            "swapped_mse": 0.006690208212811493,
+            "equal_target_pairs": 0
+          },
+          "linear_fit": {
+            "choice": 0.619873046875,
+            "match": 0.89501953125,
+            "delta_skill": 0.21771625179029297,
+            "mse": 0.003242563499392008,
+            "swapped_mse": 0.0036184718051999196,
+            "equal_target_pairs": 0
+          },
+          "signed": {
+            "choice": 0.659423828125,
+            "match": 0.9755859375,
+            "delta_skill": 0.35297539095966834,
+            "mse": 0.00287567595449664,
+            "swapped_mse": 0.003434168765086629,
+            "equal_target_pairs": 0
+          }
+        },
+        "friction": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.00606435804914116,
+            "swapped_mse": 0.00606435804914116,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 2.055342197418213
+          },
+          "linear_fit": {
+            "choice": 0.98193359375,
+            "match": 0.99609375,
+            "delta_skill": 0.5826158441876569,
+            "mse": 0.0025991674791811517,
+            "swapped_mse": 0.009511851045996379,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 1.5974236726760864
+          },
+          "signed": {
+            "choice": 0.976318359375,
+            "match": 0.9951171875,
+            "delta_skill": 0.6094818550499086,
+            "mse": 0.002495643182489589,
+            "swapped_mse": 0.009184942936629333,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 1.6427273750305176
+          },
+          "actual_image": {
+            "centroid_rmse_px_per_axis": 0.9346083402633667
+          }
+        },
+        "friction_bg": {
+          "copy": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.00538961887057581,
+            "swapped_mse": 0.00538961887057581,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 8.263422966003418
+          },
+          "linear_fit": {
+            "choice": 0.957275390625,
+            "match": 0.9951171875,
+            "delta_skill": 0.5658237770769299,
+            "mse": 0.005752372763850834,
+            "swapped_mse": 0.011279767747301814,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 6.974198818206787
+          },
+          "signed": {
+            "choice": 0.958251953125,
+            "match": 0.9951171875,
+            "delta_skill": 0.5577177640765618,
+            "mse": 0.003368824413241883,
+            "swapped_mse": 0.008468785472893321,
+            "equal_target_pairs": 0,
+            "centroid_rmse_px_per_axis": 7.840335845947266
+          },
+          "actual_image": {
+            "centroid_rmse_px_per_axis": 8.117599487304688
+          }
+        }
+      }
+    }
+  ]
+}

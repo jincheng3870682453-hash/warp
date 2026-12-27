@@ -1,0 +1,2608 @@
+{
+  "config": {
+    "tasks": [
+      "velocity",
+      "acceleration"
+    ],
+    "n_per_task": 8192,
+    "pairs_per_task": 2048,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "batch": 128,
+    "steps": 600,
+    "lr": 0.001,
+    "optimizer": "AdamW wd=0.0001 clip=2",
+    "loss": "MSE at 1,2,4,8",
+    "history": [
+      -2,
+      -1,
+      0
+    ],
+    "horizons": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "test_seeds": [
+      90367,
+      90368
+    ],
+    "train_seeds": [
+      [
+        43000,
+        43001
+      ],
+      [
+        43002,
+        43003
+      ],
+      [
+        43004,
+        43005
+      ]
+    ],
+    "encoder": "frozen legacy memory-off student",
+    "vscale": 1,
+    "bg": 0,
+    "actions": 0,
+    "mu": 0,
+    "device": "NVIDIA GeForce RTX 4060",
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.6",
+    "sources": {
+      "core.py": "d72177ee5ba0d1ed9bd90d6536b51a1d21693ba9a533abdadf9c6393f47a41bb",
+      "evidence.py": "1decb2d2ed3547cc950cdc142dbecc8226501020256ec16d3cb27be518144ae7",
+      "forks.py": "f90b3938fe0df022d6dfd6bc43dbe7edd8f626447beb4fbb75b84d6c786ae13e",
+      "forks_check.py": "580c04f80972c27ca9f77eeeda9b6ff8a81afd56cb3a94adf16779eee6347f62",
+      "innovation.py": "969d22765edb2268f49072f5f80f432ae61dee377dba2e1a92e36648f498cd66",
+      "selfcheck.py": "ce2f0d931d8da247626432003c4cc10ff145232ef9841f1d29e14427fedef229",
+      "train.py": "aa8eda4bf3e779c59954ab7395f3cd5522752a790d7d861f7df6889c0d2cd8f3",
+      "world.py": "b19eb7754acc21b919bec0897e0a6d348ab91057bf315a51093c5bd523f521ad",
+      "world_check.py": "4d359541f87a11b32d46554001262b4120a5f6b2d947cd4be6f2a54a9e65f129",
+      "mjepa_失忆对照.pt": "998f03d4f01b468068ae2526aa525e2b82867b37cd7de1780ca2aced918d0406"
+    }
+  },
+  "baselines": {
+    "velocity": {
+      "4": {
+        "copy": {
+          "choice": 0.5,
+          "match": 0.5,
+          "delta_skill": 0.0,
+          "mse": 0.007392918198519109,
+          "swapped_mse": 0.007392918198519109,
+          "equal_target_pairs": 0
+        },
+        "linear": {
+          "choice": 0.9130859375,
+          "match": 0.98583984375,
+          "delta_skill": 0.02287638646170076,
+          "mse": 0.008840393326188759,
+          "swapped_mse": 0.0182713197038837,
+          "equal_target_pairs": 0
+        },
+        "quadratic": {
+          "choice": 0.974365234375,
+          "match": 0.99267578125,
+          "delta_skill": -2.925866042564527,
+          "mse": 0.024243152623581142,
+          "swapped_mse": 0.04111106911021166,
+          "equal_target_pairs": 0
+        }
+      },
+      "5": {
+        "copy": {
+          "choice": 0.5,
+          "match": 0.5,
+          "delta_skill": 0.0,
+          "mse": 0.010097189051026098,
+          "swapped_mse": 0.010097189051026098,
+          "equal_target_pairs": 0
+        },
+        "linear": {
+          "choice": 0.874267578125,
+          "match": 0.9736328125,
+          "delta_skill": -0.4470764111696537,
+          "mse": 0.01590552549177456,
+          "swapped_mse": 0.027152813420403203,
+          "equal_target_pairs": 0
+        },
+        "quadratic": {
+          "choice": 0.9521484375,
+          "match": 0.97998046875,
+          "delta_skill": -6.0759590904882765,
+          "mse": 0.05562385271354302,
+          "swapped_mse": 0.07726628946635866,
+          "equal_target_pairs": 0
+        }
+      },
+      "8": {
+        "copy": {
+          "choice": 0.5,
+          "match": 0.5,
+          "delta_skill": 0.0,
+          "mse": 0.016606799029392244,
+          "swapped_mse": 0.016606799029392244,
+          "equal_target_pairs": 0
+        },
+        "linear": {
+          "choice": 0.79541015625,
+          "match": 0.90234375,
+          "delta_skill": -2.259780843420185,
+          "mse": 0.04652242659206088,
+          "swapped_mse": 0.059717521404791696,
+          "equal_target_pairs": 0
+        },
+        "quadratic": {
+          "choice": 0.839111328125,
+          "match": 0.88427734375,
+          "delta_skill": -26.137209527977202,
+          "mse": 0.3178144623509013,
+          "swapped_mse": 0.344448582728162,
+          "equal_target_pairs": 0
+        }
+      }
+    },
+    "acceleration": {
+      "4": {
+        "copy": {
+          "choice": 0.5,
+          "match": 0.5,
+          "delta_skill": 0.0,
+          "mse": 0.006765455709085908,
+          "swapped_mse": 0.006765455709085908,
+          "equal_target_pairs": 0
+        },
+        "linear": {
+          "choice": 0.5,
+          "match": 0.5,
+          "delta_skill": 0.0,
+          "mse": 0.007066107804792464,
+          "swapped_mse": 0.007066107804792464,
+          "equal_target_pairs": 0
+        },
+        "quadratic": {
+          "choice": 0.808837890625,
+          "match": 0.93798828125,
+          "delta_skill": -0.1871433716143709,
+          "mse": 0.011949588063458732,
+          "swapped_mse": 0.016017603604652493,
+          "equal_target_pairs": 0
+        }
+      },
+      "5": {
+        "copy": {
+          "choice": 0.5,
+          "match": 0.5,
+          "delta_skill": 0.0,
+          "mse": 0.010733797104064888,
+          "swapped_mse": 0.010733797104064888,
+          "equal_target_pairs": 0
+        },
+        "linear": {
+          "choice": 0.5,
+          "match": 0.5,
+          "delta_skill": 0.0,
+          "mse": 0.013684529553703403,
+          "swapped_mse": 0.013684529553703403,
+          "equal_target_pairs": 0
+        },
+        "quadratic": {
+          "choice": 0.774658203125,
+          "match": 0.89453125,
+          "delta_skill": -0.6714386186694679,
+          "mse": 0.028592172685516858,
+          "swapped_mse": 0.03520382630007986,
+          "equal_target_pairs": 0
+        }
+      },
+      "8": {
+        "copy": {
+          "choice": 0.5,
+          "match": 0.5,
+          "delta_skill": 0.0,
+          "mse": 0.021703038723830934,
+          "swapped_mse": 0.021703038723830934,
+          "equal_target_pairs": 0
+        },
+        "linear": {
+          "choice": 0.5,
+          "match": 0.5,
+          "delta_skill": 0.0,
+          "mse": 0.03840205251366723,
+          "swapped_mse": 0.03840205251366723,
+          "equal_target_pairs": 0
+        },
+        "quadratic": {
+          "choice": 0.70068359375,
+          "match": 0.8427734375,
+          "delta_skill": -4.142243279638157,
+          "mse": 0.16348103062614644,
+          "swapped_mse": 0.17588339431155697,
+          "equal_target_pairs": 0
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "mode": "repeat",
+      "route": "direct",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0006195330503271528,
+            "swapped_mse": 0.0006195330503271528,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0021780313920796764,
+            "swapped_mse": 0.0021780313920796764,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.006031874897702492,
+            "swapped_mse": 0.006031874897702492,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.011172667825167345,
+            "swapped_mse": 0.011172667825167345,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0003227536686840724,
+            "swapped_mse": 0.0003227536686840724,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0013863845123093408,
+            "swapped_mse": 0.0013863845123093408,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0056277995312226416,
+            "swapped_mse": 0.0056277995312226416,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.013355864887659552,
+            "swapped_mse": 0.013355864887659552,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "checkpoint": "repeat_direct_s0.pt",
+      "sha256": "33d3088e61099d2ae35dd6cd37d6d2b259a7567ad21830ce7b0e04cc67fc9b2f"
+    },
+    {
+      "seed": 0,
+      "mode": "raw",
+      "route": "direct",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.824462890625,
+            "match": 0.9990234375,
+            "delta_skill": 0.45628513759058276,
+            "mse": 0.00040397878339637965,
+            "swapped_mse": 0.0008300765445254561,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.80126953125,
+            "match": 0.99755859375,
+            "delta_skill": 0.42271590993887287,
+            "mse": 0.0014123718812448227,
+            "swapped_mse": 0.0026792349880054543,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.780029296875,
+            "match": 0.9873046875,
+            "delta_skill": 0.3254598036629035,
+            "mse": 0.004347992430897333,
+            "swapped_mse": 0.007052174366192737,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.729248046875,
+            "match": 0.94775390625,
+            "delta_skill": 0.19041503627611645,
+            "mse": 0.009332162502892268,
+            "swapped_mse": 0.012196442754148204,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.468017578125,
+            "match": 0.0078125,
+            "delta_skill": -0.2580748543375273,
+            "mse": 0.0002718444407383322,
+            "swapped_mse": 0.0002611840559235461,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.468017578125,
+            "match": 0.01171875,
+            "delta_skill": -0.1292795344355797,
+            "mse": 0.0011545424730669065,
+            "swapped_mse": 0.0011066216629564856,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.476806640625,
+            "match": 0.03564453125,
+            "delta_skill": -0.051156229080180804,
+            "mse": 0.005124542285361116,
+            "swapped_mse": 0.004956534469665638,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.48583984375,
+            "match": 0.08837890625,
+            "delta_skill": -0.02029924103581382,
+            "mse": 0.01340755477259421,
+            "swapped_mse": 0.0131763252111917,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "checkpoint": "raw_direct_s0.pt",
+      "sha256": "627ed255fba6c541b37ae4debea0c450192772c19636a71a4fa7585259442c34"
+    },
+    {
+      "seed": 0,
+      "mode": "delta",
+      "route": "direct",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.98388671875,
+            "match": 0.9990234375,
+            "delta_skill": 0.6791371457472013,
+            "mse": 0.00023777814575158112,
+            "swapped_mse": 0.001181715995111709,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.986328125,
+            "match": 0.9990234375,
+            "delta_skill": 0.7442141879845968,
+            "mse": 0.0006474290338770881,
+            "swapped_mse": 0.0037052905492573323,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.96728515625,
+            "match": 0.99951171875,
+            "delta_skill": 0.6316072258611425,
+            "mse": 0.0023671312572135987,
+            "swapped_mse": 0.009008564722669301,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.9287109375,
+            "match": 0.9931640625,
+            "delta_skill": 0.39411930505037895,
+            "mse": 0.006906420440481146,
+            "swapped_mse": 0.014026201421568052,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.405517578125,
+            "match": 0.00244140625,
+            "delta_skill": -0.44626318980404234,
+            "mse": 0.0001755293958806839,
+            "swapped_mse": 0.00015784802862751267,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.4150390625,
+            "match": 0.00244140625,
+            "delta_skill": -0.26551625296722725,
+            "mse": 0.0007908222192895346,
+            "swapped_mse": 0.0006948443581630915,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.441650390625,
+            "match": 0.0087890625,
+            "delta_skill": -0.11522902249604106,
+            "mse": 0.004476959807586501,
+            "swapped_mse": 0.004103059721593262,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.47119140625,
+            "match": 0.041015625,
+            "delta_skill": -0.04199517454003643,
+            "mse": 0.013368302897182181,
+            "swapped_mse": 0.012895739159628659,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "checkpoint": "delta_direct_s0.pt",
+      "sha256": "534b39a5bcc3379da089a718a0cca97aad17d2c5cd39aa27e212de9213f28bef"
+    },
+    {
+      "seed": 0,
+      "mode": "signed",
+      "route": "direct",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.982177734375,
+            "match": 0.99853515625,
+            "delta_skill": 0.624870419800643,
+            "mse": 0.0002701085927900611,
+            "swapped_mse": 0.0011744225378199536,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.989501953125,
+            "match": 0.99853515625,
+            "delta_skill": 0.7350648663146728,
+            "mse": 0.0006679125349609836,
+            "swapped_mse": 0.00390015509833087,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.98193359375,
+            "match": 0.99853515625,
+            "delta_skill": 0.6533280824039749,
+            "mse": 0.002262454562435112,
+            "swapped_mse": 0.009777646165242284,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.933349609375,
+            "match": 0.986328125,
+            "delta_skill": 0.39044756212594134,
+            "mse": 0.0069606075188829285,
+            "swapped_mse": 0.014749029949917211,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.7998046875,
+            "match": 0.99658203125,
+            "delta_skill": 0.42419531560069645,
+            "mse": 0.00014652357891442017,
+            "swapped_mse": 0.00021312367968040106,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.83984375,
+            "match": 0.9951171875,
+            "delta_skill": 0.5591631049206505,
+            "mse": 0.00048538406821090155,
+            "swapped_mse": 0.0008873058627080557,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.76513671875,
+            "match": 0.98681640625,
+            "delta_skill": 0.35328889752365666,
+            "mse": 0.0029074532645150196,
+            "swapped_mse": 0.004568104851535269,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.64453125,
+            "match": 0.95654296875,
+            "delta_skill": 0.16186874266188345,
+            "mse": 0.011063383939116779,
+            "swapped_mse": 0.013404184377734035,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "gain": {
+        "mean": -0.5822871923446655,
+        "negative": 128,
+        "count": 128
+      },
+      "ablate": {
+        "zero": {
+          "velocity": {
+            "choice": 0.982421875,
+            "match": 0.99951171875,
+            "delta_skill": 0.10304384389563626,
+            "mse": 0.0058907337914115765,
+            "swapped_mse": 0.01954379531350422,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.005806975978543469,
+            "swapped_mse": 0.005806975978543469,
+            "equal_target_pairs": 0
+          }
+        },
+        "abs": {
+          "velocity": {
+            "choice": 0.97314453125,
+            "match": 0.998046875,
+            "delta_skill": -1.6665072968658592,
+            "mse": 0.01730553006626709,
+            "swapped_mse": 0.036817630849461304,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.402099609375,
+            "match": 0.0146484375,
+            "delta_skill": -0.5611650029420454,
+            "mse": 0.012909640446067096,
+            "swapped_mse": 0.011374462250960598,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "checkpoint": "signed_direct_s0.pt",
+      "sha256": "e4ead6454db599385c6ac6143eaf632f57102fb2af9803670f4b187114578b79"
+    },
+    {
+      "seed": 0,
+      "mode": "signed",
+      "route": "locked",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.919189453125,
+            "match": 0.99853515625,
+            "delta_skill": 0.5786770626858365,
+            "mse": 0.0003662636813573628,
+            "swapped_mse": 0.0008826175363779374,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.94140625,
+            "match": 0.9990234375,
+            "delta_skill": 0.565342196018122,
+            "mse": 0.0011613087999964916,
+            "swapped_mse": 0.002944612894222683,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.946533203125,
+            "match": 0.99658203125,
+            "delta_skill": 0.5069198688281389,
+            "mse": 0.0032626453412767176,
+            "swapped_mse": 0.008098764281379858,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.919677734375,
+            "match": 0.98193359375,
+            "delta_skill": 0.3333824045171513,
+            "mse": 0.007710710648875305,
+            "swapped_mse": 0.01594120468594519,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.941650390625,
+            "match": 0.99462890625,
+            "delta_skill": 0.46609522627529376,
+            "mse": 0.004400607901397185,
+            "swapped_mse": 0.010454003765384738,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.678955078125,
+            "match": 0.99609375,
+            "delta_skill": 0.5083876766696118,
+            "mse": 0.00026270148988276365,
+            "swapped_mse": 0.0003062295980159217,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.693115234375,
+            "match": 0.99609375,
+            "delta_skill": 0.3939375808964318,
+            "mse": 0.000966634080267707,
+            "swapped_mse": 0.0011925463135186623,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.68798828125,
+            "match": 0.98046875,
+            "delta_skill": 0.2310064219961966,
+            "mse": 0.0037674184065172598,
+            "swapped_mse": 0.004773419591461745,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.635498046875,
+            "match": 0.939453125,
+            "delta_skill": 0.14462560116094958,
+            "mse": 0.012116293726154241,
+            "swapped_mse": 0.014355358178676739,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.682861328125,
+            "match": 0.97314453125,
+            "delta_skill": 0.19456093943581654,
+            "mse": 0.005783135526213857,
+            "swapped_mse": 0.007234614819109169,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "gain": {
+        "mean": -0.5641582608222961,
+        "negative": 128,
+        "count": 128
+      },
+      "ablate": {
+        "zero": {
+          "velocity": {
+            "choice": 0.974609375,
+            "match": 0.9990234375,
+            "delta_skill": 0.3826507271237517,
+            "mse": 0.004234111486596296,
+            "swapped_mse": 0.012778740249320755,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.004891128446505737,
+            "swapped_mse": 0.004891128446505737,
+            "equal_target_pairs": 0
+          }
+        },
+        "abs": {
+          "velocity": {
+            "choice": 0.970703125,
+            "match": 0.99658203125,
+            "delta_skill": -0.2719284225813061,
+            "mse": 0.008781784952877503,
+            "swapped_mse": 0.02046500852769644,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.396728515625,
+            "match": 0.01611328125,
+            "delta_skill": -0.3178614762298684,
+            "mse": 0.008015482527606081,
+            "swapped_mse": 0.007109612445105537,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "swap_route": {
+        "velocity": {
+          "1": {
+            "choice": 0.919189453125,
+            "match": 0.99853515625,
+            "delta_skill": 0.5786770626858365,
+            "mse": 0.0003662636813573628,
+            "swapped_mse": 0.0008826175363779374,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.741455078125,
+            "match": 0.9892578125,
+            "delta_skill": 0.28409549165243264,
+            "mse": 0.0020264902241525487,
+            "swapped_mse": 0.002877698175692202,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.440673828125,
+            "match": 0.25537109375,
+            "delta_skill": -0.16907746607985463,
+            "mse": 0.008390179140086867,
+            "swapped_mse": 0.007843545666080788,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.521240234375,
+            "match": 0.59521484375,
+            "delta_skill": -0.023258516594392376,
+            "mse": 0.012163357266419915,
+            "swapped_mse": 0.012408022342959575,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.40673828125,
+            "match": 0.1474609375,
+            "delta_skill": -0.22774729442371444,
+            "mse": 0.010764934052699241,
+            "swapped_mse": 0.00966642452738024,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.678955078125,
+            "match": 0.99609375,
+            "delta_skill": 0.5083876766696118,
+            "mse": 0.00026270148988276365,
+            "swapped_mse": 0.0003062295980159217,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.659423828125,
+            "match": 0.99609375,
+            "delta_skill": 0.3791678294629569,
+            "mse": 0.0015601254213715447,
+            "swapped_mse": 0.001804462441025409,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.593505859375,
+            "match": 0.984375,
+            "delta_skill": 0.13659718782219255,
+            "mse": 0.007055663310618635,
+            "swapped_mse": 0.007711088904321249,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.50537109375,
+            "match": 0.5732421875,
+            "delta_skill": -0.01214648583932565,
+            "mse": 0.0145344194687233,
+            "swapped_mse": 0.01458335718871345,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.54736328125,
+            "match": 0.92919921875,
+            "delta_skill": 0.06526264093044765,
+            "mse": 0.009642128690827652,
+            "swapped_mse": 0.01017936013820769,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "checkpoint": "signed_locked_s0.pt",
+      "sha256": "07d429559644ba0a276006073425f6473e9bab73971d8847007291d852ce928f"
+    },
+    {
+      "seed": 0,
+      "mode": "signed",
+      "route": "feedback",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.963134765625,
+            "match": 0.99853515625,
+            "delta_skill": 0.6316504845680826,
+            "mse": 0.0002686433748588386,
+            "swapped_mse": 0.0009207360537721724,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.944580078125,
+            "match": 0.99853515625,
+            "delta_skill": 0.5762579980998317,
+            "mse": 0.0010259111271948174,
+            "swapped_mse": 0.0030673801933805028,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.908203125,
+            "match": 0.99755859375,
+            "delta_skill": 0.45122341736109794,
+            "mse": 0.0035593169488632717,
+            "swapped_mse": 0.008077498831603176,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.865234375,
+            "match": 0.98681640625,
+            "delta_skill": 0.3114263718586534,
+            "mse": 0.008236542621720761,
+            "swapped_mse": 0.014080944634395664,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.898193359375,
+            "match": 0.99560546875,
+            "delta_skill": 0.40217871956096507,
+            "mse": 0.0049159985749986,
+            "swapped_mse": 0.010100877201886948,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.448974609375,
+            "match": 0.00390625,
+            "delta_skill": -0.22175511504644252,
+            "mse": 0.0002003948433482301,
+            "swapped_mse": 0.0001909912491710346,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.465087890625,
+            "match": 0.0048828125,
+            "delta_skill": -0.10639382372398676,
+            "mse": 0.0009657216576806885,
+            "swapped_mse": 0.0009257110165220474,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.474609375,
+            "match": 0.0146484375,
+            "delta_skill": -0.04357193565744377,
+            "mse": 0.004751335945781556,
+            "swapped_mse": 0.0046070887389295274,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.486083984375,
+            "match": 0.0498046875,
+            "delta_skill": -0.0219020615688037,
+            "mse": 0.013744086252843495,
+            "swapped_mse": 0.01349366946525496,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.475341796875,
+            "match": 0.02001953125,
+            "delta_skill": -0.03299692386695008,
+            "mse": 0.007289037603473001,
+            "swapped_mse": 0.0070990410338663875,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "gain": {
+        "mean": 0.19046518206596375,
+        "negative": 10,
+        "count": 128
+      },
+      "ablate": {
+        "zero": {
+          "velocity": {
+            "choice": 0.822021484375,
+            "match": 0.9970703125,
+            "delta_skill": 0.36046307253006404,
+            "mse": 0.0040209728932154125,
+            "swapped_mse": 0.006851585987715554,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.004795513573701254,
+            "swapped_mse": 0.004795513573701254,
+            "equal_target_pairs": 0
+          }
+        },
+        "abs": {
+          "velocity": {
+            "choice": 0.908935546875,
+            "match": 0.99755859375,
+            "delta_skill": 0.45162044487877806,
+            "mse": 0.003557878075050011,
+            "swapped_mse": 0.008095183679104993,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.473388671875,
+            "match": 0.015625,
+            "delta_skill": -0.04410516993549085,
+            "mse": 0.004752677237010419,
+            "swapped_mse": 0.0046067076920023875,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "swap_route": {
+        "velocity": {
+          "1": {
+            "choice": 0.963134765625,
+            "match": 0.99853515625,
+            "delta_skill": 0.6316504845680826,
+            "mse": 0.0002686433748588386,
+            "swapped_mse": 0.0009207360537721724,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.9560546875,
+            "match": 0.9990234375,
+            "delta_skill": 0.5911864293000467,
+            "mse": 0.0009969125156211133,
+            "swapped_mse": 0.0032508619615657436,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.918212890625,
+            "match": 0.99560546875,
+            "delta_skill": 0.43990465956367597,
+            "mse": 0.0038966930546795596,
+            "swapped_mse": 0.010003204778083065,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.86279296875,
+            "match": 0.95556640625,
+            "delta_skill": -0.056093334317468324,
+            "mse": 0.01353944341947684,
+            "swapped_mse": 0.023898346281178897,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.900634765625,
+            "match": 0.98876953125,
+            "delta_skill": 0.33178025556705215,
+            "mse": 0.00599998280037365,
+            "swapped_mse": 0.013632499211047758,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.448974609375,
+            "match": 0.00390625,
+            "delta_skill": -0.22175511504644252,
+            "mse": 0.0002003948433482301,
+            "swapped_mse": 0.0001909912491710346,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.45556640625,
+            "match": 0.0068359375,
+            "delta_skill": -0.13434247286317635,
+            "mse": 0.0008980421578819,
+            "swapped_mse": 0.0008482957804566795,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.4638671875,
+            "match": 0.02587890625,
+            "delta_skill": -0.06969396099436831,
+            "mse": 0.004813289012269301,
+            "swapped_mse": 0.004587429593322189,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.475341796875,
+            "match": 0.08837890625,
+            "delta_skill": -0.0449073152051116,
+            "mse": 0.019286161832586204,
+            "swapped_mse": 0.01879898344941536,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.46728515625,
+            "match": 0.041015625,
+            "delta_skill": -0.05780274323195189,
+            "mse": 0.008159431020697567,
+            "swapped_mse": 0.007835163810341775,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "checkpoint": "signed_feedback_s0.pt",
+      "sha256": "a1dd04aac90ea34ea95062c5d2d174386250d1b551f0ec60826e162e59d195f5"
+    },
+    {
+      "seed": 1,
+      "mode": "repeat",
+      "route": "direct",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0006189339589856855,
+            "swapped_mse": 0.0006189339589856855,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.002177397019854758,
+            "swapped_mse": 0.002177397019854758,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0060353915109358225,
+            "swapped_mse": 0.0060353915109358225,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.011097659843926407,
+            "swapped_mse": 0.011097659843926407,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0003232381310129656,
+            "swapped_mse": 0.0003232381310129656,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0013840309055926495,
+            "swapped_mse": 0.0013840309055926495,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.005632018030537162,
+            "swapped_mse": 0.005632018030537162,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.013499332784117581,
+            "swapped_mse": 0.013499332784117581,
+            "equal_target_pairs": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "mode": "raw",
+      "route": "direct",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.808349609375,
+            "match": 0.998046875,
+            "delta_skill": 0.4248747418263109,
+            "mse": 0.00041674859633708116,
+            "swapped_mse": 0.0008033644299617426,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.786376953125,
+            "match": 0.99755859375,
+            "delta_skill": 0.398552098721479,
+            "mse": 0.001449067048064911,
+            "swapped_mse": 0.0026289379672611857,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.774169921875,
+            "match": 0.98583984375,
+            "delta_skill": 0.3134368594953475,
+            "mse": 0.004394724949729038,
+            "swapped_mse": 0.006962159662751976,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.71875,
+            "match": 0.9501953125,
+            "delta_skill": 0.18565194584535738,
+            "mse": 0.009306951617634802,
+            "swapped_mse": 0.012081985154595661,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.47119140625,
+            "match": 0.005859375,
+            "delta_skill": -0.229482262607678,
+            "mse": 0.0002828920079513934,
+            "swapped_mse": 0.00027336991869894415,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.476318359375,
+            "match": 0.00732421875,
+            "delta_skill": -0.11905242294026563,
+            "mse": 0.0011836723211831454,
+            "swapped_mse": 0.0011394904760493195,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.47607421875,
+            "match": 0.0361328125,
+            "delta_skill": -0.048113811529786776,
+            "mse": 0.005154455447849302,
+            "swapped_mse": 0.004996302051939832,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.48486328125,
+            "match": 0.0859375,
+            "delta_skill": -0.019586192409502656,
+            "mse": 0.013433647505712402,
+            "swapped_mse": 0.013210511046510685,
+            "equal_target_pairs": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "mode": "delta",
+      "route": "direct",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.986083984375,
+            "match": 0.9990234375,
+            "delta_skill": 0.6729187988973537,
+            "mse": 0.0002376028336992957,
+            "swapped_mse": 0.0011874479734901048,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.985595703125,
+            "match": 0.9990234375,
+            "delta_skill": 0.7425547301097664,
+            "mse": 0.0006461793644327923,
+            "swapped_mse": 0.0037087398837458365,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.968994140625,
+            "match": 0.99853515625,
+            "delta_skill": 0.6280044393443432,
+            "mse": 0.002369540724631393,
+            "swapped_mse": 0.009041518954630684,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.926513671875,
+            "match": 0.9912109375,
+            "delta_skill": 0.3988648526845556,
+            "mse": 0.006784767758335114,
+            "swapped_mse": 0.014028790037953504,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.4072265625,
+            "match": 0.00341796875,
+            "delta_skill": -0.44411523461210933,
+            "mse": 0.0001777401943550738,
+            "swapped_mse": 0.00016016653602082625,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.417236328125,
+            "match": 0.0029296875,
+            "delta_skill": -0.2659805831499267,
+            "mse": 0.0007900567909536397,
+            "swapped_mse": 0.0006939497256338609,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.4482421875,
+            "match": 0.0107421875,
+            "delta_skill": -0.11513975919537356,
+            "mse": 0.0045022338302959306,
+            "swapped_mse": 0.004128924365621803,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.469482421875,
+            "match": 0.04150390625,
+            "delta_skill": -0.04258962759735829,
+            "mse": 0.01348490220941574,
+            "swapped_mse": 0.01300612861178926,
+            "equal_target_pairs": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "mode": "signed",
+      "route": "direct",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.983154296875,
+            "match": 0.9990234375,
+            "delta_skill": 0.6086569513634846,
+            "mse": 0.000282231855603134,
+            "swapped_mse": 0.0011984159637838004,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.99169921875,
+            "match": 0.9990234375,
+            "delta_skill": 0.7309625671653512,
+            "mse": 0.0006780811629006115,
+            "swapped_mse": 0.003945225934678944,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.9814453125,
+            "match": 0.99609375,
+            "delta_skill": 0.648157577751666,
+            "mse": 0.0022728454750587926,
+            "swapped_mse": 0.009941288628251744,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.931396484375,
+            "match": 0.98583984375,
+            "delta_skill": 0.3896194303110202,
+            "mse": 0.0068634303154696645,
+            "swapped_mse": 0.014922287996950835,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.799072265625,
+            "match": 0.99755859375,
+            "delta_skill": 0.4224847333060998,
+            "mse": 0.0001492634050483474,
+            "swapped_mse": 0.00021564917716926363,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.8427734375,
+            "match": 0.9951171875,
+            "delta_skill": 0.561797268591271,
+            "mse": 0.0004899221810454229,
+            "swapped_mse": 0.0008947487547972569,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.763671875,
+            "match": 0.986328125,
+            "delta_skill": 0.35547258641983315,
+            "mse": 0.002913103305889073,
+            "swapped_mse": 0.004593368604687009,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.645263671875,
+            "match": 0.962890625,
+            "delta_skill": 0.16726034568366577,
+            "mse": 0.011141046422615004,
+            "swapped_mse": 0.013586402274486788,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "gain": {
+        "mean": -0.5827807188034058,
+        "negative": 128,
+        "count": 128
+      },
+      "ablate": {
+        "zero": {
+          "velocity": {
+            "choice": 0.983642578125,
+            "match": 0.99951171875,
+            "delta_skill": 0.0356981624020013,
+            "mse": 0.006251145588976187,
+            "swapped_mse": 0.020346507888735807,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.005950714119978003,
+            "swapped_mse": 0.005950714119978003,
+            "equal_target_pairs": 0
+          }
+        },
+        "abs": {
+          "velocity": {
+            "choice": 0.9755859375,
+            "match": 0.998046875,
+            "delta_skill": -1.9065002639049178,
+            "mse": 0.01864874852261581,
+            "swapped_mse": 0.038929127054631404,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.3974609375,
+            "match": 0.01318359375,
+            "delta_skill": -0.5823303891258345,
+            "mse": 0.013576424387748861,
+            "swapped_mse": 0.011990265553587218,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "checkpoint": "signed_direct_s1.pt",
+      "sha256": "0463bdc4ca30521494c74bcd54fd9037b414bc368a84b6eceb300b732fa39205"
+    },
+    {
+      "seed": 1,
+      "mode": "signed",
+      "route": "locked",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.9140625,
+            "match": 0.99853515625,
+            "delta_skill": 0.5698443129870527,
+            "mse": 0.0003753173646218719,
+            "swapped_mse": 0.0008789873300227752,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.93359375,
+            "match": 0.99853515625,
+            "delta_skill": 0.5584769062783268,
+            "mse": 0.001175488863138078,
+            "swapped_mse": 0.002927368973751499,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.947265625,
+            "match": 0.99609375,
+            "delta_skill": 0.5041662882383073,
+            "mse": 0.0032416404163287393,
+            "swapped_mse": 0.008081630204436339,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.91748046875,
+            "match": 0.97900390625,
+            "delta_skill": 0.3177236212161729,
+            "mse": 0.007839961769374229,
+            "swapped_mse": 0.016375375711279234,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.942138671875,
+            "match": 0.99169921875,
+            "delta_skill": 0.46389136773401196,
+            "mse": 0.004366832013703139,
+            "swapped_mse": 0.010488775351638547,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.67822265625,
+            "match": 0.99658203125,
+            "delta_skill": 0.5008968090031085,
+            "mse": 0.0002713099288066627,
+            "swapped_mse": 0.00031327391268438085,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.68359375,
+            "match": 0.99609375,
+            "delta_skill": 0.3858171242654712,
+            "mse": 0.000986742076730059,
+            "swapped_mse": 0.0012062250922433096,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.680908203125,
+            "match": 0.97998046875,
+            "delta_skill": 0.22867848186105122,
+            "mse": 0.003781711224042906,
+            "swapped_mse": 0.0047774424800792374,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.627685546875,
+            "match": 0.93505859375,
+            "delta_skill": 0.14396175913593934,
+            "mse": 0.012303202530169588,
+            "swapped_mse": 0.014571906859578897,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.67431640625,
+            "match": 0.97412109375,
+            "delta_skill": 0.19363101110092829,
+            "mse": 0.005797933431213571,
+            "swapped_mse": 0.007246613017043341,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "gain": {
+        "mean": -0.5548206567764282,
+        "negative": 128,
+        "count": 128
+      },
+      "ablate": {
+        "zero": {
+          "velocity": {
+            "choice": 0.97412109375,
+            "match": 0.99853515625,
+            "delta_skill": 0.37184121330750997,
+            "mse": 0.004211971571760293,
+            "swapped_mse": 0.012838637708399107,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.004882832688169594,
+            "swapped_mse": 0.004882832688169594,
+            "equal_target_pairs": 0
+          }
+        },
+        "abs": {
+          "velocity": {
+            "choice": 0.97021484375,
+            "match": 0.99560546875,
+            "delta_skill": -0.3141291898473908,
+            "mse": 0.008903284769886922,
+            "swapped_mse": 0.020748645325233343,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.4033203125,
+            "match": 0.02197265625,
+            "delta_skill": -0.3210270378409956,
+            "mse": 0.008105647253473203,
+            "swapped_mse": 0.007191737572174178,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "swap_route": {
+        "velocity": {
+          "1": {
+            "choice": 0.9140625,
+            "match": 0.99853515625,
+            "delta_skill": 0.5698443129870527,
+            "mse": 0.0003753173646218719,
+            "swapped_mse": 0.0008789873300227752,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.7412109375,
+            "match": 0.98828125,
+            "delta_skill": 0.2723392481188296,
+            "mse": 0.0020460987158672107,
+            "swapped_mse": 0.0028657474178278705,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.43603515625,
+            "match": 0.236328125,
+            "delta_skill": -0.17038988856216908,
+            "mse": 0.008243903551783165,
+            "swapped_mse": 0.0076779231047965696,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.499755859375,
+            "match": 0.51708984375,
+            "delta_skill": -0.04541636458795928,
+            "mse": 0.01250814400549032,
+            "swapped_mse": 0.01246570946528121,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.396728515625,
+            "match": 0.123046875,
+            "delta_skill": -0.23501388187307826,
+            "mse": 0.010661366809208931,
+            "swapped_mse": 0.009485115942360532,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.67822265625,
+            "match": 0.99658203125,
+            "delta_skill": 0.5008968090031085,
+            "mse": 0.0002713099288066627,
+            "swapped_mse": 0.00031327391268438085,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.65185546875,
+            "match": 0.99658203125,
+            "delta_skill": 0.3711264511546465,
+            "mse": 0.001585333892897874,
+            "swapped_mse": 0.0018209931810900782,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.583984375,
+            "match": 0.984375,
+            "delta_skill": 0.14316924813840248,
+            "mse": 0.0069640841136034875,
+            "swapped_mse": 0.007641239125174071,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.49560546875,
+            "match": 0.54296875,
+            "delta_skill": -0.011657325953914333,
+            "mse": 0.014604335570310604,
+            "swapped_mse": 0.014625234151154288,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.550048828125,
+            "match": 0.95263671875,
+            "delta_skill": 0.0762653457396778,
+            "mse": 0.009559096648258002,
+            "swapped_mse": 0.01016128482820024,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "checkpoint": "signed_locked_s1.pt",
+      "sha256": "1f1333038791294d54c387c760ff5d0f2eb18600f28847574ea90ec61b3ca250"
+    },
+    {
+      "seed": 1,
+      "mode": "signed",
+      "route": "feedback",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.938720703125,
+            "match": 0.9990234375,
+            "delta_skill": 0.573780995293433,
+            "mse": 0.0003082219674797375,
+            "swapped_mse": 0.000885746676360101,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.911865234375,
+            "match": 0.9990234375,
+            "delta_skill": 0.5195486382659136,
+            "mse": 0.0011431187007127138,
+            "swapped_mse": 0.002921736623646614,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.871337890625,
+            "match": 0.9951171875,
+            "delta_skill": 0.3992252149439044,
+            "mse": 0.003814937910688313,
+            "swapped_mse": 0.007659168683872247,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.8359375,
+            "match": 0.984375,
+            "delta_skill": 0.2836416191846366,
+            "mse": 0.008314698565594792,
+            "swapped_mse": 0.013352702185010754,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.856201171875,
+            "match": 0.9921875,
+            "delta_skill": 0.35596788425621595,
+            "mse": 0.005178570614060329,
+            "swapped_mse": 0.009578367108290912,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.452880859375,
+            "match": 0.0048828125,
+            "delta_skill": -0.22394683533755133,
+            "mse": 0.00022533532356791965,
+            "swapped_mse": 0.00021591143896763983,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.46630859375,
+            "match": 0.0078125,
+            "delta_skill": -0.10272487853577617,
+            "mse": 0.0010324789399505435,
+            "swapped_mse": 0.000993939861051239,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.478271484375,
+            "match": 0.02392578125,
+            "delta_skill": -0.04074836636684709,
+            "mse": 0.00483783210630976,
+            "swapped_mse": 0.004703036568515049,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.486083984375,
+            "match": 0.05322265625,
+            "delta_skill": -0.020169938977467217,
+            "mse": 0.013562076832754424,
+            "swapped_mse": 0.013331364914844483,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.484130859375,
+            "match": 0.03076171875,
+            "delta_skill": -0.03061853876399878,
+            "mse": 0.007319454317923538,
+            "swapped_mse": 0.0071432180628549615,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "gain": {
+        "mean": 0.20332765579223633,
+        "negative": 13,
+        "count": 128
+      },
+      "ablate": {
+        "zero": {
+          "velocity": {
+            "choice": 0.75830078125,
+            "match": 0.99609375,
+            "delta_skill": 0.2984920405080377,
+            "mse": 0.004369973295392675,
+            "swapped_mse": 0.006614552945659713,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.004955837244135781,
+            "swapped_mse": 0.004955837244135781,
+            "equal_target_pairs": 0
+          }
+        },
+        "abs": {
+          "velocity": {
+            "choice": 0.87158203125,
+            "match": 0.9951171875,
+            "delta_skill": 0.3996858556396027,
+            "mse": 0.0038126122037147317,
+            "swapped_mse": 0.0076734670612812386,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.4775390625,
+            "match": 0.0234375,
+            "delta_skill": -0.041243806848840325,
+            "mse": 0.004838298830804274,
+            "swapped_mse": 0.00470190411454582,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "swap_route": {
+        "velocity": {
+          "1": {
+            "choice": 0.938720703125,
+            "match": 0.9990234375,
+            "delta_skill": 0.573780995293433,
+            "mse": 0.0003082219674797375,
+            "swapped_mse": 0.000885746676360101,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.927978515625,
+            "match": 0.9990234375,
+            "delta_skill": 0.5364752807117398,
+            "mse": 0.0011166798479217625,
+            "swapped_mse": 0.003113363889422245,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.898193359375,
+            "match": 0.99267578125,
+            "delta_skill": 0.40115025522400194,
+            "mse": 0.004109582028229466,
+            "swapped_mse": 0.009542778248816192,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.85009765625,
+            "match": 0.95654296875,
+            "delta_skill": -0.03902601103604875,
+            "mse": 0.01342996063515387,
+            "swapped_mse": 0.022969227662722677,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.883544921875,
+            "match": 0.9873046875,
+            "delta_skill": 0.3058973253195105,
+            "mse": 0.006180358078595552,
+            "swapped_mse": 0.01300958403425172,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.452880859375,
+            "match": 0.0048828125,
+            "delta_skill": -0.22394683533755133,
+            "mse": 0.00022533532356791965,
+            "swapped_mse": 0.00021591143896763983,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.460693359375,
+            "match": 0.00830078125,
+            "delta_skill": -0.13533939351633495,
+            "mse": 0.0009734099828897393,
+            "swapped_mse": 0.0009235977904864162,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.466064453125,
+            "match": 0.029296875,
+            "delta_skill": -0.07036847467280127,
+            "mse": 0.004906056520959377,
+            "swapped_mse": 0.004679255180695398,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.478515625,
+            "match": 0.1015625,
+            "delta_skill": -0.04587052727211893,
+            "mse": 0.01899754943337373,
+            "swapped_mse": 0.01850514940671724,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.46923828125,
+            "match": 0.04833984375,
+            "delta_skill": -0.05851872650870815,
+            "mse": 0.00815523960694929,
+            "swapped_mse": 0.007828914091822011,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "checkpoint": "signed_feedback_s1.pt",
+      "sha256": "f1a39a962a0ad9c79bff9cd9f19dd2846bd8b4f97c502c2bb5e667bf5c7736ca"
+    },
+    {
+      "seed": 2,
+      "mode": "repeat",
+      "route": "direct",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0006204673343667357,
+            "swapped_mse": 0.0006204673343667357,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0021817115160282646,
+            "swapped_mse": 0.0021817115160282646,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.006047513292570434,
+            "swapped_mse": 0.006047513292570434,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.011124791839956948,
+            "swapped_mse": 0.011124791839956948,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.00032289717538014476,
+            "swapped_mse": 0.00032289717538014476,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.0013836934878741765,
+            "swapped_mse": 0.0013836934878741765,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.005616832292348863,
+            "swapped_mse": 0.005616832292348863,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.013355356397340387,
+            "swapped_mse": 0.013355356397340387,
+            "equal_target_pairs": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "raw",
+      "route": "direct",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.772705078125,
+            "match": 0.99853515625,
+            "delta_skill": 0.40050151717377447,
+            "mse": 0.0004267592809567147,
+            "swapped_mse": 0.0007851800490369684,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.767578125,
+            "match": 0.99755859375,
+            "delta_skill": 0.3845325536406088,
+            "mse": 0.0014726427903581018,
+            "swapped_mse": 0.0025878580497900793,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.760498046875,
+            "match": 0.98828125,
+            "delta_skill": 0.31088312102129645,
+            "mse": 0.0044400196164262485,
+            "swapped_mse": 0.006955338514568288,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.715087890625,
+            "match": 0.953125,
+            "delta_skill": 0.18969429945014438,
+            "mse": 0.009292723249734201,
+            "swapped_mse": 0.012106713301653416,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.466552734375,
+            "match": 0.009765625,
+            "delta_skill": -0.21524535010503865,
+            "mse": 0.0002749027756129089,
+            "swapped_mse": 0.00026595878779739427,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.470458984375,
+            "match": 0.0107421875,
+            "delta_skill": -0.11284525538156753,
+            "mse": 0.0011601639166313065,
+            "swapped_mse": 0.0011181605780758606,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.47314453125,
+            "match": 0.0361328125,
+            "delta_skill": -0.04711393931336971,
+            "mse": 0.005136877848966897,
+            "swapped_mse": 0.004981880150503885,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.486083984375,
+            "match": 0.08056640625,
+            "delta_skill": -0.019970892810219354,
+            "mse": 0.013468964827808237,
+            "swapped_mse": 0.013241239006651341,
+            "equal_target_pairs": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "delta",
+      "route": "direct",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.98583984375,
+            "match": 0.9990234375,
+            "delta_skill": 0.6773659634502762,
+            "mse": 0.00023573116418110693,
+            "swapped_mse": 0.0011832924995022057,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.9853515625,
+            "match": 0.9990234375,
+            "delta_skill": 0.7417932304672072,
+            "mse": 0.0006494227422288153,
+            "swapped_mse": 0.003702672624338065,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.9658203125,
+            "match": 0.99853515625,
+            "delta_skill": 0.6269911972646164,
+            "mse": 0.0024050331145411227,
+            "swapped_mse": 0.009056918799908015,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.92236328125,
+            "match": 0.99072265625,
+            "delta_skill": 0.39277098727450754,
+            "mse": 0.006911810538758329,
+            "swapped_mse": 0.014093581184091852,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.3984375,
+            "match": 0.00341796875,
+            "delta_skill": -0.4497042629876089,
+            "mse": 0.00017661630424242286,
+            "swapped_mse": 0.0001588253775371771,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.4091796875,
+            "match": 0.00439453125,
+            "delta_skill": -0.2680088145427011,
+            "mse": 0.0007852345716614608,
+            "swapped_mse": 0.0006883898052849334,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.445556640625,
+            "match": 0.01025390625,
+            "delta_skill": -0.11575756271185722,
+            "mse": 0.0044986049903703845,
+            "swapped_mse": 0.004123362741413378,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.473388671875,
+            "match": 0.0400390625,
+            "delta_skill": -0.042330522738527776,
+            "mse": 0.013380553106940382,
+            "swapped_mse": 0.01290481243563356,
+            "equal_target_pairs": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "signed",
+      "route": "direct",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.984375,
+            "match": 0.998046875,
+            "delta_skill": 0.6170254692173671,
+            "mse": 0.0002761523834323011,
+            "swapped_mse": 0.001184704809230359,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.987548828125,
+            "match": 0.9990234375,
+            "delta_skill": 0.7269747669596883,
+            "mse": 0.0006882644163973,
+            "swapped_mse": 0.0039033463163586765,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.980712890625,
+            "match": 0.99755859375,
+            "delta_skill": 0.6502193388697068,
+            "mse": 0.002292349706607511,
+            "swapped_mse": 0.009859625424726692,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.93212890625,
+            "match": 0.98779296875,
+            "delta_skill": 0.3896798182553194,
+            "mse": 0.006984188747917971,
+            "swapped_mse": 0.014972705378783632,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.814697265625,
+            "match": 0.998046875,
+            "delta_skill": 0.4198302468186099,
+            "mse": 0.00014698942206990906,
+            "swapped_mse": 0.00021477786234227442,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.835693359375,
+            "match": 0.99609375,
+            "delta_skill": 0.5632133065765021,
+            "mse": 0.00048587180903489824,
+            "swapped_mse": 0.0008901231005671042,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.76416015625,
+            "match": 0.98681640625,
+            "delta_skill": 0.35927274414964416,
+            "mse": 0.0029025174611317537,
+            "swapped_mse": 0.004596126402587893,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.650146484375,
+            "match": 0.9609375,
+            "delta_skill": 0.16683241494285062,
+            "mse": 0.011054788787591743,
+            "swapped_mse": 0.013492558563015573,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "gain": {
+        "mean": -0.5851786136627197,
+        "negative": 128,
+        "count": 128
+      },
+      "ablate": {
+        "zero": {
+          "velocity": {
+            "choice": 0.983642578125,
+            "match": 0.9990234375,
+            "delta_skill": 0.06266468358290478,
+            "mse": 0.006201723470489185,
+            "swapped_mse": 0.020128835021740014,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.005962242589834672,
+            "swapped_mse": 0.005962242589834672,
+            "equal_target_pairs": 0
+          }
+        },
+        "abs": {
+          "velocity": {
+            "choice": 0.972900390625,
+            "match": 0.99658203125,
+            "delta_skill": -1.825422624025315,
+            "mse": 0.01841116822240454,
+            "swapped_mse": 0.038393693175752155,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.40380859375,
+            "match": 0.013671875,
+            "delta_skill": -0.5795375746206439,
+            "mse": 0.013509897657301335,
+            "swapped_mse": 0.011932350336159706,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "checkpoint": "signed_direct_s2.pt",
+      "sha256": "74515247f7354112ac45af22b7aaeb58096d289291511253b274be55cffcf383"
+    },
+    {
+      "seed": 2,
+      "mode": "signed",
+      "route": "locked",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.917724609375,
+            "match": 0.99853515625,
+            "delta_skill": 0.5699781426468413,
+            "mse": 0.00037631068633478114,
+            "swapped_mse": 0.0008830557364754657,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.93798828125,
+            "match": 0.998046875,
+            "delta_skill": 0.5577959305328644,
+            "mse": 0.0011814307609551863,
+            "swapped_mse": 0.0029397155009970293,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.9482421875,
+            "match": 0.9970703125,
+            "delta_skill": 0.5030563736251484,
+            "mse": 0.0032634904140666655,
+            "swapped_mse": 0.008098138345041243,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.921142578125,
+            "match": 0.9814453125,
+            "delta_skill": 0.3223182920423566,
+            "mse": 0.007801849080635865,
+            "swapped_mse": 0.01617659543629091,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.9423828125,
+            "match": 0.9931640625,
+            "delta_skill": 0.4637215531550093,
+            "mse": 0.004388559183145674,
+            "swapped_mse": 0.010488725285840654,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.67041015625,
+            "match": 0.99658203125,
+            "delta_skill": 0.4989330247846365,
+            "mse": 0.0002715781959764182,
+            "swapped_mse": 0.0003134579362009178,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.685546875,
+            "match": 0.99609375,
+            "delta_skill": 0.3838461642416514,
+            "mse": 0.0009870226712663742,
+            "swapped_mse": 0.0012053056389831774,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.679443359375,
+            "match": 0.98046875,
+            "delta_skill": 0.226308315724857,
+            "mse": 0.003774747295385613,
+            "swapped_mse": 0.004758400801573614,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.627685546875,
+            "match": 0.9365234375,
+            "delta_skill": 0.14159936637097548,
+            "mse": 0.01219827743161676,
+            "swapped_mse": 0.014408675798103857,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.67333984375,
+            "match": 0.9755859375,
+            "delta_skill": 0.191334340004382,
+            "mse": 0.005780820518173767,
+            "swapped_mse": 0.007208045864648956,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "gain": {
+        "mean": -0.5479502081871033,
+        "negative": 128,
+        "count": 128
+      },
+      "ablate": {
+        "zero": {
+          "velocity": {
+            "choice": 0.974609375,
+            "match": 0.9990234375,
+            "delta_skill": 0.38172831945652475,
+            "mse": 0.004160214857465025,
+            "swapped_mse": 0.012638880043098738,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.004843760596965879,
+            "swapped_mse": 0.004843760596965879,
+            "equal_target_pairs": 0
+          }
+        },
+        "abs": {
+          "velocity": {
+            "choice": 0.968017578125,
+            "match": 0.99462890625,
+            "delta_skill": -0.2515671607117398,
+            "mse": 0.008488038078114886,
+            "swapped_mse": 0.020020357322031328,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.408203125,
+            "match": 0.01904296875,
+            "delta_skill": -0.3120484668212875,
+            "mse": 0.00784325850912707,
+            "swapped_mse": 0.006951184736738536,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "swap_route": {
+        "velocity": {
+          "1": {
+            "choice": 0.917724609375,
+            "match": 0.99853515625,
+            "delta_skill": 0.5699781426468413,
+            "mse": 0.00037631068633478114,
+            "swapped_mse": 0.0008830557364754657,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.7421875,
+            "match": 0.9892578125,
+            "delta_skill": 0.27525303199159223,
+            "mse": 0.002067961165443312,
+            "swapped_mse": 0.0029030665919882155,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.443115234375,
+            "match": 0.24609375,
+            "delta_skill": -0.1622992672265755,
+            "mse": 0.008379031919177719,
+            "swapped_mse": 0.007854558157326582,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.499267578125,
+            "match": 0.501953125,
+            "delta_skill": -0.059174285527082704,
+            "mse": 0.013110144817457398,
+            "swapped_mse": 0.013016822238445417,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.4072265625,
+            "match": 0.12353515625,
+            "delta_skill": -0.2280929540846235,
+            "mse": 0.010862788357384691,
+            "swapped_mse": 0.009724129461006783,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.67041015625,
+            "match": 0.99658203125,
+            "delta_skill": 0.4989330247846365,
+            "mse": 0.0002715781959764182,
+            "swapped_mse": 0.0003134579362009178,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.650146484375,
+            "match": 0.99609375,
+            "delta_skill": 0.36721407950986273,
+            "mse": 0.0016057036571788669,
+            "swapped_mse": 0.0018408664317960005,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.590087890625,
+            "match": 0.98876953125,
+            "delta_skill": 0.1353869946331947,
+            "mse": 0.007112889468885929,
+            "swapped_mse": 0.007775874736372181,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.485595703125,
+            "match": 0.47314453125,
+            "delta_skill": -0.027343821346437425,
+            "mse": 0.015204300417939517,
+            "swapped_mse": 0.0150660180292656,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.55810546875,
+            "match": 0.93359375,
+            "delta_skill": 0.0687357145397769,
+            "mse": 0.009776869423624261,
+            "swapped_mse": 0.010353399080433619,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "checkpoint": "signed_locked_s2.pt",
+      "sha256": "6c60ab151c7975f2f6ec5798a7e2f752b0d3d1c648dc2735093699f0008c0bb5"
+    },
+    {
+      "seed": 2,
+      "mode": "signed",
+      "route": "feedback",
+      "scores": {
+        "velocity": {
+          "1": {
+            "choice": 0.9375,
+            "match": 0.99853515625,
+            "delta_skill": 0.5790751212173831,
+            "mse": 0.0003032988381442791,
+            "swapped_mse": 0.0008818066485136778,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.912353515625,
+            "match": 0.99853515625,
+            "delta_skill": 0.5234159502231641,
+            "mse": 0.0011356908640891305,
+            "swapped_mse": 0.0029218542084225425,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.875732421875,
+            "match": 0.998046875,
+            "delta_skill": 0.4063267637361321,
+            "mse": 0.003798053674114411,
+            "swapped_mse": 0.007693624313055598,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.828125,
+            "match": 0.98095703125,
+            "delta_skill": 0.28416559444731304,
+            "mse": 0.008451580364089524,
+            "swapped_mse": 0.013436580916100805,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.8623046875,
+            "match": 0.99267578125,
+            "delta_skill": 0.3627436526825518,
+            "mse": 0.005176801639291049,
+            "swapped_mse": 0.009632177610105163,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.45751953125,
+            "match": 0.00537109375,
+            "delta_skill": -0.20468960273765147,
+            "mse": 0.00021998933474498406,
+            "swapped_mse": 0.00021135062072256142,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.467529296875,
+            "match": 0.00634765625,
+            "delta_skill": -0.09608744392460289,
+            "mse": 0.0010225256035175452,
+            "swapped_mse": 0.0009864261535736355,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.474853515625,
+            "match": 0.02490234375,
+            "delta_skill": -0.039203386753398295,
+            "mse": 0.004815846035317505,
+            "swapped_mse": 0.004686074954398517,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.487060546875,
+            "match": 0.0537109375,
+            "delta_skill": -0.019523855278090307,
+            "mse": 0.013568623583473455,
+            "swapped_mse": 0.013345233235760378,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.482177734375,
+            "match": 0.025390625,
+            "delta_skill": -0.029650163439076893,
+            "mse": 0.0073079297704529925,
+            "swapped_mse": 0.0071371903371431015,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "gain": {
+        "mean": 0.17451247572898865,
+        "negative": 16,
+        "count": 128
+      },
+      "ablate": {
+        "zero": {
+          "velocity": {
+            "choice": 0.76708984375,
+            "match": 0.99658203125,
+            "delta_skill": 0.3109733907537585,
+            "mse": 0.004309186550478476,
+            "swapped_mse": 0.006681706041001658,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.5,
+            "match": 0.5,
+            "delta_skill": 0.0,
+            "mse": 0.004908356726766151,
+            "swapped_mse": 0.004908356726766151,
+            "equal_target_pairs": 0
+          }
+        },
+        "abs": {
+          "velocity": {
+            "choice": 0.875732421875,
+            "match": 0.998046875,
+            "delta_skill": 0.4067347361518213,
+            "mse": 0.0037963479973711343,
+            "swapped_mse": 0.007706204610649348,
+            "equal_target_pairs": 0
+          },
+          "acceleration": {
+            "choice": 0.474609375,
+            "match": 0.025390625,
+            "delta_skill": -0.03963118257254661,
+            "mse": 0.004816250533882537,
+            "swapped_mse": 0.00468509549279027,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "swap_route": {
+        "velocity": {
+          "1": {
+            "choice": 0.9375,
+            "match": 0.99853515625,
+            "delta_skill": 0.5790751212173831,
+            "mse": 0.0003032988381442791,
+            "swapped_mse": 0.0008818066485136778,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.929931640625,
+            "match": 0.99853515625,
+            "delta_skill": 0.5432232767765106,
+            "mse": 0.0010986806650398152,
+            "swapped_mse": 0.003100711589759905,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.898681640625,
+            "match": 0.9931640625,
+            "delta_skill": 0.41051268544074637,
+            "mse": 0.004051662318202733,
+            "swapped_mse": 0.009496985339039097,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.851806640625,
+            "match": 0.955078125,
+            "delta_skill": -0.02662446447787037,
+            "mse": 0.013236975800467298,
+            "swapped_mse": 0.022591133688353464,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.880126953125,
+            "match": 0.98486328125,
+            "delta_skill": 0.3159331358235925,
+            "mse": 0.006099775806039502,
+            "swapped_mse": 0.01292605343065719,
+            "equal_target_pairs": 0
+          }
+        },
+        "acceleration": {
+          "1": {
+            "choice": 0.45751953125,
+            "match": 0.00537109375,
+            "delta_skill": -0.20468960273765147,
+            "mse": 0.00021998933474498406,
+            "swapped_mse": 0.00021135062072256142,
+            "equal_target_pairs": 0
+          },
+          "2": {
+            "choice": 0.4580078125,
+            "match": 0.00732421875,
+            "delta_skill": -0.12457208157749267,
+            "mse": 0.0009562738282024876,
+            "swapped_mse": 0.0009103062909664091,
+            "equal_target_pairs": 0
+          },
+          "4": {
+            "choice": 0.462646484375,
+            "match": 0.029296875,
+            "delta_skill": -0.06575780620235583,
+            "mse": 0.004867206217332902,
+            "swapped_mse": 0.004654658861755468,
+            "equal_target_pairs": 0
+          },
+          "8": {
+            "choice": 0.47607421875,
+            "match": 0.09130859375,
+            "delta_skill": -0.04342281741580667,
+            "mse": 0.018847024599613446,
+            "swapped_mse": 0.018377894113855053,
+            "equal_target_pairs": 0
+          },
+          "5": {
+            "choice": 0.47021484375,
+            "match": 0.0458984375,
+            "delta_skill": -0.05501187381349859,
+            "mse": 0.008116464436579901,
+            "swapped_mse": 0.007808660951456688,
+            "equal_target_pairs": 0
+          }
+        }
+      },
+      "checkpoint": "signed_feedback_s2.pt",
+      "sha256": "dfca3eccf5136c19153b0beb94640cf1a8c0e084d23fd121164abc758ac0a6e8"
+    }
+  ],
+  "elapsed_s": 80.43,
+  "peak_allocated_MiB": 276.5
+}
