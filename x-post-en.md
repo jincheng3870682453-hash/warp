@@ -1,15 +1,7 @@
-# WARP: don't predict the next token. Predict what changes after an action.
+Both balls are moving right. Which one turns back?
 
-I gave this idea a name: WARP.
+Cover the first column with your thumb. Every clue is gone.
 
-LLMs predict the next token. I wanted to try something else: don't predict tokens, don't reconstruct pixels — just predict how the latent state changes after you take an action.
+Eight frames out, JEPA Engine matched the endings in 90.6% of 1,024 simulated video pairs.
 
-One equation:
-
-ẑ'ᵢ = zᵢ + φᵢ(zᵢ, a)
-
-One loss: prediction error + anti-collapse Cov(z)≈I + group sparsity on the action weights. No attention. No tokenizer.
-
-I ran a tiny test: two factors, two binary actions, 36 possible (state, action) pairs. Trained on 16, held out 12 combinations it had never seen. After 500 steps, it got all 12 held-out cases right. The latent didn't collapse (effective rank 3.95/4), and the learned action gates came out exactly diagonal — it figured out on its own that action 0 only affects factor 0.
-
-Obviously this is a toy. Not AGI, and I'm not claiming JEPA is solved. But it runs, it has unit tests, and it's reproducible: [repo link]
+https://github.com/jincheng3870682453-hash/warp/tree/wide-key-head

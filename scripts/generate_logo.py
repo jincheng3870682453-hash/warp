@@ -1,4 +1,4 @@
-"""Generate JEPA Engine logo (hexagon J-arrow badge), SVG source, and GitHub social preview."""
+"""Generate JEPA Engine logo (hexagon J-arrow badge), SVG source, and the motion puzzle."""
 import math
 from pathlib import Path
 
@@ -64,39 +64,100 @@ def build_logo(size=1024):
     return im.resize((size, size), Image.LANCZOS)
 
 
-def load_font(names, size):
-    for n in names:
+def font(size, *, mono=False):
+    names = ('consolab.ttf', 'DejaVuSansMono-Bold.ttf', 'Courier New Bold.ttf') if mono else (
+        'arialbd.ttf', 'Arial Bold.ttf', 'DejaVuSans-Bold.ttf', 'LiberationSans-Bold.ttf')
+    for name in names:
         try:
-            return ImageFont.truetype(f'C:/Windows/Fonts/{n}', size)
-        except Exception:
-            continue
-    return ImageFont.load_default()
+            return ImageFont.truetype(name, size)
+        except OSError:
+            pass
+    raise OSError(f'Install one of these fonts to render the launch cards: {names}')
 
 
-def build_social(logo):
-    W, H = 1280, 640
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    r = np.sqrt(((xx - 380) / 700.0) ** 2 + ((yy - 320) / 420.0) ** 2)
-    glow = np.clip(1.0 - r, 0, 1)[..., None]
-    base = np.array([11, 18, 32], dtype=np.float32)
-    tint = np.array([30, 58, 138], dtype=np.float32) * 0.55
-    rgb = (base[None, None, :] * (1 - 0.6 * glow) + tint[None, None, :] * (0.6 * glow)).astype(np.uint8)
-    im = Image.fromarray(np.dstack([rgb, np.full((H, W), 255, dtype=np.uint8)]), 'RGBA')
+PAPER = '#F7F5ED'
+INK = '#101412'
+BLUE = '#124CE5'
+FIELD = '#11171D'
+MARK = '#FFDC56'
 
-    lg = logo.resize((336, 336), Image.LANCZOS)
-    im.paste(lg, (92, 152), lg)
-    d = ImageDraw.Draw(im)
 
-    f_title = load_font(['segoeuib.ttf', 'arialbd.ttf'], 88)
-    f_cn = load_font(['msyhbd.ttc', 'msyh.ttc'], 46)
-    f_sub = load_font(['msyh.ttc', 'segoeui.ttf'], 28)
-    f_mono = load_font(['consola.ttf', 'arial.ttf'], 23)
-
-    d.text((464, 168), 'JEPA Engine', fill='#F8FAFC', font=f_title)
-    d.text((468, 290), '通用 JEPA 引擎', fill='#22D3EE', font=f_cn)
-    d.text((470, 362), '研发测试阶段 · 已完成初步测试', fill='#CBD5E1', font=f_sub)
-    d.text((470, 448), 'Pure-MSE  ·  Residual Dual-Stream  ·  Self-Calibration', fill='#94A3B8', font=f_mono)
+def card(logo, headline):
+    im = Image.new('RGB', (1280, 640), PAPER)
+    draw = ImageDraw.Draw(im)
+    badge = logo.convert('RGBA').resize((56, 56), Image.LANCZOS)
+    im.paste(badge, (973, 38), badge)
+    draw.text((1042, 66), 'JEPA Engine', font=font(29), anchor='lm', fill=INK)
+    draw.text((48, 63), headline, font=font(62), anchor='lm', fill=INK)
+    draw.line((50, 122, 1230, 122), fill=INK, width=2)
     return im
+
+
+def clips():
+    """An independent illustration from the paired video generator. No model is run."""
+    from mjepa.forks import frames
+    from mjepa.world import World
+
+    world = World(seed=311608, mu=0, e=1, bg_persist=0, bg_fresh=0, vscale=1)
+    video = []
+    for batch in frames(world, 256, range(-2, 9), 'acceleration', paired=True):
+        pixels = batch[[61, 317], 0].numpy()
+        video.append([Image.fromarray(np.rint(frame * 255).astype('uint8')) for frame in pixels])
+    assert [i for i, (a, b) in enumerate(video) if a.tobytes() == b.tobytes()] == [1, 2]
+    return video
+
+
+def panel(im, source, box, x, y, scale, reference):
+    # Use the same crop and ruler in both rows. No per-frame tracking or recentering.
+    l, t, r, b = box
+    w, h = (r - l) * scale, (b - t) * scale
+    ref = round((reference - l + 0.5) * scale)
+    pic = Image.new('RGB', (w, h), FIELD)
+    draw = ImageDraw.Draw(pic)
+    for offset in range(0, w, scale):
+        draw.line((offset, 0, offset, h), fill='#1D252E')
+    draw.line((ref, 0, ref, h), fill='#7F713D', width=2)
+    alpha = source.crop(box).resize((w, h), Image.BICUBIC)
+    pic.paste('#FFFFFF', (0, 0, w, h), alpha)
+    for edge, direction in ((0, 1), (h - 1, -1)):
+        draw.polygon([(ref - 7, edge), (ref + 7, edge), (ref, edge + direction * 10)], fill=MARK)
+    im.paste(pic, (x, y))
+
+
+def build_social(logo, video):
+    im = card(logo, 'Which ball turns back?')
+    draw = ImageDraw.Draw(im)
+    for col, pair in enumerate(video[:3]):
+        x = 136 + col * 368
+        draw.text((x + 178, 157), f'FRAME  {col + 1}', anchor='mm', font=font(26, mono=True), fill=INK)
+        for row, frame in enumerate(pair):
+            y = 191 + row * 201
+            if col == 0:
+                draw.text((76, y + 92), 'AB'[row], anchor='mm', font=font(58), fill=BLUE)
+            panel(im, frame, (25, 16, 42, 25), x, y, 21, 33)
+    return im
+
+
+def save_replay(logo, video, dest):
+    frames_out = []
+    for step, pair in enumerate(video[2:]):
+        im = card(logo, 'B turns back.')
+        draw = ImageDraw.Draw(im)
+        draw.text((881, 67), 'LAST INPUT' if step == 0 else f'+{step} FRAME' + ('S' if step > 1 else ''),
+                  font=font(27, mono=True), fill=BLUE, anchor='rm')
+        for row, frame in enumerate(pair):
+            y = 155 + row * 234
+            draw.text((76, y + 108), 'AB'[row], anchor='mm', font=font(58), fill=BLUE)
+            panel(im, frame, (0, 15, 64, 28), 136, y, 17, 33)
+        frames_out.append(im)
+    frames_out[0].save(dest, save_all=True, append_images=frames_out[1:], loop=0,
+                       duration=[750] + [260] * 7 + [1900], disposal=1)
+
+
+def launch_art(logo, dest):
+    video = clips()
+    build_social(logo, video).save(dest / 'social-preview.png', optimize=True)
+    save_replay(logo, video, dest / 'turnback.gif')
 
 
 def write_svg(path):
@@ -122,9 +183,13 @@ def main():
     logo = build_logo(1024)
     logo.save(ASSETS / 'logo.png')
     write_svg(ASSETS / 'logo.svg')
-    build_social(logo).save(ASSETS / 'social-preview.png')
-    print('Wrote assets/logo.png, assets/logo.svg, assets/social-preview.png')
+    launch_art(logo, ASSETS)
+    print('Wrote assets/logo.png, assets/logo.svg, assets/social-preview.png, assets/turnback.gif')
 
 
 if __name__ == '__main__':
+    import sys
+
+    if not __package__:
+        sys.path.insert(0, str(ROOT))
     main()

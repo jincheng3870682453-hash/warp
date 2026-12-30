@@ -49,13 +49,15 @@ python -m unittest discover -s . -p "test_*.py" -v
 
 ## 5. 文档与宣传
 
-- `README.md`：总览与最新数据
+- [英文首页](README.md) · [中文首页](README.zh-CN.md)：三帧运动挑战、模型成绩和复算命令
 - `technical-report.md`：完整技术报告
-- `warp-article-zh.md`、`x-post-zh.md`、`x-post-en.md`、`x-thread-zh.md`：中英文推文/文章草稿
+- [英文单帖](x-post-en.md) · [英文串帖](x-thread-en.md) · [中文单帖](x-post-zh.md) · [中文串帖](x-thread-zh.md)
+- 首帖配[三帧题图](assets/social-preview.png)，揭晓答案时配[后八帧动图](assets/turnback.gif)。[图片生成脚本](scripts/generate_logo.py)
+- [WARP 双开关实验](warp-article-zh.md)
 - `results/v03_summary.md`、`results/v04_followup.md`：阶段汇总
 - `research/omni_alignment_audit.py`（结果 `results/omni_alignment_audit.json`）、`research/pure_jepa_bias_audit.py`（结果 `results/pure_jepa_bias_audit.json`）：v0.5 多模态对齐根因审计与纯 JEPA 坍塌/泛化解耦 + JEPA-loss 开关消融（252 次运行）
 - `technical-report.md` 第 11 节：v0.5 完整审计报告（含与 2026-12-23~25 社区最新动态的关联）
-- `LICENSE`（MIT）、`requirements.txt`、`SHA256SUMS`（本清单全部文件校验和）
+- `LICENSE`（MITNC-1.0）、`requirements.txt`、`SHA256SUMS`（本清单全部文件校验和）
 
 ## 6. 数据说明
 
