@@ -1,0 +1,88 @@
+{
+  "config": {
+    "steps": 600,
+    "batch": 32,
+    "objective": "future embedding MSE + variance only",
+    "two_view_average": true,
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "rows": [
+    {
+      "condition": "same_mse",
+      "seed": 0,
+      "scores": {
+        "clean_static_px": 1.2061764001846313,
+        "bg_static_px": 4.782224655151367,
+        "zstd_clean_mean": 0.055873241275548935,
+        "zstd_clean_min": 0.03594870865345001,
+        "zstd_bg_mean": 0.24157875776290894,
+        "zstd_bg_min": 0.16301016509532928
+      }
+    },
+    {
+      "condition": "same_mse",
+      "seed": 1,
+      "scores": {
+        "clean_static_px": 0.708127498626709,
+        "bg_static_px": 5.047275066375732,
+        "zstd_clean_mean": 0.13874021172523499,
+        "zstd_clean_min": 0.052940670400857925,
+        "zstd_bg_mean": 0.5717097520828247,
+        "zstd_bg_min": 0.311384379863739
+      }
+    },
+    {
+      "condition": "same_mse",
+      "seed": 2,
+      "scores": {
+        "clean_static_px": 0.7882521748542786,
+        "bg_static_px": 5.056702136993408,
+        "zstd_clean_mean": 0.0945354551076889,
+        "zstd_clean_min": 0.06057664379477501,
+        "zstd_bg_mean": 0.4872891902923584,
+        "zstd_bg_min": 0.32848140597343445
+      }
+    },
+    {
+      "condition": "cross_norm",
+      "seed": 0,
+      "scores": {
+        "clean_static_px": 1.4563076496124268,
+        "bg_static_px": 1.9874258041381836,
+        "zstd_clean_mean": 0.30345287919044495,
+        "zstd_clean_min": 0.17625188827514648,
+        "zstd_bg_mean": 0.2881675362586975,
+        "zstd_bg_min": 0.1657971292734146
+      }
+    },
+    {
+      "condition": "cross_norm",
+      "seed": 1,
+      "scores": {
+        "clean_static_px": 1.523833990097046,
+        "bg_static_px": 1.9331543445587158,
+        "zstd_clean_mean": 0.3249325156211853,
+        "zstd_clean_min": 0.16937974095344543,
+        "zstd_bg_mean": 0.3101170063018799,
+        "zstd_bg_min": 0.16227802634239197
+      }
+    },
+    {
+      "condition": "cross_norm",
+      "seed": 2,
+      "scores": {
+        "clean_static_px": 1.4344046115875244,
+        "bg_static_px": 1.9081273078918457,
+        "zstd_clean_mean": 0.2985536456108093,
+        "zstd_clean_min": 0.18319064378738403,
+        "zstd_bg_mean": 0.2793846130371094,
+        "zstd_bg_min": 0.17225970327854156
+      }
+    }
+  ],
+  "elapsed_s": 510.2
+}

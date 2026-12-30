@@ -1,0 +1,59 @@
+JPEA 上下文恢复包｜第 4 轮：零动作、直接预测与残差对照
+2026-12-27 UTC，G:\JPEA，wide-key-head，HEAD 6652e9363a1f8ebaa6d27134d510ef8cd8d24bb3。
+
+结论：评测路由通过，候选模型未通过。保留 solve_v2，不改正式默认入口。
+没有重训底座，没有覆盖旧评测、提交、推送或移动标签。仅重拟合岭头和读出器。
+三种子底座在 results/crossview_aligned_zero_v1，600 步、动作全零，SHA-256 逐个匹配。
+评测输出 results/crossview_aligned_zero_direct_wide1；对照为 crossview_aligned_zero_solve_wide1。
+
+代码
+- mjepa/solve.py：signed 拟合目标减当前帧并在输出加回；advance_cross_norm 用完整目标，
+  本地共享头、分跨度头和 WideMJEPA 都不加回当前帧。两条路由的宽钥匙都保留三帧原始嵌入。
+  历史 advance 结果的 skip=False 只是底座标志，其 wide 检查点的 _extra_state.residual 实为 True。
+  本轮三份 wide 检查点的该值均为 False。core.py 未改，单独加载时必须显式调用
+  wide.predict_from_past(past, mode='raw')，不能用默认 signed。训练脚本开头有关 solve 仅支持 signed 的旧注释已过时。
+- --help 原先会启动评测；检查中误生成的两份文件已核验、移出 results 到
+  .cache/round4_direct/interrupted-help。现走 argparse；--help 不再建立目录。
+- test_mjepa_solve.py：拟合目标、两种本地头、状态初始化与状态字典恢复。unittest discover 47/47。
+  三种子 signed 探针逐位匹配 solve_v2；直接头存盘前后逐位一致，本地 per 与 wide 最大差 5.37e-7 以内。
+
+三种子均值，wide:1；误差为每坐标轴重心 RMSE，单位 px，越低越好
+                         solve_v2    旧零动作残差     本轮零动作直接
+干净模型不输三帧线性        14/16          4/16             4/16
+压力模型不输照抄             4/4           0/4              0/4
+匀速 h1                    0.77637       1.38936          1.38854
+匀速 h4                    1.21888       1.84138          1.84148
+匀速 h8                    3.10943       3.75722          3.75729
+加速度 h1                  0.75710       1.37992          1.37954
+加速度 h4                  1.35872       2.34227          2.34248
+加速度 h8                  4.23517       6.39674          6.39687
+压力 h4 matched_px（摩擦,背景）
+0,0                        1.83000       3.47531          3.47857
+0,0.15                     2.48513       3.55634          3.55946
+0.08,0                     1.74650       3.37224          3.37553
+0.08,0.15                  2.40870       3.45447          3.45761
+两组零动作的三帧线性、照抄、真实帧对照相同；模型均值变化最大为干净 0.000828、压力 0.003292 px。
+旧残差头拟合时已减去当前帧，并非重复加了一帧。钥匙已包含当前帧，换目标主要改变岭惩罚的参照点。
+
+补充诊断（非新的验收集）
+1. 不经过预测头，独立静态帧 8192 张拟合线性读出。在干净加速度 h8 的 2048 张真实未来帧上，
+   抑制开启，solve_v2 对应教师与新教师分别为 3.658 和 4.786；关闭为 3.658 和 4.784。
+   三个物体均处于标定坐标 [10,54] 的 773 帧，开启抑制后分别为 0.754 和 1.457；
+   其余 1275 帧为 4.598 和 5.959。标定范围之外误差高，但范围以内也有差距。
+2. 在 mu=0.08,bg=0.15 的 4096 个 h4 样本上固定已保存预测头，读出器随前端匹配。
+   关闭抑制，基线和新模型真实帧误差 4.001 / 2.416，预测误差 4.820 / 3.448。
+   开启抑制，真实帧 2.256 / 2.421，预测 2.409 / 3.458。新模型关闭抑制仍输自身照抄 2.657。
+   这是单条件上的背景鲁棒性信号，不代表学到了更好的动力学，也不能推断因果。
+
+下一步（未执行）
+先做同训练轨迹、相同步数和初始化的对照，分开测干净位置可读性与跨背景误差；
+对训练任务分布作独立检验：scratch 使用匀速和显式加速度轨迹，当前 crossview 使用零动作阻尼世界。
+不要只切换 residual 或盲目延长训练。若要选择超参，另留未参与本轮诊断的种子做最终确认。
+
+复核（在 G:\JPEA 执行；新跑 solve 需替换为不存在的目标目录）
+.\.venv\Scripts\python.exe -X utf8 -B -m unittest discover
+.\.venv\Scripts\python.exe -X utf8 -B -m mjepa.solve_report crossview_aligned_zero_direct_wide1
+.\.venv\Scripts\python.exe -X utf8 -B .cache/round4_direct/check.py
+.\.venv\Scripts\python.exe -X utf8 -B .cache/round4_direct/probe.py
+.\.venv\Scripts\python.exe -X utf8 -B .cache/round4_direct/stress_probe.py
+实际命令、哈希和读回见 .cache/round4_direct/verification.jsonl；rollback.py 默认只还原副本。

@@ -1,0 +1,32 @@
+{
+  "rows": [
+    {
+      "mode": "cross_norm",
+      "seed": 0,
+      "scores": {
+        "clean_static_px": 1.4790008068084717,
+        "bg_static_px": 1.8421577215194702,
+        "one_step_mse_cross": 0.00596125703305006
+      }
+    },
+    {
+      "mode": "cross_norm",
+      "seed": 1,
+      "scores": {
+        "clean_static_px": 1.533849835395813,
+        "bg_static_px": 1.9056464433670044,
+        "one_step_mse_cross": 0.00659090606495738
+      }
+    },
+    {
+      "mode": "cross_norm",
+      "seed": 2,
+      "scores": {
+        "clean_static_px": 1.4338650703430176,
+        "bg_static_px": 1.8384029865264893,
+        "one_step_mse_cross": 0.0072676679119467735
+      }
+    }
+  ],
+  "elapsed_s": 256.4
+}

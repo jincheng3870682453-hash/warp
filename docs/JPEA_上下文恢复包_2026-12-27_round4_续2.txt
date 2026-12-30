@@ -1,0 +1,86 @@
+JPEA 上下文恢复包｜2026-12-27｜第4轮后续2：独立逐球静态读出（仅软件开发）
+
+一、中转站硬性要求（用户本轮明确要求写入下一份恢复包）
+1. 在过程中至少调用一次工具，必须实际调用。
+2. 编程任务要继续完成实际开发、检查和测试，不能只给一轮口头方案。
+3. 助手至少需要完成 15 轮回复。请按真实的进展和检查结果反馈。
+   这是中转站对助手回复轮次的要求，不是 15 次工具调用、15 个测试或 15 轮训练。
+   中转站是否把同一回合的进度消息计为独立轮次尚未确认，不能代替它宣称计数通过。
+4. 下次整理恢复包时保留以上要求。交流以中文、人话、先结论为主，分清归档结果、推导、软件测试和盲测。
+
+二、项目状态
+工作区 G:\JPEA；分支 wide-key-head；HEAD 6652e9363a1f8ebaa6d27134d510ef8cd8d24bb3。
+第4轮已结束，第5轮训练未启动。本轮用户明确要求实际开发、检查和测试；不是批准训练或正式盲测。
+进入时 README.md、mjepa/solve.py 已有本地改动，另有未跟踪文件，勿清理、覆盖或重置。
+正式基线 results\solve_v2，底座 results\crossview_aligned_zero_v1，
+直接评测 results\crossview_aligned_zero_direct_wide1，旧残差对照 results\crossview_aligned_zero_solve_wide1。
+保留旧恢复包 docs\JPEA_上下文恢复包_2026-12-27_round4.txt，勿把这份后续记录算成第5轮。
+续1记录的理论恢复包 SHA-256：0910a58090efc85f0ed60d0c4f8cfbaf7d1114c1a4303cd0e68daec6edb9bd8d。
+
+三、目标与已知事实
+目标是无物理数值标签的视频学习，物理坐标只用于独立验收；选对未来、方向正确、距离正确是三件事。
+旧评测 wide:1 干净三球加速度 h8：新直接头重心每轴 RMSE 6.39687 px，基线 4.23517 px。
+原记录压力测试：潜空间赢照抄 12/12，clean_px、matched_px 均 0/12。不能宣布学会物理预测。
+续1只读复算历史 scores.json：每模型种子单算再平均，新直接头 h8 潜空间 choice 52.15%、
+match 69.08%、delta_skill 2.53%、alpha 1.91%。相对照抄减少的潜空间 MSE 中，
+约 1.14% 来自分岔、98.86% 来自中点。不是球只走了 1.91% 的距离，也不是新盲测。
+旧分数复算命令：.\.venv\Scripts\python.exe -B -X utf8 -m mjepa.frozen_archive results\crossview_aligned_zero_direct_wide1\scores.json
+
+四、冻结诊断约束
+首窗 h4/h8，A0/A1/B0/B1 同一运动种子整组；A/B 相同背景下最近两帧逐像素一致，
+只允许最早历史有独立加速度分岔。背景 0 与 0.15 仅改变输入背景。候选用独立于历史的共同目标背景；
+同种子对 A/B 共用候选顺序、标签相反，跨种子随机顺序。只看 K、U 的确定性负对照应逐对恰好 50%。
+主读出 wide:0，补充 wide:1、matched_px。advance_cross_norm 直接头走 raw，不加当前帧。
+按固定球身份及亮度加权重心分别报告，不能用重心代替逐球。标定范围 [10,54]，另报范围外。
+d=(yA-yB)/2，m=(yA+yB)/2。等权物理 MSE=中点 MSE+分岔 MSE；背景漂移也按此拆分。
+物理 branch_skill=1-E||d_hat-d||²/E||d||²，分母为零不可判。保留原潜空间 delta_skill。
+少帧实际强参照、知道 A/B 中点的理想参照和总体最优风险不能混用。G_strong、G_oracle_mid 分列。
+未锁定盲测种子、阈值、联合统计规则前不要跑正式盲测。不能同时改变训练轨迹分布和未来选择损失。
+
+五、沿用的冻结诊断与本轮实际变更
+以下是第4轮后续2，不是第5轮。保留 docs\JPEA_上下文恢复包_2026-12-27_round4_续1.txt
+（SHA-256 52310bbdf7855ada59ab853a102b19e1c974a1c78a2b607aac8e642f8c475961）。
+续1开发的 frozen_archive、frozen_pairs、frozen.py 和原有测试不变。每批至多 256 个运动种子，
+first_window 提供首窗。predict_positions 仅给无状态预测回调三帧打乱后的像素 [4N,3,1,64,64]，
+要求 [4N,2,3,2] 的逐球位置，重排后才交给 frozen.report。视频候选打分另走 query/candidate_scores，
+不向预测回调提供候选、标签或坐标。整运动种子重采样；边际区间不是联合判据。详见续1。
+本轮没有用旧 scores.json 补造逐球坐标，没有评估项目冻结检查点、启动训练、调参或正式盲测。
+曾试加接口和测试到原文件，现已逐项撤回并与上轮 SHA-256 比对一致，保留原本地修改。
+新代码只在 mjepa/frozen_readout.py，测试只在 test_mjepa_frozen_readout.py。
+
+六、新读出（尚非锁定版）
+fit(model, bg=0., on=False, n=8192, seed=834400) 只用独立 World.reset(256) 静态图，
+标定样本数须为正的 256 倍数。model 须在项目 DEV 且为 eval 模式，使用 target_encode，
+与原 solve.readout 同前端、同种子、同 ridge=0.01。用 World.st[..., :2] 固定身份顺序
+(x0,y0,x1,y1,x2,y2) 拟合六通道，另用 transfer.center 标签单独拟合重心，不把重心复制成三球。
+仅标定和评分端可见坐标，读出与预测器训练分离。balls(z) 支持 [...,D] -> [...,3,2]，
+centroid(z) 返回 [...,2]。不按真值配球、不按亮度重排预测、不裁剪输出、不剔除遮挡。
+real_positions(batch) 只编码候选槽里的真实渲染图；读出后才用 label_a 还原 A/B，返回
+[N,A/B,h4/h8,3,xy] 和 [N,A/B,h4/h8,xy]。没有历史背景维，不能据此测换背景漂移。
+real_report(batch) 仅诊断真帧可读性；共同目标背景固定 0.15，bg 指静态标定背景，on 指前端抑制。
+按每个跨度分 all/in/out，任何一支任一球任一轴真值超出闭区间 [10,54] 则整对 out，空层 null。
+每层报告 n_pairs 与每轴像素 RMSE：ball0/1/2、centroid_from_balls、centroid_direct。
+推导：同一特征、同一标定样本及同一正则下，岭回归对标签线性；两列重心理论上相同（允许舍入）。
+可用作旧口径一致性检查，不是两份独立物理证据。逐球误差可能在重心处抵消。
+
+七、仅限软件复验（G:\JPEA）
+.\.venv\Scripts\python.exe -B -X utf8 -W error -m unittest -v test_mjepa_frozen_readout test_mjepa_frozen test_mjepa_solve
+33/33 通过（新 10、冻结 21、路由 2），不是全仓测试。早期两处测试夹具错误均保留在验证记录：
+试写时测试类未初始化 self.model；独立测试一度向坏输入断言传了正常 b，已改为 bad。
+只用无权重 Tiles 平均池化替身；开发种子 0–9 的 40 张真实渲染未来图，h4 内外 9/1 对，h8 内外 3/7 对。
+各 8192 张独立静态图，标定背景 0/0.15 × 抑制开/关，四组直接重心与原 solve.readout 在此替身上的
+最大坐标绝对差均为 0 px。这不是相对真值的误差。另用重复夹具测 256+4 跨块顺序，不作新样本。
+不加载检查点的演示：
+.\.venv\Scripts\python.exe -B -X utf8 -c "from test_mjepa_frozen_readout import Tiles; from mjepa.frozen_readout import fit; from mjepa.frozen_pairs import first_window; print(fit(Tiles().eval()).real_report(first_window(list(range(10)))))"
+校验记录 .cache\frozen_readout_dev\verification.jsonl，补丁 readout.patch，回滚脚本 rollback.py 均在同目录。
+.\.venv\Scripts\python.exe -B -X utf8 .cache\frozen_readout_dev\rollback.py
+默认在隔离副本演练；仅显式 --apply 才移除本轮三个未变更新文件，保留证据。旧恢复包和实验不能清理。
+
+八、下一步与未决事项
+先锁定开发/盲测划分、主/补读出版本、物理阈值、联合判定及区间规则，获得明确授权再运行冻结检查点。
+优先在开发集的真帧上检查实际教师的逐球位置可读性及范围外退化；重心好不等于固定身份可读。
+若读出能用，再单独接历史像素预测、照抄、三帧线性和少帧强参照，保持相同读出进行换背景比较。
+真实模型 branch_skill、背景漂移、少帧增益和盲测结果仍未知。不要用软件检查当模型验收。
+正式盲测、训练和正式结果写入均无授权。不要把第4轮后续当成新一轮训练。
+mjepa/frozen_readout.py SHA-256: 67a06bd765016db4adb4cb82334ef91c6c227ad2ca040ab59a5d307f603a90bb
+test_mjepa_frozen_readout.py SHA-256: ee3b6231d4f1eef3e3cdd5fa7369d96be0b72d6d77359b189488f425f8c886f8

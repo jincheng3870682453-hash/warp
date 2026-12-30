@@ -1,0 +1,47 @@
+{
+  "source": {
+    "file": "JPEA_上下文恢复包_2026-12-27_round4_续3.txt",
+    "relative": "docs/JPEA_上下文恢复包_2026-12-27_round4_续3.txt",
+    "absolute": "G:\\JPEA\\docs\\JPEA_上下文恢复包_2026-12-27_round4_续3.txt",
+    "bytes_utf8": 6460,
+    "sha256": "9E1C60D26696D7F87B8FC8B9534BFE006CA2C2AF4BE362866E1493375356A431",
+    "first_line": "JPEA 上下文恢复包｜2026-12-27｜第4轮后续3：回到 JEPA 的学习机制"
+  },
+  "artifacts": [
+    {
+      "file": "JPEA_上下文恢复包_2026-12-27_round4_续4.txt",
+      "relative": "docs/JPEA_上下文恢复包_2026-12-27_round4_续4.txt",
+      "absolute": "G:\\JPEA\\docs\\JPEA_上下文恢复包_2026-12-27_round4_续4.txt",
+      "bytes_utf8": 10369,
+      "sha256": "FC60DB22C9E925CC34C69D6CEA11DD431B9FB4A5A93357CDA4447FA5BBCF25E7",
+      "first_line": "JPEA 上下文恢复包｜2026-12-27｜第4轮后续4：最近两帧之外，JEPA 为什么还要看更早一帧？"
+    }
+  ],
+  "commands": [
+    {
+      "command": "Get-Item and Get-FileHash on parent and candidate; UTF-8 reopen and first-line readback",
+      "stdout": "parent and candidate reopened",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": "Write candidate as UTF-8 no BOM and assert required markers",
+      "stdout": "17 required markers present; UTF-8 round-trip true",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": "Write verification record, reopen it, read first line",
+      "stdout": "record reopened",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "checks": {
+    "parent_sha_verified": true,
+    "source_unchanged": true,
+    "candidate_roundtrip": true,
+    "candidate_first_line_readback": true,
+    "candidate_size_limit_20480": true
+  }
+}

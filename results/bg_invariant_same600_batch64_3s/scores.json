@@ -1,0 +1,53 @@
+{
+  "config": {
+    "steps": 600,
+    "batch": 64,
+    "mu": 0.05,
+    "bg": 0.25,
+    "fresh": 0.05,
+    "horizons": [
+      1,
+      4,
+      8
+    ],
+    "modes": [
+      "same"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "loss": "normalized target-dimension MSE only for cross_norm; otherwise MJEPA.loss"
+  },
+  "rows": [
+    {
+      "mode": "same",
+      "seed": 0,
+      "scores": {
+        "clean_static_px": 0.814426064491272,
+        "bg_static_px": 4.040602207183838,
+        "one_step_mse_cross": 0.059476088732481
+      }
+    },
+    {
+      "mode": "same",
+      "seed": 1,
+      "scores": {
+        "clean_static_px": 0.8998080492019653,
+        "bg_static_px": 3.909153938293457,
+        "one_step_mse_cross": 0.05263929069042206
+      }
+    },
+    {
+      "mode": "same",
+      "seed": 2,
+      "scores": {
+        "clean_static_px": 0.9171658158302307,
+        "bg_static_px": 3.888216972351074,
+        "one_step_mse_cross": 0.04586884006857872
+      }
+    }
+  ],
+  "elapsed_s": 245.7
+}

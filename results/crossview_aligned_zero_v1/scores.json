@@ -1,0 +1,54 @@
+{
+  "config": {
+    "objective": "cross_norm_advance_direct",
+    "horizons": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "steps": 600,
+    "batch": 32,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "mu": 0.05,
+    "bg_persist": 0.25,
+    "bg_fresh": 0.05,
+    "std_floor": 0.05,
+    "variance_floor": 0.1,
+    "variance_weight": 0.1,
+    "mode": "advance_cross_norm",
+    "skip": false,
+    "context_init": "advance over first three frames",
+    "trajectory_actions": 14,
+    "forecast_start": 2,
+    "actions": "zero",
+    "ema": 0.99,
+    "lr": 0.0015,
+    "optimizer": "AdamW weight_decay=1e-4 clip=2",
+    "device": "NVIDIA GeForce RTX 4060",
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.6"
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "checkpoint": "advance_s0.pt",
+      "sha256": "b1d71f3593392ea3585326fbd355809bee0927f3716307cc26b2616d3da7723e"
+    },
+    {
+      "seed": 1,
+      "checkpoint": "advance_s1.pt",
+      "sha256": "52f52888cdb7469b721da3ca341257e84b50b428a47e1fda11781d5d8e1afb55"
+    },
+    {
+      "seed": 2,
+      "checkpoint": "advance_s2.pt",
+      "sha256": "f6abef2d00bbba47dfb381b8fda684dae50049c6fdf960a0d6352ed1898b3189"
+    }
+  ],
+  "elapsed_s": 291.88
+}

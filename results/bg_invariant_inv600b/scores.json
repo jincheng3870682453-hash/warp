@@ -1,0 +1,14 @@
+{
+  "rows": [
+    {
+      "mode": "cross_inv",
+      "seed": 0,
+      "scores": {
+        "clean_static_px": 3.0179879665374756,
+        "bg_static_px": 3.177304983139038,
+        "one_step_mse_cross": 0.011956830509006977
+      }
+    }
+  ],
+  "elapsed_s": 95.3
+}

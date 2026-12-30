@@ -1,0 +1,152 @@
+JPEA 上下文恢复包
+更新时间 2026-12-27 10:34 UTC
+
+一、工作区
+项目目录 G:\JPEA
+当前分支 wide-key-head
+当前没有启动训练进程
+不要改动正在保存结果的目录
+运行 Python 前先执行
+. .\scripts\local_pc\env_local.ps1
+Python 路径
+.\.venv\Scripts\python.exe
+缓存和临时文件放在 G:\JPEA\.cache
+除非用户明确要求，不要提交、推送或合并分支
+理论或结构讨论阶段，未经明确同意不要写代码或启动训练
+
+二、研究目标
+研究 JEPA 在背景变化下的公平性、潜变量尺度和跨背景留出集表现。
+最终目标是得到一个满足以下条件的稳定 JEPA 系统
+1. 能预测物理状态的未来变化
+2. 不携带背景纹理等无关因素
+3. 潜变量不会塌缩
+4. 训练路径和正式推理路径一致
+5. 干净留出集和背景压力测试都通过
+
+三、已经完成的公平性实验
+四个条件都使用 600 步训练、batch 32、3 个训练种子、未来嵌入 MSE 加方差项、禁用 IDM 动作分类项、固定且互不重叠的 4096 样本留出集。
+
+结果
+same_mse
+clean→clean 0.783 ± 0.237
+clean→background 25.765 ± 3.342
+background→clean 5.916 ± 1.876
+background→background 4.438 ± 0.076
+潜变量标准差 clean/background 0.097 / 0.430
+
+same_norm
+clean→clean 0.738 ± 0.102
+clean→background 29.551 ± 5.374
+background→clean 7.653 ± 1.593
+background→background 4.448 ± 0.197
+潜变量标准差 clean/background 0.338 / 1.393
+
+cross_mse
+clean→clean 1.846 ± 0.287
+clean→background 2.256 ± 0.326
+background→clean 1.900 ± 0.311
+background→background 2.201 ± 0.313
+潜变量标准差 clean/background 0.322 / 0.318
+
+cross_norm
+clean→clean 1.339 ± 0.045
+clean→background 1.790 ± 0.104
+background→clean 1.421 ± 0.079
+background→background 1.717 ± 0.072
+潜变量标准差 clean/background 0.310 / 0.293
+
+公平性结论
+跨背景配对显著改善背景迁移。
+cross_norm 是四个条件中最稳的方案。
+cross_norm 让 clean 和 background 下的潜变量尺度接近。
+这支持跨背景配对加目标标准化的方向。
+
+完整结果
+G:\JPEA\results\bg_invariant_fair600_holdout\scores.json
+公平性报告
+G:\JPEA\docs\bg_invariant_fairness_audit_2026-12-27.md
+
+四、主流水线交叉视图结果
+cross_norm、cross_amp、cross_mix 的第 3 版都已完成三种子运行。
+学生和教师潜变量标准差都只有约 0.001，说明三个模式都发生了潜变量尺度塌缩。
+压力测试中三个模式都输给照抄当前帧，因此暂不接入正式推理路径。
+
+结果目录
+G:\JPEA\results\crossview_v3_full
+G:\JPEA\results\cv3full_cross_norm
+G:\JPEA\results\cv3full_cross_amp
+G:\JPEA\results\cv3full_cross_mix
+
+五、当前正式可用基线
+正式推理路径仍然是
+1. 单帧纹理抑制前端
+2. 三帧原始嵌入跳连
+3. 宽钥匙分跨度岭回归头
+4. core.WideMJEPA
+
+基线结果目录
+G:\JPEA\results\solve_v2
+
+现有判据
+干净留出集 14/16 项不输三帧线性基线。
+有背景压力测试 4/4 项胜过照抄当前帧。
+
+六、本轮新增内容
+新增文件
+G:\JPEA\mjepa\crossview_aligned.py
+
+该文件定义了公平实验目标的对齐训练路径，暂时没有启动训练。
+关键函数
+batch_traj 生成同一物理状态和共享动作的 A/B 双背景轨迹。
+两个视图都使用 bg_fresh=0.05，并使用独立随机流。
+normalized_future_loss 使用目标教师嵌入各维标准差归一化，标准差下限是 0.05。
+方差项作用于对应未来时刻的学生嵌入，权重是 0.1。
+train 使用 advance 逐帧更新状态，直接调用 model.predict，不使用 signed observe，也不使用当前帧跳连。
+
+为了接近正式评测，当前脚本跨度设为
+HORIZONS = (1, 2, 4, 8)
+公平实验原始跨度是 (1, 4, 8)。这是本轮的明确取舍，后续评测时需要记录。
+
+新检查点元数据
+mode = advance_cross_norm
+skip = False
+
+七、本轮已完成检查
+已执行 Python 语法编译
+mjepa/crossview_aligned.py
+mjepa/core.py
+mjepa/crossview.py
+mjepa/solve.py
+research/bg_invariant_fair.py
+
+已执行 AST 和导入检查
+确认新脚本没有调用 observe
+确认新脚本使用 advance 和 direct predict
+确认标准差下限、未来学生方差项和独立新鲜噪声配置存在
+确认导入新脚本不会自动启动训练
+
+本轮没有启动训练，没有修改已有结果目录，没有提交或推送。
+
+八、当前重要限制
+mjepa/solve.py 目前硬断言来源检查点必须是 mode=signed 且 skip=True。
+新的 advance_cross_norm 检查点是 mode=advance_cross_norm 且 skip=False，因此目前不能直接交给 solve.py 评测。
+WideMJEPA.predict_from_past 默认使用 signed 模式，而新训练路径使用 advance direct 定义。训练与正式推理接口还没有完全统一。
+所以当前新脚本只是第一轮的训练定义对齐，不能把它称为已经完成的 JEPA 正式方案。
+
+九、下一轮建议
+下一轮先做单种子短 smoke test，不启动三种子完整训练。
+建议检查
+1. loss 是否有限
+2. 学生和教师潜变量标准差是否保持在可用尺度
+3. clean 和 background 的潜变量尺度是否接近
+4. 是否出现梯度爆炸或潜变量塌缩
+
+如果 smoke test 通过，再处理正式接入
+1. 让 solve.py 接受 advance_cross_norm 检查点
+2. 让正式 WideMJEPA 评测明确使用 raw 或 advance 对应的状态路径
+3. 统一三帧上下文的初始化方式
+4. 运行三种子完整训练和跨背景留出集评测
+5. 最后再判断是否接入正式推理路径
+
+十、下一段对话可直接粘贴的任务
+允许写代码，但先不要启动三种子完整训练。请读取 G:\JPEA\docs\JPEA_上下文恢复包_2026-12-27_round1.txt，继续第二轮。先对 mjepa/crossview_aligned.py 做单种子短 smoke test 设计和必要的静态检查，重点检查 loss、潜变量尺度、目标标准化和未来学生方差项。不要提交、推送或移动版本标签。

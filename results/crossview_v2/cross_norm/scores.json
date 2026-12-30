@@ -1,0 +1,85 @@
+{
+  "config": {
+    "bg": 0.25,
+    "fresh": 0.05,
+    "amp": 0.3,
+    "norm_eps": 0.0001,
+    "steps": 600,
+    "batch": 64,
+    "train": 16384,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "horizons": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "mode": "signed",
+    "skip": true,
+    "mu": 0,
+    "actions": 0,
+    "optimizer": "AdamW lr=.001 wd=.0001 clip=2",
+    "ema": 0.99,
+    "loss": "same: MSE + 0.1*relu(.1-std); cross_*: both directions, error / target std(0) per dim",
+    "device": "NVIDIA GeForce RTX 4060",
+    "torch": "2.6.0+cu124",
+    "sources": {
+      "bgfit.py": "7222b4e5737e60d663312718a5a5759e3204686d9246a9c9b92d607243ff3398",
+      "bgprobe.py": "1d90e6b7687e5921508fc4d6d83994b1874bc64b6046fda485da462df6a6a81b",
+      "bgreadout.py": "0432f864f257e6f1894eceb0c32b6c86f102a95781a1ead898aa6d4cafc2205b",
+      "bgsuppress.py": "b1ceab424970eb6c8428b407fc7a61d5338d9970ba35f10b4465763bbe19b4db",
+      "core.py": "6d8871240293907e9566ec6462b6f0d8b1da1589113e2bba8361f379b87f86c1",
+      "crossview.py": "2004b99e55665ec1c6b720825b5c1c7c8de5b3b56612c724a2cbc029d63f2ded",
+      "evidence.py": "1decb2d2ed3547cc950cdc142dbecc8226501020256ec16d3cb27be518144ae7",
+      "forks.py": "39fa8b5657af2265652867bfba78755d45cf13fc99d062c91f2c5301863fe0a5",
+      "forks_check.py": "eb5bd7dba27d6a5073e3eb9e080be2abba1ad66e9640c43d87bf73b18a8f7bbd",
+      "innovation.py": "3cba5d9a13406d865d5298d669a40b177568621b3f4e0ce9e6064d08b7cef7ab",
+      "keypath.py": "a6bd504aba1fd88e3feae45e52a5430e192feaaa03a26b7bff09a1c2215877f7",
+      "refit.py": "b442233571fc96510d43783b6d93cbab34f19891823ee9232c40b96c9411ee26",
+      "rootfix.py": "58c40bdcb46aba71c8ea132f112fc53d0b24b2627a805dfb31ea6b3a6757856f",
+      "scratch.py": "d3014c50ac1c712c0bb57c021bfa0e749f6657facfb243fb6ffc364d8f8e46b8",
+      "selfcheck.py": "ce2f0d931d8da247626432003c4cc10ff145232ef9841f1d29e14427fedef229",
+      "solve.py": "f6943eda736ede6db29e9535af234581be68229e3f429ef51ba331f33384bed1",
+      "solve_report.py": "adf6df7d12e703f88d2db4ca9d7dda3abacf8a48e209194a9ec84ed16d5dc230",
+      "train.py": "aa8eda4bf3e779c59954ab7395f3cd5522752a790d7d861f7df6889c0d2cd8f3",
+      "transfer.py": "b2ca48bb00135019a72cd9e9e7751b516c0d6d950de25b655beb47404e642f0f",
+      "world.py": "b19eb7754acc21b919bec0897e0a6d348ab91057bf315a51093c5bd523f521ad",
+      "world_check.py": "4d359541f87a11b32d46554001262b4120a5f6b2d947cd4be6f2a54a9e65f129"
+    },
+    "view": "cross_norm"
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "checkpoint": "signed_s0.pt",
+      "sha256": "a18957610ef8faaec4f98b88cb5af492a2cc3d3d6d9185ee7ce69fc7480b7f7e",
+      "zstd": {
+        "student": 0.0006617153994739056,
+        "teacher": 0.000765506352763623
+      }
+    },
+    {
+      "seed": 1,
+      "checkpoint": "signed_s1.pt",
+      "sha256": "74b837e2586941177b93529bb9920281a48ca76795d57908bb69856d4e354e9e",
+      "zstd": {
+        "student": 0.0006224944372661412,
+        "teacher": 0.0007868056418374181
+      }
+    },
+    {
+      "seed": 2,
+      "checkpoint": "signed_s2.pt",
+      "sha256": "cf7fcbb17fdca68a272e992ffd5bc097fb48df92aa8ef8fae89c747d71b6843e",
+      "zstd": {
+        "student": 0.0006076946738176048,
+        "teacher": 0.0007273785886354744
+      }
+    }
+  ],
+  "elapsed_s": 62.7
+}

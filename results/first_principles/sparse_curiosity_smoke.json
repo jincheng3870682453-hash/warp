@@ -1,0 +1,310 @@
+[
+  {
+    "job": {
+      "arm": "random_explore",
+      "seed": 0,
+      "steps": 3000,
+      "eval_every": 1000
+    },
+    "arm": "random_explore",
+    "seed": 0,
+    "steps": 3000,
+    "wall_s": 15.9,
+    "local_pair_min": 0,
+    "local_pair_median": 62.0,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.9363,
+        "p_exact": 0.0522,
+        "deep_p_exact": 0.0548,
+        "deep_p_min_f": 0.4625,
+        "roll4_ex": 0.0155,
+        "sens_sel": 0.2397,
+        "mod_goal_hit": 0.0156,
+        "mod_goal_best_fac": 0.375,
+        "min_pair_visits": 0
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.9895,
+        "p_exact": 0.846,
+        "deep_p_exact": 0.7445,
+        "deep_p_min_f": 0.8565,
+        "roll4_ex": 0.3372,
+        "sens_sel": 0.5743,
+        "mod_goal_hit": 0.1641,
+        "mod_goal_best_fac": 0.5938,
+        "min_pair_visits": 0
+      },
+      {
+        "step": 2000,
+        "z_exact": 1.0,
+        "p_exact": 0.9775,
+        "deep_p_exact": 0.954,
+        "deep_p_min_f": 0.9665,
+        "roll4_ex": 0.6685,
+        "sens_sel": 0.7091,
+        "mod_goal_hit": 0.3438,
+        "mod_goal_best_fac": 0.7148,
+        "min_pair_visits": 0
+      },
+      {
+        "step": 3000,
+        "z_exact": 1.0,
+        "p_exact": 1.0,
+        "deep_p_exact": 1.0,
+        "deep_p_min_f": 1.0,
+        "roll4_ex": 0.7045,
+        "sens_sel": 0.6555,
+        "mod_goal_hit": 0.4062,
+        "mod_goal_best_fac": 0.752,
+        "min_pair_visits": 0
+      }
+    ],
+    "summary": {
+      "z_ex_late": 1.0,
+      "p_ex_late": 1.0,
+      "deep_p_ex_late": 1.0,
+      "deep_p_min_f_late": 1.0,
+      "roll4_late": 0.7045,
+      "sens_sel_late": 0.6555,
+      "mod_goal_hit_late": 0.4062,
+      "mod_goal_hit_early": 0.1641,
+      "mod_goal_hit_final": 0.4062,
+      "deep_p_ex_final": 1.0,
+      "z_ex_final": 1.0
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_plain",
+      "seed": 0,
+      "steps": 3000,
+      "eval_every": 1000
+    },
+    "arm": "intent_plain",
+    "seed": 0,
+    "steps": 3000,
+    "wall_s": 27.8,
+    "local_pair_min": 0,
+    "local_pair_median": 46.5,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.9363,
+        "p_exact": 0.0522,
+        "deep_p_exact": 0.0548,
+        "deep_p_min_f": 0.4625,
+        "roll4_ex": 0.0155,
+        "sens_sel": 0.2397,
+        "mod_goal_hit": 0.0156,
+        "mod_goal_best_fac": 0.375,
+        "min_pair_visits": 0
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.9885,
+        "p_exact": 0.8705,
+        "deep_p_exact": 0.784,
+        "deep_p_min_f": 0.8925,
+        "roll4_ex": 0.3225,
+        "sens_sel": 0.6007,
+        "mod_goal_hit": 0.2266,
+        "mod_goal_best_fac": 0.6191,
+        "min_pair_visits": 0
+      },
+      {
+        "step": 2000,
+        "z_exact": 1.0,
+        "p_exact": 0.907,
+        "deep_p_exact": 0.826,
+        "deep_p_min_f": 0.8762,
+        "roll4_ex": 0.6468,
+        "sens_sel": 0.6536,
+        "mod_goal_hit": 0.3281,
+        "mod_goal_best_fac": 0.6895,
+        "min_pair_visits": 0
+      },
+      {
+        "step": 3000,
+        "z_exact": 1.0,
+        "p_exact": 0.926,
+        "deep_p_exact": 0.8695,
+        "deep_p_min_f": 0.902,
+        "roll4_ex": 0.6733,
+        "sens_sel": 0.6095,
+        "mod_goal_hit": 0.3516,
+        "mod_goal_best_fac": 0.7188,
+        "min_pair_visits": 0
+      }
+    ],
+    "summary": {
+      "z_ex_late": 1.0,
+      "p_ex_late": 0.926,
+      "deep_p_ex_late": 0.8695,
+      "deep_p_min_f_late": 0.902,
+      "roll4_late": 0.6733,
+      "sens_sel_late": 0.6095,
+      "mod_goal_hit_late": 0.3516,
+      "mod_goal_hit_early": 0.2266,
+      "mod_goal_hit_final": 0.3516,
+      "deep_p_ex_final": 0.8695,
+      "z_ex_final": 1.0
+    }
+  },
+  {
+    "job": {
+      "arm": "intent_competence",
+      "seed": 0,
+      "steps": 3000,
+      "eval_every": 1000
+    },
+    "arm": "intent_competence",
+    "seed": 0,
+    "steps": 3000,
+    "wall_s": 28.4,
+    "local_pair_min": 0,
+    "local_pair_median": 40.5,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.9363,
+        "p_exact": 0.0522,
+        "deep_p_exact": 0.0548,
+        "deep_p_min_f": 0.4625,
+        "roll4_ex": 0.0155,
+        "sens_sel": 0.2397,
+        "mod_goal_hit": 0.0156,
+        "mod_goal_best_fac": 0.375,
+        "min_pair_visits": 0
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.998,
+        "p_exact": 0.8498,
+        "deep_p_exact": 0.7322,
+        "deep_p_min_f": 0.8775,
+        "roll4_ex": 0.4475,
+        "sens_sel": 0.5636,
+        "mod_goal_hit": 0.2266,
+        "mod_goal_best_fac": 0.6445,
+        "min_pair_visits": 0
+      },
+      {
+        "step": 2000,
+        "z_exact": 1.0,
+        "p_exact": 0.9283,
+        "deep_p_exact": 0.867,
+        "deep_p_min_f": 0.8915,
+        "roll4_ex": 0.6915,
+        "sens_sel": 0.6667,
+        "mod_goal_hit": 0.4219,
+        "mod_goal_best_fac": 0.7637,
+        "min_pair_visits": 0
+      },
+      {
+        "step": 3000,
+        "z_exact": 1.0,
+        "p_exact": 0.994,
+        "deep_p_exact": 0.9882,
+        "deep_p_min_f": 0.989,
+        "roll4_ex": 0.76,
+        "sens_sel": 0.6526,
+        "mod_goal_hit": 0.4453,
+        "mod_goal_best_fac": 0.7715,
+        "min_pair_visits": 0
+      }
+    ],
+    "summary": {
+      "z_ex_late": 1.0,
+      "p_ex_late": 0.994,
+      "deep_p_ex_late": 0.9882,
+      "deep_p_min_f_late": 0.989,
+      "roll4_late": 0.76,
+      "sens_sel_late": 0.6526,
+      "mod_goal_hit_late": 0.4453,
+      "mod_goal_hit_early": 0.2266,
+      "mod_goal_hit_final": 0.4453,
+      "deep_p_ex_final": 0.9882,
+      "z_ex_final": 1.0
+    }
+  },
+  {
+    "job": {
+      "arm": "pure_novelty",
+      "seed": 0,
+      "steps": 3000,
+      "eval_every": 1000
+    },
+    "arm": "pure_novelty",
+    "seed": 0,
+    "steps": 3000,
+    "wall_s": 34.0,
+    "local_pair_min": 0,
+    "local_pair_median": 23.0,
+    "history": [
+      {
+        "step": 0,
+        "z_exact": 0.9363,
+        "p_exact": 0.0522,
+        "deep_p_exact": 0.0548,
+        "deep_p_min_f": 0.4625,
+        "roll4_ex": 0.0155,
+        "sens_sel": 0.2397,
+        "mod_goal_hit": 0.0156,
+        "mod_goal_best_fac": 0.375,
+        "min_pair_visits": 0
+      },
+      {
+        "step": 1000,
+        "z_exact": 0.9895,
+        "p_exact": 0.7408,
+        "deep_p_exact": 0.6145,
+        "deep_p_min_f": 0.8365,
+        "roll4_ex": 0.1628,
+        "sens_sel": 0.5063,
+        "mod_goal_hit": 0.0625,
+        "mod_goal_best_fac": 0.4922,
+        "min_pair_visits": 0
+      },
+      {
+        "step": 2000,
+        "z_exact": 0.9995,
+        "p_exact": 0.8423,
+        "deep_p_exact": 0.7053,
+        "deep_p_min_f": 0.8387,
+        "roll4_ex": 0.373,
+        "sens_sel": 0.6789,
+        "mod_goal_hit": 0.1719,
+        "mod_goal_best_fac": 0.5957,
+        "min_pair_visits": 0
+      },
+      {
+        "step": 3000,
+        "z_exact": 0.998,
+        "p_exact": 0.8965,
+        "deep_p_exact": 0.831,
+        "deep_p_min_f": 0.9197,
+        "roll4_ex": 0.5877,
+        "sens_sel": 0.7623,
+        "mod_goal_hit": 0.3672,
+        "mod_goal_best_fac": 0.6953,
+        "min_pair_visits": 0
+      }
+    ],
+    "summary": {
+      "z_ex_late": 0.998,
+      "p_ex_late": 0.8965,
+      "deep_p_ex_late": 0.831,
+      "deep_p_min_f_late": 0.9197,
+      "roll4_late": 0.5877,
+      "sens_sel_late": 0.7623,
+      "mod_goal_hit_late": 0.3672,
+      "mod_goal_hit_early": 0.0625,
+      "mod_goal_hit_final": 0.3672,
+      "deep_p_ex_final": 0.831,
+      "z_ex_final": 0.998
+    }
+  }
+]
