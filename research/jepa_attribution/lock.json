@@ -1,0 +1,106 @@
+{
+  "parent": {
+    "mjepa/core.py": "6d8871240293907e9566ec6462b6f0d8b1da1589113e2bba8361f379b87f86c1",
+    "mjepa/world.py": "b19eb7754acc21b919bec0897e0a6d348ab91057bf315a51093c5bd523f521ad",
+    "results/solve_v2/wide_s0.pt": "0b159beded3ea34a0d8c74717531763fda5ee4ce90c4e2313d03ddfdfcfb169e",
+    "results/solve_v2/wide_s1.pt": "380a739d0e10b2480559ff1f92d27242735470eaf3986cb74e1c77bc8d722f87",
+    "results/solve_v2/wide_s2.pt": "088d239e3b644558d85fd16d9b98ce9f629628c385508650db4842ea96814d87",
+    "research/jepa_state_bridge/bridge.py": "59a4dd50009f95baebfa197879daf7ad5eaa7a9929e5f58e1a79d15a058cc58f",
+    "research/jepa_state_bridge/bridge_s0.pt": "c1a7b7fc6329100335192404dab874526d44736aae094022aba5849b2dbaa50c",
+    "research/jepa_state_bridge/bridge_s1.pt": "4a07dc00706d92a56f2d4eb52fe436a4fa82b96a078f1a645c885e52c73fa45c",
+    "research/jepa_state_bridge/bridge_s2.pt": "0a823f68e3897ea7a4c32e9da2674ce9f3177b964684fa23678e763d5bdd3227",
+    "research/jepa_env_loop/cups_open.npz": "440137c4a649eb7d9b3158950f372f651a606373faa1c56a9e129e97fc0b007d",
+    "research/jepa_env_loop/coffee.npz": "57d03d7f33f47ffd8f63c69a7d529ed7298eb98b1f30f7abb1240deb8d9a965b",
+    "research/jepa_env_loop/fresh_screw_driver.npz": "0d6e84059fe88833e3db20dca8dc4ca39d2b28afea4d9b4a2d64ecb78a60baf7",
+    "research/jepa_env_loop/fresh_towel.npz": "6d9f3fd15dc9e433bf69253f1c54978855ac2092f087fe65d57f8fbf3bf8e489"
+  },
+  "code": {
+    "study.py": "ab56ea62c98134789144e29115e1bb158839f4bb4861eacb601534e74ea04893",
+    "worlds.py": "7bc6b5d6c966618f8bc6fc262127435eb66bb8e536f221f32562bc0ccbd7b17d",
+    "vision.py": "c1e1e26af727bea79ce73dfc611143b0401081c7989a95b8abab20e734622edd",
+    "model.py": "46fc1d2f04b5c8983bb8e40ce8730266e77bac4cca54b7175f81d292e69042c1",
+    "baselines.py": "388af9395ae71a939ecd811804d9b5615863f9951a91b152d0bd16b26a6aef46",
+    "evaluate.py": "d4d85987988405176822aab0182a31738fb1a95d42a171d7416595a9c589cc6d",
+    "analysis.py": "95e093226fc5df193039dd2925247c9bea33e53657fb439e9c40fb0c9963ed10"
+  },
+  "seeds": {
+    "train": 468203,
+    "dev": 468211,
+    "test": 468219,
+    "shift": 468222
+  },
+  "design": "Frozen WideMJEPA stem + static pseudo-centroid projection. Only observed frame codes and past residuals; fixed window 36. No event ID, time, truth, cause, action or clean label. No gradient on test. Rolling dictionary not weight consolidation.",
+  "family": "One disk. Velocity rotates by a local random field angle. A stable B one displaced image C one velocity impulse D switch E switch back F independent new field. Same BCD shock. E/F share entire prefix until second switch.",
+  "train": {
+    "n": 6144,
+    "dev": 512,
+    "epochs": 34,
+    "batch": 2048,
+    "grid": {
+      "threshold": [
+        0.18,
+        0.3,
+        0.42,
+        0.55,
+        0.7,
+        0.9,
+        1.2
+      ],
+      "ema": [
+        0.1,
+        0.2,
+        0.3,
+        0.45,
+        0.65,
+        0.8,
+        0.95
+      ],
+      "curve": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12
+      ],
+      "robust": [
+        0.15,
+        0.22,
+        0.3,
+        0.4,
+        0.5,
+        0.65,
+        0.8
+      ]
+    },
+    "horizon": 3,
+    "loss": "3 observed future displacements minus analytic prior; robust prediction only. 20% drop old episodic feature. Equal-width no-error net for comparison."
+  },
+  "evaluation": {
+    "n_bases_per_split": 1024,
+    "splits": [
+      "test",
+      "shift"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "aggregation": "average models inside base first, then paired 10000-base bootstrap. Percentile 95%. Same latent and inference space ceiling for learned and classical controls.",
+    "arm_score": "per-axis MSE in pixels vs clean true positions for next 1:3; forecast only after input, t=8..42. Equally weight ABCDEF. Stable A; B,C,D t=j+1..j+6; E,F t=k..k+5.",
+    "identification": "minimum forecast distance to three clean B/C/D continuations, tie split. At j and j+1, balanced means; behavior not a cause label.",
+    "delay": "ticks until 3 consecutive forecasts with RMSE<.50 px per-axis; search offsets 0..7 or 8 censored. D first vs E return, E vs its own erased dictionary."
+  },
+  "gates": {
+    "all_required_on_both_splits": true,
+    "onset": "exact same BCD input and prediction before and through j, macro 1/3; j+1 95% lower macro >.70",
+    "stable": "A MSE no more than 10% worse than no-error net by point estimate; B,C mean MSE each lower than frozen prior",
+    "adapt": "D offsets 3..6 MSE gain vs frozen lower >0 and versus forever keeping pre-change rule lower >0",
+    "recovery": "E delay savings vs first transition in D and vs dictionary erased both lower >0; F point MSE penalty vs erased <=5%",
+    "overall": "MSE lower-bound improvement >0 against fixed forgetting, threshold, local curve fit, robust switch, matched direct recent net, and same net with erased memory; intersection required. Descriptive other comparisons, no extra confirmatory claims."
+  },
+  "limitations": "Not unrestricted cause discovery. Turn-angle, jitter, velocity and size shift is not a different physical family. E stores short-lived episodes not permanent knowledge."
+}

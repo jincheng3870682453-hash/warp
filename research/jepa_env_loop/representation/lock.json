@@ -1,0 +1,88 @@
+{
+  "sources": {
+    "mjepa/core.py": "6d8871240293907e9566ec6462b6f0d8b1da1589113e2bba8361f379b87f86c1",
+    "research/jepa_turn_h8/candidate.py": "0791cde8efe4f4a2d51913e39f680b8518e370f6cf97e8dc6de5b1af5bac57d7",
+    "results/solve_v2/wide_s0.pt": "0b159beded3ea34a0d8c74717531763fda5ee4ce90c4e2313d03ddfdfcfb169e",
+    "results/solve_v2/wide_s1.pt": "380a739d0e10b2480559ff1f92d27242735470eaf3986cb74e1c77bc8d722f87",
+    "results/solve_v2/wide_s2.pt": "088d239e3b644558d85fd16d9b98ce9f629628c385508650db4842ea96814d87",
+    "research/jepa_env_loop/data.py": "adfbf89bf1d0cc4a88e9df9897ff8c04dda1e16522a98481054e2cc2714b5232",
+    "research/jepa_env_loop/sources.json": "d839c7b1e6471bb239fe064427cec6a9a1c9e8035a4aa84352947c6ad66065a2",
+    "research/jepa_env_loop/cups_open.npz": "440137c4a649eb7d9b3158950f372f651a606373faa1c56a9e129e97fc0b007d",
+    "research/jepa_env_loop/coffee.npz": "57d03d7f33f47ffd8f63c69a7d529ed7298eb98b1f30f7abb1240deb8d9a965b"
+  },
+  "frozen": {
+    "corpus.py": "b8c8099d072dbddec4e6f6c340d79aefa527851abc54ffe44c7e06cb97aa9b66",
+    "trial.py": "f7a9df50602faf10580eb0d44b6fde076876445f0d6306c42bc7dc0020bb91d4",
+    "probe.py": "9d0579cd6a4695a96ee9e346b9772fff87168c59dff5566489fb55186d751612",
+    "battery.json": "d5cb70701df0653336ff3ba2a478179e45f4d926fd90f9c61429764bb6b0894b",
+    "battery.npz": "dbc1724b68b747cc564e732ca84e6cea1154e57489a010dae683b28ec2e4cb4b",
+    "tape.json": "6222fb39ad57424e4f17775830abeb75e59d2b27f73331a5545724ba2416e370",
+    "tape.npz": "d035be90f7fee844928641bc28045fd352c7ba619dc05d53aee0d7f0d7b74898",
+    "candy.json": "84f9d0650f6d4cdd1eeca0f0b011458591ab3e579971dca0c8d9d6957c648aef",
+    "candy.npz": "1072980bb767be68290a4b73419f6fa1efb1fc021e0c4c0fdbb6a9b6554254f1"
+  },
+  "inputs": {
+    "battery": [
+      "dd8bda435f5068a0298bd109005828768ecbfa12",
+      24,
+      600
+    ],
+    "tape": [
+      "4501316558b5089d6c392d1366c2475d8941bd49",
+      24,
+      700
+    ],
+    "candy": [
+      "7a19ab84a6b7f376d699c7f12c28535725fd0593",
+      24,
+      700
+    ]
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "train_first_n": {
+    "cups_open": 30,
+    "coffee": 12
+  },
+  "order": [
+    "cups_open",
+    "coffee"
+  ],
+  "horizon": 8,
+  "fps": 50,
+  "update": "end of each recorded episode only; two shuffled passes, no test update",
+  "modes": [
+    "real",
+    "shift",
+    "past",
+    "head_only"
+  ],
+  "batch": 96,
+  "passes": 2,
+  "scale": [
+    0.004,
+    0.016
+  ],
+  "lr": [
+    0.0002,
+    0.002
+  ],
+  "optimizer": "AdamW wd=0.0001, clip norm=1",
+  "train_target": "8-frame difference of fixed teacher maps before pooling; past control 2 frames",
+  "primary": "whole-episode MSE of signed 16x16 image changes t+8 minus t from the two differences of three frozen 128-D embeddings",
+  "primary_rule": "positive paired lower 95% bound vs base AND shift, gain vs base in all three target tasks; test past separately",
+  "split": "per new task 0..5 ridge calibration, 6..7 validation, refit 0..7, locked test 8..23",
+  "retention": "cups 30..35 calibration, 36..49 test; coffee 12..15 calibration, 16..23 test; refit matched probes",
+  "zero_shot": "ridge fit only on source calibration episodes; no target data used for training or penalty",
+  "intervals": "mean seeds within episode; paired bootstrap 10000 draws stratified within task; no inference to new tasks or seeds",
+  "secondary": "last-frame persistence, pooled pixel ridge, wrong-time, backward change, teacher-delta readout, effective ranks, early-vs-late transfer",
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.6",
+    "device": "NVIDIA GeForce RTX 4060"
+  }
+}

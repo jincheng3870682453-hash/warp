@@ -1,0 +1,55 @@
+{
+  "lock": "9b28ea074b978adb7061041e4e41e31bb56e1823dcdaa859b503818d6ebe3400",
+  "files": {
+    "training.json": "c24b425d6c003af078c84ac85b2e81903667a0bf579d2a34dd520cbba2444cdc",
+    "summary.json": "a55ee65cf2ea0b9415400862ce29b2681a04b1c5312ec1016930e413b046dd4a",
+    "followup.py": "a2142b9b26d0d127ebe0fb8ea4466050ae71d5c78a45c7f23a4da0157fa2641f",
+    "new_sources.json": "b5678d76f2fd0421db539e450268179fc3f0abe27839143bdea1adf17a3c0e92",
+    "student_s0.pt": "fe1234521daa64721ce3199c2ab5468f65e510d728acc52ac7b1723e990e397d",
+    "student_s1.pt": "7b3ae2145a0a7406d271ee620083515a549bfcc32d68a85e0940e809ff6cb797",
+    "student_s2.pt": "c550b61d8eb27e5d6cb93c24870b5a9a38664aa44c4e006835df44853932cb00",
+    "new_battery.npz": "7f88f2ed440fe22e62cc49969a6bb4ebb3f0e9f8571f1bdd388affe3b43e2b75",
+    "new_tape.npz": "45faa8a0c34a9ab6dbc021143b49afa292697c56adf430638ad419a49351272e",
+    "new_candy.npz": "19383121b55e90fea6665b88f406a9381d8ef8ae2adf1b4c124444a0f8ea0fc4"
+  },
+  "horizon": 8,
+  "study": "second sample after seeing first negative result; original model and training unchanged",
+  "calibration": "only cups 30..35 and coffee 12..15; last two from each validate ridge, refit all 10",
+  "predictors": [
+    "base",
+    "real",
+    "shift",
+    "past",
+    "cell",
+    "raw",
+    "near",
+    "global_base",
+    "global_real"
+  ],
+  "alpha": [
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "episodes": {
+    "battery": [
+      24,
+      39
+    ],
+    "tape": [
+      24,
+      39
+    ],
+    "candy": [
+      24,
+      39
+    ]
+  },
+  "metric": "mean of per-clip signed 16x16 image-change MSEs, average 3 seeds inside each clip",
+  "comparison": "same two local differences, last feature map, one shared 64-to-1 ridge per encoder; global control fitted on same source only",
+  "primary": "real beats base, shift, past, persistence: each pooled paired lower 95% bound above zero plus gain vs base in all three tasks",
+  "challenge": "also compare against 4x4 raw, pooled own-cell, pooled 3x3 neighbors and original global transfer",
+  "resampling": "paired whole clips by task 10000 draws; not uncertainty over new tasks or seeds"
+}

@@ -1,0 +1,2119 @@
+diff --git a/research/jepa_env_loop/representation/audit.py b/research/jepa_env_loop/representation/audit.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_env_loop/representation/audit.py
+@@ -0,0 +1,112 @@
++"""Execute one research module; append actual streams, return code and on-disk receipts."""
++import datetime
++import difflib
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++
++from .corpus import HERE, ROOT, sha
++
++LOG = HERE / 'verification.jsonl'
++MANIFEST = HERE / 'MANIFEST.md'
++
++
++def receipt(p):
++    with p.open("rb") as src:
++        head = src.readline()
++    binary = p.suffix in (".pt", ".npz")
++    return dict(name=p.name, path=p.relative_to(ROOT).as_posix(), bytes=p.stat().st_size,
++                sha256=sha(p), first=head[:12].hex() if binary else head.decode().rstrip("\r\n"),
++                first_bytes=len(head), first_sha256=hashlib.sha256(head).hexdigest())
++
++
++def files():
++    return [p for p in sorted(HERE.iterdir()) if p.is_file() and p != LOG]
++
++
++def append(row):
++    row['utc'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
++    raw = (json.dumps(row, ensure_ascii=False, allow_nan=False) + '\n').encode()
++    with LOG.open("ab") as f:
++        f.write(raw)
++    with LOG.open("rb") as f:
++        first = json.loads(f.readline())
++        f.seek(-len(raw), 2)
++        if f.read() != raw:
++            raise IOError("verification append did not round-trip")
++    print("record", LOG.name, "first", first["kind"], "bytes", LOG.stat().st_size,
++          "sha256", sha(LOG), flush=True)
++
++
++def diff():
++    parts = []
++    source = sorted(HERE.glob("*.py"))+[HERE/"README.md"]
++    for p in source:
++        name = p.relative_to(ROOT).as_posix()
++        parts.append(f"diff --git a/{name} b/{name}\nnew file mode 100644\n")
++        parts.extend(difflib.unified_diff([],p.read_text("utf-8").splitlines(True),
++                                          fromfile="/dev/null",tofile="b/"+name))
++    path = HERE/"changes.diff"
++    raw = "".join(parts).encode()
++    if not path.exists():
++        with path.open("xb") as f:
++            f.write(raw)
++    if path.read_bytes()!=raw:
++        raise ValueError("patch mismatch")
++    cmd = ["git","apply","--reverse","--check","--whitespace=nowarn",str(path)]
++    out = subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True,encoding="utf-8",errors="replace")
++    print("patch",len(source),receipt(path),out.returncode,out.stdout,out.stderr)
++    append(dict(kind="patch",command=cmd,exit=out.returncode,stdout=out.stdout,stderr=out.stderr,
++                artifacts=[receipt(p) for p in [*source,path]]))
++    return out.returncode
++
++
++def manifest():
++    rows = []
++    for p in files():
++        if p != MANIFEST:
++            rows.append(dict(role="artifact", **receipt(p)))
++    sources = set(json.loads((HERE/'lock.json').read_bytes())['sources'])
++    sources.update(json.loads((HERE/'diagnostics.json').read_bytes())['sources'])
++    sources.update(json.loads((HERE/'replay_lock.json').read_bytes())['sources'])
++    for name in sorted(sources):
++        rows.append(dict(role="source", **receipt(ROOT / name)))
++    header = ["# 反馈表征实验：原件与副本读回",
++              "", "相对 G:\\JPEA。二进制文件列首行前 12 字节的 hex，完整首行字节数及其 SHA-256 见 verification.jsonl。清单及记录自身的最终指纹在交付消息中。",
++              "", "|角色|文件路径|字节|SHA-256|首行|", "|---|---|---:|---|---|"]
++    body = header + ["|{role}|{path}|{bytes}|{sha256}|{first}|".format(**dict(r, first=r["first"].replace("|","&#124;"))) for r in rows]
++    raw = ("\n".join(body)+"\n").encode()
++    if MANIFEST.exists() and MANIFEST.read_bytes() != raw:
++        raise FileExistsError("refusing to replace manifest")
++    if not MANIFEST.exists():
++        MANIFEST.write_bytes(raw)
++    record = receipt(MANIFEST)
++    print("manifest", record, flush=True)
++    append(dict(kind="manifest", command=sys.argv, artifacts=rows+[record]))
++
++
++def run(args):
++    if not args or args[0] not in {"corpus","trial","probe","verify","rollback","test_trial",
++                                    "benchmark","followup","demo","sanity","rehearse"}:
++        raise ValueError("specify an experiment module")
++    env = dict(os.environ, PYTHONIOENCODING='utf-8', CUBLAS_WORKSPACE_CONFIG=':4096:8')
++    command = [sys.executable, '-B', '-m', __package__ + '.' + args[0], *args[1:]]
++    out = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, encoding='utf-8',
++                         errors='replace', env=env)
++    print(out.stdout, end='', flush=True)
++    print(out.stderr, end='', file=sys.stderr, flush=True)
++    append(dict(kind="run", command=command, exit=out.returncode, stdout=out.stdout,
++                stderr=out.stderr, cwd=str(ROOT), artifacts=[receipt(p) for p in files()]))
++    return out.returncode
++
++
++if __name__ == "__main__":
++    if sys.argv[1:] == ["diff"]:
++        sys.exit(diff())
++    elif sys.argv[1:] == ['manifest']:
++        manifest()
++    else:
++        sys.exit(run(sys.argv[1:]))
+diff --git a/research/jepa_env_loop/representation/benchmark.py b/research/jepa_env_loop/representation/benchmark.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_env_loop/representation/benchmark.py
+@@ -0,0 +1,122 @@
++"""Post-hoc retention, probe-budget diagnostics and two retrospective transfer tasks."""
++import copy
++import numpy as np
++import torch
++from .. import fresh
++from .corpus import HERE,BASE,ROOT,H,SEEDS,COLD,SOURCE,load,pool,sha,put
++from .trial import DEVICE,frames,setup,maps,load_wide,archive
++from .probe import CUTS,paired
++from . import followup as sp
++
++CONTROL = ("screw_driver","towel")
++VIEWS = ("base","A","real","global_base","global_real")
++
++
++def extra_sources():
++    paths = [BASE/p for p in ("fresh_sources.json","fresh.py","extra.py",
++                               "fresh_screw_driver.npz","fresh_towel.npz")]
++    return {p.relative_to(ROOT).as_posix():sha(p) for p in paths}
++
++
++def score(a,model,enc,coef,extra=False):
++    x = frames(a)
++    forecast = {}
++    for name,u in sp.inputs(model,enc,x[:-H]):
++        if name in coef:
++            forecast[name] = (u.double()@coef[name]).reshape(-1,1)
++        if extra and name=="real":
++            forecast["real_old_probe"] = (u.double()@coef["A"]).reshape(-1,1)
++    y = sp.answer(x)
++    v = {k:float((r-y).square().mean()) for k,r in forecast.items()}
++    v["hold"] = float(y.square().mean())
++    return v
++
++
++@torch.no_grad()
++def run(seed):
++    w = load_wide(seed,DEVICE)
++    enc = {"base":maps(w)}
++    for k in ("A","real"):
++        enc[k] = copy.deepcopy(enc["base"])
++        enc[k].load_state_dict(archive(seed)["models"][k])
++    rows = []
++    for name in (*SOURCE,*COLD):
++        a = pool(name)
++        lo,hi = CUTS[name]
++        m = {k:[] for k in VIEWS}
++        for i in range(lo,hi):
++            x = frames(a[i])
++            y = sp.answer(x)
++            for k,u in sp.inputs(w,enc,x[:-H]):
++                if k in VIEWS:
++                    m[k].append((i>=hi-2,sp.moments(u,y)))
++        coef = {k:sp.fit(m[k])[0] for k in m}
++        for i,x in enumerate(a[hi:],hi):
++            rows.append(dict(block="primary",task=name,episode=i,
++                             scores=score(x,w,enc,coef,True)))
++        if name in COLD:
++            for i,x in enumerate(sp.read(name),24):
++                rows.append(dict(block="second",task=name,episode=i,
++                                 scores=score(x,w,enc,coef,True)))
++    # Not part of either primary test; these were used by an earlier study.
++    previous = load(HERE/"spatial_rows.json")[seed]["weights"]
++    weights = {k:torch.tensor(v,device=DEVICE,dtype=torch.double)[:,None]
++               for k,v in previous.items() if k in ("real","base","near","cell","raw")}
++    for name in CONTROL:
++        for i,x in enumerate(fresh.read(name),24):
++            rows.append(dict(block="prior",task=name,episode=i,scores=score(x,w,enc,weights)))
++    return dict(seed=seed,rows=rows)
++
++
++def contrast(rows,domains,block):
++    values = [[r for r in seed["rows"] if r["block"]==block and r["task"] in domains] for seed in rows]
++    keys = [[(r["task"],r["episode"]) for r in v] for v in values]
++    if not all(k==keys[0] for k in keys):
++        raise ValueError("bad pairs")
++    a = {k:np.mean([[r["scores"][k] for r in v] for v in values],0) for k in values[0][0]["scores"]}
++    pairs = [("real","base"),("real","hold")]
++    if block=="prior":
++        pairs += [("real","near"),("real","raw")]
++    else:
++        pairs += [("real","A"),("A","base"),("real_old_probe","A"),
++                  ("global_real","global_base"),("real","global_real")]
++    return {m+"_vs_"+n:paired(a[m],a[n],[t for t,i in keys[0]]) for m,n in pairs}
++
++
++def summary(rows):
++    result = {k:contrast(rows,[k],"primary") for k in SOURCE}
++    for block in ("primary","second"):
++        result[block+"_new_tasks_target_calibrated"] = contrast(rows,list(COLD),block)
++    result["prior_recordings"] = contrast(rows,list(CONTROL),"prior")
++    for k in CONTROL:
++        result[k] = contrast(rows,[k],"prior")
++    return result
++
++
++def prequential():
++    runs = load(HERE/"training.json")["runs"]
++    result = {}
++    for k in SOURCE:
++        episodes = [[e["scores"] for e in run["episodes"] if e["task"]==k] for run in runs]
++        a = {m:np.mean([[r[m]["issued_mse"] for r in ep] for ep in episodes],0)
++             for m in ("real","head_only","shift")}
++        a["hold"] = np.mean([[r["real"]["hold"] for r in ep] for ep in episodes],0)
++        # Dependent rounds with changing weights: descriptive only, no iid intervals.
++        result[k] = {q:dict(gain=float(100*(1-a["real"].mean()/a[q].mean())),
++                             wins=int((a["real"]<a[q]).sum()),n=len(a[q])) for q in a if q!="real"}
++    return result
++
++
++if __name__=="__main__":
++    setup()
++    sp.check()
++    sources = extra_sources()
++    rows = [run(s) for s in SEEDS]
++    put("diagnostic_rows.json",rows)
++    groups = summary(rows)
++    put("diagnostics.json",dict(role="exploratory; no new primary endpoint",sources=sources,
++                                inputs=sha(HERE/"diagnostic_rows.json"),groups=groups,
++                                training_stream=prequential()))
++    for k,x in groups.items():
++        print(k,{q:round(v["gain"],4) for q,v in x.items()})
++    print(prequential())
+diff --git a/research/jepa_env_loop/representation/corpus.py b/research/jepa_env_loop/representation/corpus.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_env_loop/representation/corpus.py
+@@ -0,0 +1,110 @@
++"""Pinned, silent top-view ALOHA clips. No robot, user recordings or live settings."""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import numpy as np
++
++from .. import data
++
++HERE = Path(__file__).resolve().parent
++BASE = HERE.parent
++ROOT = HERE.parents[2]
++COLD = {
++    "battery": ("dd8bda435f5068a0298bd109005828768ecbfa12", 24, 600),
++    "tape": ("4501316558b5089d6c392d1366c2475d8941bd49", 24, 700),
++    "candy": ("7a19ab84a6b7f376d699c7f12c28535725fd0593", 24, 700),
++}
++SOURCE = {"cups_open": 30, "coffee": 12}
++SEEDS = (0, 1, 2)
++H = 8
++
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def load(path):
++    return json.loads(path.read_bytes())
++
++
++def put(name, obj):
++    path = HERE / name
++    body = (json.dumps(obj, ensure_ascii=False, allow_nan=False, indent=2) + "\n").encode()
++    data.write_once(path, body)
++    if load(path) != obj:
++        raise IOError(path)
++    print(name, len(body), sha(path), path.read_text("utf-8").splitlines()[0], flush=True)
++
++
++def pool(task):
++    if task in SOURCE:
++        return data.read(task)
++    rev, n, t = COLD[task]
++    meta = load(HERE / (task + ".json"))
++    p = HERE / (task + ".npz")
++    if (meta["revision"] != rev or meta["archive_sha256"] != sha(p) or
++            [f["episode"] for f in meta["files"]] != list(range(n)) or
++            meta["fps"] != 50 or meta["camera"] != data.CAM):
++        raise ValueError("source mismatch: " + task)
++    with np.load(p, allow_pickle=False) as f:
++        x = f["frames"]
++    if (x.shape != (n, t, 64, 64) or x.dtype != np.uint8 or
++            data.SHA(x.tobytes()) != meta["gray_sha256"]):
++        raise ValueError("bad video cache: " + task)
++    return x
++
++
++def fetch(task):
++    p = HERE / (task + ".npz")
++    m = HERE / (task + ".json")
++    if not m.exists():
++        # The parent decoder creates temporary files relative to its module-level
++        # HERE. Temporarily re-root only in this single-purpose ingest process.
++        old = data.HERE
++        if task in data.SPECS:
++            raise RuntimeError("unexpected task collision")
++        data.HERE = HERE
++        data.SPECS[task] = COLD[task]
++        try:
++            meta = data.prepare(task)
++            frames = data.ingest(meta)
++        finally:
++            data.HERE = old
++            del data.SPECS[task]
++        if not p.exists():
++            with p.open("xb") as out:
++                np.savez_compressed(out, frames=frames)
++        with np.load(p, allow_pickle=False) as f:
++            np.testing.assert_array_equal(f["frames"], frames)
++        meta.update(archive_sha256=sha(p), gray_sha256=data.SHA(frames.tobytes()))
++        put(m.name, meta)
++    return pool(task)
++
++
++def check():
++    hashes = set()
++    videos = set()
++    for name in (*SOURCE, *COLD):
++        a = pool(name)
++        meta = (load(BASE / "sources.json")[name] if name in SOURCE
++                else load(HERE / (name + ".json")))
++        for clip, f in zip(a, meta["files"], strict=True):
++            digest = data.SHA(clip.tobytes())
++            if digest in hashes or f["sha256"] in videos:
++                raise ValueError("duplicate episode")
++            hashes.add(digest)
++            videos.add(f["sha256"])
++        print(name, a.shape, meta["gray_sha256"], flush=True)
++    print("unique grey and source video hashes", len(hashes), len(videos))
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--fetch", action="store_true")
++    args = parser.parse_args()
++    if args.fetch:
++        for key in COLD:
++            print("ingest", key, flush=True)
++            fetch(key)
++    check()
+diff --git a/research/jepa_env_loop/representation/demo.py b/research/jepa_env_loop/representation/demo.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_env_loop/representation/demo.py
+@@ -0,0 +1,150 @@
++"""Live-style replay with 8-frame settlement, no camera or device access."""
++import argparse
++from collections import deque
++from pathlib import Path
++import numpy as np
++import torch
++from torch.nn import functional as F
++
++from .corpus import H,HERE,COLD,pool,load,put,sha
++from .trial import Loop,archive,setup,predictor,DEVICE,maps,load_wide,frames
++from . import followup as sp
++
++
++class Stream:
++    """Default: frozen transfer. Optional whole-episode training stays in RAM."""
++    def __init__(self,seed=0):
++        if seed not in (0,1,2):
++            raise ValueError("invalid seed")
++        summary = load(HERE/"spatial_summary.json")
++        if summary["lock"]!=sp.check() or summary["runs"]!=sha(HERE/"spatial_rows.json"):
++            raise ValueError("probe digest mismatch")
++        bundle = archive(seed)
++        self.w = load_wide(seed,DEVICE)
++        maps(self.w).load_state_dict(bundle["models"]["real"])
++        head = predictor().to(DEVICE)
++        head.load_state_dict(bundle["auxiliary"])
++        self.loop = Loop(self.w,head,"real")
++        scores = load(HERE/"spatial_rows.json")[seed]
++        self.coef = torch.tensor(scores["weights"]["real"],device=DEVICE,dtype=torch.double)
++        self.alpha = scores["alpha"]["real"]
++        self.training_count = 0
++        self.active = False
++
++    def begin(self,learn=False):
++        if self.active:
++            raise RuntimeError("end previous episode first")
++        self.active = True
++        self.learn = learn
++        self.i = -1
++        self.buf = []
++        self.past = deque(maxlen=3)
++        self.due = {}
++        self.errors = torch.zeros(2,dtype=torch.double,device=DEVICE)
++        self.scored = 0
++
++    @torch.no_grad()
++    def push(self,grey):
++        if not self.active:
++            raise RuntimeError("call begin")
++        if not isinstance(grey,np.ndarray) or grey.shape!=(64,64) or grey.dtype!=np.uint8:
++            raise ValueError("one 64x64 uint8 grey image required")
++        self.i += 1
++        if self.learn:
++            self.buf.append(grey.copy())
++        x = frames(grey.copy()[None])
++        current = F.avg_pool2d(x,4)[0,0].double()
++        self.past.append(self.loop.enc(x)[0])
++        if self.i in self.due:
++            past,forecast = self.due.pop(self.i)
++            self.errors += (torch.stack([past,forecast])-current).square().mean((1,2))
++            self.scored += 1
++        if self.i<2:
++            return None
++        a,b,c = self.past
++        features = torch.cat([b-a,c-b]).permute(1,2,0)
++        pred = current + features.double()@self.coef
++        self.due[self.i+H] = (current,pred)
++        return dict(issued=self.i,due=self.i+H,forecast=pred.clone(),settled=self.scored)
++
++    def end(self):
++        if not self.active:
++            raise RuntimeError("call begin")
++        self.active = False
++        self.due.clear()
++        self.past.clear()
++        if not self.scored:
++            self.buf.clear()
++            raise ValueError("need at least 11 frames")
++        hold,mse = (self.errors/self.scored).tolist()
++        if self.learn:
++            # Optional own-video updates, NOT used to score the frozen studies.
++            x = frames(np.stack(self.buf))
++            self.buf.clear()
++            self.loop.forecast(x[:-H])
++            t = torch.cat([self.w.teacher_enc[:2](b) for b in x.split(128)])
++            self.loop.settle(x,t,30000+self.training_count)
++            with torch.no_grad():
++                u = sp.changes(torch.cat([self.loop.enc(b) for b in x[:-H].split(128)]))
++                self.coef = sp.solve(sp.moments(u,sp.answer(x)),self.alpha)[:,0]
++            self.training_count += 1
++        return dict(hold=hold,mse=mse,n=self.scored,learned=self.training_count)
++
++
++def play(model,a,learn=False):
++    model.begin(learn)
++    for image in a:
++        model.push(image)
++    return model.end()
++
++
++def regression():
++    stream_results = []
++    for seed in range(3):
++        demo = Stream(seed)
++        refs = load(HERE/"spatial_rows.json")[seed]["rows"]
++        for task in COLD:
++            rec = play(demo,sp.read(task)[0])
++            expected = next(r for r in refs if r["episode"]==24 and r["task"]==task)
++            if rec["n"]!=expected["n"] or rec["learned"]:
++                raise ValueError("settlement count mismatch")
++            diff = abs(rec["mse"]/expected["mse"]["real"]-1)
++            if not diff<5e-5:
++                raise AssertionError(diff)
++            stream_results.append(dict(seed=seed,task=task,episode=24,relative=diff,**rec))
++    # Exercise opt-in updating only on two known training clips.
++    demo = Stream(0)
++    x = pool("cups_open")[:2,:64]
++    old = demo.loop.enc[0][0].weight.detach().clone()
++    warm = play(demo,x[0],True)
++    frozen = demo.loop.enc[0][0].weight.detach().clone()
++    after = play(demo,x[1])
++    if torch.equal(old,frozen) or not torch.equal(frozen,demo.loop.enc[0][0].weight) or after["learned"]!=1:
++        raise ValueError("learn flag not honored")
++    print("stream clips",len(stream_results),"max relative gap",max(r["relative"] for r in stream_results))
++    put("stream_check.json",dict(frozen=stream_results,warmup=warm,after=after))
++
++
++if __name__=="__main__":
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--check",action="store_true")
++    ap.add_argument("--input",type=Path,help="uint8 .npy [N,T,64,64]")
++    ap.add_argument("--learn",type=int,default=0,help="update after first N supplied episodes")
++    ap.add_argument("--seed",choices=(0,1,2),type=int,default=0)
++    args = ap.parse_args()
++    setup()
++    if args.check:
++        if args.input or args.learn:
++            ap.error("--check does not accept user recordings")
++        regression()
++    else:
++        if not args.input and args.learn:
++            ap.error("learning requires --input")
++        clips = (np.load(args.input,allow_pickle=False,mmap_mode="r") if args.input
++                 else sp.read("battery")[:1])
++        if (not isinstance(clips,np.ndarray) or clips.dtype!=np.uint8 or clips.ndim!=4 or
++                clips.shape[2:]!=(64,64) or clips.shape[1]<11 or not 0<=args.learn<len(clips)):
++            ap.error("need uint8 [N,T>=11,64,64] and 0 <= learn < N")
++        model = Stream(args.seed)
++        for i,a in enumerate(clips):
++            print(i,play(model,a,i<args.learn),flush=True)
+diff --git a/research/jepa_env_loop/representation/followup.py b/research/jepa_env_loop/representation/followup.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_env_loop/representation/followup.py
+@@ -0,0 +1,257 @@
++"""Prospective second sample (IDs 24..39). Host the frozen local-probe test here."""
++import argparse
++import copy
++import numpy as np
++import torch
++from torch.nn import functional as F
++
++from .. import data
++from .corpus import BASE,HERE,H,COLD,SOURCE,SEEDS,pool,put,sha,load
++from .trial import setup,locked,maps,archive,frames,load_wide,DEVICE
++from .probe import CUTS,GRID,paired
++
++STOP = 40
++
++
++def read(name):
++    meta = load(HERE/"new_sources.json")[name]
++    p = HERE/f"new_{name}.npz"
++    rev,lo,n = COLD[name]
++    if (meta["revision"]!=rev or meta["archive_sha256"]!=sha(p) or
++            [q["episode"] for q in meta["files"]]!=list(range(lo,STOP))):
++        raise ValueError("bad validation set")
++    with np.load(p,allow_pickle=False) as z:
++        x = z["frames"]
++    if x.dtype!=np.uint8 or x.shape!=(STOP-lo,n,64,64) or data.SHA(x.tobytes())!=meta["gray_sha256"]:
++        raise ValueError("bad decoded data")
++    return x
++
++
++def acquire():
++    if not (HERE/"new_sources.json").exists():
++        records = {}
++        for name,(rev,lo,n) in COLD.items():
++            old = data.HERE
++            if name in data.SPECS:
++                raise RuntimeError("unexpected source")
++            data.HERE = HERE
++            data.SPECS[name] = (rev,STOP,n)
++            try:
++                meta = data.prepare(name)
++                if meta["files"][:lo] != load(HERE/f"{name}.json")["files"]:
++                    raise ValueError("snapshot changed")
++                meta.update(files=meta["files"][lo:],count=STOP-lo)
++                x = data.ingest(meta)
++            finally:
++                del data.SPECS[name]
++                data.HERE = old
++            p = HERE/f"new_{name}.npz"
++            if not p.exists():
++                with p.open("xb") as f:
++                    np.savez_compressed(f,frames=x)
++            with np.load(p,allow_pickle=False) as z:
++                np.testing.assert_array_equal(x,z["frames"])
++            meta.update(archive_sha256=sha(p),gray_sha256=data.SHA(x.tobytes()))
++            records[name] = meta
++        put("new_sources.json",records)
++    unique()
++
++
++def unique():
++    video, grey = set(),set()
++    for t in (*SOURCE,*COLD):
++        m = load(BASE/"sources.json")[t] if t in SOURCE else load(HERE/f"{t}.json")
++        for a,r in zip(pool(t),m["files"],strict=True):
++            video.add(r["sha256"])
++            grey.add(data.SHA(a.tobytes()))
++    for t in COLD:
++        x = read(t)
++        for a,r in zip(x,load(HERE/"new_sources.json")[t]["files"],strict=True):
++            video.add(r["sha256"])
++            grey.add(data.SHA(a.tobytes()))
++        print(t,x.shape,sha(HERE/f"new_{t}.npz"),flush=True)
++    if len(video)!=194 or len(grey)!=194:
++        raise ValueError("duplicate source")
++    print("unique clips by raw and decoded SHA",len(video),len(grey),flush=True)
++
++
++MODES = ("base","real","shift","past")
++VIEWS = (*MODES,"cell","raw","near","global_base","global_real")
++PAIRS = [("real",s) for s in ("base","shift","past","hold","cell","raw","near","global_real")]
++PAIRS += [("global_real","global_base"),("base","hold"),("shift","base"),("past","base")]
++
++
++def spec():
++    files = ["training.json","summary.json","followup.py","new_sources.json",
++             *[f"student_s{s}.pt" for s in SEEDS],*[f"new_{name}.npz" for name in COLD]]
++    return dict(lock=locked(),files={f:sha(HERE/f) for f in files},horizon=H,
++                study="second sample after seeing first negative result; original model and training unchanged",
++                calibration="only cups 30..35 and coffee 12..15; last two from each validate ridge, refit all 10",
++                predictors=list(VIEWS),alpha=list(GRID),episodes={k:[lo,STOP-1] for k,(_,lo,n) in COLD.items()},
++                metric="mean of per-clip signed 16x16 image-change MSEs, average 3 seeds inside each clip",
++                comparison="same two local differences, last feature map, one shared 64-to-1 ridge per encoder; global control fitted on same source only",
++                primary="real beats base, shift, past, persistence: each pooled paired lower 95% bound above zero plus gain vs base in all three tasks",
++                challenge="also compare against 4x4 raw, pooled own-cell, pooled 3x3 neighbors and original global transfer",
++                resampling="paired whole clips by task 10000 draws; not uncertainty over new tasks or seeds")
++
++
++def check():
++    if load(HERE/"spatial_lock.json")!=spec():
++        raise ValueError("second protocol mismatch")
++    return sha(HERE/"spatial_lock.json")
++
++
++def changes(m):
++    d = m[1:]-m[:-1]
++    z = torch.cat([d[:-1],d[1:]],1)
++    return z.permute(0,2,3,1).reshape(-1,z.shape[1]) if m.ndim==4 else z
++
++
++def answer(x):
++    v = F.avg_pool2d(x,4)
++    return (v[2+H:]-v[2:-H]).reshape(-1,1).double()
++
++
++def inputs(w,encoders,x):
++    # Accept only the visible prefix. Each yield has two differences per forecast.
++    p = F.avg_pool2d(x,4)
++    yield "cell",changes(p)
++    yield "raw",changes(F.pixel_unshuffle(x,4))
++    # Padded 3x3 neighborhood of 16x16 pooled pixels, equivalent to unfold.
++    pad = F.pad(p,(1,1,1,1))
++    patches = torch.cat([pad[:,:,i:i+16,j:j+16] for i in range(3) for j in range(3)],1)
++    yield "near",changes(patches)
++    for k,enc in encoders.items():
++        local = torch.cat([enc(c) for c in x.split(128)])
++        yield k,changes(local)
++        if k in ("base","real"):
++            yield "global_"+k,changes(torch.cat([w.head(c) for c in local.split(128)]))
++
++
++def moments(x,y):
++    x = x.double()
++    y = y.reshape(len(x),-1)
++    return x.T@x,x.T@y,y.square().sum()
++
++
++def add(rows):
++    return tuple(sum(col) for col in zip(*rows))
++
++
++def solve(mom,alpha):
++    g,b,_ = mom
++    reg = alpha*g.trace().clamp_min(1e-12)
++    return torch.linalg.solve(g+torch.eye(len(g),dtype=g.dtype,device=g.device)*reg,b)
++
++
++def fit(rows):
++    dev = add([m for val,m in rows if not val])
++    g,v,yy = add([m for val,m in rows if val])
++    def loss(alpha):
++        b = solve(dev,alpha)
++        return float(yy+((g@b-2*v)*b).sum())
++    best = min(GRID,key=loss)
++    return solve(add([m for _,m in rows]),best),best
++
++
++def models(seed):
++    w = load_wide(seed,DEVICE)
++    m = {"base":maps(w)}
++    for k,state in archive(seed)["models"].items():
++        if k in MODES:
++            m[k] = copy.deepcopy(m["base"])
++            m[k].load_state_dict(state)
++            m[k].requires_grad_(False).eval()
++    return w,m
++
++
++@torch.no_grad()
++def calibrate(seed):
++    w,enc = models(seed)
++    rows = {k:[] for k in VIEWS}
++    for task in SOURCE:
++        lo,hi = CUTS[task]
++        data_in = pool(task)
++        for i in range(lo,hi):
++            x = frames(data_in[i])
++            y = answer(x)
++            for k,u in inputs(w,enc,x[:-H]):
++                rows[k].append((i>=hi-2,moments(u,y)))
++    coef,alpha = {},{}
++    for k in rows:
++        coef[k],alpha[k] = fit(rows[k])
++    return w,enc,coef,alpha
++
++
++@torch.no_grad()
++def evaluate(seed):
++    w,enc,coef,alpha = calibrate(seed)
++    rows = []
++    for task,(_,start,n) in COLD.items():
++        for i,a in enumerate(read(task),start):
++            x = frames(a)
++            pred = {k:(u.double()@coef[k]).reshape(-1,1) for k,u in inputs(w,enc,x[:-H])}
++            y = answer(x)
++            errors = {k:float((r-y).square().mean()) for k,r in pred.items()}
++            errors["hold"] = float(y.square().mean())
++            # A spatially offset feature prediction as a localization check.
++            wrong = pred["real"].reshape(-1,16,16).roll(8,2)
++            errors["offset"] = float((wrong.reshape(-1,1)-y).square().mean())
++            rows.append(dict(task=task,episode=i,n=n-2-H,mse=errors))
++        print(seed,task,len(rows),flush=True)
++    return dict(seed=seed,alpha=alpha,weights={k:c[:,0].tolist() for k,c in coef.items()
++                                             if not k.startswith("global_")},rows=rows)
++
++
++def group(results,domains):
++    rows = [[r for r in run["rows"] if r["task"] in domains] for run in results]
++    keys = [[(r["task"],r["episode"]) for r in block] for block in rows]
++    expected = [(t,i) for t in COLD if t in domains for i in range(COLD[t][1],STOP)]
++    if len(rows)!=3 or not all(k==expected for k in keys):
++        raise ValueError("unpaired test rows")
++    values = {k:np.array([[r["mse"][k] for r in s] for s in rows]) for k in rows[0][0]["mse"]}
++    means = {k:v.mean(0) for k,v in values.items()}
++    comps = {}
++    for a,b in PAIRS+[("real","offset")]:
++        res = paired(means[a],means[b],[k[0] for k in expected])
++        res["seeds"] = (100*(1-values[a].mean(1)/values[b].mean(1))).tolist()
++        comps[a+"_vs_"+b] = res
++    return dict(n=len(expected),windows=sum(r["n"] for r in rows[0]),
++                mse={k:float(v.mean()) for k,v in means.items()},pairs=comps)
++
++
++def summary(results):
++    groups = {k:group(results,[k]) for k in COLD}
++    groups["all"] = group(results,list(COLD))
++    passed = (all(groups["all"]["pairs"]["real_vs_"+k]["ci95"][0]>0
++                  for k in ("base","shift","past","hold"))
++              and all(groups[k]["pairs"]["real_vs_base"]["gain"]>0 for k in COLD))
++    return dict(lock=sha(HERE/"spatial_lock.json"),runs=sha(HERE/"spatial_rows.json"),
++                primary_pass=passed,groups=groups)
++
++
++if __name__ == "__main__":
++    ap = argparse.ArgumentParser()
++    ap.add_argument("action",choices=["fetch","lock","run","check"])
++    action = ap.parse_args().action
++    setup()
++    if action=="fetch":
++        acquire()
++    elif action=="lock":
++        unique()
++        put("spatial_lock.json",spec())
++    elif action=="run":
++        print("locked",check())
++        results = [evaluate(s) for s in SEEDS]
++        put("spatial_rows.json",results)
++        final = summary(results)
++        put("spatial_summary.json",final)
++        print("second test",final["primary_pass"])
++        for task,g in final["groups"].items():
++            print(task,g["pairs"]["real_vs_base"])
++    else:
++        print("locked",check())
++        saved = load(HERE/"spatial_summary.json")
++        if saved!=summary(load(HERE/"spatial_rows.json")):
++            raise ValueError("second test summary mismatch")
++        print("matched",saved["primary_pass"])
+diff --git a/research/jepa_env_loop/representation/probe.py b/research/jepa_env_loop/representation/probe.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_env_loop/representation/probe.py
+@@ -0,0 +1,195 @@
++"""Locked transfer tests: discard training heads and read out genuine future frame changes."""
++import copy
++import numpy as np
++import torch
++from torch.nn import functional as F
++
++from research.jepa_turn_h8.candidate import load_wide
++from .corpus import HERE, H, COLD, SOURCE, SEEDS, pool, put, sha
++from .trial import setup, locked, DEVICE, archive, frames, maps
++
++GRID = (1e-5, 1e-4, 1e-3, 1e-2, 1e-1)
++ORDER = ("base","A","real","shift","past","pixels")
++CUTS = {"cups_open":(30,36), "coffee":(12,16), **{t:(0,8) for t in COLD}}
++
++
++def features(z):
++    # No absolute position or background as a direct input to the probes.
++    d = z[1:] - z[:-1]
++    return torch.cat([d[:-1],d[1:]],1)
++
++
++def pixel(x):
++    return F.avg_pool2d(x,4).flatten(1)
++
++
++def pooled(x):
++    return torch.cat([pixel(q) for q in x.split(128)])
++
++
++def labels(x,w):
++    t = torch.cat([w.target_encode(b) for b in x.split(128)])
++    y = torch.cat([pooled(x),t],dim=1)
++    return y[2+H:]-y[2:-H]
++
++
++def data_for(x,w,enc):
++    prefix = x[:-H]
++    if enc is None:
++        return features(pooled(prefix))
++    zs = torch.cat([w.head(enc(q)) for q in prefix.split(128)])
++    return features(zs)
++
++
++def stack(rows):
++    return tuple(torch.cat(v).double() for v in zip(*rows))
++
++
++def fit(x,y):
++    gram = x.T @ x
++    cross = x.T @ y
++    lam = x.new_tensor(GRID) * gram.trace().clamp_min(1e-12)
++    g = gram.repeat(len(GRID),1,1)
++    g.diagonal(dim1=1,dim2=2).add_(lam[:,None])
++    return torch.cholesky_solve(cross.expand(len(lam),-1,-1),torch.linalg.cholesky(g))
++
++
++def calibrate(rows):
++    # Hyperparameter tuning sees the calibration set only, never evaluation frames.
++    if len(rows) < 4:
++        raise ValueError("too few calibration episodes")
++    x,y = stack(rows[:-2])
++    trial = fit(x,y)
++    vx,vy = stack(rows[-2:])
++    err = (vx @ trial - vy).square()
++    choices = [int(part.mean((1,2)).argmin()) for part in err.split([256,128],-1)]
++    all_coef = fit(*stack(rows))
++    coef = torch.cat([all_coef[choices[0],:,:256], all_coef[choices[1],:,256:]],1)
++    return coef, [GRID[i] for i in choices]
++
++
++def motion_stats(x):
++    d = x[:, :x.shape[1]//2].double()
++    d = d - d.mean(0)
++    c = d.T @ d / len(d)
++    val = torch.linalg.eigvalsh(c).clamp_min(0)
++    p = val / val.sum().clamp_min(1e-20)
++    return dict(rms=float(c.diagonal().mean().sqrt()),
++                erank=float((-(p*p.clamp_min(1e-20).log()).sum()).exp()))
++
++
++def errors(pred,y):
++    diff = (pred.double() - y.double()).square()
++    return dict(image=float(diff[:,:256].mean()), teacher=float(diff[:,256:].mean()))
++
++
++@torch.no_grad()
++def evaluate(seed, arrays):
++    w = load_wide(seed,DEVICE)
++    pack = archive(seed)
++    encoders = {"base":maps(w)}
++    for name,state in pack["models"].items():
++        enc = copy.deepcopy(encoders["base"])
++        enc.load_state_dict(state, strict=True)
++        encoders[name] = enc.requires_grad_(False).eval()
++    encoders["pixels"] = None
++    out, selected = [], {}
++    src = {name:[] for name in ORDER}
++    zero = {}
++    for task in (*SOURCE,*COLD):
++        start,cut = CUTS[task]
++        if task in COLD and not zero:
++            for k in ORDER:
++                zero[k], selected["source:"+k] = calibrate(src[k])
++        rows = {name:[] for name in ORDER}
++        fitted = {}
++        for i in range(start,len(arrays[task])):
++            if i == cut:
++                for k in ORDER:
++                    fitted[k], selected[task+":"+k] = calibrate(rows[k])
++                    if task in SOURCE:
++                        src[k].extend(rows[k])
++                rows.clear()
++            x = frames(arrays[task][i])
++            design = {k:data_for(x,w,encoders[k]) for k in ORDER}
++            if i < cut:
++                y = labels(x,w)
++                for k in ORDER:
++                    rows[k].append((design[k],y))
++                continue
++            # All the forecasts, including zero-target-calibration transfer, are made
++            # before computing the independent pixel and frozen-teacher answers.
++            pred = {k:design[k].double() @ fitted[k] for k in ORDER}
++            if task in COLD:
++                pred.update({"zero_"+k:design[k].double() @ zero[k] for k in ORDER})
++            y = labels(x,w)
++            score = {k:errors(v,y) for k,v in pred.items()}
++            score["hold"] = errors(torch.zeros_like(y),y)
++            stats = {k:motion_stats(design[k]) for k in ORDER if k!="pixels"}
++            out.append(dict(task=task,episode=i,seed=seed,n=len(y),errors=score,stats=stats))
++        print("tested", seed,task,len(arrays[task])-cut,flush=True)
++    return dict(seed=seed,rows=out,alpha=selected)
++
++
++def paired(a,b,tasks):
++    # Positive = lower error for a. Resample paired whole episodes within each task.
++    rng = np.random.default_rng(31307)
++    ids = np.arange(len(a))
++    chunks = [ids[np.array(tasks)==t] for t in sorted(set(tasks))]
++    draw = np.hstack([rng.choice(s,(10000,len(s))) for s in chunks])
++    gain = 100*(1-a.mean()/b.mean())
++    boot = 100*(1-a[draw].mean(1)/b[draw].mean(1))
++    return dict(gain=float(gain),ci95=np.quantile(boot,[.025,.975]).tolist(),
++                wins=int((a<b).sum()),total=len(a))
++
++
++def group(results,domains):
++    rows = [[r for r in run["rows"] if r["task"] in domains] for run in results]
++    pairs = [[(r["task"],r["episode"]) for r in run] for run in rows]
++    if (len(rows)!=len(SEEDS) or len(set(pairs[0]))!=len(pairs[0]) or
++            not all(p==pairs[0] for p in pairs)):
++        raise ValueError("unpaired episodes")
++    tasks = [t for t,i in pairs[0]]
++    contrasts = [("real","base"),("real","shift"),("real","past"),("real","hold"),
++                 ("real","A"),("A","base"),("real","pixels"),("base","hold"),
++                 ("shift","base"),("past","base")]
++    if set(domains)<=set(COLD):
++        contrasts += [("zero_real","zero_base"),("zero_real","hold"),
++                      ("zero_real","zero_shift"),("zero_real","zero_pixels")]
++    ans = dict(episodes=len(pairs[0]),windows=sum(r["n"] for r in rows[0]))
++    for metric in ("image","teacher"):
++        values = {k:np.array([[r["errors"][k][metric] for r in run] for run in rows])
++                  for k in rows[0][0]["errors"]}
++        mean = {k:v.mean(0) for k,v in values.items()}
++        comparisons = {}
++        for a,b in contrasts:
++            result = paired(mean[a],mean[b],tasks)
++            result["by_seed"] = (100*(1-values[a].mean(1)/values[b].mean(1))).tolist()
++            comparisons[a+"_vs_"+b] = result
++        ans[metric] = dict(mse={k:float(v.mean()) for k,v in mean.items()},pairs=comparisons)
++    ans["geometry"] = {k:{s:float(np.mean([r["stats"][k][s] for run in rows for r in run]))
++                            for s in ("erank","rms")} for k in rows[0][0]["stats"]}
++    return ans
++
++
++def summary(results):
++    groups = {k:group(results,[k]) for k in CUTS}
++    groups["transfer"] = group(results,list(COLD))
++    main = groups["transfer"]["image"]["pairs"]
++    passed = (all(main[k]["ci95"][0]>0 for k in ("real_vs_base","real_vs_shift"))
++              and all(groups[t]["image"]["pairs"]["real_vs_base"]["gain"]>0 for t in COLD))
++    return dict(protocol=sha(HERE/"lock.json"),episodes_sha256=sha(HERE/"episodes.json"),
++                primary_pass=passed,groups=groups)
++
++
++if __name__ == "__main__":
++    setup()
++    locked()
++    arrays = {k:pool(k) for k in CUTS}
++    results = [evaluate(seed,arrays) for seed in SEEDS]
++    put("episodes.json",results)
++    final = summary(results)
++    put("summary.json",final)
++    print("primary",final["primary_pass"])
++    for name,g in final["groups"].items():
++        print(name,"pixel",g["image"]["pairs"]["real_vs_base"],flush=True)
+diff --git a/research/jepa_env_loop/representation/rehearse.py b/research/jepa_env_loop/representation/rehearse.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_env_loop/representation/rehearse.py
+@@ -0,0 +1,275 @@
++"""Matched training-budget rehearsal; separate from both original experiments."""
++import argparse
++import copy
++import io
++import numpy as np
++import torch
++from .. import data,extra
++from .corpus import HERE,BASE,ROOT,SEEDS,H,SOURCE,sha,put,load,pool
++from . import trial as tr
++from . import followup as sp
++from .probe import paired,CUTS
++from .benchmark import CONTROL,extra_sources
++from .trial import DEVICE,frames,load_wide,archive,maps,copy_state
++
++BEGIN = 36
++END = 50
++
++
++def read(task):
++    meta = load(HERE/"repeat_sources.json")[task]
++    p = HERE/("repeat_"+task+".npz")
++    revision,_,n = extra.EXTRA[task]
++    if (meta["revision"]!=revision or meta["archive_sha256"]!=sha(p) or
++            [r["episode"] for r in meta["files"]]!=list(range(BEGIN,END))):
++        raise ValueError("incorrect external recordings")
++    with np.load(p,allow_pickle=False) as f:
++        a = f["frames"]
++    if (a.shape!=(END-BEGIN,n,64,64) or a.dtype!=np.uint8 or
++            meta["gray_sha256"]!=data.SHA(a.tobytes())):
++        raise ValueError("decoded recordings changed")
++    return a[:,:400]
++
++
++def collect():
++    if (HERE/"repeat_sources.json").exists():
++        for t in CONTROL:
++            print(t,read(t).shape)
++        return
++    reports = {}
++    for task in CONTROL:
++        rev,_,n = extra.EXTRA[task]
++        if task in data.SPECS:
++            raise RuntimeError("unexpected task collision")
++        old = data.HERE
++        data.SPECS[task] = (rev,END,n)
++        data.HERE = HERE
++        try:
++            meta = data.prepare(task)
++            previous = (load(BASE/"extra_sources.json")[task]["files"]+
++                        load(BASE/"fresh_sources.json")[task]["files"])
++            if meta["files"][:BEGIN]!=previous:
++                raise RuntimeError("old source revision mismatch")
++            meta.update(count=END-BEGIN,files=meta["files"][BEGIN:END])
++            a = data.ingest(meta)
++        finally:
++            del data.SPECS[task]
++            data.HERE = old
++        p = HERE/f"repeat_{task}.npz"
++        if not p.exists():
++            with p.open("xb") as f:
++                np.savez_compressed(f,frames=a)
++        with np.load(p,allow_pickle=False) as z:
++            np.testing.assert_array_equal(a,z["frames"])
++        meta.update(archive_sha256=sha(p),gray_sha256=data.SHA(a.tobytes()))
++        reports[task] = meta
++    put("repeat_sources.json",reports)
++    for t in CONTROL:
++        print(t,read(t).shape)
++
++
++def design():
++    names = ["rehearse.py","repeat_sources.json",*[f"repeat_{k}.npz" for k in CONTROL],
++             "benchmark.py","diagnostics.json"]
++    return dict(prior=sp.check(),files={n:sha(HERE/n) for n in names},
++                sources={**extra_sources(),(BASE/"extra_sources.json").relative_to(ROOT).as_posix():
++                         sha(BASE/"extra_sources.json")},
++                replay="keep first four 400-frame clips; cycle one per round from round 31 onwards",
++                train="first pass all 1090 windows; second pass 700 current plus 390 old; same 24 steps",
++                retention="exploratory on existing cups 36..49 and coffee 16..23; last 2 probe clips per task validate",
++                external="unseen IDs 36..49 from both public tasks, first 400 frames; fit on source calibration only",
++                primary="independently confirm real vs base, shift and hold: all pooled lower CI >0 and both tasks vs base positive",
++                candidate="old-task improvement vs no replay, plus at most 0.5% degradation in coffee and external by lower paired CI; exploratory, not deployment",
++                metrics="paired bootstrap within task, 10000 draws, seed means per episode")
++
++
++def check():
++    if load(HERE/"replay_lock.json")!=design():
++        raise ValueError("protocol changed")
++    return sha(HERE/"replay_lock.json")
++
++
++def teacher(w,x):
++    return torch.cat([w.teacher_enc[:2](q) for q in x.split(128)])
++
++
++def rehearse(learner,x,y,old,old_y,seed):
++    """Replace 390 of 2180 B windows, without crossing episode boundaries."""
++    n = len(x)-H-2
++    m = len(old)-H-2
++    if n!=1090 or m!=390 or learner.pending is None or not torch.equal(learner.prefix,x[:-H]):
++        raise ValueError("need a complete current B and an earlier A")
++    current = tr.target(y,"real")
++    prior = tr.target(old_y,"real")
++    loss_before = float((learner.pending-current).double().square().mean())*tr.OUT_SCALE**2
++    learner.pending = learner.prefix = None
++    gen = torch.Generator().manual_seed(seed)
++    idx = torch.arange(n,device=x.device)
++    j = torch.arange(m,device=x.device)+len(x)
++    both = torch.cat([x,old])
++    labels = torch.cat([current,prior])
++    cnt = 0
++    for ep in range(2):
++        order = torch.randperm(n,generator=gen)
++        if ep==1:
++            # Uniform subset of B plus every eligible anchor window, then mix.
++            order = torch.cat([order[:n-m],torch.arange(m)+n])
++            order = order[torch.randperm(n,generator=gen)]
++        for ids in order.split(tr.BATCH):
++            select = ids.to(x.device)
++            i = torch.cat([idx,j])[select]
++            learner.opt.zero_grad(set_to_none=True)
++            emb = learner.enc(torch.cat([both[i],both[i+1],both[i+2]]))
++            out = learner.head(tr.delta(*emb.chunk(3)))
++            loss = (out-labels[select]).square().mean()
++            loss.backward()
++            torch.nn.utils.clip_grad_norm_([*learner.enc.parameters(),*learner.head.parameters()],
++                                           1.,error_if_nonfinite=True,foreach=False)
++            learner.opt.step()
++            cnt += 1
++    return dict(updates=cnt,issued_mse=loss_before,current=2*n-m,old=m)
++
++
++def train(seed):
++    w = load_wide(seed,DEVICE)
++    pack = archive(seed)
++    torch.manual_seed(7200+seed)
++    plain = tr.Loop(w,tr.predictor().to(DEVICE),"real")
++    cups = pool("cups_open")[:30].copy()
++    for i,a in enumerate(cups):
++        x = frames(a)
++        plain.forecast(x[:-H])
++        plain.settle(x,teacher(w,x),50000*seed+i)
++    torch.testing.assert_close(copy_state(plain.enc),pack["models"]["A"],rtol=0,atol=0)
++    replay = copy.deepcopy(plain)
++    anchors = cups[:4].copy()
++    del cups
++    history = []
++    for i,a in enumerate(pool("coffee")[:12]):
++        x = frames(a)
++        key = 50000*seed+30+i
++        plain.forecast(x[:-H])
++        replay.forecast(x[:-H])
++        y = teacher(w,x)
++        b = plain.settle(x,y,key)
++        old = frames(anchors[i%4])
++        r = rehearse(replay,x,y,old,teacher(w,old),key)
++        if r["updates"]!=b["updates"] or r["old"]+r["current"]!=2*b["n"]:
++            raise ValueError("unequal presentation budget")
++        history.append(dict(i=i,anchor=i%4,fresh=b,rehearsal=r))
++    for net,saved in [(plain.enc,pack["models"]["real"]),(plain.head,pack["auxiliary"])]:
++        torch.testing.assert_close(copy_state(net),saved,rtol=0,atol=0)
++    path = HERE/f"review_s{seed}.pt"
++    candidate = dict(encoder=copy_state(replay.enc),auxiliary=copy_state(replay.head))
++    if not path.exists():
++        buf = io.BytesIO()
++        torch.save(candidate,buf)
++        with path.open("xb") as f:
++            f.write(buf.getvalue())
++    back = torch.load(path,weights_only=True,map_location="cpu")
++    torch.testing.assert_close(candidate,back,rtol=0,atol=0)
++    print(seed,"A and AB exactly reproduced",sha(path),flush=True)
++    return dict(seed=seed,sha=sha(path),matches_original=True,history=history)
++
++
++@torch.no_grad()
++def evaluate(seed):
++    w,enc = sp.models(seed)
++    selected = load(HERE/"review_training.json")[seed]
++    path = HERE/f"review_s{seed}.pt"
++    if selected["seed"]!=seed or sha(path)!=selected["sha"]:
++        raise ValueError("review checkpoint mismatch")
++    enc["replay"] = copy.deepcopy(enc["base"])
++    enc["replay"].load_state_dict(torch.load(path,weights_only=True,map_location="cpu")["encoder"])
++    enc["A"] = copy.deepcopy(enc["base"])
++    enc["A"].load_state_dict(archive(seed)["models"]["A"])
++    def sample(x):
++        for k,z in sp.inputs(w,enc,x[:-H]):
++            if k in enc or k=="near":
++                yield k,z
++    rows = []
++    def score(task,i,a,coef):
++        x = frames(a)
++        pred = {}
++        for k,z in sample(x):
++            pred[k] = z.double()@coef[k]
++            if k in ("real","replay"):
++                pred[k+"_fixedA"] = z.double()@coef["A"]
++        y = sp.answer(x)
++        errors = {k:float((v-y).square().mean()) for k,v in pred.items()}
++        errors["hold"] = float(y.square().mean())
++        rows.append(dict(task=task,episode=i,mse=errors))
++    joint = {k:[] for k in [*enc,"near"]}
++    for t in SOURCE:
++        lo,hi = CUTS[t]
++        clips = pool(t)
++        per = {k:[] for k in joint}
++        for i in range(lo,hi):
++            x = frames(clips[i])
++            y = sp.answer(x)
++            for k,z in sample(x):
++                per[k].append((i>=hi-2,sp.moments(z,y)))
++        coef = {k:sp.fit(data)[0] for k,data in per.items()}
++        for k in per:
++            joint[k].extend(per[k])
++        for i,a in enumerate(clips[hi:],hi):
++            score(t,i,a,coef)
++    coef = {k:sp.fit(data)[0] for k,data in joint.items()}
++    prior = load(HERE/"spatial_rows.json")[seed]["weights"]
++    for mode in ("real","base","shift","past","near"):
++        np.testing.assert_allclose(coef[mode][:,0].cpu().numpy(),prior[mode],rtol=1e-8,atol=1e-10)
++    for t in CONTROL:
++        for i,a in enumerate(read(t),BEGIN):
++            score(t,i,a,coef)
++    return dict(seed=seed,rows=rows)
++
++
++def contrast(results,domains):
++    block = [[v for v in r["rows"] if v["task"] in domains] for r in results]
++    ids = [[(v["task"],v["episode"]) for v in row] for row in block]
++    if not all(k==ids[0] for k in ids):
++        raise ValueError("unpaired")
++    vals = {k:np.array([[v["mse"][k] for v in row] for row in block])
++            for k in block[0][0]["mse"]}
++    pairs = [("real",k) for k in ("base","shift","hold","past","near","A")]
++    pairs += [("replay",k) for k in ("real","A","base")]+[("replay_fixedA","real_fixedA")]
++    ans = {}
++    for a,b in pairs:
++        row = paired(vals[a].mean(0),vals[b].mean(0),[k[0] for k in ids[0]])
++        row["seeds"] = (100*(1-vals[a].mean(1)/vals[b].mean(1))).tolist()
++        ans[a+"_vs_"+b] = row
++    return ans
++
++
++def summary(results):
++    groups = {t:contrast(results,[t]) for t in (*SOURCE,*CONTROL)}
++    groups["external"] = contrast(results,CONTROL)
++    ok = (all(groups["external"]["real_vs_"+k]["ci95"][0]>0 for k in ("base","shift","hold"))
++          and all(groups[k]["real_vs_base"]["gain"]>0 for k in CONTROL))
++    good = (groups["cups_open"]["replay_vs_real"]["ci95"][0]>0 and
++            all(groups[t]["replay_vs_real"]["ci95"][0]>=-.5 for t in ("coffee","external")))
++    return dict(lock=sha(HERE/"replay_lock.json"),rows=sha(HERE/"review_rows.json"),
++                external_confirmed=ok,rehearsal_screen=good,groups=groups)
++
++
++if __name__=="__main__":
++    ap = argparse.ArgumentParser()
++    ap.add_argument("action",choices=["fetch","lock","train","test"])
++    args = ap.parse_args()
++    tr.setup()
++    if args.action=="fetch":
++        collect()
++    elif args.action=="lock":
++        put("replay_lock.json",design())
++    elif args.action=="train":
++        print(check(),flush=True)
++        put("review_training.json",[train(s) for s in SEEDS])
++    else:
++        print(check(),flush=True)
++        rows = [evaluate(s) for s in SEEDS]
++        put("review_rows.json",rows)
++        result = summary(rows)
++        put("review_summary.json",result)
++        print("external",result["external_confirmed"],"rehearsal",result["rehearsal_screen"])
++        for t,g in result["groups"].items():
++            print(t,{k:round(v["gain"],3) for k,v in g.items()})
+diff --git a/research/jepa_env_loop/representation/rollback.py b/research/jepa_env_loop/representation/rollback.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_env_loop/representation/rollback.py
+@@ -0,0 +1,79 @@
++"""Restore disposable full-checkpoint copies byte-for-byte. Never edit solve_v2."""
++from pathlib import Path
++import tempfile
++import torch
++from .corpus import HERE, ROOT, SEEDS, sha, load, put
++from .trial import locked, archive, load_wide, maps
++
++
++def original(seed):
++    name = f"results/solve_v2/wide_s{seed}.pt"
++    p = ROOT / name
++    if seed not in SEEDS or sha(p) != load(HERE/"lock.json")["sources"][name]:
++        raise ValueError("wrong source")
++    return p
++
++
++def restore(dst, seed, candidate_sha):
++    path = Path(dst)
++    if (path.is_symlink() or path.resolve().parent.parent != HERE or
++            not path.resolve().parent.name.startswith("restore-") or
++            path.name != f"working_s{seed}.pt" or sha(path) != candidate_sha):
++        raise ValueError("not the intended isolated working copy")
++    src = original(seed)
++    stage = path.with_suffix(".restoring")
++    with stage.open("xb") as handle:
++        handle.write(src.read_bytes())
++    if sha(stage) != sha(src):
++        raise IOError("restoration readback")
++    stage.replace(path)
++    if path.read_bytes()!=src.read_bytes():
++        raise IOError("byte mismatch")
++    return sha(path)
++
++
++def exercise(seed,review=False):
++    src = original(seed)
++    pre = sha(src)
++    with tempfile.TemporaryDirectory(dir=HERE,prefix="restore-") as tmp:
++        p = Path(tmp)/f"working_s{seed}.pt"
++        w = load_wide(seed,"cpu")
++        if review:
++            weights = HERE/f"review_s{seed}.pt"
++            if sha(weights)!=load(HERE/"review_training.json")[seed]["sha"]:
++                raise ValueError("rehearsal checkpoint mismatch")
++            state = torch.load(weights,weights_only=True,map_location="cpu")["encoder"]
++        else:
++            state = archive(seed)["models"]["real"]
++        maps(w).load_state_dict(state,strict=True)
++        blob = torch.load(src,map_location="cpu",weights_only=True)
++        blob["model"] = w.state_dict()
++        with p.open("xb") as dst:
++            torch.save(blob,dst)
++        changed = sha(p)
++        if changed == pre:
++            raise ValueError("no candidate changes")
++        check = torch.load(p,map_location="cpu",weights_only=True)["model"]
++        base = torch.load(src,map_location="cpu",weights_only=True)["model"]
++        names = [n for n in base if torch.is_tensor(base[n]) and not torch.equal(base[n],check[n])]
++        if (not names or set(check)!=set(base) or base["_extra_state"]!=check["_extra_state"]
++                or any(not n.startswith(("stem.","blocks.")) for n in names)):
++            raise ValueError("out-of-scope tensor")
++        size = p.stat().st_size
++        with p.open("rb") as fh:
++            first = fh.readline()[:12].hex()
++        after = restore(p,seed,changed)
++        print(seed,"source",pre,"restored",after,"byte-equal",pre==after,flush=True)
++        if pre!=sha(src) or after!=pre:
++            raise ValueError("source changed")
++        return dict(seed=seed, path=str(src), source_sha256=pre, source_bytes=src.stat().st_size,
++                    temporary=p.name, temporary_bytes=size, temporary_header=first,
++                    modified_sha256=changed, changed=names, restored_sha256=after,
++                    restored_bytes=p.stat().st_size, identical=True)
++
++
++if __name__ == "__main__":
++    locked()
++    put("restoration.json",[exercise(s) for s in SEEDS])
++    if (HERE/"review_training.json").is_file():
++        put("review_restore.json",[exercise(s,True) for s in SEEDS])
+diff --git a/research/jepa_env_loop/representation/sanity.py b/research/jepa_env_loop/representation/sanity.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_env_loop/representation/sanity.py
+@@ -0,0 +1,114 @@
++"""Second implementation of both transfer probes (NumPy / direct least squares)."""
++import os
++os.environ["OPENBLAS_NUM_THREADS"] = "2"
++os.environ["MKL_NUM_THREADS"] = "2"
++import numpy as np
++import torch
++
++from research.jepa_turn_h8.candidate import load_wide
++from .corpus import COLD,HERE,pool,put,load,sha
++from .trial import DEVICE,setup,archive
++from .followup import check,read
++
++ALPHA = np.logspace(-5,-1,5)
++MODES = ("base","real","shift","past")
++
++
++def ground(a):
++    cells = a.astype(np.int32).reshape(-1,16,4,16,4).sum((2,4))
++    return ((cells[10:]-cells[2:-8])/(255*16)).reshape(-1,256)
++
++
++@torch.no_grad()
++def features(net,a,spatial):
++    # Rebuild the stack and time indices, rather than using either evaluation path.
++    out = []
++    for blk in range(0,len(a)-8,128):
++        x = torch.as_tensor(a[blk:min(len(a)-8,blk+128)],device=DEVICE).float().unsqueeze(1)/255
++        y = net.stem(x)
++        for layer in net.blocks:
++            y = layer(y)
++        if not spatial:
++            y = net.head(y)
++        out.append(y.cpu().numpy())
++    z = np.concatenate(out)
++    d = np.diff(z,axis=0)
++    u = np.concatenate([d[:-1],d[1:]],axis=1)
++    if spatial:
++        return np.moveaxis(u,1,-1).reshape(-1,64).astype(np.float64)
++    return u.astype(np.float64)
++
++
++def calibrate(net,cal,spatial):
++    rows = []
++    for a,val in cal:
++        x = features(net,a,spatial)
++        y = ground(a).reshape(len(x),-1)
++        rows.append((val,x.T@x,x.T@y))
++    def fit(data,r):
++        g = sum(s[1] for s in data)
++        c = sum(s[2] for s in data)
++        return np.linalg.solve(g+np.diag(np.full(len(g),np.trace(g)*r)),c)
++    def criterion(r):
++        b = fit([a for a in rows if not a[0]],r)
++        return sum((b*(g@b-2*c)).sum() for val,g,c in rows if val)
++    best = min(ALPHA,key=criterion)
++    return fit(rows,best),float(best)
++
++
++def run():
++    check()
++    first = load(HERE/"episodes.json")
++    second = load(HERE/"spatial_rows.json")
++    cold = {k:pool(k) for k in COLD}
++    transfer = {k:read(k) for k in COLD}
++    calibration = [(a,i>=n-2) for t,j,n in [("cups_open",30,36),("coffee",12,16)]
++                   for i,a in enumerate(pool(t)) if j<=i<n]
++    result = dict(files={n:sha(HERE/n) for n in ("episodes.json","spatial_rows.json")},
++                  global128=[],local64=[])
++    for seed in range(3):
++        pack = archive(seed)
++        ref = {(r["task"],r["episode"]):r for r in first[seed]["rows"]}
++        later = {(r["task"],r["episode"]):r for r in second[seed]["rows"]}
++        for mode in MODES:
++            net = load_wide(seed,DEVICE)
++            if mode!="base":
++                torch.nn.Sequential(net.stem,net.blocks).load_state_dict(pack["models"][mode])
++            for spatial,name in [(False,"global128"),(True,"local64")]:
++                deviations = []
++                alpha,weight = [],None
++                if spatial:
++                    weight,r = calibrate(net,calibration,True)
++                    alpha.append(r)
++                    np.testing.assert_allclose(r,second[seed]["alpha"][mode],rtol=1e-9)
++                    np.testing.assert_allclose(weight[:,0],second[seed]["weights"][mode],
++                                               rtol=1e-4,atol=1e-5)
++                for task in COLD:
++                    if not spatial:
++                        clips = cold[task]
++                        weight,r = calibrate(net,[(a,i>=6) for i,a in enumerate(clips[:8])],False)
++                        alpha.append(r)
++                        np.testing.assert_allclose(r,first[seed]["alpha"][task+":"+mode][0],rtol=1e-9)
++                        batch = enumerate(clips[8:],8)
++                    else:
++                        batch = enumerate(transfer[task],24)
++                    for i,a in batch:
++                        pred = (features(net,a,spatial)@weight).reshape(-1,256)
++                        actual = ground(a)
++                        error = ((pred-actual)**2).mean()
++                        expected = (later[task,i]["mse"][mode] if spatial
++                                    else ref[task,i]["errors"][mode]["image"])
++                        deviations.append(float(abs(error/expected-1)))
++                if len(deviations)!=48 or not np.all(np.array(deviations)<5e-5):
++                    raise ArithmeticError((name,mode,seed,max(deviations)))
++                row = dict(seed=seed,mode=mode,n=len(deviations),max_relative=max(deviations),alpha=alpha)
++                result[name].append(row)
++                print(name,mode,seed,len(deviations),max(deviations),flush=True)
++    for k in ("global128","local64"):
++        print(k,"errors",sum(v["n"] for v in result[k]),"max rel",max(v["max_relative"] for v in result[k]))
++    put("independent.json",result)
++
++
++if __name__=="__main__":
++    setup()
++    run()
+diff --git a/research/jepa_env_loop/representation/test_trial.py b/research/jepa_env_loop/representation/test_trial.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_env_loop/representation/test_trial.py
+@@ -0,0 +1,199 @@
++"""Deterministic checks for data boundaries, update timing and probe invariants."""
++import copy
++import unittest
++import numpy as np
++import torch
++from research.jepa_turn_h8.candidate import load_wide
++from .corpus import H, SOURCE, COLD, pool
++from .trial import Loop, frames, copy_state, maps, target, setup, predictor, MODES
++from . import probe as p
++
++
++class Checks(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        setup()
++        torch.manual_seed(919)
++        cls.w = load_wide(0,"cpu")
++        cls.x = frames(pool("cups_open")[0,:66],"cpu")
++        cls.y = cls.w.teacher_enc[:2](cls.x)
++        cls.head = predictor()
++
++    def engine(self, mode="real"):
++        return Loop(self.w,self.head,mode)
++
++    def test_temporal_cut(self):
++        a,b = self.engine(),self.engine()
++        self.assertRaises(ValueError,a.forecast,self.x[:2])
++        alt = self.x.clone()
++        alt[25:] = 1 - alt[25:]
++        u = a.forecast(self.x[:-H])
++        v = b.forecast(alt[:-H])
++        torch.testing.assert_close(u[:23],v[:23],rtol=0,atol=0)
++        self.assertFalse(torch.equal(u[23:],v[23:]))
++        self.assertEqual(len(u),len(self.x)-H-2)
++        self.assertRaises(RuntimeError,a.forecast,self.x[:-H])
++        self.assertRaises(ValueError,a.settle,alt,self.y,1)
++
++    def test_commit(self):
++        a = self.engine()
++        old = copy.deepcopy(dict(self.w.named_parameters()))
++        self.assertRaises(ValueError,a.settle,self.x,self.y,12)
++        issued = a.forecast(self.x[:-H])
++        torch.testing.assert_close(copy_state(a.enc),copy_state(maps(self.w)),rtol=0,atol=0)
++        issued.zero_()
++        self.assertTrue(a.pending.abs().sum()>0)
++        a.settle(self.x,self.y,12)
++        self.assertIsNone(a.pending)
++        self.assertRaises(ValueError,a.settle,self.x,self.y,12)
++        self.assertFalse(torch.equal(a.enc[0][0].weight,self.w.stem[0].weight))
++        torch.testing.assert_close(old,dict(self.w.named_parameters()),rtol=0,atol=0)
++
++    def test_controls(self):
++        for mode in MODES:
++            model = self.engine(mode)
++            model.forecast(self.x[:-H])
++            rec = model.settle(self.x,self.y,99)
++            self.assertEqual(rec["updates"],2)
++            self.assertEqual(torch.equal(model.enc[0][0].weight,self.w.stem[0].weight),mode=="head_only")
++        t = target(self.y,"real")
++        torch.testing.assert_close(t.roll(len(t)//2,0),target(self.y,"shift"))
++        self.assertFalse(torch.equal(t,target(self.y,"past")))
++
++    def test_validation(self):
++        a = self.engine()
++        for bad in (self.x[:,0],self.x*float("nan"),self.x+2.,self.x.byte()):
++            self.assertRaises(ValueError,a.forecast,bad)
++        self.assertRaises(ValueError,self.engine,"unknown")
++        self.assertRaises(ValueError,target,self.y,"other")
++
++    def test_probe_features(self):
++        u = torch.randn(15,128,dtype=torch.double)
++        z = p.features(u)
++        torch.testing.assert_close(z,p.features(u+2))
++        self.assertEqual(z.shape,(13,256))
++        torch.testing.assert_close(z[:,:128]+z[:,128:],u[2:]-u[:-2])
++        self.assertEqual(float(p.features(torch.ones_like(u)).abs().max()),0)
++
++    def test_probe_time(self):
++        altered = self.x.clone()
++        altered[25:] = 0
++        for enc in (maps(self.w),None):
++            z = p.data_for(self.x,self.w,enc)
++            v = p.data_for(altered,self.w,enc)
++            torch.testing.assert_close(z[:23],v[:23],rtol=0,atol=0)
++        y = p.labels(self.x,self.w)
++        self.assertEqual(len(y),len(v))
++        self.assertEqual(y.shape[1],384)
++        torch.testing.assert_close(y[:,:256],p.pixel(self.x[10:])-p.pixel(self.x[2:-H]))
++
++    def test_calibration_scale_invariance(self):
++        rows = [(torch.randn(30,6,dtype=torch.double),torch.randn(30,384,dtype=torch.double))
++                for _ in range(6)]
++        a,opts = p.calibrate(rows)
++        b,opts2 = p.calibrate([(x*9,y) for x,y in rows])
++        torch.testing.assert_close(a,b*9)
++        self.assertEqual(opts,opts2)
++        self.assertRaises(ValueError,p.calibrate,rows[:3])
++
++    def test_splits(self):
++        for k,n in SOURCE.items():
++            self.assertEqual(p.CUTS[k][0],n)
++        self.assertEqual(len(set(SOURCE)&set(COLD)),0)
++        self.assertEqual(sum(n-p.CUTS[k][1] for k,(_,n,_) in COLD.items()),48)
++
++    def test_resampling(self):
++        values = np.array([.01,.3,.4,.7])
++        a = p.paired(values,2*values,["A","A","B","B"])
++        self.assertEqual(a["wins"],4)
++        np.testing.assert_allclose(a["ci95"],[50,50])
++
++    def test_smoke_probe(self):
++        w = self.w
++        x = self.x
++        rows = [(p.data_for(x,w,maps(w)),p.labels(x,w)) for _ in range(4)]
++        head,reg = p.calibrate(rows)
++        self.assertTrue(torch.isfinite(head).all())
++        self.assertTrue(all(a in p.GRID for a in reg))
++        self.assertGreater(p.motion_stats(rows[0][0])["erank"],1)
++
++
++class FinalChecks(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        setup()
++        from .corpus import HERE
++        if not (HERE/"spatial_summary.json").exists():
++            raise unittest.SkipTest("requires completed frozen-probe experiment")
++
++    def test_stream_cutoff(self):
++        from .demo import Stream
++        m = Stream(0)
++        a = pool("cups_open")[0,:19]
++        self.assertRaises(RuntimeError,m.push,a[0])
++        m.begin()
++        self.assertRaises(RuntimeError,m.begin)
++        self.assertRaises(ValueError,m.push,a[0].astype(np.float32))
++        issued = []
++        for i,img in enumerate(a):
++            v = m.push(img)
++            if i<2:
++                self.assertIsNone(v)
++            else:
++                self.assertEqual(v["issued"],i)
++                self.assertEqual(v["due"],i+8)
++                self.assertEqual(v["settled"],max(0,i-9))
++                self.assertLessEqual(len(m.due),8)
++                issued.append(v["forecast"].clone())
++                v["forecast"].fill_(float("nan"))
++        ans = m.end()
++        self.assertEqual(ans["n"],9)
++        self.assertTrue(np.isfinite(ans["mse"]))
++        m.begin()
++        for i,img in enumerate(a[:10]):
++            v = m.push(img)
++            if v:
++                torch.testing.assert_close(v["forecast"],issued[i-2],rtol=0,atol=0)
++        self.assertRaises(ValueError,m.end)
++        self.assertRaises(RuntimeError,m.end)
++
++    def test_patch_identity(self):
++        from . import followup as sp
++        x = torch.randn(18,32,16,16,dtype=torch.double)
++        z = sp.changes(x)
++        k = torch.randn(64,1,dtype=torch.double)
++        pred = (z@k).reshape(16,16,16)
++        ref = ((x[1:-1]-x[:-2])*k[:32,0,None,None] +
++               (x[2:]-x[1:-1])*k[32:,0,None,None]).sum(1)
++        torch.testing.assert_close(pred,ref)
++        y = torch.randn(len(z),1,dtype=torch.double)
++        g,b,c = sp.moments(z,y)
++        torch.testing.assert_close(((z@k-y)**2).sum(),c+(k*(g@k-2*b)).sum())
++
++    def test_protected_restore(self):
++        from .rollback import restore,original
++        self.assertRaises(ValueError,restore,original(0),0,"wrong")
++
++    def test_cold_ids(self):
++        from . import followup as sp
++        from . import rehearse as rr
++        self.assertEqual(sum(sp.STOP-v[1] for v in COLD.values()),48)
++        self.assertEqual(len(rr.CONTROL)*(rr.END-rr.BEGIN),28)
++        self.assertEqual(len(set(COLD)&set(rr.CONTROL)),0)
++        for name in COLD:
++            self.assertEqual(p.CUTS[name][1],8)
++            self.assertEqual(COLD[name][1],24)
++
++    def test_matched_budget(self):
++        from .corpus import load,HERE
++        for seed in load(HERE/"review_training.json"):
++            self.assertTrue(seed["matches_original"])
++            self.assertEqual(len(seed["history"]),12)
++            for r in seed["history"]:
++                self.assertEqual(r["rehearsal"]["updates"],r["fresh"]["updates"])
++                self.assertEqual(r["rehearsal"]["current"]+r["rehearsal"]["old"],2180)
++                self.assertEqual(r["anchor"],r["i"]%4)
++
++
++if __name__ == "__main__":
++    unittest.main(verbosity=2)
+diff --git a/research/jepa_env_loop/representation/trial.py b/research/jepa_env_loop/representation/trial.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_env_loop/representation/trial.py
+@@ -0,0 +1,242 @@
++"""Episode-delayed JEPA training. Only the student stem and residual blocks can change."""
++import argparse
++import copy
++import io
++import math
++import os
++import platform
++
++import numpy as np
++import torch
++from torch import nn
++
++from research.jepa_turn_h8.candidate import load_wide
++from .corpus import HERE, ROOT, BASE, H, COLD, SOURCE, SEEDS, sha, put, pool, load
++
++MODES = ("real", "shift", "past", "head_only")
++BATCH = 96
++PASSES = 2
++IN_SCALE = 0.004
++OUT_SCALE = 0.016
++LR_ENCODER = 0.0002
++LR_HEAD = 0.002
++DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
++
++
++def setup():
++    torch.set_num_threads(4)
++    torch.backends.cuda.matmul.allow_tf32 = False
++    torch.backends.cudnn.allow_tf32 = False
++    torch.backends.cudnn.benchmark = False
++    torch.backends.cudnn.deterministic = True
++    torch.use_deterministic_algorithms(True)
++    if DEVICE == "cuda" and os.environ.get("CUBLAS_WORKSPACE_CONFIG") not in (":4096:8", ":16:8"):
++        raise RuntimeError("run via representation.audit for deterministic CUDA")
++
++
++def source_files():
++    paths = [ROOT / "mjepa/core.py", ROOT / "research/jepa_turn_h8/candidate.py",
++             *(ROOT / f"results/solve_v2/wide_s{i}.pt" for i in SEEDS),
++             BASE / "data.py", BASE / "sources.json", *(BASE / f"{k}.npz" for k in SOURCE)]
++    return {p.relative_to(ROOT).as_posix(): sha(p) for p in paths}
++
++
++def protocol():
++    files = ["corpus.py", "trial.py", "probe.py", *[t + ext for t in COLD for ext in (".json",".npz")]]
++    return dict(sources=source_files(), frozen={p:sha(HERE/p) for p in files},
++                inputs={k:list(v) for k,v in COLD.items()}, seeds=list(SEEDS),
++                train_first_n=SOURCE, order=list(SOURCE), horizon=H, fps=50,
++                update="end of each recorded episode only; two shuffled passes, no test update",
++                modes=list(MODES), batch=BATCH, passes=PASSES, scale=[IN_SCALE, OUT_SCALE],
++                lr=[LR_ENCODER,LR_HEAD], optimizer="AdamW wd=0.0001, clip norm=1",
++                train_target="8-frame difference of fixed teacher maps before pooling; past control 2 frames",
++                primary="whole-episode MSE of signed 16x16 image changes t+8 minus t from the two differences of three frozen 128-D embeddings",
++                primary_rule="positive paired lower 95% bound vs base AND shift, gain vs base in all three target tasks; test past separately",
++                split="per new task 0..5 ridge calibration, 6..7 validation, refit 0..7, locked test 8..23",
++                retention="cups 30..35 calibration, 36..49 test; coffee 12..15 calibration, 16..23 test; refit matched probes",
++                zero_shot="ridge fit only on source calibration episodes; no target data used for training or penalty",
++                intervals="mean seeds within episode; paired bootstrap 10000 draws stratified within task; no inference to new tasks or seeds",
++                secondary="last-frame persistence, pooled pixel ridge, wrong-time, backward change, teacher-delta readout, effective ranks, early-vs-late transfer",
++                environment=dict(python=platform.python_version(),torch=str(torch.__version__),
++                                 numpy=np.__version__,device=torch.cuda.get_device_name() if DEVICE=="cuda" else "cpu"))
++
++
++def locked():
++    saved, current = load(HERE/"lock.json"), protocol()
++    for key in current:
++        if key != "environment" and current[key] != saved[key]:
++            raise ValueError("locked protocol differs: " + key)
++    return sha(HERE/"lock.json")
++
++
++def frames(a, device=DEVICE):
++    return torch.as_tensor(a, dtype=torch.float32, device=device)[:, None] / 255.
++
++
++def maps(w):
++    return nn.Sequential(w.stem, w.blocks)
++
++
++def predictor():
++    return nn.Sequential(nn.Conv2d(64, 48, 3, padding=1, bias=False), nn.SiLU(),
++                         nn.Conv2d(48, 32, 3, padding=1, bias=False))
++
++
++def delta(a, b, c):
++    return torch.cat((b-a, c-b), dim=1) / IN_SCALE
++
++
++def target(teacher, mode):
++    current = teacher[2:-H]
++    y = (teacher[2+H:] - current) / OUT_SCALE
++    if mode == "shift":
++        return y.roll(len(y)//2, 0)
++    if mode == "past":
++        return (current - teacher[:-H-2]) / 0.006
++    if mode not in ("real", "head_only"):
++        raise ValueError(mode)
++    return y
++
++
++def series(enc, head, x):
++    # Input ends at the forecast cutoff. GroupNorm operates per example.
++    if len(x) < 3:
++        raise ValueError("need three observations")
++    z = torch.cat([enc(chunk) for chunk in x.split(128)])
++    return torch.cat([head(q) for q in delta(z[:-2], z[1:-1], z[2:]).split(128)])
++
++
++def copy_state(net):
++    return {k:v.detach().cpu().clone() for k,v in net.state_dict().items()}
++
++
++class Loop:
++    """Commit a forecast for every eligible time; reveal outcomes only afterwards."""
++    def __init__(self, w, head, mode):
++        if mode not in MODES:
++            raise ValueError(mode)
++        self.enc = copy.deepcopy(maps(w)).requires_grad_(mode != "head_only")
++        self.head = copy.deepcopy(head)
++        self.mode = mode
++        params = [{"params":self.head.parameters(), "lr":LR_HEAD}]
++        if mode != "head_only":
++            params.append({"params":self.enc.parameters(), "lr":LR_ENCODER})
++        self.opt = torch.optim.AdamW(params, weight_decay=1e-4, foreach=False)
++        self.pending = None
++
++    @torch.no_grad()
++    def forecast(self, prefix):
++        if self.pending is not None:
++            raise RuntimeError("unsettled forecasts")
++        if (prefix.ndim != 4 or tuple(prefix.shape[1:]) != (1,64,64) or
++                not prefix.is_floating_point() or not prefix.isfinite().all() or
++                prefix.min() < 0 or prefix.max() > 1):
++            raise ValueError("require normalized grey frames")
++        self.pending = series(self.enc, self.head, prefix)
++        self.prefix = prefix.detach().clone()
++        return self.pending.clone()
++
++    def settle(self, x, teacher, seed):
++        n = len(x)-H-2
++        if (self.pending is None or len(self.pending) != n or len(teacher) != len(x)
++                or teacher.requires_grad or not torch.equal(self.prefix,x[:-H])
++                or tuple(teacher.shape[1:]) != (32,16,16) or not teacher.isfinite().all()):
++            raise ValueError("issue forecasts for this complete episode first")
++        truth = target(teacher,"real")
++        mse = float((self.pending-truth).double().square().mean()) * OUT_SCALE**2
++        hold = float(truth.double().square().mean()) * OUT_SCALE**2
++        self.pending = self.prefix = None
++        y = target(teacher,self.mode)
++        rand = torch.Generator().manual_seed(seed)
++        steps = 0
++        for _ in range(PASSES):
++            for ids in torch.randperm(n,generator=rand).split(BATCH):
++                i = ids.to(x.device)
++                self.opt.zero_grad(set_to_none=True)
++                z = self.enc(torch.cat([x[i], x[i+1], x[i+2]]))
++                output = self.head(delta(*z.chunk(3)))
++                loss = (output-y[i]).square().mean()
++                loss.backward()
++                torch.nn.utils.clip_grad_norm_([*self.enc.parameters(),*self.head.parameters()],
++                                               1., error_if_nonfinite=True, foreach=False)
++                self.opt.step()
++                steps += 1
++        return dict(n=n, updates=steps, issued_mse=mse, hold=hold)
++
++
++def train(seed, arrays):
++    w = load_wide(seed,DEVICE)
++    torch.manual_seed(7200+seed)
++    head = predictor().to(DEVICE)
++    learners = {m:Loop(w,head,m) for m in MODES}
++    logs, states = [], {}
++    for task, stop in SOURCE.items():
++        for episode, a in enumerate(arrays[task][:stop]):
++            x = frames(a)
++            for model in learners.values():
++                model.forecast(x[:-H])
++            with torch.no_grad():
++                teacher = torch.cat([w.teacher_enc[:2](q) for q in x.split(128)])
++            result = {k:v.settle(x,teacher,50000*seed+len(logs)) for k,v in learners.items()}
++            logs.append(dict(task=task,episode=episode,scores=result))
++        if task == "cups_open":
++            states["A"] = copy_state(learners["real"].enc)
++        print(seed, task, len(logs), "episodes", flush=True)
++    for k,v in learners.items():
++        states[k] = copy_state(v.enc)
++    baseline = copy_state(maps(w))
++    movement = {k:math.sqrt(sum(float((value[n]-p).double().square().sum())
++                                    for n,p in baseline.items())) for k,value in states.items()}
++    if movement["head_only"] != 0 or not (movement["real"] > 0):
++        raise ArithmeticError("encoder isolation failed")
++    del states["head_only"]
++    return dict(seed=seed, models=states, auxiliary=copy_state(learners["real"].head),
++                lock=sha(HERE/"lock.json")), dict(seed=seed,l2=movement,episodes=logs)
++
++
++def archive(seed):
++    path = HERE/f"student_s{seed}.pt"
++    if load(HERE/"training.json")["sha256"][path.name] != sha(path):
++        raise ValueError("altered encoder")
++    pack = torch.load(path, map_location="cpu", weights_only=True)
++    if pack["seed"] != seed or pack["lock"] != sha(HERE/"lock.json"):
++        raise ValueError("incorrect binding")
++    return pack
++
++
++def save_models():
++    locked()
++    arrays = {name:pool(name)[:n].copy() for name,n in SOURCE.items()}
++    output = dict(lock=sha(HERE/"lock.json"), sha256={}, runs=[])
++    for s in SEEDS:
++        path = HERE / f"student_s{s}.pt"
++        pack, details = train(s,arrays)
++        if not path.exists():
++            buf = io.BytesIO()
++            torch.save(pack,buf)
++            with path.open("xb") as f:
++                f.write(buf.getvalue())
++        back = torch.load(path,map_location="cpu",weights_only=True)
++        if set(pack) != set(back) or any(pack[k] != back[k] for k in ("seed","lock")):
++            raise ValueError("wrong checkpoint metadata")
++        for name in ("models","auxiliary"):
++            torch.testing.assert_close(pack[name],back[name],rtol=0,atol=0)
++        output["sha256"][path.name] = sha(path)
++        output["runs"].append(details)
++        print(path.name,path.stat().st_size,sha(path),details["l2"],flush=True)
++    put("training.json",output)
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser()
++    parser.add_argument("action",choices=["lock","train","check"])
++    args = parser.parse_args()
++    setup()
++    if args.action == "lock":
++        put("lock.json",protocol())
++    elif args.action == "train":
++        save_models()
++    else:
++        print(locked())
++        for s in SEEDS:
++            print(s, list(archive(s)["models"]))
+diff --git a/research/jepa_env_loop/representation/verify.py b/research/jepa_env_loop/representation/verify.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_env_loop/representation/verify.py
+@@ -0,0 +1,124 @@
++"""Recompute summaries, paired tests, source checks, restoration and manifest integrity."""
++import argparse
++import hashlib
++import json
++
++import numpy as np
++
++from .. import fresh
++from . import probe,followup,benchmark,rehearse,audit
++from .corpus import BASE,ROOT,HERE,SOURCE,COLD,SEEDS,pool,load,put,sha
++from .trial import locked,archive
++
++
++def need(ok,what):
++    if not ok:
++        raise ValueError(what)
++
++
++def uniqueness():
++    files,decoded = set(),set()
++    def register(frames,meta):
++        for item,r in zip(frames,meta["files"],strict=True):
++            raw = r["sha256"]
++            grey = hashlib.sha256(item.tobytes()).hexdigest()
++            need(raw not in files and grey not in decoded,"duplicate clip")
++            files.add(raw)
++            decoded.add(grey)
++    for t in SOURCE:
++        register(pool(t),load(BASE/"sources.json")[t])
++    for t in COLD:
++        register(pool(t),load(HERE/f"{t}.json"))
++        register(followup.read(t),load(HERE/"new_sources.json")[t])
++    for t in benchmark.CONTROL:
++        register(fresh.read(t),load(BASE/"fresh_sources.json")[t])
++        register(rehearse.read(t),load(HERE/"repeat_sources.json")[t])
++    need(len(files)==len(decoded)==246,"clip count")
++    return len(files)
++
++
++def aggregate():
++    a = load(HERE/"spatial_rows.json")
++    b = load(HERE/"review_rows.json")
++    scores = []
++    for seed in SEEDS:
++        x = a[seed]["rows"] + [r for r in b[seed]["rows"] if r["task"] in benchmark.CONTROL]
++        need(len(x)==76,"expected 76")
++        scores.append(x)
++    ids = [[(r["task"],r["episode"]) for r in rows] for rows in scores]
++    need(ids[0]==ids[1]==ids[2] and len(set(ids[0]))==76,"test pairing")
++    names = ["real","base","shift","past","near","hold"]
++    values = {k:np.array([[r["mse"][k] for r in rows] for rows in scores]) for k in names}
++    avg = {k:v.mean(0) for k,v in values.items()}
++    a = avg["real"]
++    contrasts = {}
++    for k in names[1:]:
++        pair = probe.paired(a,avg[k],[k[0] for k in ids[0]])
++        pair["seed_pct"] = (100*(1-values["real"].mean(1)/values[k].mean(1))).tolist()
++        contrasts["real_vs_"+k] = pair
++    losses = [dict(task=t,episode=i,gain_pct=float(100*(1-a[j]/avg["base"][j])))
++              for j,(t,i) in enumerate(ids[0]) if not a[j]<avg["base"][j]]
++    return dict(label="post-hoc pooled description; keep the two locked tests separate",
++                protocols=[sha(HERE/f) for f in ("spatial_lock.json","replay_lock.json")],
++                recordings=76,frames_scored=sum(r.get("n",390) for r in scores[0]),
++                mean_clip_mse={k:float(v.mean()) for k,v in avg.items()},
++                pairs=contrasts,nonwins=losses)
++
++
++def evidence():
++    need(locked()==load(HERE/"training.json")["lock"],"training binding")
++    print("locks",locked(),followup.check(),rehearse.check())
++    print("distinct clips",uniqueness())
++    for s in SEEDS:
++        pack = archive(s)
++        need(set(pack["models"])=={"A","real","shift","past"},"encoder archive")
++        t = load(HERE/"review_training.json")[s]
++        need(t["matches_original"] and t["sha"]==sha(HERE/f"review_s{s}.pt"),"review digest")
++        for fn in ("restoration.json","review_restore.json"):
++            rec = load(HERE/fn)[s]
++            p = ROOT/f"results/solve_v2/wide_s{s}.pt"
++            need(sha(p)==rec["source_sha256"]==rec["restored_sha256"]!=rec["modified_sha256"]
++                 and rec["restored_bytes"]==p.stat().st_size and rec["identical"],fn)
++    need(probe.summary(load(HERE/"episodes.json"))==load(HERE/"summary.json"),"original summary")
++    need(followup.summary(load(HERE/"spatial_rows.json"))==load(HERE/"spatial_summary.json"),"spatial summary")
++    need(rehearse.summary(load(HERE/"review_rows.json"))==load(HERE/"review_summary.json"),"replication")
++    d = load(HERE/"diagnostics.json")
++    need(d["sources"]==benchmark.extra_sources() and d["training_stream"]==benchmark.prequential()
++         and d["inputs"]==sha(HERE/"diagnostic_rows.json")
++         and d["groups"]==benchmark.summary(load(HERE/"diagnostic_rows.json")),"diagnostics")
++    ind = load(HERE/"independent.json")
++    need(all(sha(HERE/p)==digest for p,digest in ind["files"].items()),"independent inputs")
++    checks = ind["global128"]+ind["local64"]
++    need(sum(r["n"] for r in checks)==1152 and max(r["max_relative"] for r in checks)<5e-5,
++         "secondary implementation")
++    stream = load(HERE/"stream_check.json")
++    need(len(stream["frozen"])==9 and max(r["relative"] for r in stream["frozen"])<5e-5,"stream")
++    print("3 checkpoints, 6 restorations, 4 summaries, 1152 errors and 9 stream runs verified")
++    return aggregate()
++
++
++def manifest():
++    rows = [json.loads(r) for r in audit.LOG.read_bytes().splitlines()]
++    records = [r for r in rows if r["kind"]=="manifest"]
++    if records:
++        entries = records[-1]["artifacts"]
++        paths = {r["path"] for r in entries if r.get("role")=="artifact"} | {str(audit.MANIFEST.relative_to(ROOT).as_posix())}
++        need(paths=={p.relative_to(ROOT).as_posix() for p in audit.files()},"inventory changed")
++        for row in entries:
++            actual = audit.receipt(ROOT/row["path"])
++            need(all(row[k]==v for k,v in actual.items()),row["path"])
++        print("readbacks match",len(entries),"including sources")
++    else:
++        print("pre-seal verification (no manifest yet)")
++
++
++if __name__=="__main__":
++    args = argparse.ArgumentParser()
++    args.add_argument("--pool",action="store_true")
++    cmd = args.parse_args()
++    res = evidence()
++    if cmd.pool:
++        put("combined.json",res)
++    need(load(HERE/"combined.json")==res,"aggregate")
++    print(json.dumps(res,indent=1))
++    manifest()
+diff --git a/research/jepa_env_loop/representation/README.md b/research/jepa_env_loop/representation/README.md
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_env_loop/representation/README.md
+@@ -0,0 +1,75 @@
++# 环境反馈能不能改变 JEPA 的运动表征？
++
++**能看到小幅的跨任务收益，但它取决于从编码器的哪一层读取。** 只训练开杯盖和操作咖啡机。抛弃训练时的预测头，用另一种读出方法预测真实画面在 160 ms 后的变化。在保留位置的局部特征上，两次分开锁定的新录像检验，分别比同结构的原编码器少错 **2.22%（48/48 局）** 和 **1.44%（27/28 局）**。原先关于 128 维全局特征的主检验失败，不能改记为通过。
++
++这是固定录像上的自监督表征实验。没有接管机器人，没有用正式盲测，没有改原模型。分数是误差的相对变化，不是成功率或“理解了多少物理规律”。
++
++## 1. 怎样让环境成为老师
++
++- 输入为 ALOHA 固定顶视相机 50 Hz 无声实拍，64×64 灰度。每个预测只能看截至 t 的三帧。用学生网络两段相邻帧特征差，预测固定教师 t 到 t+8 的局部特征变化。训练不提供动作名、坐标、人工运动规则或未来输入。
++- 每局预测先固定，等这局结束后用实测结果训练两遍。冻结教师、最终全局投影、S0 和记忆模块；只更新学生的 stem、两块残差层和训练专用的卷积头。不用预测结果充当真值。为了隔离表征改变，不使用上一轮的检索选局、临时调权或更近的观测。
++- 顺序训练 A 开杯盖 0–29、B 咖啡机 0–11。42 局，每个种子 24,780 个不同预测窗口，保留 A、AB 两个时点。三套原始 WideMJEPA 权重分别独立运行。相同源数据上做只训练头、把实测变化在局内循环错开半局、重建过去两帧变化三种对照。
++- 评估时丢掉训练头，冻结每套编码器，从相同历史差分重新拟合岭回归。独立答案是每个 4×4 灰度块的均值在未来 8 帧内的**有符号变化**，组成 16×16 网格。此处预测目标是实际画面，不是可以随训练一起收缩的学生编码。
++- 整局 MSE 先在每个种子内算，再对同一局的三个种子求均值。降幅 = 100 × (1 − 实验组平均误差 / 对照组平均误差)。95% 区间按任务内整局配对重采样 10,000 次；不把重叠窗口或三个种子当作独立录像。不代表跨新设备、新训练种子的置信范围。
++
++## 2. 先报告没通过的检验
++
++[原方案](lock.json) · [原结果](summary.json) · [逐局明细](episodes.json)
++
++装电池、切胶带、拆糖果各 0–7 局供新线性读出器选择正则和拟合，8–23 局测试，编码器从未用它们训练。读出三帧 128 维全局编码的两段差分。48 局、31,520 个目标，更新编码器相对原版 **−0.107%** [−0.269, +0.057]，仅 24 局改善。分任务 +0.300%、−0.586%、+0.235%。虽然比错时训练好 6.15%，但错时本身会让模型变差；不能据此认定有效。
++
++## 3. 保留空间位置的新样本检验
++
++看到上述结果后才提出局部读出的假设，另锁定未使用的录像。保留最后一块残差层的 32×16×16 特征图；每个位置用两段 32 维差分，共用一组 64 个线性权重。每个编码器都只在 A 的 30–35 和 B 的 12–15 共 10 局校准，最后两局/任务选正则，再重拟合全部 10 局。**所有目标任务均不参与编码器、读出器或正则选择。** 校准使用真实像素变化，因此“自监督训练”指编码器，并不表示完全不需要读出器拟合。
++
++|留出录像|与原版同层相比，误差下降|配对 95% 区间|改善局数|
++|---|---:|---:|---:|
++|装电池 24–39|3.89%|3.61–4.14%|16/16|
++|切胶带 24–39|1.54%|1.25–1.86%|16/16|
++|拆糖果 24–39|1.66%|1.40–1.92%|16/16|
++|**第二批合计**|**2.22%**|**2.05–2.40%**|**48/48**|
++|递螺丝刀 36–49|1.68%|1.23–2.12%|14/14|
++|取纸巾 36–49|1.24%|0.81–1.69%|13/14|
++|**追加复验合计**|**1.44%**|**1.12–1.76%**|**27/28**|
++
++[第二批锁定](spatial_lock.json) · [结果](spatial_summary.json) · [明细及校准权重](spatial_rows.json) · [追加复验锁定](replay_lock.json) · [结果](review_summary.json) · [逐局](review_rows.json)
++
++[事后合并](combined.json)仅为描述：76 局、42,440 个预测目标。相较原版同层平均少错 **1.81%** [1.63, 2.00]，MSE 0.00167048 → 0.00164017；三种子各 +0.82%、+1.88%、+2.74%。唯一未改善的是取纸巾第 38 局（从 0 编号），多错 0.40%。与错时反馈、只重构过去、相邻 3×3 灰度块线性基线、直接沿用当前画面相比，分别少错 3.34%、1.86%、2.16%、8.65%。最后一个数包含预测本身的价值，不能算成编码器的独立收益。
++
++**不是全局特征无用。** 同一批 48 局只用源任务校准时，全局编码器更新也有约 0.71% 的小幅增益。事后给每个目标任务 8 局校准后，局部编码更新仍比未更新局部少错 2.45%，但局部读出器的绝对误差却比更新后的全局读出器高约 20.96%。两者的容量、空间先验和共享权重都不同，不能只归因于降维。若目标任务有足够同分布示例，不应直接替换已有全局读出。见[诊断](diagnostics.json)。
++
++## 4. 持续学习有代价
++
++训练流中，更新编码器相对只更新头，在 A、B 上的局部教师变化预测误差各下降 3.86%、4.34%。这是按到达顺序统计的训练期结果，不是独立测试。旧任务保留另用 A 36–49 局测试，新任务用 B 16–23 局测试。
++
++- 学完 B 后，重拟合相同规格读出器的 A 误差比只学 A 时高 0.41%；直接保留旧读出权重则高 1.56%。
++- [复习实验](review_training.json)：保留 A 最早 4 局，每局 B 轮换取一局旧录像。第一遍全部 1,090 个新窗口，第二遍 700 新 + 390 旧；两组都是 2,180 次窗口呈现、24 次梯度更新。旧片段重新编码，额外存储约 6.25 MiB 原始灰度数据，不保证耗时相同。
++- A 的额外误差从 +0.41% 缩至 +0.09%（区间跨零），比不复习少错 0.32%，14/14 局改善。但 B 比不复习多错 0.28%，8/8 局都退步。外部 28 局变化 +0.064% [−0.020, +0.142]，收益不确定。复习是可选分支，不是无代价的升级，不作为默认演示。
++- 读出器也要跟上表征变化。继续沿用旧读出器时，复习对开盖的改善只有 0.086%，区间跨零。下一项值得做的是在固定数据与计算预算下检验何时该更新读出器，而不是认定遗忘已经消失。
++
++## 5. 运行和复核
++
++工作目录 G:\JPEA，Python 3.11、PyTorch 2.6、NumPy 2.4，训练为 RTX 4060。以下均读取本地缓存，不需要重新下载。audit 包装器设置确定性环境并追加真实命令、标准输出、错误及返回码。已锁定文件不接受内容不同的覆盖。
++
++~~~powershell
++Set-Location G:\JPEA
++$py = '.\.venv\Scripts\python.exe'
++$m = 'research.jepa_env_loop.representation'
++& $py -B -m "${m}.audit" demo
++& $py -B -m "${m}.audit" test_trial
++& $py -B -m "${m}.audit" verify
++# 逐帧复核、独立 NumPy 复算、临时副本回滚
++& $py -B -m "${m}.audit" demo --check
++& $py -B -m "${m}.audit" sanity
++& $py -B -m "${m}.audit" rollback
++# 自有离线灰度 .npy，uint8 [N,T,64,64]，T>=11，N>2
++& $py -B -m "${m}.audit" demo --input .\my_episodes.npy --learn 2
++~~~
++
++demo.Stream：begin(learn=False) → 逐张 push(uint8 灰度图) → end()。仅保存三次编码和 8 个尚未到期的预测，末尾未到期预测丢弃。返回 16×16 预测灰度均值，未裁剪。启用 learn 时还缓存整局，在结算后更新学生编码器和辅助预测头，再用本局重拟合像素读出器，状态只驻留当前进程；这条演示路径不等同于复习实验，也不代表新数据一定会改善。默认不学习。输入若不是 50 Hz，则 8 帧不等于 160 ms。
++
++完整重算顺序（均在上述 audit 后传入参数）：trial train → probe → followup run → benchmark → rehearse train → rehearse test → sanity → demo --check → rollback → verify。已有模型重新计算后按张量精确比对；不同硬件或软件栈可能导致数值差异。训练协议已锁定，无需重建。student_s0.pt 至 student_s2.pt 是学生层和辅助头的增量包；review_s0.pt 至 review_s2.pt 是复习分支。不要将其当作原版完整模型或直接覆盖 solve_v2。
++
++[数据源 A/B](../sources.json) · [装电池](battery.json) / [胶带](tape.json) / [糖果](candy.json) · [第二批](new_sources.json) · [复验](repeat_sources.json) · [过往录像诊断](../fresh_sources.json)。共校验 246 个不重复片段（含旧实验用过的源和诊断录像），不是 246 个独立测试局。各清单含仓库、修订、原录像链接和 SHA-256。
++
++[独立复算](independent.json)核对 1,152 个逐局误差，最大相对差 5.30×10⁻⁷；[逐帧复核](stream_check.json)为三种子各三局。[普通训练分支恢复](restoration.json)和[复习分支恢复](review_restore.json)在临时完整副本上演练，均逐字节一致。撤回本实验只需停止使用 Stream，改用从未改写的原模型。参见[源码差异](changes.diff)、[读回清单](MANIFEST.md)和[核验日志](verification.jsonl)。

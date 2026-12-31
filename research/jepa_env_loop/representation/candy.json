@@ -1,0 +1,160 @@
+{
+  "name": "candy",
+  "repo": "lerobot/aloha_static_candy",
+  "revision": "7a19ab84a6b7f376d699c7f12c28535725fd0593",
+  "length": 700,
+  "count": 24,
+  "fps": 50,
+  "task": [
+    "Pick up the candy and unwrap it."
+  ],
+  "camera": "observation.images.cam_high",
+  "files": [
+    {
+      "episode": 0,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000000.mp4",
+      "bytes": 5176124,
+      "sha256": "8c17c51737f82d63ed9a605da08173c2db40678e193a07efb08f3c9055fcebe1"
+    },
+    {
+      "episode": 1,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000001.mp4",
+      "bytes": 5212701,
+      "sha256": "5fcaff7f3a78702d9ed6e44c2b4fc72583bca491c293e88d4028182e89e10e19"
+    },
+    {
+      "episode": 2,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000002.mp4",
+      "bytes": 5325635,
+      "sha256": "cdcce02ad45320e432486f0afa26706865a90543325ac377e160f44e6870e2c0"
+    },
+    {
+      "episode": 3,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000003.mp4",
+      "bytes": 5346115,
+      "sha256": "6a80ff03e5bff7e7221bda87c28516867a55a23138ae162c4a4c6dbeb67808e4"
+    },
+    {
+      "episode": 4,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000004.mp4",
+      "bytes": 5067376,
+      "sha256": "ac41e44a3833d00dc2b602df460007a73acfaf9efebf33e946ec4efcb4b393ea"
+    },
+    {
+      "episode": 5,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000005.mp4",
+      "bytes": 5377081,
+      "sha256": "c99b53a8240ea8554f87b84869c4e0b3f0a9276a7133d8308c02a7111000e2b1"
+    },
+    {
+      "episode": 6,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000006.mp4",
+      "bytes": 5485425,
+      "sha256": "edd60bddf2b49c9a7b228b6f876b0094d99077a31c47d5a0ca567a68e6015edf"
+    },
+    {
+      "episode": 7,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000007.mp4",
+      "bytes": 5317126,
+      "sha256": "1be61d90e9859abd2f110a5437e7a7c90e1202892d57a3c4906b591bbb991e16"
+    },
+    {
+      "episode": 8,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000008.mp4",
+      "bytes": 5583163,
+      "sha256": "70d26c5c3b8da29e2c3989197e5ad09955f5320f516b31fce3cdd61031da4c08"
+    },
+    {
+      "episode": 9,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000009.mp4",
+      "bytes": 5194896,
+      "sha256": "88338a1352e865aad27fef677b962e829bcec0561cc045167eb791b9708fb3d6"
+    },
+    {
+      "episode": 10,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000010.mp4",
+      "bytes": 5094626,
+      "sha256": "f4a87257f8a983768124ed4a786fc785716d6d4fe61bbee5019b5a4eee9a4c5d"
+    },
+    {
+      "episode": 11,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000011.mp4",
+      "bytes": 5363275,
+      "sha256": "be9e877c5b875e2eb6ead5d778055664931d8b58a2d4da9484409e4a943f28c8"
+    },
+    {
+      "episode": 12,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000012.mp4",
+      "bytes": 5236474,
+      "sha256": "867d9db48a83bc3c5bcfca7dc5ea32e0e82bf4017407805d602af8eafcba6c49"
+    },
+    {
+      "episode": 13,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000013.mp4",
+      "bytes": 5194813,
+      "sha256": "81a4fab5811ebf008f811b97d5276b9c73eb9042c4ee29a2bf81ac3e4034d19d"
+    },
+    {
+      "episode": 14,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000014.mp4",
+      "bytes": 5204331,
+      "sha256": "509396942c7f7c722c0d933bf3d8b07c4668636d94881b1f44be662c45881e88"
+    },
+    {
+      "episode": 15,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000015.mp4",
+      "bytes": 5195470,
+      "sha256": "b9e6c953c1fba0e7bf63afde643e7f467118aa6e35db8a305458ff3de20996fe"
+    },
+    {
+      "episode": 16,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000016.mp4",
+      "bytes": 5084662,
+      "sha256": "9c62c4695f704614b1467096e3c6165f25b80ba60fd800145cac5c2e7c7bda72"
+    },
+    {
+      "episode": 17,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000017.mp4",
+      "bytes": 5168310,
+      "sha256": "44ffeed558f0c897e4218dbb1cf1102f175f1ec9f61c9ec76b6462f9e35c82bc"
+    },
+    {
+      "episode": 18,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000018.mp4",
+      "bytes": 5360740,
+      "sha256": "7ab8ee2c4099d66a5ea7b5b2f21c238bd30c066ccc180a64d00a511d0d6d7e7a"
+    },
+    {
+      "episode": 19,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000019.mp4",
+      "bytes": 5414578,
+      "sha256": "fdae8ab71ea3a6d41c2f8703607b798a04c5fe61dca6bd7f588a2a51409d8568"
+    },
+    {
+      "episode": 20,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000020.mp4",
+      "bytes": 5220336,
+      "sha256": "0e6da45e5d9718bf4f3688a742a0a23f20817a3239d81235ec9d5408d0139772"
+    },
+    {
+      "episode": 21,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000021.mp4",
+      "bytes": 5157059,
+      "sha256": "6d4b44432d95d50569d470dc6afc6dfd833d0deafef59c69564d5afb43ca7d66"
+    },
+    {
+      "episode": 22,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000022.mp4",
+      "bytes": 5287772,
+      "sha256": "840a764dfe4e1e4732a99bc64368c1b89350e3b29f26c7b3861e5757dc9619d4"
+    },
+    {
+      "episode": 23,
+      "url": "https://huggingface.co/datasets/lerobot/aloha_static_candy/resolve/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000023.mp4",
+      "bytes": 5127787,
+      "sha256": "8d3f9390e03efe0f29baf2d65efa2914d848bed1ccae16510e1a203d9b75d9c8"
+    }
+  ],
+  "archive_sha256": "1072980bb767be68290a4b73419f6fa1efb1fc021e0c4c0fdbb6a9b6554254f1",
+  "gray_sha256": "c061ab7be058e4c80ccdd94588bd09b188cddd2da0b9b3a5f4c321384cf58bf6"
+}

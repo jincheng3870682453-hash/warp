@@ -1,0 +1,47 @@
+{
+  "sources": {
+    "mjepa/core.py": "6d8871240293907e9566ec6462b6f0d8b1da1589113e2bba8361f379b87f86c1",
+    "mjepa/world.py": "b19eb7754acc21b919bec0897e0a6d348ab91057bf315a51093c5bd523f521ad",
+    "results/solve_v2/wide_s0.pt": "0b159beded3ea34a0d8c74717531763fda5ee4ce90c4e2313d03ddfdfcfb169e",
+    "results/solve_v2/wide_s1.pt": "380a739d0e10b2480559ff1f92d27242735470eaf3986cb74e1c77bc8d722f87",
+    "results/solve_v2/wide_s2.pt": "088d239e3b644558d85fd16d9b98ce9f629628c385508650db4842ea96814d87"
+  },
+  "code": {
+    "bridge.py": "59a4dd50009f95baebfa197879daf7ad5eaa7a9929e5f58e1a79d15a058cc58f",
+    "worlds.py": "3256eaaeb3a76e5754d23a22bfe7af91b1392c21b0ccb3cf9f0ea7fe52f88893",
+    "study.py": "1d73e0fcfc92f315989ba6f54440efc33a12d1f9acb575e21e8d0ae3f64c668a",
+    "experiment.py": "abf2ab72bbd57e02522438a6d49dcec3a8d7475873ddfc6eb4ce29096e7e8c85",
+    "scores.py": "447c2b048078eaf05dda5df80a1ba48fa236cc1b5c99cac5e038a9664b27d169"
+  },
+  "seeds": {
+    "static": 393100,
+    "train_carry": 393101,
+    "train_blind": 393102,
+    "carry": 393111,
+    "blind": 393112,
+    "long": 393113,
+    "reverse": 393114
+  },
+  "design": "No gradients to WideMJEPA. Static student-to-teacher ridge; XY probe only for scoring. Three frozen checkpoints, common worlds. No pair training.",
+  "fit": {
+    "unpaired_per_kind": 8192,
+    "static": 8192,
+    "epochs": 32,
+    "batch_per_kind": 512,
+    "objective": "mean of two teacher MSE / teacher variance; carrier k1..4, blind k1..7"
+  },
+  "primary": {
+    "n_pairs": 1024,
+    "task": "carry: three nonblank identical moving frames, h=4; intervene at t0 on memory only",
+    "success": "All original last-three and clear outputs tied, swapped predictions exchange exactly. For keep: 95% pair-bootstrap lower bounds > 0.60 match, > 0.50 individual choice and > 0% relative MSE gain vs clear; each seed match >0.60.",
+    "note": "Swap complement and reset ties are structural checks, not independent evidence."
+  },
+  "dynamics": {
+    "n_pairs": 1024,
+    "task": "blind: same last visible position, blackout 3 steps then predict 1. Intervene before gap.",
+    "success": "keep match lower >.60 and relative MSE gains lower >0 vs clear and vs skipping the 3 silent ticks; each seed must beat skip in MSE."
+  },
+  "secondary": "long = five carrier frames; blind k7 and k11; velocity reversal after last sight: same k7 target with 0, 1 or 2 new frames; static and naive extrapolation; latest-visible direct Wide; native advance diagnostic.",
+  "inference": "paired 10000 draws over worlds, average three seeds first, common indices per comparison; two-sided percentile 95%, not multiplicity-adjusted. No claim of seed-population CI.",
+  "frozen_before": "adapter training and paired testing"
+}

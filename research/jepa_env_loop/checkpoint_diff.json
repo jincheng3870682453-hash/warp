@@ -1,0 +1,24 @@
+{
+  "source": "G:\\JPEA\\results\\solve_v2\\wide_s0.pt",
+  "source_sha256": "0b159beded3ea34a0d8c74717531763fda5ee4ce90c4e2313d03ddfdfcfb169e",
+  "source_bytes": 5081289,
+  "copy": "G:\\JPEA\\research\\jepa_env_loop\\wide_AB_s0.pt",
+  "copy_sha256": "f47bcd4042b02ae2fdea91c3f02f192da162b25a2fc6e6c4aca5ca987fdc08fe",
+  "copy_bytes": 5080649,
+  "changed_tensor": "S0[3]",
+  "counts_h1_h2_h4_h8": [
+    0,
+    0,
+    0,
+    112128
+  ],
+  "delta_norm": 92.85054779052734,
+  "other_state_fields_equal": 47,
+  "forward_shape": [
+    1,
+    4,
+    128
+  ],
+  "first_three_predictions_bit_identical": true,
+  "h8_changed": true
+}

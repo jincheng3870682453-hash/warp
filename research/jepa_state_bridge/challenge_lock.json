@@ -1,0 +1,34 @@
+{
+  "parent": "d8a9b40773d451c38a64b50e9f8528909550ab4a777f743664204072d8e46dfc",
+  "prior_summary": "0431f481c82c75a818407173058adfcab39bdce8b33832c13d5359aca3eebab8",
+  "code": {
+    "gate.py": "7fa4cc75e0ddecd8b4c8d085413c7977fe7442a14cde18ecab320da6d4b1f6ec",
+    "challenge.py": "c56e9fa8353f243e871f10c3fc536c141fba4b8a383bfd98a2dc23709144f120"
+  },
+  "frozen": [
+    "c1a7b7fc6329100335192404dab874526d44736aae094022aba5849b2dbaa50c",
+    "4a07dc00706d92a56f2d4eb52fe436a4fa82b96a078f1a645c885e52c73fa45c",
+    "0a823f68e3897ea7a4c32e9da2674ce9f3177b964684fa23678e763d5bdd3227"
+  ],
+  "design": "independent of initial worlds. 4 visible, 3 missing, k4 and k5 observed, predict k7; no future with k>5 shown. 5 matched branches, original World.step. Equal weights not field frequencies.",
+  "bases": 1024,
+  "seed": 552903,
+  "branches": [
+    "coast",
+    "reverse",
+    "turn",
+    "stop",
+    "drag"
+  ],
+  "methods": [
+    "normal",
+    "reset_at_return",
+    "gate",
+    "clear_latest",
+    "linear",
+    "wide_repeat",
+    "open_loop"
+  ],
+  "rule": "at k4 reset memory iff actual student z is further from its k4 forecast than from last actual pre-gap z. No labels, thresholds or fitting. 128 extra floats while blind.",
+  "endpoint": "one MSE per base; average over checkpoints and branches, 10000 paired cluster bootstrap resamples. Gate must beat both normal refresh and always resetting on first return, 95% lower >0; individual strata and other baselines exploratory."
+}

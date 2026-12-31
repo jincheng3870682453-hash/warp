@@ -1,0 +1,250 @@
+{
+  "files": {
+    "episodes.json": "ac819b86d43a3222b0cad5670d6bcb581d4c4300e1ca20f40cbf72e0d84c8071",
+    "spatial_rows.json": "d48dfee80e4b3d5a057759e7fbdc8c218ff1e9ac79e8e4e3ffe49f8209b3abe0"
+  },
+  "global128": [
+    {
+      "seed": 0,
+      "mode": "base",
+      "n": 48,
+      "max_relative": 5.129972339146249e-07,
+      "alpha": [
+        0.0001,
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "seed": 0,
+      "mode": "real",
+      "n": 48,
+      "max_relative": 5.139797866204887e-07,
+      "alpha": [
+        0.0001,
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "seed": 0,
+      "mode": "shift",
+      "n": 48,
+      "max_relative": 5.175003997548444e-07,
+      "alpha": [
+        0.001,
+        0.001,
+        0.001
+      ]
+    },
+    {
+      "seed": 0,
+      "mode": "past",
+      "n": 48,
+      "max_relative": 5.137793647191913e-07,
+      "alpha": [
+        0.0001,
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "seed": 1,
+      "mode": "base",
+      "n": 48,
+      "max_relative": 5.110826674092905e-07,
+      "alpha": [
+        0.0001,
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "seed": 1,
+      "mode": "real",
+      "n": 48,
+      "max_relative": 5.142720500561637e-07,
+      "alpha": [
+        0.0001,
+        0.001,
+        0.001
+      ]
+    },
+    {
+      "seed": 1,
+      "mode": "shift",
+      "n": 48,
+      "max_relative": 5.23620283354731e-07,
+      "alpha": [
+        0.001,
+        0.001,
+        0.001
+      ]
+    },
+    {
+      "seed": 1,
+      "mode": "past",
+      "n": 48,
+      "max_relative": 5.120094158650446e-07,
+      "alpha": [
+        0.0001,
+        0.0001,
+        0.001
+      ]
+    },
+    {
+      "seed": 2,
+      "mode": "base",
+      "n": 48,
+      "max_relative": 5.144195285300412e-07,
+      "alpha": [
+        0.0001,
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "seed": 2,
+      "mode": "real",
+      "n": 48,
+      "max_relative": 5.140333563247168e-07,
+      "alpha": [
+        0.0001,
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "seed": 2,
+      "mode": "shift",
+      "n": 48,
+      "max_relative": 5.198125809791065e-07,
+      "alpha": [
+        0.001,
+        0.001,
+        0.001
+      ]
+    },
+    {
+      "seed": 2,
+      "mode": "past",
+      "n": 48,
+      "max_relative": 5.143986749889251e-07,
+      "alpha": [
+        0.0001,
+        0.0001,
+        0.0001
+      ]
+    }
+  ],
+  "local64": [
+    {
+      "seed": 0,
+      "mode": "base",
+      "n": 48,
+      "max_relative": 5.296717131564321e-07,
+      "alpha": [
+        0.001
+      ]
+    },
+    {
+      "seed": 0,
+      "mode": "real",
+      "n": 48,
+      "max_relative": 5.276550038013639e-07,
+      "alpha": [
+        0.001
+      ]
+    },
+    {
+      "seed": 0,
+      "mode": "shift",
+      "n": 48,
+      "max_relative": 5.286273450089141e-07,
+      "alpha": [
+        0.001
+      ]
+    },
+    {
+      "seed": 0,
+      "mode": "past",
+      "n": 48,
+      "max_relative": 5.29144210337229e-07,
+      "alpha": [
+        0.001
+      ]
+    },
+    {
+      "seed": 1,
+      "mode": "base",
+      "n": 48,
+      "max_relative": 5.28993837400904e-07,
+      "alpha": [
+        0.001
+      ]
+    },
+    {
+      "seed": 1,
+      "mode": "real",
+      "n": 48,
+      "max_relative": 5.266994156372107e-07,
+      "alpha": [
+        0.001
+      ]
+    },
+    {
+      "seed": 1,
+      "mode": "shift",
+      "n": 48,
+      "max_relative": 5.286941749949037e-07,
+      "alpha": [
+        1e-05
+      ]
+    },
+    {
+      "seed": 1,
+      "mode": "past",
+      "n": 48,
+      "max_relative": 5.285878874605743e-07,
+      "alpha": [
+        0.001
+      ]
+    },
+    {
+      "seed": 2,
+      "mode": "base",
+      "n": 48,
+      "max_relative": 5.276624494010562e-07,
+      "alpha": [
+        1e-05
+      ]
+    },
+    {
+      "seed": 2,
+      "mode": "real",
+      "n": 48,
+      "max_relative": 5.292275341295394e-07,
+      "alpha": [
+        1e-05
+      ]
+    },
+    {
+      "seed": 2,
+      "mode": "shift",
+      "n": 48,
+      "max_relative": 5.299759390231529e-07,
+      "alpha": [
+        1e-05
+      ]
+    },
+    {
+      "seed": 2,
+      "mode": "past",
+      "n": 48,
+      "max_relative": 5.273570371500114e-07,
+      "alpha": [
+        1e-05
+      ]
+    }
+  ]
+}

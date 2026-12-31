@@ -1,0 +1,599 @@
+[
+  {
+    "seed": 0,
+    "sha": "d4dcf05a644e0d9c53f8bee2b5fcdf8bef9a6cbf8dd157fe2030f8fab89e9caa",
+    "matches_original": true,
+    "history": [
+      {
+        "i": 0,
+        "anchor": 0,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00017758376634213215,
+          "hold": 0.00019728825675675537
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00017758376634213215,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 1,
+        "anchor": 1,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.0001640121794786264,
+          "hold": 0.0001911012590671382
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00016507073052623964,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 2,
+        "anchor": 2,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.0001651883962869336,
+          "hold": 0.0002040141633655499
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00016770142002441087,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 3,
+        "anchor": 3,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00013143585141820054,
+          "hold": 0.00016438642914210708
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.0001333120848999389,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 4,
+        "anchor": 0,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00014857650421058472,
+          "hold": 0.00018945227083766046
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00015142450199426543,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 5,
+        "anchor": 1,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00013799722560990844,
+          "hold": 0.00017837346799636763
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00014111817642996076,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 6,
+        "anchor": 2,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00015171702200147974,
+          "hold": 0.00019331100990188218
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00015373332993743938,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 7,
+        "anchor": 3,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00014882629242603384,
+          "hold": 0.0001914103413887589
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00015300489666858965,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 8,
+        "anchor": 0,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00013152300698356537,
+          "hold": 0.00016914891612101882
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00013351358377709232,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 9,
+        "anchor": 1,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.0001338369806270129,
+          "hold": 0.0001723426798504259
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00013540162879910038,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 10,
+        "anchor": 2,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00011918645761532865,
+          "hold": 0.00016199491333513367
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.000123106803011196,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 11,
+        "anchor": 3,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00013730895049736018,
+          "hold": 0.0001825084563475902
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.0001402018459054384,
+          "current": 1790,
+          "old": 390
+        }
+      }
+    ]
+  },
+  {
+    "seed": 1,
+    "sha": "a1b29dcc9174b2c9ea6767cae886425f33f83d666b16c668295bd34df8e8b3b8",
+    "matches_original": true,
+    "history": [
+      {
+        "i": 0,
+        "anchor": 0,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00024155521416970824,
+          "hold": 0.0002672020077067737
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00024155521416970824,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 1,
+        "anchor": 1,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.0002124608436054788,
+          "hold": 0.00024169385726856358
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00021103710612646723,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 2,
+        "anchor": 2,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.0002103199408777504,
+          "hold": 0.00025668988003207433
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00021196638410619177,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 3,
+        "anchor": 3,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00016582223791414548,
+          "hold": 0.00020801774915340393
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.0001681101708992179,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 4,
+        "anchor": 0,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00018479004723193882,
+          "hold": 0.00023589319938352118
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00018884365300544614,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 5,
+        "anchor": 1,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.0001762494893543159,
+          "hold": 0.00022614079669790594
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00017933342130524113,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 6,
+        "anchor": 2,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00019230207472809184,
+          "hold": 0.0002462551604892001
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00019420207516915365,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 7,
+        "anchor": 3,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00019139170692444925,
+          "hold": 0.00024497326471310577
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00019348502112185448,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 8,
+        "anchor": 0,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00016852046571482718,
+          "hold": 0.00021530730112245456
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00016906314956617762,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 9,
+        "anchor": 1,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00017082305810875437,
+          "hold": 0.00022127709039787216
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00017355060193764203,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 10,
+        "anchor": 2,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00015156133075309847,
+          "hold": 0.00020502370230460594
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00015601345044770012,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 11,
+        "anchor": 3,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00017639933994878108,
+          "hold": 0.00023361902165535892
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00017861316976371867,
+          "current": 1790,
+          "old": 390
+        }
+      }
+    ]
+  },
+  {
+    "seed": 2,
+    "sha": "d8124c41f6818a1a958219dcf1116fad35a70c4edc3c94d4dc7f976a90c2403a",
+    "matches_original": true,
+    "history": [
+      {
+        "i": 0,
+        "anchor": 0,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00016295184362710103,
+          "hold": 0.00018390371713013548
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00016295184362710103,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 1,
+        "anchor": 1,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00014481641656590233,
+          "hold": 0.0001721109524687026
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00014841659891004,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 2,
+        "anchor": 2,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00014704060014879514,
+          "hold": 0.0001804330228735523
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00014811406848023475,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 3,
+        "anchor": 3,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00011785195166648464,
+          "hold": 0.0001471136819417536
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00011696513318713526,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 4,
+        "anchor": 0,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.0001303797074720938,
+          "hold": 0.00016773627638053053
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00013259887343260878,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 5,
+        "anchor": 1,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00012267608747074956,
+          "hold": 0.0001606060292470403
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00012643950016574376,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 6,
+        "anchor": 2,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00013059260840818485,
+          "hold": 0.00017193221040216853
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00013632479091856394,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 7,
+        "anchor": 3,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00013333479879134918,
+          "hold": 0.00017344419637944434
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.0001359307525555081,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 8,
+        "anchor": 0,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00011541834020235256,
+          "hold": 0.00015074543894574692
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00011714477487570455,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 9,
+        "anchor": 1,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00012079202304247605,
+          "hold": 0.0001579637629047922
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.0001222923256988823,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 10,
+        "anchor": 2,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00010687648085696004,
+          "hold": 0.00014631137909919918
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00010940514424365776,
+          "current": 1790,
+          "old": 390
+        }
+      },
+      {
+        "i": 11,
+        "anchor": 3,
+        "fresh": {
+          "n": 1090,
+          "updates": 24,
+          "issued_mse": 0.00012122895396251468,
+          "hold": 0.0001638140733052817
+        },
+        "rehearsal": {
+          "updates": 24,
+          "issued_mse": 0.00012328021885094922,
+          "current": 1790,
+          "old": 390
+        }
+      }
+    ]
+  }
+]

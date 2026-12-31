@@ -1,0 +1,6 @@
+# The 12-31 experiment directories are byte-locked: their verification
+# scripts hash the working-tree files, so checkout must not convert EOL.
+research/jepa_attribution/** text=auto eol=lf
+research/jepa_state_bridge/** text=auto eol=lf
+research/jepa_env_loop/** text=auto eol=lf
+research/jepa_turn_h8/** text=auto eol=lf

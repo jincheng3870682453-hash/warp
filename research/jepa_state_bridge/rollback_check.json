@@ -1,0 +1,11 @@
+{
+  "path": "example_s0.pt",
+  "source_sha256": "0b159beded3ea34a0d8c74717531763fda5ee4ce90c4e2313d03ddfdfcfb169e",
+  "restored_sha256": "0b159beded3ea34a0d8c74717531763fda5ee4ce90c4e2313d03ddfdfcfb169e",
+  "source_after": "0b159beded3ea34a0d8c74717531763fda5ee4ce90c4e2313d03ddfdfcfb169e",
+  "reapplied_sha256": "c6c85a8c2dac7dc4e72c9c046583ae0451a7a50f66b792644685ad1b1def0b31",
+  "base_tensor_check": true,
+  "original_forward_equal": true,
+  "augmented_forward_equal": true,
+  "restored_byte_identical": true
+}

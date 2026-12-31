@@ -1,0 +1,10 @@
+{
+  "stream_rows": 18432,
+  "guard_observations": 15360,
+  "raw_rows": 3456,
+  "summary_cells": 1140,
+  "summary_sha256": "0431f481c82c75a818407173058adfcab39bdce8b33832c13d5359aca3eebab8",
+  "guard_sha256": "fd276b88f2fa27591ea0e9c0b2f209cd14f467138dde87b0a3f9660e6856ed96",
+  "best_tick_for_k4": 4,
+  "replay": "fresh frame-by-frame, targets withheld, exact match and choice; streaming MSE tolerance 8e-7"
+}

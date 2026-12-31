@@ -1,0 +1,7 @@
+{
+  "lock": "d8a9b40773d451c38a64b50e9f8528909550ab4a777f743664204072d8e46dfc",
+  "runner": "49bfd17bea9cb86ecf04bd445bb03eba7b946bf4ce6e5185cf17603dfec421b2",
+  "defect": "NameError: codes in experiment.evaluate; aborted before first score",
+  "repair": "bind experiment.codes to worlds.codes (locked); score targets only",
+  "scope": "no changes to training, splits, forward path, controls, metrics or gates"
+}

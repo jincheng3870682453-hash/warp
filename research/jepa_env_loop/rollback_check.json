@@ -1,0 +1,11 @@
+{
+  "source_sha256": "0b159beded3ea34a0d8c74717531763fda5ee4ce90c4e2313d03ddfdfcfb169e",
+  "adjusted_copy_before": "f47bcd4042b02ae2fdea91c3f02f192da162b25a2fc6e6c4aca5ca987fdc08fe",
+  "restored_copy_after": "0b159beded3ea34a0d8c74717531763fda5ee4ce90c4e2313d03ddfdfcfb169e",
+  "restored_bytes": 5081289,
+  "sha_equal": true,
+  "byte_equal": true,
+  "forward_finite": true,
+  "source": "G:\\JPEA\\results\\solve_v2\\wide_s0.pt",
+  "delivered_copy_intact": true
+}

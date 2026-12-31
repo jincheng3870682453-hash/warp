@@ -1,0 +1,255 @@
+{
+  "root": "G:\\JPEA\\research\\jepa_state_bridge\\reproduce_t7zhr1n_",
+  "cleaned": true,
+  "replica_commands": [
+    {
+      "cmd": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "apply",
+        "--whitespace=nowarn",
+        "--directory=research/jepa_state_bridge/reproduce_t7zhr1n_",
+        "G:\\JPEA\\research\\jepa_state_bridge\\changes.diff"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "G:\\JPEA\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "research.jepa_state_bridge.audit",
+        "test_bridge"
+      ],
+      "exit": 0,
+      "stdout": "Read back verification.jsonl run 9183 779182a3881c0f80467de71497d090f6276a53d69bad7d573955e44c5139532e\n",
+      "stderr": "test_blind_paths (__main__.Tests.test_blind_paths) ... ok\ntest_early_history (__main__.Tests.test_early_history) ... ok\ntest_hidden_change (__main__.Tests.test_hidden_change) ... ok\ntest_inference_not_paired (__main__.Tests.test_inference_not_paired) ... ok\ntest_invalid (__main__.Tests.test_invalid) ... ok\ntest_metric (__main__.Tests.test_metric) ... ok\ntest_occluded_anchor (__main__.Tests.test_occluded_anchor) ... ok\ntest_pixels (__main__.Tests.test_pixels) ... ok\ntest_read_does_not_mutate (__main__.Tests.test_read_does_not_mutate) ... ok\ntest_state_swap_inverse (__main__.Tests.test_state_swap_inverse) ... ok\ntest_stream (__main__.Tests.test_stream) ... ok\ntest_wrong_tie (__main__.Tests.test_wrong_tie) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.154s\n\nOK\n",
+      "seconds": 2.1410000000032596
+    },
+    {
+      "cmd": [
+        "G:\\JPEA\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "research.jepa_state_bridge.audit",
+        "study",
+        "lock"
+      ],
+      "exit": 0,
+      "stdout": "python 3.11.9 torch 2.6.0+cu124 numpy 2.4.6 device NVIDIA GeForce RTX 4060\nlock.json 2749 d8a9b40773d451c38a64b50e9f8528909550ab4a777f743664204072d8e46dfc\nRead back verification.jsonl run 17689 493a9c5606d50d582cf6d18f1fdafb37f6ac21d3365578ca5189cffeaa67c14e\n",
+      "stderr": "",
+      "seconds": 2.0
+    },
+    {
+      "cmd": [
+        "G:\\JPEA\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "research.jepa_state_bridge.audit",
+        "study",
+        "train"
+      ],
+      "exit": 0,
+      "stdout": "python 3.11.9 torch 2.6.0+cu124 numpy 2.4.6 device NVIDIA GeForce RTX 4060\nbridge_s0.pt 269880 c1a7b7fc6329100335192404dab874526d44736aae094022aba5849b2dbaa50c\nfit_s0.json 2536 7b5c1b52827c3fc1711265f700d18e15824f311f68b0cf5296addca6b21adcea\nfit 0 [0.12289739400148392, 0.27293670177459717] [0.05539420247077942, 0.11080822348594666] readback identical\nbridge_s1.pt 269880 4a07dc00706d92a56f2d4eb52fe436a4fa82b96a078f1a645c885e52c73fa45c\nfit_s1.json 2538 77cba0c5d1c6dd2e2ebcfa41959b2dbf336e223536bf25b73d59ee7c4adcbc1c\nfit 1 [0.11294091492891312, 0.24797269701957703] [0.04604768380522728, 0.09610279649496078] readback identical\nbridge_s2.pt 269880 0a823f68e3897ea7a4c32e9da2674ce9f3177b964684fa23678e763d5bdd3227\nfit_s2.json 2548 99d24ff33cabefa8d69d8bfc3c7aa0aee6b1898cf9896a7b8b167c09ad91c30b\nfit 2 [0.17565061151981354, 0.38956689834594727] [0.0571780800819397, 0.11509684473276138] readback identical\nRead back verification.jsonl run 28724 fc65b706256d2a9d90c9eea59a5f7ff063b8e86e7e6ecbb34f65479a63d519c9\n",
+      "stderr": "",
+      "seconds": 33.59399999999732
+    },
+    {
+      "cmd": [
+        "G:\\JPEA\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "research.jepa_state_bridge.audit",
+        "evaluate"
+      ],
+      "exit": 0,
+      "stdout": "repair.json 413 e7962d6d406ac9e85083affae00a78897eed5abf68718c5789a4b4e896d86500\npython 3.11.9 torch 2.6.0+cu124 numpy 2.4.6 device NVIDIA GeForce RTX 4060\n0 carry 1024 pairs\n0 blind 1024 pairs\n0 long 1024 pairs\n0 reverse 1024 pairs\nrows_s0.npz 3860932 a8e24a486e0aabb6122a8adc5a0802be9455a4a62baa62b880bcd224004dfd5a\neval_s0.json 1201 9cc5398f93235df80687f38d7de82d6d9c35a3592151792b7c91ca4ab064bdb6\n1 carry 1024 pairs\n1 blind 1024 pairs\n1 long 1024 pairs\n1 reverse 1024 pairs\nrows_s1.npz 3858308 fb96a022a64f7b1b1194b9874343951e9f0e002fc4966222fe1d3ca2ff5adf79\neval_s1.json 1201 2478c673c45dd9155a7e2fd2be67b2c8fa30e1a888ea1977778cdc1bcad653dc\n2 carry 1024 pairs\n2 blind 1024 pairs\n2 long 1024 pairs\n2 reverse 1024 pairs\nrows_s2.npz 3860917 117bdc4b258d62ed0e0d8896780c07855eac11d067dd2cd066e19c5a56a13409\neval_s2.json 1201 e4648744d34ebd166591bd67194d4ec19338008d093bfdf39128c81cbd281d53\nRead back verification.jsonl run 41794 6d52811cf6bddc3abe1499ef712e193f52797c25d6872d3515c3787ca4dcd6f8\n",
+      "stderr": "",
+      "seconds": 13.125
+    },
+    {
+      "cmd": [
+        "G:\\JPEA\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "research.jepa_state_bridge.audit",
+        "study",
+        "score"
+      ],
+      "exit": 0,
+      "stdout": "python 3.11.9 torch 2.6.0+cu124 numpy 2.4.6 device NVIDIA GeForce RTX 4060\nblind11 keep_match: 0.94727 [0.93620,0.95736] | keep_choice: 0.85531 [0.84359,0.86686] | keep_vs_clear_pct: 36.17592 [34.59493,37.70519] | keep_vs_skip_gap_pct: 13.28400 [12.30583,14.24360]\nblind4 keep_match: 0.99805 [0.99609,0.99967] | keep_choice: 0.97461 [0.96875,0.97982] | keep_vs_clear_pct: 77.09353 [76.40648,77.76971] | keep_vs_skip_gap_pct: 62.86112 [61.83647,63.83416]\nblind7 keep_match: 0.98958 [0.98535,0.99349] | keep_choice: 0.92904 [0.92025,0.93783] | keep_vs_clear_pct: 61.25988 [60.24798,62.27745] | keep_vs_skip_gap_pct: 27.59607 [26.58621,28.53820] | refresh2_vs_keep_pct: 90.40613 [90.15377,90.66327]\ncarry4 keep_match: 0.98991 [0.98503,0.99414] | keep_choice: 0.92074 [0.91146,0.93001] | keep_vs_clear_pct: 65.82628 [64.85449,66.76539]\nlong4 keep_match: 0.98796 [0.98275,0.99251] | keep_choice: 0.84049 [0.82910,0.85205] | keep_vs_clear_pct: 53.71384 [52.71020,54.67227]\nreverse7 keep_match: 0.00130 [0.00000,0.00293] | keep_choice: 0.20768 [0.19531,0.22005] | keep_vs_clear_pct: -204.08577 [-206.28466,-201.91583] | keep_vs_skip_gap_pct: -22.20946 [-22.69283,-21.71615] | refresh2_vs_keep_pct: 91.28257 [91.10329,91.45659]\nprimary True dynamics True\nsummary.json 58470 0431f481c82c75a818407173058adfcab39bdce8b33832c13d5359aca3eebab8\nRead back verification.jsonl run 55582 b9b102c14fe5c994a4bd5b14aad784c6452912f96584ce3c71bc3fe008c38163\n",
+      "stderr": "",
+      "seconds": 5.75
+    },
+    {
+      "cmd": [
+        "G:\\JPEA\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "research.jepa_state_bridge.audit",
+        "challenge",
+        "lock"
+      ],
+      "exit": 0,
+      "stdout": "python 3.11.9 torch 2.6.0+cu124 numpy 2.4.6 device NVIDIA GeForce RTX 4060\nchallenge_lock.json 1488 1dc70e64ecb598d96957255b7db7f1fe6d08e7ccfc7ccebee796a0d649aaac99\nRead back verification.jsonl run 68496 233b364598eab8126c43b8899548cb0a1dfb20325e1e69b50b7451c0f459fbe6\n",
+      "stderr": "",
+      "seconds": 1.9680000000007567
+    },
+    {
+      "cmd": [
+        "G:\\JPEA\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "research.jepa_state_bridge.audit",
+        "challenge",
+        "run"
+      ],
+      "exit": 0,
+      "stdout": "python 3.11.9 torch 2.6.0+cu124 numpy 2.4.6 device NVIDIA GeForce RTX 4060\nchallenge_rows.npz 712420 f49aa2b7d338baae22df8bbb75b7506d360d96b066b9c0fd819d5a881b530e9c\ncoast reset 0.0651 mean MSE x1000 [0.3915 0.5503 0.4044 1.2643 0.1714 0.9058 4.9801] gain vs normal/reset [[-3.304 -4.453 -2.185]\n [26.507 22.979 29.924]]\nreverse reset 1.0 mean MSE x1000 [ 2.8058  0.6204  0.6204  1.4044  0.1809  0.9591 33.6258] gain vs normal/reset [[77.888 77.02  78.71 ]\n [ 0.     0.     0.   ]]\nturn reset 0.8721 mean MSE x1000 [ 1.6347  0.5891  0.6886  1.3435  0.1762  0.9223 17.1656] gain vs normal/reset [[ 57.875  56.108  59.579]\n [-16.902 -20.373 -13.674]]\nstop reset 1.0 mean MSE x1000 [0.4917 0.3567 0.3567 0.3567 0.0131 0.0127 8.8229] gain vs normal/reset [[27.453 24.248 30.472]\n [ 0.     0.     0.   ]]\ndrag reset 0.2305 mean MSE x1000 [0.1363 0.3311 0.198  0.4007 0.0333 0.3595 2.9345] gain vs normal/reset [[-45.306 -51.57  -39.688]\n [ 40.192  38.311  42.024]]\nmixture reset 0.6335 mean MSE x1000 [ 1.092   0.4895  0.4536  0.9539  0.115   0.6319 13.5058] gain vs normal/reset [[58.458 57.184 59.647]\n [ 7.328  5.987  8.632]]\nmixed gate endpoint: True\nchallenge.json 6476 fd276b88f2fa27591ea0e9c0b2f209cd14f467138dde87b0a3f9660e6856ed96\nRead back verification.jsonl run 83099 798fd05cd08d29151c356e38dd5e377407708e67f0a9cbbf7725d30bd6d30a75\n",
+      "stderr": "",
+      "seconds": 8.421999999998661
+    },
+    {
+      "cmd": [
+        "G:\\JPEA\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "research.jepa_state_bridge.audit",
+        "ablation",
+        "lock"
+      ],
+      "exit": 0,
+      "stdout": "python 3.11.9 torch 2.6.0+cu124 numpy 2.4.6 device NVIDIA GeForce RTX 4060\nablation_lock.json 1040 fb722d3fefd919db75700b0627505fa2f0482d99406e1ccb8181e6802cd43e77\nRead back verification.jsonl run 96911 91fb39eef18eeac0ee0c288c36d09a5f4fb10a116348fbe6147b857078fe8d2a\n",
+      "stderr": "",
+      "seconds": 2.0
+    },
+    {
+      "cmd": [
+        "G:\\JPEA\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "research.jepa_state_bridge.audit",
+        "ablation",
+        "run"
+      ],
+      "exit": 0,
+      "stdout": "python 3.11.9 torch 2.6.0+cu124 numpy 2.4.6 device NVIDIA GeForce RTX 4060\ncarry [trained,unfit,full ridge] [[9.91210937e-01 9.28710938e-01 1.82140040e-03]\n [9.86979167e-01 8.24218750e-01 3.40404231e-03]\n [9.99348958e-01 9.95768229e-01 5.21822968e-04]] gain vs unfit/ridge [[  46.49301537   45.49211861   47.45661553]\n [-249.04565474 -260.78554996 -237.4997992 ]] unfolded max 5.662469010347948e-07\nblind [trained,unfit,full ridge] [[9.92513021e-01 9.68750000e-01 1.20396058e-03]\n [9.92187500e-01 8.81835938e-01 2.42021264e-03]\n [1.00000000e+00 9.96093750e-01 3.91197204e-04]] gain vs unfit/ridge [[  50.25393398   48.93925733   51.48041918]\n [-207.76308318 -218.458082   -197.45521446]] unfolded max 4.485181370195157e-07\nablation_rows.npz 154921 12fd191712b823f22891951cd80cc5cbdd004227d750f7283c7f0080678bdada\nablation.json 1696 b0f0da61b475b0cce3c9de3ab310c41bb8bb6532dd0aedbeb2abf230ee38f386\nRead back verification.jsonl run 112067 7ae2d5e62c5176eea878eb7d026ad4f32db1ff88e257ce0a47fe1c00ba38af97\n",
+      "stderr": "",
+      "seconds": 13.64100000000326
+    }
+  ],
+  "files": {
+    "summary.json": {
+      "source": "0431f481c82c75a818407173058adfcab39bdce8b33832c13d5359aca3eebab8",
+      "reproduction": "0431f481c82c75a818407173058adfcab39bdce8b33832c13d5359aca3eebab8",
+      "bytes": 58470,
+      "identical": true
+    },
+    "challenge.json": {
+      "source": "fd276b88f2fa27591ea0e9c0b2f209cd14f467138dde87b0a3f9660e6856ed96",
+      "reproduction": "fd276b88f2fa27591ea0e9c0b2f209cd14f467138dde87b0a3f9660e6856ed96",
+      "bytes": 6476,
+      "identical": true
+    },
+    "ablation.json": {
+      "source": "b0f0da61b475b0cce3c9de3ab310c41bb8bb6532dd0aedbeb2abf230ee38f386",
+      "reproduction": "b0f0da61b475b0cce3c9de3ab310c41bb8bb6532dd0aedbeb2abf230ee38f386",
+      "bytes": 1696,
+      "identical": true
+    },
+    "ablation_rows.npz": {
+      "source": "12fd191712b823f22891951cd80cc5cbdd004227d750f7283c7f0080678bdada",
+      "reproduction": "12fd191712b823f22891951cd80cc5cbdd004227d750f7283c7f0080678bdada",
+      "bytes": 154921,
+      "identical": true
+    },
+    "challenge_rows.npz": {
+      "source": "f49aa2b7d338baae22df8bbb75b7506d360d96b066b9c0fd819d5a881b530e9c",
+      "reproduction": "f49aa2b7d338baae22df8bbb75b7506d360d96b066b9c0fd819d5a881b530e9c",
+      "bytes": 712420,
+      "identical": true
+    },
+    "lock.json": {
+      "source": "d8a9b40773d451c38a64b50e9f8528909550ab4a777f743664204072d8e46dfc",
+      "reproduction": "d8a9b40773d451c38a64b50e9f8528909550ab4a777f743664204072d8e46dfc",
+      "bytes": 2749,
+      "identical": true
+    },
+    "bridge_s0.pt": {
+      "source": "c1a7b7fc6329100335192404dab874526d44736aae094022aba5849b2dbaa50c",
+      "reproduction": "c1a7b7fc6329100335192404dab874526d44736aae094022aba5849b2dbaa50c",
+      "bytes": 269880,
+      "identical": true
+    },
+    "rows_s0.npz": {
+      "source": "a8e24a486e0aabb6122a8adc5a0802be9455a4a62baa62b880bcd224004dfd5a",
+      "reproduction": "a8e24a486e0aabb6122a8adc5a0802be9455a4a62baa62b880bcd224004dfd5a",
+      "bytes": 3860932,
+      "identical": true
+    },
+    "fit_s0.json": {
+      "source": "7b5c1b52827c3fc1711265f700d18e15824f311f68b0cf5296addca6b21adcea",
+      "reproduction": "7b5c1b52827c3fc1711265f700d18e15824f311f68b0cf5296addca6b21adcea",
+      "bytes": 2536,
+      "identical": true
+    },
+    "eval_s0.json": {
+      "source": "9cc5398f93235df80687f38d7de82d6d9c35a3592151792b7c91ca4ab064bdb6",
+      "reproduction": "9cc5398f93235df80687f38d7de82d6d9c35a3592151792b7c91ca4ab064bdb6",
+      "bytes": 1201,
+      "identical": true
+    },
+    "bridge_s1.pt": {
+      "source": "4a07dc00706d92a56f2d4eb52fe436a4fa82b96a078f1a645c885e52c73fa45c",
+      "reproduction": "4a07dc00706d92a56f2d4eb52fe436a4fa82b96a078f1a645c885e52c73fa45c",
+      "bytes": 269880,
+      "identical": true
+    },
+    "rows_s1.npz": {
+      "source": "fb96a022a64f7b1b1194b9874343951e9f0e002fc4966222fe1d3ca2ff5adf79",
+      "reproduction": "fb96a022a64f7b1b1194b9874343951e9f0e002fc4966222fe1d3ca2ff5adf79",
+      "bytes": 3858308,
+      "identical": true
+    },
+    "fit_s1.json": {
+      "source": "77cba0c5d1c6dd2e2ebcfa41959b2dbf336e223536bf25b73d59ee7c4adcbc1c",
+      "reproduction": "77cba0c5d1c6dd2e2ebcfa41959b2dbf336e223536bf25b73d59ee7c4adcbc1c",
+      "bytes": 2538,
+      "identical": true
+    },
+    "eval_s1.json": {
+      "source": "2478c673c45dd9155a7e2fd2be67b2c8fa30e1a888ea1977778cdc1bcad653dc",
+      "reproduction": "2478c673c45dd9155a7e2fd2be67b2c8fa30e1a888ea1977778cdc1bcad653dc",
+      "bytes": 1201,
+      "identical": true
+    },
+    "bridge_s2.pt": {
+      "source": "0a823f68e3897ea7a4c32e9da2674ce9f3177b964684fa23678e763d5bdd3227",
+      "reproduction": "0a823f68e3897ea7a4c32e9da2674ce9f3177b964684fa23678e763d5bdd3227",
+      "bytes": 269880,
+      "identical": true
+    },
+    "rows_s2.npz": {
+      "source": "117bdc4b258d62ed0e0d8896780c07855eac11d067dd2cd066e19c5a56a13409",
+      "reproduction": "117bdc4b258d62ed0e0d8896780c07855eac11d067dd2cd066e19c5a56a13409",
+      "bytes": 3860917,
+      "identical": true
+    },
+    "fit_s2.json": {
+      "source": "99d24ff33cabefa8d69d8bfc3c7aa0aee6b1898cf9896a7b8b167c09ad91c30b",
+      "reproduction": "99d24ff33cabefa8d69d8bfc3c7aa0aee6b1898cf9896a7b8b167c09ad91c30b",
+      "bytes": 2548,
+      "identical": true
+    },
+    "eval_s2.json": {
+      "source": "e4648744d34ebd166591bd67194d4ec19338008d093bfdf39128c81cbd281d53",
+      "reproduction": "e4648744d34ebd166591bd67194d4ec19338008d093bfdf39128c81cbd281d53",
+      "bytes": 1201,
+      "identical": true
+    }
+  },
+  "not_identical": []
+}

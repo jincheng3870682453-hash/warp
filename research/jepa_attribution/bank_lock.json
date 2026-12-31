@@ -1,0 +1,16 @@
+{
+  "parent": "5910631a814ffa5d587fd02d441b2a7e2ea94c23df552d9ee1704fdebf1a7f51",
+  "before": "59e54e43526e23292e64cb312092d13e65abf13ad3157f9a5da762e0b834d41f",
+  "code": "6d425462ad8846f818b9f8ba85101f0c4d575eb2ff59970252a2a1b114a91da9",
+  "seeds": {
+    "test": 1870103,
+    "shift": 1870133
+  },
+  "n": 512,
+  "controls": "seeds+500 for A/B/C/D, seeds+100 for prefix rotations",
+  "hypothesis": "Can causal confirmed fits replace the fixed start slot? Warm-up is unrelated, continuous and unannounced. No extra training or reset between fields.",
+  "rule": "9-frame LS. Two adjacent good fits (RMS <=.27, angle difference <=.06); commit if difference >.18; refine only within .08. Keep predecessor. Same retrieval as trial.",
+  "primary": "For both splits, 12..17 AND 40 gap: lower bound of paired delay and MSE savings vs swapped history, erased, and first-only >0. Same two-future averaging then three models then 10000 bootstrap worlds.",
+  "events": "Other fresh A-D streams: active before shock >=80%; any commit of a replacement in j..j+11 <5% on each A/B/C and >=90% on D, by point. Also report D replacement and final angle within .08. No true label sent to code.",
+  "caveat": "Overlap is not independent evidence. Motion family known. Two slots store slopes, not semantic causes or a growing library. Long gap is 40 ticks."
+}

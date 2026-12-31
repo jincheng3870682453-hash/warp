@@ -1,0 +1,2645 @@
+[
+  {
+    "seed": 0,
+    "max_relative_difference": 3.051082390070903e-07,
+    "rows": [
+      {
+        "task": "towel",
+        "episode": 3,
+        "learn": true,
+        "windows": 390,
+        "entries": 1,
+        "ids": [],
+        "mse": 0.00036176063844962,
+        "hold": 0.00036176063844962
+      },
+      {
+        "task": "towel",
+        "episode": 11,
+        "learn": true,
+        "windows": 390,
+        "entries": 2,
+        "ids": [
+          0
+        ],
+        "mse": 0.001662187623335337,
+        "hold": 0.00014093208546134405
+      },
+      {
+        "task": "screw_driver",
+        "episode": 3,
+        "learn": true,
+        "windows": 390,
+        "entries": 3,
+        "ids": [
+          1,
+          0
+        ],
+        "mse": 0.00218878913544773,
+        "hold": 0.00010479030895184194
+      },
+      {
+        "task": "screw_driver",
+        "episode": 7,
+        "learn": true,
+        "windows": 390,
+        "entries": 4,
+        "ids": [
+          2,
+          1,
+          0
+        ],
+        "mse": 0.00014251396171630534,
+        "hold": 0.0001639858444894858
+      },
+      {
+        "task": "screw_driver",
+        "episode": 8,
+        "learn": true,
+        "windows": 390,
+        "entries": 5,
+        "ids": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "mse": 9.732965054073943e-05,
+        "hold": 0.00013822983732660938
+      },
+      {
+        "task": "towel",
+        "episode": 4,
+        "learn": true,
+        "windows": 390,
+        "entries": 6,
+        "ids": [
+          0,
+          1,
+          4,
+          3,
+          2
+        ],
+        "mse": 0.0003418029215159311,
+        "hold": 0.00039603281206270727
+      },
+      {
+        "task": "screw_driver",
+        "episode": 6,
+        "learn": true,
+        "windows": 390,
+        "entries": 7,
+        "ids": [
+          3,
+          4,
+          2,
+          1,
+          5,
+          0
+        ],
+        "mse": 0.00010162463203865141,
+        "hold": 0.00014011092123516903
+      },
+      {
+        "task": "towel",
+        "episode": 5,
+        "learn": true,
+        "windows": 390,
+        "entries": 8,
+        "ids": [
+          5,
+          1,
+          0,
+          4,
+          3,
+          6,
+          2
+        ],
+        "mse": 0.00028475050736477726,
+        "hold": 0.00040965723213973496
+      },
+      {
+        "task": "screw_driver",
+        "episode": 10,
+        "learn": true,
+        "windows": 390,
+        "entries": 9,
+        "ids": [
+          3,
+          6,
+          4,
+          2,
+          1,
+          5,
+          0,
+          7
+        ],
+        "mse": 0.00010311586969449684,
+        "hold": 0.00014218966304811552
+      },
+      {
+        "task": "screw_driver",
+        "episode": 4,
+        "learn": true,
+        "windows": 390,
+        "entries": 10,
+        "ids": [
+          3,
+          6,
+          8,
+          2,
+          4,
+          1,
+          0,
+          5
+        ],
+        "mse": 0.00012710592768680874,
+        "hold": 0.00017945120486340495
+      },
+      {
+        "task": "screw_driver",
+        "episode": 0,
+        "learn": true,
+        "windows": 390,
+        "entries": 11,
+        "ids": [
+          9,
+          2,
+          3,
+          8,
+          6,
+          4,
+          1,
+          0
+        ],
+        "mse": 0.00011963045294299239,
+        "hold": 0.00017883373500190695
+      },
+      {
+        "task": "screw_driver",
+        "episode": 11,
+        "learn": true,
+        "windows": 390,
+        "entries": 12,
+        "ids": [
+          2,
+          8,
+          9,
+          10,
+          3,
+          6,
+          4,
+          1
+        ],
+        "mse": 9.305341436370702e-05,
+        "hold": 0.00015445144246192225
+      },
+      {
+        "task": "towel",
+        "episode": 7,
+        "learn": true,
+        "windows": 390,
+        "entries": 13,
+        "ids": [
+          0,
+          1,
+          5,
+          4,
+          8,
+          11,
+          3,
+          2
+        ],
+        "mse": 0.000274773173603942,
+        "hold": 0.00018827586100096612
+      },
+      {
+        "task": "towel",
+        "episode": 8,
+        "learn": true,
+        "windows": 390,
+        "entries": 14,
+        "ids": [
+          12,
+          0,
+          1,
+          5,
+          7,
+          4,
+          8,
+          11
+        ],
+        "mse": 0.00017339073550367564,
+        "hold": 0.00028091828120235373
+      },
+      {
+        "task": "screw_driver",
+        "episode": 2,
+        "learn": true,
+        "windows": 390,
+        "entries": 15,
+        "ids": [
+          4,
+          8,
+          6,
+          3,
+          9,
+          11,
+          2,
+          10
+        ],
+        "mse": 5.72852320641854e-05,
+        "hold": 8.857214748942766e-05
+      },
+      {
+        "task": "screw_driver",
+        "episode": 9,
+        "learn": true,
+        "windows": 390,
+        "entries": 16,
+        "ids": [
+          2,
+          11,
+          10,
+          9,
+          8,
+          3,
+          6,
+          14
+        ],
+        "mse": 7.39667977946445e-05,
+        "hold": 0.00014110075531977744
+      },
+      {
+        "task": "towel",
+        "episode": 6,
+        "learn": true,
+        "windows": 390,
+        "entries": 17,
+        "ids": [
+          1,
+          5,
+          0,
+          7,
+          13,
+          12,
+          14,
+          8
+        ],
+        "mse": 0.00016751208618138124,
+        "hold": 0.0002453254125950643
+      },
+      {
+        "task": "towel",
+        "episode": 2,
+        "learn": true,
+        "windows": 390,
+        "entries": 18,
+        "ids": [
+          13,
+          12,
+          0,
+          5,
+          1,
+          16,
+          14,
+          4
+        ],
+        "mse": 0.00032808902593324665,
+        "hold": 0.0004576384622940903
+      },
+      {
+        "task": "towel",
+        "episode": 0,
+        "learn": true,
+        "windows": 390,
+        "entries": 19,
+        "ids": [
+          17,
+          13,
+          12,
+          0,
+          5,
+          1,
+          14,
+          7
+        ],
+        "mse": 0.0004125769152524339,
+        "hold": 0.000533139239665243
+      },
+      {
+        "task": "screw_driver",
+        "episode": 1,
+        "learn": true,
+        "windows": 390,
+        "entries": 20,
+        "ids": [
+          6,
+          3,
+          9,
+          4,
+          8,
+          14,
+          11,
+          10
+        ],
+        "mse": 8.997900578489733e-05,
+        "hold": 0.0001667816121120199
+      },
+      {
+        "task": "towel",
+        "episode": 9,
+        "learn": true,
+        "windows": 390,
+        "entries": 21,
+        "ids": [
+          13,
+          12,
+          0,
+          17,
+          1,
+          16,
+          18,
+          5
+        ],
+        "mse": 0.00014152375866254206,
+        "hold": 0.0002392959832723909
+      },
+      {
+        "task": "screw_driver",
+        "episode": 5,
+        "learn": true,
+        "windows": 390,
+        "entries": 22,
+        "ids": [
+          9,
+          3,
+          19,
+          6,
+          10,
+          15,
+          8,
+          11
+        ],
+        "mse": 8.08053584731846e-05,
+        "hold": 0.00015897644707180565
+      },
+      {
+        "task": "towel",
+        "episode": 1,
+        "learn": true,
+        "windows": 390,
+        "entries": 23,
+        "ids": [
+          18,
+          0,
+          17,
+          13,
+          5,
+          20,
+          12,
+          7
+        ],
+        "mse": 0.00023030470615940165,
+        "hold": 0.00037737060426656975
+      },
+      {
+        "task": "towel",
+        "episode": 10,
+        "learn": true,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          1,
+          20,
+          16,
+          0,
+          13,
+          5,
+          12,
+          7
+        ],
+        "mse": 0.00015729008429894782,
+        "hold": 0.00024792491728841814
+      },
+      {
+        "task": "screw_driver",
+        "episode": 12,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          9,
+          21,
+          10,
+          15,
+          11,
+          2,
+          3,
+          19
+        ],
+        "mse": 9.133529738943058e-05,
+        "hold": 0.00016606107062171806
+      },
+      {
+        "task": "towel",
+        "episode": 22,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          16,
+          1,
+          23,
+          5,
+          7,
+          0,
+          20,
+          13
+        ],
+        "mse": 0.00015592351737624317,
+        "hold": 0.0002153636636503087
+      },
+      {
+        "task": "screw_driver",
+        "episode": 22,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          11,
+          2,
+          15,
+          8,
+          21,
+          9,
+          10,
+          3
+        ],
+        "mse": 8.323778978352401e-05,
+        "hold": 0.00012356806659123053
+      },
+      {
+        "task": "screw_driver",
+        "episode": 21,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          14,
+          4,
+          6,
+          19,
+          8,
+          3,
+          9,
+          21
+        ],
+        "mse": 0.00010357874300830828,
+        "hold": 0.0001577829316127286
+      },
+      {
+        "task": "towel",
+        "episode": 12,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          5,
+          7,
+          22,
+          0,
+          16,
+          1,
+          23,
+          13
+        ],
+        "mse": 0.0001720979925037306,
+        "hold": 0.00025635641308001806
+      },
+      {
+        "task": "screw_driver",
+        "episode": 16,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          4,
+          6,
+          14,
+          19,
+          3,
+          8,
+          9,
+          21
+        ],
+        "mse": 9.511041908209332e-05,
+        "hold": 0.00019918604807727677
+      },
+      {
+        "task": "towel",
+        "episode": 14,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          20,
+          23,
+          13,
+          0,
+          12,
+          1,
+          16,
+          17
+        ],
+        "mse": 0.00014640650466009908,
+        "hold": 0.0002707861619768601
+      },
+      {
+        "task": "screw_driver",
+        "episode": 19,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          11,
+          2,
+          15,
+          8,
+          21,
+          9,
+          3,
+          10
+        ],
+        "mse": 9.130968518361212e-05,
+        "hold": 0.00018047611512632527
+      },
+      {
+        "task": "screw_driver",
+        "episode": 18,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          11,
+          15,
+          21,
+          2,
+          9,
+          8,
+          3,
+          10
+        ],
+        "mse": 8.454275800863954e-05,
+        "hold": 0.00016092965530282018
+      },
+      {
+        "task": "screw_driver",
+        "episode": 14,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          4,
+          6,
+          19,
+          14,
+          3,
+          8,
+          9,
+          21
+        ],
+        "mse": 0.00012043381504717223,
+        "hold": 0.00020522885001808558
+      },
+      {
+        "task": "towel",
+        "episode": 20,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          1,
+          16,
+          23,
+          5,
+          0,
+          7,
+          20,
+          13
+        ],
+        "mse": 0.00023109958974656987,
+        "hold": 0.00035018510457057814
+      },
+      {
+        "task": "towel",
+        "episode": 13,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          1,
+          16,
+          23,
+          5,
+          20,
+          0,
+          7,
+          13
+        ],
+        "mse": 0.00012365585812665938,
+        "hold": 0.00017080932651038113
+      },
+      {
+        "task": "screw_driver",
+        "episode": 15,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          4,
+          6,
+          19,
+          14,
+          3,
+          8,
+          9,
+          21
+        ],
+        "mse": 0.0001051031223422259,
+        "hold": 0.00018167676641630748
+      },
+      {
+        "task": "towel",
+        "episode": 16,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          12,
+          20,
+          13,
+          17,
+          23,
+          0,
+          18,
+          1
+        ],
+        "mse": 0.0002050584315254949,
+        "hold": 0.0002718108949778851
+      },
+      {
+        "task": "screw_driver",
+        "episode": 23,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          4,
+          6,
+          19,
+          14,
+          3,
+          8,
+          9,
+          21
+        ],
+        "mse": 9.479969859129535e-05,
+        "hold": 0.00017154886493689873
+      },
+      {
+        "task": "screw_driver",
+        "episode": 20,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          11,
+          8,
+          2,
+          3,
+          15,
+          21,
+          9,
+          6
+        ],
+        "mse": 6.707490290348869e-05,
+        "hold": 0.0001211157700272732
+      },
+      {
+        "task": "towel",
+        "episode": 18,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          12,
+          13,
+          20,
+          17,
+          0,
+          23,
+          18,
+          22
+        ],
+        "mse": 0.00014019698433918998,
+        "hold": 0.000261710027147701
+      },
+      {
+        "task": "screw_driver",
+        "episode": 13,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          2,
+          11,
+          15,
+          21,
+          9,
+          8,
+          10,
+          3
+        ],
+        "mse": 8.919992626220688e-05,
+        "hold": 0.00013566070150487918
+      },
+      {
+        "task": "towel",
+        "episode": 17,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          12,
+          13,
+          17,
+          20,
+          18,
+          0,
+          22,
+          23
+        ],
+        "mse": 0.00019030343229397482,
+        "hold": 0.00035507805309375134
+      },
+      {
+        "task": "towel",
+        "episode": 15,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          20,
+          13,
+          12,
+          23,
+          0,
+          17,
+          1,
+          16
+        ],
+        "mse": 0.00020747163491352289,
+        "hold": 0.0003694700112435707
+      },
+      {
+        "task": "towel",
+        "episode": 23,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          5,
+          7,
+          16,
+          1,
+          0,
+          23,
+          22,
+          20
+        ],
+        "mse": 0.00014780277385846786,
+        "hold": 0.00022210819902751227
+      },
+      {
+        "task": "towel",
+        "episode": 21,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          16,
+          1,
+          23,
+          5,
+          7,
+          0,
+          20,
+          13
+        ],
+        "mse": 0.0001872222222423859,
+        "hold": 0.0001871909564941448
+      },
+      {
+        "task": "screw_driver",
+        "episode": 17,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          21,
+          9,
+          15,
+          11,
+          10,
+          2,
+          3,
+          8
+        ],
+        "mse": 7.92226665263934e-05,
+        "hold": 0.00016189376728920025
+      },
+      {
+        "task": "towel",
+        "episode": 19,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          23,
+          20,
+          0,
+          13,
+          1,
+          16,
+          12,
+          5
+        ],
+        "mse": 0.00012984353833727505,
+        "hold": 0.0002266945714121959
+      }
+    ]
+  },
+  {
+    "seed": 1,
+    "max_relative_difference": 2.2942557453831114e-07,
+    "rows": [
+      {
+        "task": "towel",
+        "episode": 3,
+        "learn": true,
+        "windows": 390,
+        "entries": 1,
+        "ids": [],
+        "mse": 0.0001597979689172741,
+        "hold": 0.0001597979689172741
+      },
+      {
+        "task": "towel",
+        "episode": 11,
+        "learn": true,
+        "windows": 390,
+        "entries": 2,
+        "ids": [
+          0
+        ],
+        "mse": 0.000709048143099697,
+        "hold": 0.00010399075873808224
+      },
+      {
+        "task": "screw_driver",
+        "episode": 3,
+        "learn": true,
+        "windows": 390,
+        "entries": 3,
+        "ids": [
+          1,
+          0
+        ],
+        "mse": 0.0012658469115061697,
+        "hold": 7.069858552366053e-05
+      },
+      {
+        "task": "screw_driver",
+        "episode": 7,
+        "learn": true,
+        "windows": 390,
+        "entries": 4,
+        "ids": [
+          2,
+          1,
+          0
+        ],
+        "mse": 6.972323164294506e-05,
+        "hold": 7.233070899758278e-05
+      },
+      {
+        "task": "screw_driver",
+        "episode": 8,
+        "learn": true,
+        "windows": 390,
+        "entries": 5,
+        "ids": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "mse": 4.9359105823347236e-05,
+        "hold": 6.303031590486989e-05
+      },
+      {
+        "task": "towel",
+        "episode": 4,
+        "learn": true,
+        "windows": 390,
+        "entries": 6,
+        "ids": [
+          0,
+          1,
+          4,
+          3,
+          2
+        ],
+        "mse": 0.00015218213286877919,
+        "hold": 0.00018902014540158848
+      },
+      {
+        "task": "screw_driver",
+        "episode": 6,
+        "learn": true,
+        "windows": 390,
+        "entries": 7,
+        "ids": [
+          3,
+          4,
+          2,
+          1,
+          5,
+          0
+        ],
+        "mse": 5.618334604424762e-05,
+        "hold": 7.00824348904351e-05
+      },
+      {
+        "task": "towel",
+        "episode": 5,
+        "learn": true,
+        "windows": 390,
+        "entries": 8,
+        "ids": [
+          5,
+          0,
+          1,
+          4,
+          6,
+          3,
+          2
+        ],
+        "mse": 0.00014037034023720545,
+        "hold": 0.00019059685966986726
+      },
+      {
+        "task": "screw_driver",
+        "episode": 10,
+        "learn": true,
+        "windows": 390,
+        "entries": 9,
+        "ids": [
+          3,
+          6,
+          4,
+          2,
+          1,
+          7,
+          5,
+          0
+        ],
+        "mse": 6.880663309420364e-05,
+        "hold": 8.127234396894906e-05
+      },
+      {
+        "task": "screw_driver",
+        "episode": 4,
+        "learn": true,
+        "windows": 390,
+        "entries": 10,
+        "ids": [
+          3,
+          2,
+          8,
+          6,
+          4,
+          1,
+          7,
+          5
+        ],
+        "mse": 6.976499122085746e-05,
+        "hold": 8.79069174050616e-05
+      },
+      {
+        "task": "screw_driver",
+        "episode": 0,
+        "learn": true,
+        "windows": 390,
+        "entries": 11,
+        "ids": [
+          2,
+          9,
+          3,
+          8,
+          6,
+          4,
+          1,
+          5
+        ],
+        "mse": 7.65433432234056e-05,
+        "hold": 9.749821770546216e-05
+      },
+      {
+        "task": "screw_driver",
+        "episode": 11,
+        "learn": true,
+        "windows": 390,
+        "entries": 12,
+        "ids": [
+          2,
+          9,
+          10,
+          3,
+          8,
+          6,
+          4,
+          1
+        ],
+        "mse": 5.866940818539177e-05,
+        "hold": 8.508477339604743e-05
+      },
+      {
+        "task": "towel",
+        "episode": 7,
+        "learn": true,
+        "windows": 390,
+        "entries": 13,
+        "ids": [
+          0,
+          1,
+          5,
+          7,
+          4,
+          6,
+          8,
+          3
+        ],
+        "mse": 0.00011477837217398794,
+        "hold": 9.265236060218228e-05
+      },
+      {
+        "task": "towel",
+        "episode": 8,
+        "learn": true,
+        "windows": 390,
+        "entries": 14,
+        "ids": [
+          12,
+          0,
+          5,
+          1,
+          7,
+          4,
+          8,
+          6
+        ],
+        "mse": 0.00010165691332142124,
+        "hold": 0.00015289244020901834
+      },
+      {
+        "task": "screw_driver",
+        "episode": 2,
+        "learn": true,
+        "windows": 390,
+        "entries": 15,
+        "ids": [
+          4,
+          6,
+          8,
+          3,
+          9,
+          11,
+          2,
+          10
+        ],
+        "mse": 3.614742199811266e-05,
+        "hold": 4.960401951638325e-05
+      },
+      {
+        "task": "screw_driver",
+        "episode": 9,
+        "learn": true,
+        "windows": 390,
+        "entries": 16,
+        "ids": [
+          10,
+          2,
+          11,
+          9,
+          3,
+          8,
+          6,
+          4
+        ],
+        "mse": 4.9990787099364575e-05,
+        "hold": 8.72558780071408e-05
+      },
+      {
+        "task": "towel",
+        "episode": 6,
+        "learn": true,
+        "windows": 390,
+        "entries": 17,
+        "ids": [
+          1,
+          0,
+          5,
+          7,
+          13,
+          12,
+          14,
+          4
+        ],
+        "mse": 9.809606232732123e-05,
+        "hold": 0.00012251574458842958
+      },
+      {
+        "task": "towel",
+        "episode": 2,
+        "learn": true,
+        "windows": 390,
+        "entries": 18,
+        "ids": [
+          13,
+          12,
+          0,
+          5,
+          16,
+          1,
+          7,
+          14
+        ],
+        "mse": 0.0001930963576491023,
+        "hold": 0.00020583999264206623
+      },
+      {
+        "task": "towel",
+        "episode": 0,
+        "learn": true,
+        "windows": 390,
+        "entries": 19,
+        "ids": [
+          17,
+          12,
+          13,
+          0,
+          5,
+          7,
+          1,
+          16
+        ],
+        "mse": 0.00019748441324271768,
+        "hold": 0.00023857119892903552
+      },
+      {
+        "task": "screw_driver",
+        "episode": 1,
+        "learn": true,
+        "windows": 390,
+        "entries": 20,
+        "ids": [
+          6,
+          3,
+          4,
+          8,
+          9,
+          14,
+          11,
+          2
+        ],
+        "mse": 6.779751417544708e-05,
+        "hold": 9.830491953224418e-05
+      },
+      {
+        "task": "towel",
+        "episode": 9,
+        "learn": true,
+        "windows": 390,
+        "entries": 21,
+        "ids": [
+          13,
+          12,
+          0,
+          17,
+          1,
+          16,
+          5,
+          18
+        ],
+        "mse": 7.033818143164964e-05,
+        "hold": 0.00011209777250424693
+      },
+      {
+        "task": "screw_driver",
+        "episode": 5,
+        "learn": true,
+        "windows": 390,
+        "entries": 22,
+        "ids": [
+          9,
+          3,
+          2,
+          11,
+          10,
+          8,
+          15,
+          6
+        ],
+        "mse": 4.646116934492801e-05,
+        "hold": 8.008918386799801e-05
+      },
+      {
+        "task": "towel",
+        "episode": 1,
+        "learn": true,
+        "windows": 390,
+        "entries": 23,
+        "ids": [
+          18,
+          5,
+          17,
+          0,
+          7,
+          13,
+          12,
+          20
+        ],
+        "mse": 0.00010016181173378618,
+        "hold": 0.00016446418832595261
+      },
+      {
+        "task": "towel",
+        "episode": 10,
+        "learn": true,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          20,
+          1,
+          16,
+          13,
+          0,
+          12,
+          5,
+          17
+        ],
+        "mse": 7.444514268021164e-05,
+        "hold": 0.00012933443174009525
+      },
+      {
+        "task": "screw_driver",
+        "episode": 12,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          21,
+          9,
+          10,
+          2,
+          11,
+          15,
+          3,
+          8
+        ],
+        "mse": 7.073609384513469e-05,
+        "hold": 0.00010705017273160348
+      },
+      {
+        "task": "towel",
+        "episode": 22,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          16,
+          1,
+          23,
+          5,
+          0,
+          20,
+          7,
+          13
+        ],
+        "mse": 8.071436807603416e-05,
+        "hold": 0.0001030813550274002
+      },
+      {
+        "task": "screw_driver",
+        "episode": 22,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          11,
+          2,
+          21,
+          15,
+          9,
+          10,
+          8,
+          3
+        ],
+        "mse": 4.7887435058103344e-05,
+        "hold": 6.31223974659563e-05
+      },
+      {
+        "task": "screw_driver",
+        "episode": 21,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          14,
+          4,
+          19,
+          6,
+          8,
+          3,
+          9,
+          21
+        ],
+        "mse": 5.955306399515524e-05,
+        "hold": 8.010031318936237e-05
+      },
+      {
+        "task": "towel",
+        "episode": 12,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          5,
+          7,
+          22,
+          0,
+          18,
+          17,
+          13,
+          16
+        ],
+        "mse": 8.883723403186307e-05,
+        "hold": 0.00011078055899867707
+      },
+      {
+        "task": "screw_driver",
+        "episode": 16,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          4,
+          19,
+          6,
+          14,
+          3,
+          8,
+          9,
+          21
+        ],
+        "mse": 4.1064454812617755e-05,
+        "hold": 7.762042007786509e-05
+      },
+      {
+        "task": "towel",
+        "episode": 14,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          20,
+          23,
+          12,
+          13,
+          0,
+          1,
+          16,
+          17
+        ],
+        "mse": 8.076408713772031e-05,
+        "hold": 0.0001408703899203089
+      },
+      {
+        "task": "screw_driver",
+        "episode": 19,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          11,
+          2,
+          15,
+          21,
+          9,
+          10,
+          3,
+          8
+        ],
+        "mse": 4.4536861035863535e-05,
+        "hold": 7.738769084933275e-05
+      },
+      {
+        "task": "screw_driver",
+        "episode": 18,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          15,
+          11,
+          2,
+          10,
+          21,
+          9,
+          3,
+          8
+        ],
+        "mse": 4.798248442118177e-05,
+        "hold": 7.759173967661828e-05
+      },
+      {
+        "task": "screw_driver",
+        "episode": 14,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          4,
+          19,
+          6,
+          14,
+          8,
+          3,
+          9,
+          21
+        ],
+        "mse": 5.1258274582388236e-05,
+        "hold": 7.922523770121048e-05
+      },
+      {
+        "task": "towel",
+        "episode": 20,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          1,
+          16,
+          23,
+          20,
+          0,
+          5,
+          13,
+          7
+        ],
+        "mse": 0.000126283394460888,
+        "hold": 0.00018534020928097142
+      },
+      {
+        "task": "towel",
+        "episode": 13,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          23,
+          1,
+          20,
+          16,
+          12,
+          13,
+          5,
+          0
+        ],
+        "mse": 0.00010920726800228623,
+        "hold": 0.00010672922553019633
+      },
+      {
+        "task": "screw_driver",
+        "episode": 15,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          4,
+          19,
+          6,
+          14,
+          8,
+          3,
+          9,
+          21
+        ],
+        "mse": 5.0536311579141284e-05,
+        "hold": 7.581306918966158e-05
+      },
+      {
+        "task": "towel",
+        "episode": 16,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          12,
+          20,
+          23,
+          13,
+          17,
+          18,
+          0,
+          1
+        ],
+        "mse": 0.00011200184536112115,
+        "hold": 0.0001371972405304229
+      },
+      {
+        "task": "screw_driver",
+        "episode": 23,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          14,
+          4,
+          19,
+          6,
+          8,
+          3,
+          9,
+          21
+        ],
+        "mse": 7.379839656059141e-05,
+        "hold": 0.0001161203126372337
+      },
+      {
+        "task": "screw_driver",
+        "episode": 20,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          8,
+          11,
+          3,
+          2,
+          9,
+          21,
+          6,
+          19
+        ],
+        "mse": 3.928397586712968e-05,
+        "hold": 6.305331046553153e-05
+      },
+      {
+        "task": "towel",
+        "episode": 18,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          12,
+          20,
+          13,
+          23,
+          17,
+          0,
+          18,
+          1
+        ],
+        "mse": 7.98094784010482e-05,
+        "hold": 0.00013055963286369844
+      },
+      {
+        "task": "screw_driver",
+        "episode": 13,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          2,
+          11,
+          15,
+          21,
+          10,
+          9,
+          3,
+          8
+        ],
+        "mse": 5.202871199513679e-05,
+        "hold": 7.539819464692577e-05
+      },
+      {
+        "task": "towel",
+        "episode": 17,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          12,
+          13,
+          17,
+          20,
+          0,
+          23,
+          18,
+          22
+        ],
+        "mse": 0.00010240705688120608,
+        "hold": 0.00017028168695783436
+      },
+      {
+        "task": "towel",
+        "episode": 15,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          20,
+          12,
+          23,
+          13,
+          0,
+          17,
+          1,
+          16
+        ],
+        "mse": 0.00010036880428716959,
+        "hold": 0.00018066726281460913
+      },
+      {
+        "task": "towel",
+        "episode": 23,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          5,
+          7,
+          0,
+          16,
+          22,
+          1,
+          13,
+          23
+        ],
+        "mse": 6.4589367474551e-05,
+        "hold": 9.5045608823474e-05
+      },
+      {
+        "task": "towel",
+        "episode": 21,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          1,
+          16,
+          23,
+          7,
+          5,
+          20,
+          0,
+          13
+        ],
+        "mse": 0.0001085050316596776,
+        "hold": 0.0001170083726904036
+      },
+      {
+        "task": "screw_driver",
+        "episode": 17,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          10,
+          15,
+          2,
+          21,
+          11,
+          9,
+          3,
+          8
+        ],
+        "mse": 4.8138110263526986e-05,
+        "hold": 7.986250885000937e-05
+      },
+      {
+        "task": "towel",
+        "episode": 19,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          23,
+          20,
+          13,
+          0,
+          1,
+          16,
+          12,
+          17
+        ],
+        "mse": 5.9522696777863784e-05,
+        "hold": 0.000123243678807453
+      }
+    ]
+  },
+  {
+    "seed": 2,
+    "max_relative_difference": 3.170929137041867e-07,
+    "rows": [
+      {
+        "task": "towel",
+        "episode": 3,
+        "learn": true,
+        "windows": 390,
+        "entries": 1,
+        "ids": [],
+        "mse": 0.00024305053951006073,
+        "hold": 0.00024305053951006073
+      },
+      {
+        "task": "towel",
+        "episode": 11,
+        "learn": true,
+        "windows": 390,
+        "entries": 2,
+        "ids": [
+          0
+        ],
+        "mse": 0.0009635004437406248,
+        "hold": 0.00011530176783240446
+      },
+      {
+        "task": "screw_driver",
+        "episode": 3,
+        "learn": true,
+        "windows": 390,
+        "entries": 3,
+        "ids": [
+          1,
+          0
+        ],
+        "mse": 0.002644212921683225,
+        "hold": 7.131612903756355e-05
+      },
+      {
+        "task": "screw_driver",
+        "episode": 7,
+        "learn": true,
+        "windows": 390,
+        "entries": 4,
+        "ids": [
+          2,
+          1,
+          0
+        ],
+        "mse": 9.598639093960004e-05,
+        "hold": 0.00010312877135287554
+      },
+      {
+        "task": "screw_driver",
+        "episode": 8,
+        "learn": true,
+        "windows": 390,
+        "entries": 5,
+        "ids": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "mse": 6.625057782137354e-05,
+        "hold": 9.235622099534264e-05
+      },
+      {
+        "task": "towel",
+        "episode": 4,
+        "learn": true,
+        "windows": 390,
+        "entries": 6,
+        "ids": [
+          0,
+          1,
+          4,
+          3,
+          2
+        ],
+        "mse": 0.00024508058177124777,
+        "hold": 0.0002787490484784439
+      },
+      {
+        "task": "screw_driver",
+        "episode": 6,
+        "learn": true,
+        "windows": 390,
+        "entries": 7,
+        "ids": [
+          3,
+          4,
+          2,
+          1,
+          0,
+          5
+        ],
+        "mse": 7.287621074409226e-05,
+        "hold": 0.00010038350618293517
+      },
+      {
+        "task": "towel",
+        "episode": 5,
+        "learn": true,
+        "windows": 390,
+        "entries": 8,
+        "ids": [
+          5,
+          0,
+          1,
+          4,
+          3,
+          6,
+          2
+        ],
+        "mse": 0.00020248411147795543,
+        "hold": 0.00028136075949133693
+      },
+      {
+        "task": "screw_driver",
+        "episode": 10,
+        "learn": true,
+        "windows": 390,
+        "entries": 9,
+        "ids": [
+          3,
+          4,
+          6,
+          2,
+          1,
+          0,
+          5,
+          7
+        ],
+        "mse": 7.349329805223634e-05,
+        "hold": 9.445098846152498e-05
+      },
+      {
+        "task": "screw_driver",
+        "episode": 4,
+        "learn": true,
+        "windows": 390,
+        "entries": 10,
+        "ids": [
+          3,
+          6,
+          2,
+          8,
+          4,
+          1,
+          0,
+          5
+        ],
+        "mse": 9.077723794743708e-05,
+        "hold": 0.00012082837041164473
+      },
+      {
+        "task": "screw_driver",
+        "episode": 0,
+        "learn": true,
+        "windows": 390,
+        "entries": 11,
+        "ids": [
+          9,
+          2,
+          3,
+          6,
+          8,
+          4,
+          1,
+          0
+        ],
+        "mse": 7.996781845106869e-05,
+        "hold": 0.00011296346440875056
+      },
+      {
+        "task": "screw_driver",
+        "episode": 11,
+        "learn": true,
+        "windows": 390,
+        "entries": 12,
+        "ids": [
+          2,
+          8,
+          3,
+          9,
+          10,
+          6,
+          4,
+          1
+        ],
+        "mse": 5.915497818268266e-05,
+        "hold": 0.0001002027860621487
+      },
+      {
+        "task": "towel",
+        "episode": 7,
+        "learn": true,
+        "windows": 390,
+        "entries": 13,
+        "ids": [
+          0,
+          1,
+          4,
+          8,
+          11,
+          2,
+          6,
+          3
+        ],
+        "mse": 0.0002365843905839317,
+        "hold": 0.00012494430650665305
+      },
+      {
+        "task": "towel",
+        "episode": 8,
+        "learn": true,
+        "windows": 390,
+        "entries": 14,
+        "ids": [
+          12,
+          0,
+          1,
+          5,
+          7,
+          4,
+          8,
+          11
+        ],
+        "mse": 0.00012781619884001138,
+        "hold": 0.00018967035587577754
+      },
+      {
+        "task": "screw_driver",
+        "episode": 2,
+        "learn": true,
+        "windows": 390,
+        "entries": 15,
+        "ids": [
+          4,
+          8,
+          6,
+          3,
+          11,
+          2,
+          9,
+          10
+        ],
+        "mse": 4.086931784350666e-05,
+        "hold": 6.761208055153483e-05
+      },
+      {
+        "task": "screw_driver",
+        "episode": 9,
+        "learn": true,
+        "windows": 390,
+        "entries": 16,
+        "ids": [
+          2,
+          11,
+          10,
+          9,
+          3,
+          8,
+          6,
+          4
+        ],
+        "mse": 5.0660925107925614e-05,
+        "hold": 0.00010110495278245199
+      },
+      {
+        "task": "towel",
+        "episode": 6,
+        "learn": true,
+        "windows": 390,
+        "entries": 17,
+        "ids": [
+          1,
+          0,
+          5,
+          7,
+          13,
+          12,
+          14,
+          8
+        ],
+        "mse": 0.00011835560900761689,
+        "hold": 0.00014906658238685185
+      },
+      {
+        "task": "towel",
+        "episode": 2,
+        "learn": true,
+        "windows": 390,
+        "entries": 18,
+        "ids": [
+          13,
+          12,
+          0,
+          5,
+          14,
+          4,
+          8,
+          11
+        ],
+        "mse": 0.0003214738287121026,
+        "hold": 0.00029386386627313965
+      },
+      {
+        "task": "towel",
+        "episode": 0,
+        "learn": true,
+        "windows": 390,
+        "entries": 19,
+        "ids": [
+          17,
+          13,
+          0,
+          12,
+          5,
+          7,
+          4,
+          8
+        ],
+        "mse": 0.00028379184270232825,
+        "hold": 0.0003381123027463419
+      },
+      {
+        "task": "screw_driver",
+        "episode": 1,
+        "learn": true,
+        "windows": 390,
+        "entries": 20,
+        "ids": [
+          6,
+          3,
+          4,
+          9,
+          8,
+          14,
+          10,
+          11
+        ],
+        "mse": 6.051527922418067e-05,
+        "hold": 0.00011071537397600794
+      },
+      {
+        "task": "towel",
+        "episode": 9,
+        "learn": true,
+        "windows": 390,
+        "entries": 21,
+        "ids": [
+          13,
+          12,
+          0,
+          1,
+          16,
+          17,
+          5,
+          18
+        ],
+        "mse": 0.00010260528984727026,
+        "hold": 0.00015530180866199638
+      },
+      {
+        "task": "screw_driver",
+        "episode": 5,
+        "learn": true,
+        "windows": 390,
+        "entries": 22,
+        "ids": [
+          9,
+          3,
+          6,
+          10,
+          19,
+          15,
+          11,
+          2
+        ],
+        "mse": 5.199936367000514e-05,
+        "hold": 0.00010233659132443259
+      },
+      {
+        "task": "towel",
+        "episode": 1,
+        "learn": true,
+        "windows": 390,
+        "entries": 23,
+        "ids": [
+          18,
+          5,
+          0,
+          17,
+          7,
+          13,
+          12,
+          20
+        ],
+        "mse": 0.00016533078089968814,
+        "hold": 0.00024068466669560014
+      },
+      {
+        "task": "towel",
+        "episode": 10,
+        "learn": true,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          1,
+          20,
+          16,
+          13,
+          0,
+          12,
+          5,
+          17
+        ],
+        "mse": 0.00010554733600512663,
+        "hold": 0.0001586332501488586
+      },
+      {
+        "task": "screw_driver",
+        "episode": 12,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          21,
+          9,
+          10,
+          3,
+          15,
+          6,
+          19,
+          11
+        ],
+        "mse": 6.349815270776175e-05,
+        "hold": 0.00012314648419887487
+      },
+      {
+        "task": "towel",
+        "episode": 22,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          16,
+          1,
+          23,
+          0,
+          5,
+          20,
+          7,
+          13
+        ],
+        "mse": 0.00010030468194740007,
+        "hold": 0.00014169487289708083
+      },
+      {
+        "task": "screw_driver",
+        "episode": 22,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          11,
+          2,
+          15,
+          8,
+          21,
+          3,
+          9,
+          10
+        ],
+        "mse": 6.385790052887826e-05,
+        "hold": 8.363114272430988e-05
+      },
+      {
+        "task": "screw_driver",
+        "episode": 21,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          14,
+          4,
+          8,
+          6,
+          19,
+          3,
+          11,
+          9
+        ],
+        "mse": 6.690971508286259e-05,
+        "hold": 9.635352428607085e-05
+      },
+      {
+        "task": "towel",
+        "episode": 12,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          5,
+          7,
+          22,
+          0,
+          18,
+          16,
+          13,
+          17
+        ],
+        "mse": 0.00012495785491383293,
+        "hold": 0.0001559912024688407
+      },
+      {
+        "task": "screw_driver",
+        "episode": 16,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          4,
+          6,
+          19,
+          3,
+          9,
+          8,
+          14,
+          21
+        ],
+        "mse": 6.486204023382882e-05,
+        "hold": 0.0001278899444890834
+      },
+      {
+        "task": "towel",
+        "episode": 14,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          20,
+          23,
+          13,
+          1,
+          12,
+          0,
+          16,
+          17
+        ],
+        "mse": 0.00010915201484530398,
+        "hold": 0.00019589279360906044
+      },
+      {
+        "task": "screw_driver",
+        "episode": 19,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          11,
+          8,
+          15,
+          3,
+          2,
+          21,
+          9,
+          6
+        ],
+        "mse": 5.7675483437573894e-05,
+        "hold": 0.00010819233101224726
+      },
+      {
+        "task": "screw_driver",
+        "episode": 18,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          15,
+          11,
+          21,
+          2,
+          9,
+          10,
+          3,
+          8
+        ],
+        "mse": 6.140631516181777e-05,
+        "hold": 0.00010799943834915078
+      },
+      {
+        "task": "screw_driver",
+        "episode": 14,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          6,
+          19,
+          4,
+          3,
+          9,
+          14,
+          21,
+          8
+        ],
+        "mse": 9.231043232243894e-05,
+        "hold": 0.0001518052836160905
+      },
+      {
+        "task": "towel",
+        "episode": 20,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          1,
+          16,
+          23,
+          20,
+          0,
+          5,
+          13,
+          7
+        ],
+        "mse": 0.00015965521542521911,
+        "hold": 0.00022758304156639717
+      },
+      {
+        "task": "towel",
+        "episode": 13,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          1,
+          23,
+          16,
+          20,
+          13,
+          0,
+          14,
+          2
+        ],
+        "mse": 0.00011380706850172505,
+        "hold": 0.0001091777545219328
+      },
+      {
+        "task": "screw_driver",
+        "episode": 15,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          6,
+          19,
+          4,
+          3,
+          9,
+          14,
+          21,
+          8
+        ],
+        "mse": 7.623404271532127e-05,
+        "hold": 0.00013057216876748357
+      },
+      {
+        "task": "towel",
+        "episode": 16,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          12,
+          20,
+          13,
+          23,
+          17,
+          1,
+          0,
+          16
+        ],
+        "mse": 0.00013943598318956634,
+        "hold": 0.00019896840879691269
+      },
+      {
+        "task": "screw_driver",
+        "episode": 23,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          4,
+          19,
+          6,
+          14,
+          3,
+          8,
+          9,
+          21
+        ],
+        "mse": 6.214462781998974e-05,
+        "hold": 0.00011851993704745114
+      },
+      {
+        "task": "screw_driver",
+        "episode": 20,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          11,
+          8,
+          2,
+          3,
+          15,
+          6,
+          21,
+          9
+        ],
+        "mse": 4.897706757052218e-05,
+        "hold": 8.353749437379139e-05
+      },
+      {
+        "task": "towel",
+        "episode": 18,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          12,
+          13,
+          20,
+          17,
+          23,
+          0,
+          1,
+          16
+        ],
+        "mse": 0.00010064317686589199,
+        "hold": 0.0001818611181618006
+      },
+      {
+        "task": "screw_driver",
+        "episode": 13,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          2,
+          11,
+          15,
+          8,
+          21,
+          3,
+          10,
+          9
+        ],
+        "mse": 5.119431135760166e-05,
+        "hold": 8.133544339883275e-05
+      },
+      {
+        "task": "towel",
+        "episode": 17,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          12,
+          13,
+          17,
+          20,
+          0,
+          23,
+          18,
+          22
+        ],
+        "mse": 0.00014407068624611678,
+        "hold": 0.0002286032525551264
+      },
+      {
+        "task": "towel",
+        "episode": 15,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          20,
+          23,
+          12,
+          13,
+          1,
+          0,
+          16,
+          17
+        ],
+        "mse": 0.0001427969182551465,
+        "hold": 0.00024604070150403053
+      },
+      {
+        "task": "towel",
+        "episode": 23,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          5,
+          7,
+          0,
+          16,
+          22,
+          1,
+          23,
+          13
+        ],
+        "mse": 9.912878476564144e-05,
+        "hold": 0.00014081680139083264
+      },
+      {
+        "task": "towel",
+        "episode": 21,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          1,
+          16,
+          23,
+          20,
+          5,
+          0,
+          7,
+          13
+        ],
+        "mse": 0.00013187230551619343,
+        "hold": 0.00013797804373104125
+      },
+      {
+        "task": "screw_driver",
+        "episode": 17,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          21,
+          10,
+          9,
+          15,
+          3,
+          11,
+          2,
+          6
+        ],
+        "mse": 5.727050437429823e-05,
+        "hold": 0.00010726618995107189
+      },
+      {
+        "task": "towel",
+        "episode": 19,
+        "learn": false,
+        "windows": 390,
+        "entries": 24,
+        "ids": [
+          23,
+          20,
+          13,
+          1,
+          0,
+          16,
+          12,
+          5
+        ],
+        "mse": 9.209937138232597e-05,
+        "hold": 0.00016161125561649762
+      }
+    ]
+  }
+]

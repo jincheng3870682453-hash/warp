@@ -1,0 +1,31 @@
+{
+  "sha": {
+    "deadline.py": "6ac7691a173c2c200faa7c54929e7cfdc112859967230f8bc1ee099398888e78",
+    "guarded.py": "47419d282f72d60904b480fdad93d31d314e07ee6a812acc068272e915ae6348",
+    "fresh.py": "8bcb3790fec836aa73b2bcff73d777dfc9505dcda5ff5d7c3d01cdc3502318f2",
+    "fresh_sources.json": "876916e05150357d84009782c15129477af809aaa0f99e3efb9fb2cddf0541a5",
+    "fresh_screw_driver.npz": "0d6e84059fe88833e3db20dca8dc4ca39d2b28afea4d9b4a2d64ecb78a60baf7",
+    "fresh_towel.npz": "6d9f3fd15dc9e433bf69253f1c54978855ac2092f087fe65d57f8fbf3bf8e489",
+    "replication_lock.json": "3615f08a395e03a3d57c1c95fad1b87fe0c9b547c39fcb0f4d9e16194405dcc2"
+  },
+  "units": "50 Hz; lead times are deadlines for the latest available image, not measured hardware latency",
+  "train": "same 24 episodes as replication training, 0..11 per task, no updates to the train bank in evaluation",
+  "evaluate": "new 24 episodes, 24..35 per task. All comparisons share target frames j=10..399",
+  "keys": "j-h-2, j-h-1, j-h; task labels excluded; same selected K episodes at every horizon",
+  "fit": "per-horizon residual head on fixed keys, alpha .001; same training target indices for every h",
+  "baseline": "teacher representation of j-h. Hold comparison isolates information freshness without any training.",
+  "guard": "secondary: use past in-episode matured residuals to mix hold and raw head, 8 matured warmup",
+  "primary": "h1 vs h8, separately for hold and frozen predictions. Secondary: matched-lead head vs hold, delayed feedback.",
+  "intervals": "paired bootstrap within two tasks with 10000 resamples, fixed three seeds",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "horizons": [
+    1,
+    2,
+    4,
+    8
+  ]
+}

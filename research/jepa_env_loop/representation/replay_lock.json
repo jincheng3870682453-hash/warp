@@ -1,0 +1,26 @@
+{
+  "prior": "00205642322f95a7f16407a8fbe787514b28c0fb02cfa3acb2990ca3dbdd5096",
+  "files": {
+    "rehearse.py": "eaaa183e594f26fbea70726c8d9da13054faa17b890df73d92dfb45e06978f63",
+    "repeat_sources.json": "3da588e4a17a652de980fa2443345c07a14d2c6d58e8f709b8fc320a491f07e8",
+    "repeat_screw_driver.npz": "7fe0d61d1529e065ff8670af51a7820e9bc757fe432b7a8c299cecb79c8c6ef5",
+    "repeat_towel.npz": "32c6b274aea24c47ba0f8d2bd9b90acc097202702ee64010b12f6b589d8147d3",
+    "benchmark.py": "8a915e126df8fcb3f56dda8ce6aaba9ad9f9d5cf3393a3429ebb5f4c70e5f1f8",
+    "diagnostics.json": "53a6bd402c4656163a6283fe590b23450788ec64db8f7692156ad8dc21d63a2f"
+  },
+  "sources": {
+    "research/jepa_env_loop/fresh_sources.json": "876916e05150357d84009782c15129477af809aaa0f99e3efb9fb2cddf0541a5",
+    "research/jepa_env_loop/fresh.py": "8bcb3790fec836aa73b2bcff73d777dfc9505dcda5ff5d7c3d01cdc3502318f2",
+    "research/jepa_env_loop/extra.py": "22812f59f6903f9ecb65bf9d2a90aeffc4cd3710c8651206430535ad346c4a47",
+    "research/jepa_env_loop/fresh_screw_driver.npz": "0d6e84059fe88833e3db20dca8dc4ca39d2b28afea4d9b4a2d64ecb78a60baf7",
+    "research/jepa_env_loop/fresh_towel.npz": "6d9f3fd15dc9e433bf69253f1c54978855ac2092f087fe65d57f8fbf3bf8e489",
+    "research/jepa_env_loop/extra_sources.json": "3306a71f7d3e67ba17546874c175af8abaa75eb9ad0fd793090f80dcaadbdf3e"
+  },
+  "replay": "keep first four 400-frame clips; cycle one per round from round 31 onwards",
+  "train": "first pass all 1090 windows; second pass 700 current plus 390 old; same 24 steps",
+  "retention": "exploratory on existing cups 36..49 and coffee 16..23; last 2 probe clips per task validate",
+  "external": "unseen IDs 36..49 from both public tasks, first 400 frames; fit on source calibration only",
+  "primary": "independently confirm real vs base, shift and hold: all pooled lower CI >0 and both tasks vs base positive",
+  "candidate": "old-task improvement vs no replay, plus at most 0.5% degradation in coffee and external by lower paired CI; exploratory, not deployment",
+  "metrics": "paired bootstrap within task, 10000 draws, seed means per episode"
+}

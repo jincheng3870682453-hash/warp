@@ -1,0 +1,44 @@
+{
+  "source_sha256": {
+    "mjepa/core.py": "6d8871240293907e9566ec6462b6f0d8b1da1589113e2bba8361f379b87f86c1",
+    "research/jepa_turn_h8/candidate.py": "0791cde8efe4f4a2d51913e39f680b8518e370f6cf97e8dc6de5b1af5bac57d7",
+    "results/solve_v2/wide_s0.pt": "0b159beded3ea34a0d8c74717531763fda5ee4ce90c4e2313d03ddfdfcfb169e",
+    "results/solve_v2/wide_s1.pt": "380a739d0e10b2480559ff1f92d27242735470eaf3986cb74e1c77bc8d722f87",
+    "results/solve_v2/wide_s2.pt": "088d239e3b644558d85fd16d9b98ce9f629628c385508650db4842ea96814d87",
+    "research/jepa_env_loop/loop.py": "5713f014744778152c50a2ac8a951013f1ca05eeffa27deba2a1781eb7859559",
+    "research/jepa_env_loop/data.py": "adfbf89bf1d0cc4a88e9df9897ff8c04dda1e16522a98481054e2cc2714b5232",
+    "research/jepa_env_loop/experiment.py": "a06a5265bc0d4831b9fae4526bb349a6475248980d5c9f19be62a857d872f934",
+    "research/jepa_env_loop/score.py": "b8e774fa503c768fd2868e61d60dcca0395a5f1b7e7b80429e325a866345de90",
+    "research/jepa_env_loop/sources.json": "d839c7b1e6471bb239fe064427cec6a9a1c9e8035a4aa84352947c6ad66065a2",
+    "research/jepa_env_loop/cups_open.npz": "440137c4a649eb7d9b3158950f372f651a606373faa1c56a9e129e97fc0b007d",
+    "research/jepa_env_loop/coffee.npz": "57d03d7f33f47ffd8f63c69a7d529ed7298eb98b1f30f7abb1240deb8d9a965b"
+  },
+  "models": [
+    "0b159beded3ea34a0d8c74717531763fda5ee4ce90c4e2313d03ddfdfcfb169e",
+    "380a739d0e10b2480559ff1f92d27242735470eaf3986cb74e1c77bc8d722f87",
+    "088d239e3b644558d85fd16d9b98ce9f629628c385508650db4842ea96814d87"
+  ],
+  "horizon": 8,
+  "train_stop_exclusive": {
+    "cups_open": 30,
+    "coffee": 12
+  },
+  "seed_ids": [
+    0,
+    1,
+    2
+  ],
+  "grid": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "split": "whole episodes, zero-based; use only training rounds to select penalty",
+  "endpoint": "MSE in frozen target encoder vs target(t+8), first average seeds per episode",
+  "control": "teacher persistence; matched current-only; wrong-time residual; original model",
+  "primary": "trained A on new A and trained AB on new B vs hold; both must improve",
+  "secondary": "A -> B transfer, AB -> A retention, B-only and prefix recognition",
+  "temporal": "past-only student keys; delayed update at end, no update in evaluation",
+  "intervals": "10000 paired episode bootstrap resamples with replacement; exploratory, not splits"
+}

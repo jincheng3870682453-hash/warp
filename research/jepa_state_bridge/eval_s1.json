@@ -1,0 +1,56 @@
+{
+  "index": 1,
+  "lock": "d8a9b40773d451c38a64b50e9f8528909550ab4a777f743664204072d8e46dfc",
+  "tasks": {
+    "carry": {
+      "pixel_checked_pairs": 1024,
+      "paired_order": "A block then B block",
+      "latest_identical": 3,
+      "blank": false,
+      "steps": [
+        4
+      ]
+    },
+    "blind": {
+      "pixel_checked_pairs": 1024,
+      "paired_order": "A block then B block",
+      "latest_identical": 3,
+      "blank": true,
+      "steps": [
+        4,
+        7,
+        11
+      ]
+    },
+    "long": {
+      "pixel_checked_pairs": 1024,
+      "paired_order": "A block then B block",
+      "latest_identical": 5,
+      "blank": false,
+      "steps": [
+        4
+      ]
+    },
+    "reverse": {
+      "pixel_checked_pairs": 1024,
+      "paired_order": "A block then B block",
+      "latest_identical": 3,
+      "blank": true,
+      "steps": [
+        7
+      ]
+    }
+  },
+  "rows_sha256": "fb96a022a64f7b1b1194b9874343951e9f0e002fc4966222fe1d3ca2ff5adf79",
+  "columns": [
+    "match",
+    "choice",
+    "mse",
+    "centroid_mse",
+    "delta_error",
+    "delta_energy",
+    "identical_prediction"
+  ],
+  "paired_swap": "exact; checked with torch.equal before scoring",
+  "rows": 135
+}

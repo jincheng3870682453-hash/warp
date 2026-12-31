@@ -1,0 +1,478 @@
+{
+  "cups_open": {
+    "name": "cups_open",
+    "repo": "lerobot/aloha_static_cups_open",
+    "revision": "fc9f40db2aba836a3005f7908652b85aa2a2c6e1",
+    "length": 400,
+    "count": 50,
+    "fps": 50,
+    "task": [
+      "Pick up the plastic cup and open its lid."
+    ],
+    "camera": "observation.images.cam_high",
+    "files": [
+      {
+        "episode": 0,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000000.mp4",
+        "bytes": 2846107,
+        "sha256": "4f2bb2a075e9f27bebca01e00927d3f86ae4573e6ed89a2e7f711069f8b08aec"
+      },
+      {
+        "episode": 1,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000001.mp4",
+        "bytes": 2845397,
+        "sha256": "8eeff3c8e28e01d514c0be43a2bb68644491dae7a2ff87910063114746516859"
+      },
+      {
+        "episode": 2,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000002.mp4",
+        "bytes": 2870384,
+        "sha256": "602a144fe3b1bba5c8b0df098607be1a814b6efda86e723d937966da22eb47da"
+      },
+      {
+        "episode": 3,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000003.mp4",
+        "bytes": 2863066,
+        "sha256": "ffb0b8227621c66df3a1d1a38c670e5f5eebda51385a3fbc12ae863784550051"
+      },
+      {
+        "episode": 4,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000004.mp4",
+        "bytes": 2920534,
+        "sha256": "5f01f95d42f8a935fbfe94d1823321eb9d014b703253fcccb35ea63f4f763dea"
+      },
+      {
+        "episode": 5,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000005.mp4",
+        "bytes": 2866460,
+        "sha256": "3edb9225370a4393f71547becff9248473936e5b7c7115b7e341c942ffd9a693"
+      },
+      {
+        "episode": 6,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000006.mp4",
+        "bytes": 2874536,
+        "sha256": "c2fa0e91bb266f5256b1c92758b8a16c673985368c221f5fc464c8c438012d14"
+      },
+      {
+        "episode": 7,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000007.mp4",
+        "bytes": 2851809,
+        "sha256": "4baa4c3603ff0bcb7987fb8459219d9c1f69893eed8ce38d604b5cd2af394823"
+      },
+      {
+        "episode": 8,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000008.mp4",
+        "bytes": 2832371,
+        "sha256": "5d889dd6addefb36be22d6407ab0e3e89bde590b4fda8088993f7ce1fe2bd107"
+      },
+      {
+        "episode": 9,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000009.mp4",
+        "bytes": 2880536,
+        "sha256": "0d9ad02f21955eb108c57ddf2ff1979fc6c1778d107a5a28985abedfd58d5646"
+      },
+      {
+        "episode": 10,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000010.mp4",
+        "bytes": 2886093,
+        "sha256": "99cff99d32ab3fa7d2c6ecb2811da3c068f4869bd5722d18d55226d49db4c85d"
+      },
+      {
+        "episode": 11,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000011.mp4",
+        "bytes": 2851763,
+        "sha256": "8bcd19908a57092690a0d30453547e948f9c778f5bda2e5abcd7d126a9afd6fb"
+      },
+      {
+        "episode": 12,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000012.mp4",
+        "bytes": 2858547,
+        "sha256": "4c3528fe89573dca60897282a6ff078eaf7b32336a3dadc99b907fb599d3375b"
+      },
+      {
+        "episode": 13,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000013.mp4",
+        "bytes": 2913606,
+        "sha256": "e7540e79d3acb243667af5b95a0d8064feb64d2f37a291b18903a68f58327f37"
+      },
+      {
+        "episode": 14,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000014.mp4",
+        "bytes": 2860133,
+        "sha256": "dfca908b2fd5b726174c379849b5d6f7bd8d73110214de81152b5a93fce4b5de"
+      },
+      {
+        "episode": 15,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000015.mp4",
+        "bytes": 2858409,
+        "sha256": "8bbcedb0137d05024043396a312e47fadaad607b15e9f47540c76fef01dadf62"
+      },
+      {
+        "episode": 16,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000016.mp4",
+        "bytes": 2886839,
+        "sha256": "4d18f87127afc187de22a72ea513cc09f769a0dbf99111a2b3cb74302b5d9619"
+      },
+      {
+        "episode": 17,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000017.mp4",
+        "bytes": 2881454,
+        "sha256": "aab24ba5030e04bf99238054c6d91ebf95ee5a925d5d1ac19744b54160465725"
+      },
+      {
+        "episode": 18,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000018.mp4",
+        "bytes": 2853472,
+        "sha256": "329e13a5179f4694fa014c51d0c4c629b0faf63e8a82deaf9054fa4d63eefe7c"
+      },
+      {
+        "episode": 19,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000019.mp4",
+        "bytes": 2897566,
+        "sha256": "3ba8e6bd90e8d80d12043cace94869d6055fd0226abe5a7a516ec5a11232dfeb"
+      },
+      {
+        "episode": 20,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000020.mp4",
+        "bytes": 2875962,
+        "sha256": "38af55eef2da2d3dcf6d2903a5a60d4e5373cb20a7e83f7a59965a02aef2fe29"
+      },
+      {
+        "episode": 21,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000021.mp4",
+        "bytes": 2833785,
+        "sha256": "3183cac3e170462f3ad7448becdfc95a526c874b1657af1b7aca9a6501c44eeb"
+      },
+      {
+        "episode": 22,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000022.mp4",
+        "bytes": 2861241,
+        "sha256": "74703e0b8c79320369eb99be165d9b864b819e39af09a57a8f430b643e3ffa4e"
+      },
+      {
+        "episode": 23,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000023.mp4",
+        "bytes": 2873794,
+        "sha256": "b603d7a0c4c3e63d71d9611b71291378cb265956b2e755801161b1a0a8877d19"
+      },
+      {
+        "episode": 24,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000024.mp4",
+        "bytes": 2844461,
+        "sha256": "7b52c0e264d20d261ab2e0d683dc0311d4b9eb5dc7d557d52288c5d4b24e463e"
+      },
+      {
+        "episode": 25,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000025.mp4",
+        "bytes": 2894091,
+        "sha256": "fdb628a2281613e58d27fa8dee5881a05f8f9e8d18ee61cd5d183430f694baa0"
+      },
+      {
+        "episode": 26,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000026.mp4",
+        "bytes": 2902619,
+        "sha256": "6970b9b9fed973987ae6134948cd28bd9796be167c34419f07c9684b6a7ce3e6"
+      },
+      {
+        "episode": 27,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000027.mp4",
+        "bytes": 2869218,
+        "sha256": "f59f74dcc7e2a9b97fdd278aa5e5a713514a5ee91ee3387ab759de71c9bd685c"
+      },
+      {
+        "episode": 28,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000028.mp4",
+        "bytes": 2891086,
+        "sha256": "9a077e814611c5650875cf2d905dba6bc31dbe191819a37e5ec9218bd0af96b2"
+      },
+      {
+        "episode": 29,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000029.mp4",
+        "bytes": 2866703,
+        "sha256": "8798b3e3225ec5be876e8d24333e43f077ccb5fe225e34668530ba9c5fdc5aee"
+      },
+      {
+        "episode": 30,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000030.mp4",
+        "bytes": 2869793,
+        "sha256": "9b65a87156d931c040bef52d2e64df036444e0c515d8490237b7b5b9705cc76a"
+      },
+      {
+        "episode": 31,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000031.mp4",
+        "bytes": 2917587,
+        "sha256": "9c5ad7e07310b6a1857d7c2513bdba18d212b899e7354f3ff0c8a1f4153db0a7"
+      },
+      {
+        "episode": 32,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000032.mp4",
+        "bytes": 2860572,
+        "sha256": "a4cced74ab7d4403ebbe353bfe606cc008d1300df412b757c6ecc1617b9a4f43"
+      },
+      {
+        "episode": 33,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000033.mp4",
+        "bytes": 2898104,
+        "sha256": "9296099ad6c080793e34355c0948ef99fac82533cb9c9eae304d52d5c4641007"
+      },
+      {
+        "episode": 34,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000034.mp4",
+        "bytes": 2908553,
+        "sha256": "75b1d3a5ac9ebe7c432d13c7cd3d345d3649d25559e015b68c517fbe1a6b824f"
+      },
+      {
+        "episode": 35,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000035.mp4",
+        "bytes": 2847795,
+        "sha256": "189f94532fd58fe58ce9567cb062afbc353a6618b6524744c9e3500074e4e7eb"
+      },
+      {
+        "episode": 36,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000036.mp4",
+        "bytes": 2877904,
+        "sha256": "d2004da94546853a896551019f0d6ebae79b376abe93523bf703d924a579a41d"
+      },
+      {
+        "episode": 37,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000037.mp4",
+        "bytes": 2858814,
+        "sha256": "22749b6b0ac61f5b8e8673a1743a8aac3beacf4603949e7ad2147825c6c51f73"
+      },
+      {
+        "episode": 38,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000038.mp4",
+        "bytes": 2919652,
+        "sha256": "eb37772ba8402a1e1a12963e7ccab095e7a347d1839430b3cc88ab71784c03d6"
+      },
+      {
+        "episode": 39,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000039.mp4",
+        "bytes": 2880035,
+        "sha256": "0b2d10f1c4d3e6762db952adc1f9f36b74c878ad4c3be77c3320e8d1dd40b894"
+      },
+      {
+        "episode": 40,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000040.mp4",
+        "bytes": 2878303,
+        "sha256": "98b1f89ec4d296a30682dcc0f249b3cd370fd7b165ab994850a592a87a44d293"
+      },
+      {
+        "episode": 41,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000041.mp4",
+        "bytes": 2877099,
+        "sha256": "8db639f18eebbba7d88509206d756691cd4597e1726650e55bb422f3a080a406"
+      },
+      {
+        "episode": 42,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000042.mp4",
+        "bytes": 2824276,
+        "sha256": "622db2a4d3fc3b38d07bccdcd61e6d0389128b03ec5a4a14e146a00edd619da1"
+      },
+      {
+        "episode": 43,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000043.mp4",
+        "bytes": 2848383,
+        "sha256": "d052d022d888da5558138c1dd1ac6f0beea273d3766a5954f9e7d97e8a4f416b"
+      },
+      {
+        "episode": 44,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000044.mp4",
+        "bytes": 2889328,
+        "sha256": "e657bbd3d7b45e237ebfb91c9b3d70b40f63f845ddbbdf491905a39232a22fab"
+      },
+      {
+        "episode": 45,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000045.mp4",
+        "bytes": 2911245,
+        "sha256": "cb9ada2f4c760d33ac843d5205b913be5635476fbfaf78b5cd801666cf5a7052"
+      },
+      {
+        "episode": 46,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000046.mp4",
+        "bytes": 2893558,
+        "sha256": "aff5de386441f3fe3684cb67f66b0639c35aab8d1c61537e071a3bd54432c98b"
+      },
+      {
+        "episode": 47,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000047.mp4",
+        "bytes": 2910402,
+        "sha256": "f06ad18a2b495874f9cf8c74e31e8b78efb2aaf7c524adf463e9e8baa88e7bd0"
+      },
+      {
+        "episode": 48,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000048.mp4",
+        "bytes": 2842457,
+        "sha256": "6be4691810659e7f30e5ee2ca49dab3f563aaf4d0dc3e7a4f577f45d625dbff0"
+      },
+      {
+        "episode": 49,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/resolve/fc9f40db2aba836a3005f7908652b85aa2a2c6e1/videos/chunk-000/observation.images.cam_high/episode_000049.mp4",
+        "bytes": 2896219,
+        "sha256": "9d4c9a3482ec6dcbc94c4ee9c42739ee63c0d0a53c2d2f0fd1e00d8d44bfdf50"
+      }
+    ],
+    "gray_sha256": "c1371b2c631dd1666b5e8e98752acec00b010c72b95ba390a9d4fd2fa02de238",
+    "archive_sha256": "440137c4a649eb7d9b3158950f372f651a606373faa1c56a9e129e97fc0b007d"
+  },
+  "coffee": {
+    "name": "coffee",
+    "repo": "lerobot/aloha_static_coffee",
+    "revision": "7da22eb685a613a28bcc58aa0bf7d1094578234a",
+    "length": 1100,
+    "count": 24,
+    "fps": 50,
+    "task": [
+      "Place the coffee capsule inside the capsule container, then place the cup onto the center of the cup tray, then push the 'Hot Water' and 'Travel Mug' buttons."
+    ],
+    "camera": "observation.images.cam_high",
+    "files": [
+      {
+        "episode": 0,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000000.mp4",
+        "bytes": 9964446,
+        "sha256": "02bc95dcc0922f5d7d759861e6e5151f4aa068631d5491e82badfc043f68cfd2"
+      },
+      {
+        "episode": 1,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000001.mp4",
+        "bytes": 9842148,
+        "sha256": "20c258c99f463bd2451ab02b782f5f79bad3cba1bab7be7d45de6b43bb4f105e"
+      },
+      {
+        "episode": 2,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000002.mp4",
+        "bytes": 10076093,
+        "sha256": "37d4930f315ac3a19288aa33b7446697be3e8a83cd31879674b40dbb8343d32f"
+      },
+      {
+        "episode": 3,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000003.mp4",
+        "bytes": 10003098,
+        "sha256": "b10ceabf7c90ab2bea281965a2a9699b287e2f84e57dfb734dec07c8bd33ebd0"
+      },
+      {
+        "episode": 4,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000004.mp4",
+        "bytes": 9969665,
+        "sha256": "df615acc2f5b6955e9f5d94dbac3946a8d5e752b9d409981ebf5562ccd2ed5dd"
+      },
+      {
+        "episode": 5,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000005.mp4",
+        "bytes": 10306863,
+        "sha256": "db802ba1036c19d81a3c631ca5eeea67c37b01196e568ba935d1d4b26423e19a"
+      },
+      {
+        "episode": 6,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000006.mp4",
+        "bytes": 9971739,
+        "sha256": "e5229682cc6ee275d13f6010a355c54428d8c9dd07ebb4681c107fc4d92fd91e"
+      },
+      {
+        "episode": 7,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000007.mp4",
+        "bytes": 9959554,
+        "sha256": "cdef316e36fdbb74ca7ed6eeee64ef2bc4c0749e2d2734ed36397c1dbdcf5e9c"
+      },
+      {
+        "episode": 8,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000008.mp4",
+        "bytes": 10065214,
+        "sha256": "d8e4d177c362fbc0dc6656738fc330d0057c8f1df3f7bed9b9f08d5825f9d2b8"
+      },
+      {
+        "episode": 9,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000009.mp4",
+        "bytes": 9959620,
+        "sha256": "e346b22f693a2eb3d56ddc4dac28d1e164f8b415fb09d1701aa3f4caa9ab7279"
+      },
+      {
+        "episode": 10,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000010.mp4",
+        "bytes": 10083381,
+        "sha256": "c9968945037c702e88ba504b7de5a9f5c7090761fbaff6523b1e64537961385c"
+      },
+      {
+        "episode": 11,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000011.mp4",
+        "bytes": 10141858,
+        "sha256": "fa794c716193759ae05d841279bfe1e2fc862d152ca0e2a84ed4575c9ab8e03a"
+      },
+      {
+        "episode": 12,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000012.mp4",
+        "bytes": 10042562,
+        "sha256": "98f6f3f7ad4b3464745e003b170a5630960a297c34260769b64d7d8cdc0a9a61"
+      },
+      {
+        "episode": 13,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000013.mp4",
+        "bytes": 10152840,
+        "sha256": "5c9bddff3f2aa0fc509cfb4bf2cf5e882291929e1323b2b8760aa18f005fe6c9"
+      },
+      {
+        "episode": 14,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000014.mp4",
+        "bytes": 9999670,
+        "sha256": "3657135b3bbc91e447975674a889aa9babb86d947a027113919c0a3829d8f4a0"
+      },
+      {
+        "episode": 15,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000015.mp4",
+        "bytes": 10031927,
+        "sha256": "3363c114ff7eedd27c75974d8eea947427b40eae067d9d432dc8c1355137264a"
+      },
+      {
+        "episode": 16,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000016.mp4",
+        "bytes": 9960798,
+        "sha256": "bc9064a3fd484260e8b22046da6008fe8871f8ed644859c61f9549072f5e3bff"
+      },
+      {
+        "episode": 17,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000017.mp4",
+        "bytes": 10074623,
+        "sha256": "ac4a0d202ce59170090f6c94f64d679b86825ee6f21984dc1449f30f3217d354"
+      },
+      {
+        "episode": 18,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000018.mp4",
+        "bytes": 9918834,
+        "sha256": "d337d1c21b214bfa05523d6742d9474aade39db96d336230f81846a769254fb4"
+      },
+      {
+        "episode": 19,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000019.mp4",
+        "bytes": 9947457,
+        "sha256": "8bbdef74f402d2566aec01b84cf6e1af7ac3387b7731e5e251b05a3fb5ea1293"
+      },
+      {
+        "episode": 20,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000020.mp4",
+        "bytes": 9982514,
+        "sha256": "b1abf62d22a216a2b79e4410fc959676a03da69dcf3fefbb4efe1cc64688425b"
+      },
+      {
+        "episode": 21,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000021.mp4",
+        "bytes": 10185087,
+        "sha256": "9c6061fb01ec214262c378b6595be66fac32b7f40a621a2a32cad82558d937a5"
+      },
+      {
+        "episode": 22,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000022.mp4",
+        "bytes": 10064817,
+        "sha256": "a51b2b68f3c1125cbf90f226b997f95e92fa31da5f722a680b7e269e0daa753c"
+      },
+      {
+        "episode": 23,
+        "url": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/resolve/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000023.mp4",
+        "bytes": 9829210,
+        "sha256": "d21ebc1d8043332a09adb2278f14808fe6b2b8b384746d59620b06c738d1c584"
+      }
+    ],
+    "gray_sha256": "84fd9aa23dc25d5a3cda415dcd5fbbb564f84eb724052eeb46a2b1fc1b2f4bd0",
+    "archive_sha256": "57d03d7f33f47ffd8f63c69a7d529ed7298eb98b1f30f7abb1240deb8d9a965b"
+  }
+}

@@ -1,0 +1,441 @@
+{
+  "episodes": 24,
+  "seed_count": 3,
+  "targets": 9360,
+  "values_checked": 864,
+  "max_relative": 4.6322910818297203e-07,
+  "checks": [
+    {
+      "seed": 0,
+      "task": "screw_driver",
+      "episode": 24,
+      "max_relative": 2.647127310684283e-07
+    },
+    {
+      "seed": 0,
+      "task": "screw_driver",
+      "episode": 25,
+      "max_relative": 2.1277860262625126e-07
+    },
+    {
+      "seed": 0,
+      "task": "screw_driver",
+      "episode": 26,
+      "max_relative": 1.611050959304805e-07
+    },
+    {
+      "seed": 0,
+      "task": "screw_driver",
+      "episode": 27,
+      "max_relative": 2.1417717110949752e-07
+    },
+    {
+      "seed": 0,
+      "task": "screw_driver",
+      "episode": 28,
+      "max_relative": 1.572503038893558e-07
+    },
+    {
+      "seed": 0,
+      "task": "screw_driver",
+      "episode": 29,
+      "max_relative": 2.704918673490653e-07
+    },
+    {
+      "seed": 0,
+      "task": "screw_driver",
+      "episode": 30,
+      "max_relative": 1.74396263541432e-07
+    },
+    {
+      "seed": 0,
+      "task": "screw_driver",
+      "episode": 31,
+      "max_relative": 1.857220213175026e-07
+    },
+    {
+      "seed": 0,
+      "task": "screw_driver",
+      "episode": 32,
+      "max_relative": 1.8024387005155518e-07
+    },
+    {
+      "seed": 0,
+      "task": "screw_driver",
+      "episode": 33,
+      "max_relative": 1.6009633185820604e-07
+    },
+    {
+      "seed": 0,
+      "task": "screw_driver",
+      "episode": 34,
+      "max_relative": 1.8743233010098947e-07
+    },
+    {
+      "seed": 0,
+      "task": "screw_driver",
+      "episode": 35,
+      "max_relative": 4.5029305684174403e-07
+    },
+    {
+      "seed": 0,
+      "task": "towel",
+      "episode": 24,
+      "max_relative": 4.2879976835941136e-07
+    },
+    {
+      "seed": 0,
+      "task": "towel",
+      "episode": 25,
+      "max_relative": 3.9124852557748113e-07
+    },
+    {
+      "seed": 0,
+      "task": "towel",
+      "episode": 26,
+      "max_relative": 1.1443593783688755e-07
+    },
+    {
+      "seed": 0,
+      "task": "towel",
+      "episode": 27,
+      "max_relative": 2.7145901027036956e-07
+    },
+    {
+      "seed": 0,
+      "task": "towel",
+      "episode": 28,
+      "max_relative": 2.5100124911858757e-07
+    },
+    {
+      "seed": 0,
+      "task": "towel",
+      "episode": 29,
+      "max_relative": 9.43947225939823e-08
+    },
+    {
+      "seed": 0,
+      "task": "towel",
+      "episode": 30,
+      "max_relative": 1.3781479002439312e-07
+    },
+    {
+      "seed": 0,
+      "task": "towel",
+      "episode": 31,
+      "max_relative": 1.374817826249597e-07
+    },
+    {
+      "seed": 0,
+      "task": "towel",
+      "episode": 32,
+      "max_relative": 2.501651098496538e-07
+    },
+    {
+      "seed": 0,
+      "task": "towel",
+      "episode": 33,
+      "max_relative": 3.191436013239013e-07
+    },
+    {
+      "seed": 0,
+      "task": "towel",
+      "episode": 34,
+      "max_relative": 2.710656863413874e-07
+    },
+    {
+      "seed": 0,
+      "task": "towel",
+      "episode": 35,
+      "max_relative": 2.8871415924669463e-07
+    },
+    {
+      "seed": 1,
+      "task": "screw_driver",
+      "episode": 24,
+      "max_relative": 2.1338538758186587e-07
+    },
+    {
+      "seed": 1,
+      "task": "screw_driver",
+      "episode": 25,
+      "max_relative": 2.0524752752937303e-07
+    },
+    {
+      "seed": 1,
+      "task": "screw_driver",
+      "episode": 26,
+      "max_relative": 2.1766640967424422e-07
+    },
+    {
+      "seed": 1,
+      "task": "screw_driver",
+      "episode": 27,
+      "max_relative": 4.083053544157167e-07
+    },
+    {
+      "seed": 1,
+      "task": "screw_driver",
+      "episode": 28,
+      "max_relative": 1.0712118014843952e-07
+    },
+    {
+      "seed": 1,
+      "task": "screw_driver",
+      "episode": 29,
+      "max_relative": 2.726971570776726e-07
+    },
+    {
+      "seed": 1,
+      "task": "screw_driver",
+      "episode": 30,
+      "max_relative": 2.2981940905886233e-07
+    },
+    {
+      "seed": 1,
+      "task": "screw_driver",
+      "episode": 31,
+      "max_relative": 1.4808791171105895e-07
+    },
+    {
+      "seed": 1,
+      "task": "screw_driver",
+      "episode": 32,
+      "max_relative": 2.6031692690331454e-07
+    },
+    {
+      "seed": 1,
+      "task": "screw_driver",
+      "episode": 33,
+      "max_relative": 3.0514915749790816e-07
+    },
+    {
+      "seed": 1,
+      "task": "screw_driver",
+      "episode": 34,
+      "max_relative": 2.2726106030379611e-07
+    },
+    {
+      "seed": 1,
+      "task": "screw_driver",
+      "episode": 35,
+      "max_relative": 2.0228592334525786e-07
+    },
+    {
+      "seed": 1,
+      "task": "towel",
+      "episode": 24,
+      "max_relative": 1.2629436563216245e-07
+    },
+    {
+      "seed": 1,
+      "task": "towel",
+      "episode": 25,
+      "max_relative": 1.894418149017696e-07
+    },
+    {
+      "seed": 1,
+      "task": "towel",
+      "episode": 26,
+      "max_relative": 1.1149551881750597e-07
+    },
+    {
+      "seed": 1,
+      "task": "towel",
+      "episode": 27,
+      "max_relative": 3.3282830869119095e-07
+    },
+    {
+      "seed": 1,
+      "task": "towel",
+      "episode": 28,
+      "max_relative": 6.944235919625896e-08
+    },
+    {
+      "seed": 1,
+      "task": "towel",
+      "episode": 29,
+      "max_relative": 1.617024254496613e-07
+    },
+    {
+      "seed": 1,
+      "task": "towel",
+      "episode": 30,
+      "max_relative": 3.2182391107582475e-07
+    },
+    {
+      "seed": 1,
+      "task": "towel",
+      "episode": 31,
+      "max_relative": 2.4666392628436284e-07
+    },
+    {
+      "seed": 1,
+      "task": "towel",
+      "episode": 32,
+      "max_relative": 4.6322910818297203e-07
+    },
+    {
+      "seed": 1,
+      "task": "towel",
+      "episode": 33,
+      "max_relative": 4.49876525143722e-07
+    },
+    {
+      "seed": 1,
+      "task": "towel",
+      "episode": 34,
+      "max_relative": 1.4625100219767262e-07
+    },
+    {
+      "seed": 1,
+      "task": "towel",
+      "episode": 35,
+      "max_relative": 1.8226810616361888e-07
+    },
+    {
+      "seed": 2,
+      "task": "screw_driver",
+      "episode": 24,
+      "max_relative": 1.2432446916399442e-07
+    },
+    {
+      "seed": 2,
+      "task": "screw_driver",
+      "episode": 25,
+      "max_relative": 1.2279353978073004e-07
+    },
+    {
+      "seed": 2,
+      "task": "screw_driver",
+      "episode": 26,
+      "max_relative": 2.0451851945324506e-07
+    },
+    {
+      "seed": 2,
+      "task": "screw_driver",
+      "episode": 27,
+      "max_relative": 8.119219141455858e-08
+    },
+    {
+      "seed": 2,
+      "task": "screw_driver",
+      "episode": 28,
+      "max_relative": 2.830887633198387e-07
+    },
+    {
+      "seed": 2,
+      "task": "screw_driver",
+      "episode": 29,
+      "max_relative": 1.7919181827252828e-07
+    },
+    {
+      "seed": 2,
+      "task": "screw_driver",
+      "episode": 30,
+      "max_relative": 2.5306053386131566e-07
+    },
+    {
+      "seed": 2,
+      "task": "screw_driver",
+      "episode": 31,
+      "max_relative": 2.578059969948754e-07
+    },
+    {
+      "seed": 2,
+      "task": "screw_driver",
+      "episode": 32,
+      "max_relative": 1.0598395117078496e-07
+    },
+    {
+      "seed": 2,
+      "task": "screw_driver",
+      "episode": 33,
+      "max_relative": 3.408473155941394e-07
+    },
+    {
+      "seed": 2,
+      "task": "screw_driver",
+      "episode": 34,
+      "max_relative": 1.7333969082322653e-07
+    },
+    {
+      "seed": 2,
+      "task": "screw_driver",
+      "episode": 35,
+      "max_relative": 2.4708661938710463e-07
+    },
+    {
+      "seed": 2,
+      "task": "towel",
+      "episode": 24,
+      "max_relative": 2.640664035213902e-07
+    },
+    {
+      "seed": 2,
+      "task": "towel",
+      "episode": 25,
+      "max_relative": 2.765675013449709e-07
+    },
+    {
+      "seed": 2,
+      "task": "towel",
+      "episode": 26,
+      "max_relative": 8.928689898546338e-08
+    },
+    {
+      "seed": 2,
+      "task": "towel",
+      "episode": 27,
+      "max_relative": 1.454509060971887e-07
+    },
+    {
+      "seed": 2,
+      "task": "towel",
+      "episode": 28,
+      "max_relative": 1.5833755551142303e-07
+    },
+    {
+      "seed": 2,
+      "task": "towel",
+      "episode": 29,
+      "max_relative": 7.339016216967309e-08
+    },
+    {
+      "seed": 2,
+      "task": "towel",
+      "episode": 30,
+      "max_relative": 9.394755307035041e-08
+    },
+    {
+      "seed": 2,
+      "task": "towel",
+      "episode": 31,
+      "max_relative": 1.3017402933357403e-07
+    },
+    {
+      "seed": 2,
+      "task": "towel",
+      "episode": 32,
+      "max_relative": 3.2083513912262163e-07
+    },
+    {
+      "seed": 2,
+      "task": "towel",
+      "episode": 33,
+      "max_relative": 2.633120567141489e-07
+    },
+    {
+      "seed": 2,
+      "task": "towel",
+      "episode": 34,
+      "max_relative": 1.542831628009722e-07
+    },
+    {
+      "seed": 2,
+      "task": "towel",
+      "episode": 35,
+      "max_relative": 2.002944028411946e-07
+    }
+  ]
+}

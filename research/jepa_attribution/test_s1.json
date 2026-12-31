@@ -1,0 +1,30 @@
+{
+  "source": "5b897a046ee7692a6e3683864ed8f7dae1a27fe2c28a65c74ab321802cc37736",
+  "rows": "761e7343793cef9c3e52ec40d880c35d9c9e1362ea94c0f80ff32f90922eaa25",
+  "fields": [
+    "overall",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "D_late",
+    "E_late",
+    "first_delay",
+    "return_delay",
+    "id0",
+    "id1",
+    "B_id",
+    "C_id",
+    "D_id",
+    "B_tail",
+    "C_tail",
+    "cutoff",
+    "fresh_delay"
+  ],
+  "base_count": 1024,
+  "identical_shocks": 1024,
+  "sensor_rmse": 0.010832615285211733,
+  "cutoffs": "identical BCD at shock; E/F before second event; all targets strictly after prediction"
+}

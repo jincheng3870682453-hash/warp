@@ -1,0 +1,21 @@
+{
+  "new_pairs": 1024,
+  "seeds": {
+    "carry": 671550,
+    "blind": 671551
+  },
+  "fit_seeds": [
+    393101,
+    393102
+  ],
+  "method": "All compare k4 from last observation. Unfit uses initialized state transitions with same calibrated static readout. Direct ridge sees full concatenated history from same unpaired training sequences, fits k4 only.",
+  "reconstruction": "Analytically expand shared linear transitions for each particular history length. No paired data for any fit.",
+  "code": "a323ef68cf07e737ff6d8d30a71f8a70f0464b310a17b48b1cac0b4614093126",
+  "parent": "0431f481c82c75a818407173058adfcab39bdce8b33832c13d5359aca3eebab8",
+  "adapters": [
+    "c1a7b7fc6329100335192404dab874526d44736aae094022aba5849b2dbaa50c",
+    "4a07dc00706d92a56f2d4eb52fe436a4fa82b96a078f1a645c885e52c73fa45c",
+    "0a823f68e3897ea7a4c32e9da2674ce9f3177b964684fa23678e763d5bdd3227"
+  ],
+  "outcome": "descriptive comparisons; report pair match, single choice, paired MSE gains with 10000 bootstrap resamples; checkpoints averaged within pair"
+}

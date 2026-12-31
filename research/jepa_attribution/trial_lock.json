@@ -1,0 +1,48 @@
+{
+  "original": "5b897a046ee7692a6e3683864ed8f7dae1a27fe2c28a65c74ab321802cc37736",
+  "first_run": "0b8461b398013824084f03e0324cd76c06157a0062b5dd02d6fdb9f0e9efac15",
+  "diagnostic": "f3ef390a18515649d028cdd66583f0b562876b1462a70d7051b755f09438d81d",
+  "code": {
+    "trial.py": "5f32ea007eefec4bfec7305f690e23dc3410b24f31e6614d28d94455b6124ecb",
+    "limits.py": "427bf3dd75e2c5c34e993ba643ef0b4322ec41f8aaac100f5f154d3e8de0d516",
+    "reproduce.py": "032a17f52f0c8e085e7fe82c743e768edbd6dc0e5cf533c18de16a0980694f41",
+    "anchor.py": "e2cdf21be954ef2e274bae97e9e39d466e682a079eac956f6f16890546bfce43",
+    "audit.py": "32762f496080f3f55e229cafffb72eff4df26296e94310673c7187a5e3b3e539"
+  },
+  "inputs": {
+    "error_s0.pt": "3e1bcad3cb6542832bcabb8be461fbe12a867c5050ecd13e7f2300f354033a1c",
+    "train_s0.json": "a8576a5632428434f23ce49326feaab30ac4f8bf974f3788782bfdfb2ca30253",
+    "error_s1.pt": "0afbc6b65b1fd1133ef49f053c8befb0b774322227f43e02f0522aeb0260db26",
+    "train_s1.json": "7ddd3296612dab0650347e79bee385597f7cb4e6bee4f2b434d8ac36e092976c",
+    "error_s2.pt": "ecb4f737b9dc79bdf721b7cb7fb6103f8a1c5d700a245505f82f9fa7cd1856cb",
+    "train_s2.json": "e0040be1dd75b6b4033e0f1c7f2925e97a9c2003072a7aa3eb38758c2cf10689"
+  },
+  "chosen_after": "Prior test and shift seen; probe seed 82173, 256 bases, both regimes, s0, including clean metrics. No retraining.",
+  "change": "Replace rolling dictionary with a single first-window angular fit; causal suffix-based retrieval on erased net. No ground truth, arm or timestamp as model input. Stable warm-up assumed.",
+  "config": {
+    "cut": 0.2,
+    "blend": 0.42,
+    "steady": 0.07,
+    "departure": 0.55,
+    "disagreement": 0.5
+  },
+  "seeds": {
+    "test": 965071,
+    "shift": 965089
+  },
+  "paired_seeds": {
+    "test": 965121,
+    "shift": 965137
+  },
+  "bases": 1024,
+  "pairs": 512,
+  "models": [
+    0,
+    1,
+    2
+  ],
+  "primary": "Repeat all original gates on both fresh splits; erased = same net without register. Also require 95% lower overall gain >0 against periodic refresh and original rolling net on each split.",
+  "paired": "Require paired lower bounds >0 for both delay and MSE savings vs exchanged prefix AND vs erased, on both splits at both 12..17 and 40. Same recent and future observations, all four combinations of initial and final angles. One row per base, mean both futures and three models before 10000 bootstrap draws.",
+  "descriptive": "F delay, censor rates, id1 comparisons, no-departure and no-brake controls; no additional claims.",
+  "scope": "New synthetic bases, NOT a new physical law. Uses engineered angular prior and episode reset; learned visual readout fixed. No evidence of self-assigned causes, consolidation or unlimited memory."
+}

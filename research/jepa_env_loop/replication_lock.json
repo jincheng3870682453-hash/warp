@@ -1,0 +1,232 @@
+{
+  "sha": {
+    "extra.py": "22812f59f6903f9ecb65bf9d2a90aeffc4cd3710c8651206430535ad346c4a47",
+    "extra_sources.json": "3306a71f7d3e67ba17546874c175af8abaa75eb9ad0fd793090f80dcaadbdf3e",
+    "bank.py": "c6afe0dd6da0a65c35368cd331f4bdd858d6329ce3f56957291a1024dd0f63ea",
+    "replicate.py": "2b446897f6c906edae16672c351d61d72ea1a7c9cbd9939ba9cbabfee550211c",
+    "protocol.json": "bb542f9243e0194c99c0b7bd10a8cd6fec8471648d786f67d7399b36f56c10cc",
+    "screw_driver.npz": "8f6563d7654ac24d552ddf37d45496cba16a10b55afbd0404255c53e201dc04b",
+    "towel.npz": "60e44895b26f7500b76de254fe92c3356a6694155971c5da5eb8fda4203ccf9c",
+    "screw_driver.json": "8b5e0aac4ca308c13938a7adab9c13c07be9578ceecc4b710bf48270a2575719",
+    "towel.json": "5c050c6c5d2da347dddc44c899479646f2203643353c2ff1e0c3320f1aea4e45"
+  },
+  "split": "first 12 train per task; next 12 frozen. Each episode cropped to first 400 frames",
+  "input": "joint random presentation, labels for splitting and scoring only",
+  "selection": "mean of first 3 encoded frames nearest K previous episodes by Euclidean distance",
+  "primary": "neighbor vs all-pooled MSE on 24 frozen episodes; negative gain means routing failed",
+  "secondary": [
+    "hold",
+    "pooled",
+    "recent",
+    "clock",
+    "speed",
+    "unconditional"
+  ],
+  "K": 8,
+  "alpha": 0.001,
+  "base_seeds": [
+    0,
+    1,
+    2
+  ],
+  "h": 8,
+  "resampling": "10k paired bootstrap episode resamples stratified within tasks",
+  "ordering": [
+    [
+      [
+        "towel",
+        3
+      ],
+      [
+        "towel",
+        11
+      ],
+      [
+        "screw_driver",
+        3
+      ],
+      [
+        "screw_driver",
+        7
+      ],
+      [
+        "screw_driver",
+        8
+      ],
+      [
+        "towel",
+        4
+      ],
+      [
+        "screw_driver",
+        6
+      ],
+      [
+        "towel",
+        5
+      ],
+      [
+        "screw_driver",
+        10
+      ],
+      [
+        "screw_driver",
+        4
+      ],
+      [
+        "screw_driver",
+        0
+      ],
+      [
+        "screw_driver",
+        11
+      ],
+      [
+        "towel",
+        7
+      ],
+      [
+        "towel",
+        8
+      ],
+      [
+        "screw_driver",
+        2
+      ],
+      [
+        "screw_driver",
+        9
+      ],
+      [
+        "towel",
+        6
+      ],
+      [
+        "towel",
+        2
+      ],
+      [
+        "towel",
+        0
+      ],
+      [
+        "screw_driver",
+        1
+      ],
+      [
+        "towel",
+        9
+      ],
+      [
+        "screw_driver",
+        5
+      ],
+      [
+        "towel",
+        1
+      ],
+      [
+        "towel",
+        10
+      ]
+    ],
+    [
+      [
+        "screw_driver",
+        12
+      ],
+      [
+        "towel",
+        22
+      ],
+      [
+        "screw_driver",
+        22
+      ],
+      [
+        "screw_driver",
+        21
+      ],
+      [
+        "towel",
+        12
+      ],
+      [
+        "screw_driver",
+        16
+      ],
+      [
+        "towel",
+        14
+      ],
+      [
+        "screw_driver",
+        19
+      ],
+      [
+        "screw_driver",
+        18
+      ],
+      [
+        "screw_driver",
+        14
+      ],
+      [
+        "towel",
+        20
+      ],
+      [
+        "towel",
+        13
+      ],
+      [
+        "screw_driver",
+        15
+      ],
+      [
+        "towel",
+        16
+      ],
+      [
+        "screw_driver",
+        23
+      ],
+      [
+        "screw_driver",
+        20
+      ],
+      [
+        "towel",
+        18
+      ],
+      [
+        "screw_driver",
+        13
+      ],
+      [
+        "towel",
+        17
+      ],
+      [
+        "towel",
+        15
+      ],
+      [
+        "towel",
+        23
+      ],
+      [
+        "towel",
+        21
+      ],
+      [
+        "screw_driver",
+        17
+      ],
+      [
+        "towel",
+        19
+      ]
+    ]
+  ]
+}

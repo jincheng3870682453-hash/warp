@@ -1,0 +1,56 @@
+{
+  "source_sha256": "c55368515d6cbb189f11e11ea2ed2af534a15d89956aa8cc64fc3ba806fdb9ff",
+  "prediction_sha256": "0791cde8efe4f4a2d51913e39f680b8518e370f6cf97e8dc6de5b1af5bac57d7",
+  "definition": "minimum center gap to the affected ball at t0, evaluator only; gap<7 signals possible overlap, not proof of actual occlusion",
+  "scene_seed": 93565400,
+  "strata": {
+    "0-7": {
+      "n": 905,
+      "base": 0.20331491712707198,
+      "new": 0.49576427255985267,
+      "share_of_new_errors": 0.8276904474002419
+    },
+    "7-10": {
+      "n": 685,
+      "base": 0.19318734793187312,
+      "new": 0.8637469586374695,
+      "share_of_new_errors": 0.16928657799274488
+    },
+    "10-100": {
+      "n": 3018,
+      "base": 0.20399823282527046,
+      "new": 0.999447757897062,
+      "share_of_new_errors": 0.003022974607013301
+    }
+  },
+  "examples": {
+    "fixed": {
+      "seed": 93565400,
+      "pair": 0,
+      "base": 0.0,
+      "new": 1.0,
+      "gap": 13.266724191130294
+    },
+    "missed": {
+      "seed": 93565400,
+      "pair": 4,
+      "base": 0.0,
+      "new": 0.0,
+      "gap": 2.3626106893393737
+    },
+    "lost": {
+      "seed": 93565400,
+      "pair": 92,
+      "base": 1.0,
+      "new": 0.0,
+      "gap": 9.38254042947761
+    },
+    "both": {
+      "seed": 93565400,
+      "pair": 7,
+      "base": 1.0,
+      "new": 1.0,
+      "gap": 20.377646432027987
+    }
+  }
+}

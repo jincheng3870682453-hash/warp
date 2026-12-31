@@ -1,0 +1,1869 @@
+diff --git a/research/jepa_state_bridge/ablation.py b/research/jepa_state_bridge/ablation.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/ablation.py
+@@ -0,0 +1,104 @@
++"""On new worlds, separate hardwired differencing from fitting and fixed-window history access."""
++import io
++import json
++import sys
++import torch
++import numpy as np
++from .audit import HERE,pin,sha
++from .study import setup,save,load,check,SPLITS,TRAIN
++from .worlds import scenes,check_pair,paired_codes,codes
++from .bridge import Bridge,ridge
++
++SPLIT={'carry':671550,'blind':671551}
++N=1024
++P=HERE/'ablation_lock.json'
++
++
++def lock():
++    return dict(new_pairs=N,seeds=SPLIT,fit_seeds=[SPLITS['train_'+k] for k in SPLIT],
++                method='All compare k4 from last observation. Unfit uses initialized state transitions with same calibrated static readout. Direct ridge sees full concatenated history from same unpaired training sequences, fits k4 only.',
++                reconstruction='Analytically expand shared linear transitions for each particular history length. No paired data for any fit.',
++                code=sha(HERE/'ablation.py'),parent=sha(HERE/'summary.json'),
++                adapters=[sha(HERE/f'bridge_s{i}.pt') for i in range(3)],
++                outcome='descriptive comparisons; report pair match, single choice, paired MSE gains with 10000 bootstrap resamples; checkpoints averaged within pair')
++
++
++def unfolded(b,z,n):
++    """Compute the exact same fixed-window function without any persistent hidden state."""
++    d=b.project.size(0)
++    I=torch.eye(d,device=z.device,dtype=torch.double)
++    step=torch.cat([torch.cat([I+b.centering.double(),torch.zeros_like(I)],1),
++                    torch.cat([b.project.double(),b.transition.double()],1)],0)
++    ar=torch.linalg.matrix_power(step,n)
++    R=b.retention.sigmoid().double()
++    z=z.double()
++    delta=z[:,1:]-z[:,:-1]
++    lag=torch.arange(delta.size(1)-1,-1,-1,device=z.device)
++    filtered=(delta*R.pow(lag[:,None])).sum(1)
++    flat=torch.cat([z[:,-1]-b.origin,filtered],1)
++    return flat@ar[:,:d]@b.to_target.double()+b.target_origin
++
++
++def measure(y,p):
++    n=len(y)//2
++    a=(p.double()-y.double()).square().mean(1).view(2,n)
++    b=(p.double()-y.roll(n,0).double()).square().mean(1).view(2,n)
++    return torch.stack([.5+.5*(b.sum(0)-a.sum(0)).sign(),.5+.5*(b-a).sign().mean(0),a.mean(0)],1).cpu().numpy()
++
++
++@torch.no_grad()
++def run():
++    check()
++    assert lock()==json.loads(P.read_bytes())
++    results={}
++    raw={}
++    for kind,seed in SPLIT.items():
++        test=scenes(seed,N,kind,True,steps=4)
++        assert check_pair(test)==N
++        train=scenes(SPLITS['train_'+kind],TRAIN,kind,False,steps=4)
++        errs=[]
++        parts=[]
++        for i in range(3):
++            m,b,_=load(i)
++            x=codes(m,train.past).flatten(1)
++            t=codes(m,train.future[:,3],True)
++            a,c,w=ridge(x,t)
++            init=Bridge().to(b.origin.device).eval()
++            for key,buf in b.named_buffers():
++                getattr(init,key).copy_(buf)
++            z=paired_codes(m,test.past)
++            pred=b(z,4)[:,-1]
++            untrained=init(z,4)[:,-1]
++            one_shot=(z.flatten(1).double()-a)@w+c
++            equivalent=unfolded(b,z,4)
++            errs.append((equivalent-pred.double()).abs().max().item())
++            assert errs[-1]<3.e-5
++            y=paired_codes(m,test.future[:,3],True)
++            parts.append(np.stack([measure(y,p) for p in (pred,untrained,one_shot)]))
++        raw[kind]=np.stack(parts)
++        av=raw[kind].mean(0)
++        values=av.mean(1)
++        rng=np.random.default_rng(776111)
++        boot=[]
++        for _ in range(100):
++            out=av[:,:,2][:,rng.integers(N,size=(100,N))].mean(2)
++            boot.append(100*(1-out[0]/out[1:]))
++        bounds=np.quantile(np.concatenate(boot,1),[.025,.975],axis=1).T
++        diffs=np.column_stack([100*(1-values[0,2]/values[1:,2]),bounds])
++        print(kind,'[trained,unfit,full ridge]',values,'gain vs unfit/ridge',diffs,'unfolded max',max(errs))
++        results[kind]=dict(trained=values[0].tolist(),unfit=values[1].tolist(),full_ridge=values[2].tolist(),
++                   gain_vs_unfit_pct=diffs[0].tolist(),gain_vs_full_ridge_pct=diffs[1].tolist(),unfolded_max_err=errs)
++    f=io.BytesIO()
++    np.savez_compressed(f,**raw)
++    pin(HERE/'ablation_rows.npz',f.getvalue())
++    save('ablation.json',dict(lock=sha(P),rows=sha(HERE/'ablation_rows.npz'),columns=['match','choice','mse'],results=results))
++
++
++if __name__=='__main__':
++    setup()
++    if sys.argv[1:]==['lock']:
++        save(P.name,lock())
++    elif sys.argv[1:]==['run']:
++        run()
++    else:
++        raise ValueError('lock or run')
+diff --git a/research/jepa_state_bridge/audit.py b/research/jepa_state_bridge/audit.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/audit.py
+@@ -0,0 +1,115 @@
++"""Append command outcomes, source and artifact receipts; never change live weights."""
++import datetime
++import difflib
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[1]
++LOG = HERE / 'verification.jsonl'
++MAN = HERE / 'MANIFEST.md'
++SOURCES = [ROOT/'mjepa'/f'{k}.py' for k in ['core','world']] + [
++    ROOT/f'results/solve_v2/wide_s{i}.pt' for i in range(3)]
++MOD = 'research.jepa_state_bridge.'
++
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def receipt(p):
++    b = p.read_bytes()
++    line = b.partition(b'\n')[0]
++    binary = p.suffix in ('.pt','.npz','.png')
++    return dict(path=p.relative_to(ROOT).as_posix(), name=p.name, bytes=len(b),
++                sha256=hashlib.sha256(b).hexdigest(), first=line[:12].hex() if binary
++                else line.decode('utf-8').rstrip('\r')[:150],
++                first_n=len(line), first_sha256=hashlib.sha256(line).hexdigest())
++
++
++def append(d):
++    d['utc'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
++    raw = (json.dumps(d, ensure_ascii=False,allow_nan=False)+'\n').encode()
++    with LOG.open('ab') as f:
++        f.write(raw)
++    with LOG.open('rb') as f:
++        tag = json.loads(f.readline())['kind']
++        f.seek(-len(raw), 2)
++        if f.read()!=raw:
++            raise IOError('record readback')
++    print('Read back', LOG.name, tag, LOG.stat().st_size, sha(LOG), flush=True)
++
++
++def files():
++    return sorted(p for p in HERE.iterdir() if p.is_file() and p!=LOG)
++
++
++def execute(cmd):
++    env = dict(os.environ,PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',
++               CUBLAS_WORKSPACE_CONFIG=':4096:8',OMP_NUM_THREADS='4',MKL_NUM_THREADS='4')
++    p = subprocess.run(cmd,cwd=ROOT,env=env,capture_output=True,encoding='utf-8',errors='replace')
++    print(p.stdout,end='')
++    print(p.stderr,end='',file=sys.stderr)
++    append(dict(kind='run',cwd=str(ROOT),cmd=cmd,stdout=p.stdout,stderr=p.stderr,
++                exit=p.returncode,artifacts=[receipt(x) for x in files()],
++                sources=[receipt(x) for x in SOURCES]))
++    return p.returncode
++
++
++def pin(path,raw):
++    if not path.exists():
++        with path.open('xb') as f:
++            f.write(raw)
++    if path.read_bytes()!=raw:
++        raise FileExistsError(str(path))
++    print(path.name,path.stat().st_size,sha(path))
++
++
++def diff():
++    parts=[]
++    for p in sorted(HERE.glob('*.py'))+[HERE/'README.md',HERE/'lock.json']:
++        n=p.relative_to(ROOT).as_posix()
++        parts.append(f'diff --git a/{n} b/{n}\nnew file mode 100644\n')
++        parts.extend(difflib.unified_diff([],p.read_text('utf-8').splitlines(True),
++                                          fromfile='/dev/null',tofile='b/'+n))
++    dst=HERE/'changes.diff'
++    pin(dst,''.join(parts).encode())
++    return execute(['git','apply','--reverse','--check','--whitespace=nowarn',str(dst)])
++
++
++def manifest():
++    rows = ['# JEPA 状态实验 · 原件与产物读回','','相对 G:\\JPEA。二进制为首行前 12 字节十六进制。完整首行长度与哈希见 verification.jsonl。清单和记录自身以最终回执为准。','',
++            '|角色|文件|字节|SHA-256|首行|','|---|---|---:|---|---|']
++    for p in SOURCES+files():
++        if p==MAN:
++            continue
++        r=receipt(p)
++        h=r['first'].replace('|','&#124;')
++        role='源' if p in SOURCES else '新增'
++        rows.append(f"|{role}|[{p.name}](../../{r['path']})|{r['bytes']}|{r['sha256']}|{h}|")
++    pin(MAN,('\n'.join(rows)+'\n').encode())
++    append(dict(kind='manifest',command=sys.argv,exit=0,stdout=str(receipt(MAN)),stderr='',
++                artifacts=[receipt(x) for x in files()],sources=[receipt(x) for x in SOURCES]))
++
++
++def main(task,*argv):
++    if task=='diff':
++        return diff()
++    if task=='manifest':
++        manifest()
++        return 0
++    if task=='import':
++        item=json.load(sys.stdin)
++        append(dict(kind='setup',**item))
++        return 0
++    if task not in ('study','verify','rollback','test_bridge','demo','figure','independent','challenge','evaluate','ablation'):
++        raise ValueError(task)
++    return execute([sys.executable,'-B','-m',MOD+task,*argv])
++
++
++if __name__=='__main__':
++    sys.exit(main(*sys.argv[1:]))
+diff --git a/research/jepa_state_bridge/bridge.py b/research/jepa_state_bridge/bridge.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/bridge.py
+@@ -0,0 +1,105 @@
++"""Opt-in temporal adapter for a frozen WideMJEPA. No target, labels or pair index at inference."""
++from typing import NamedTuple
++import torch
++from torch import nn
++
++
++class State(NamedTuple):
++    z: torch.Tensor                 # centered observed or forecast frame
++    memory: torch.Tensor            # filtered temporal innovation
++
++
++class Bridge(nn.Module):
++    """Observation and silent transitions share one 2*d state. No frame queue."""
++    def __init__(self,d=128):
++        super().__init__()
++        self.retention=nn.Parameter(torch.full((d,),1.65))
++        self.project=nn.Parameter(torch.eye(d)*.28)
++        self.transition=nn.Parameter(torch.eye(d)*.96)
++        self.centering=nn.Parameter(torch.zeros(d,d))
++        self.register_buffer('origin',torch.zeros(d))
++        self.register_buffer('target_origin',torch.zeros(d))
++        self.register_buffer('to_target',torch.eye(d))
++
++    def start(self,code):
++        return State(code-self.origin,torch.zeros_like(code))
++
++    def see(self,s,code):
++        z=code-self.origin
++        return State(z,s.memory*self.retention.sigmoid()+(z-s.z))
++
++    def tick(self,s):
++        # One common autonomous transition. No elapsed-time or horizon input.
++        return State(s.z+s.memory@self.project+s.z@self.centering,
++                     s.memory@self.transition)
++
++    def read(self,s):
++        return s.z@self.to_target+self.target_origin
++
++    def observe(self,history):
++        if history.ndim!=3 or not history.size(1):
++            raise ValueError('expected nonempty [batch,time,d]')
++        s=self.start(history[:,0])
++        for code in history[:,1:].unbind(1):
++            s=self.see(s,code)
++        return s
++
++    def run(self,s,n):
++        if not isinstance(n,int) or n<0:
++            raise ValueError(n)
++        for _ in range(n):
++            s=self.tick(s)
++        return s
++
++    def forward(self,history,steps):
++        s=self.observe(history)
++        results=[]
++        for _ in range(steps):
++            s=self.tick(s)
++            results.append(self.read(s))
++        return torch.stack(results,1)
++
++
++def clear(s):
++    return State(s.z,torch.zeros_like(s.memory))
++
++
++def ridge(x,y):
++    x,y=x.double(),y.double()
++    a,b=x.mean(0),y.mean(0)
++    x=x-a
++    w=torch.linalg.solve(x.T@x+.01*torch.eye(x.shape[-1],device=x.device,dtype=x.dtype),
++                         x.T@(y-b))
++    return a,b,w
++
++
++class Stream:
++    """Single-stream or fixed batch interface. None means one unobserved tick."""
++    def __init__(self,model,bridge):
++        self.model=model
++        self.bridge=bridge
++        self.state=None
++
++    def reset(self):
++        self.state=None
++
++    @torch.no_grad()
++    def push(self,image):
++        if image is None:
++            if self.state is None:
++                raise ValueError('need an initial image')
++            self.state=self.bridge.tick(self.state)
++        else:
++            if image.ndim!=4 or image.shape[1:]!=(1,64,64):
++                raise ValueError('expected [batch,1,64,64]')
++            if self.state is not None and image.size(0)!=len(self.state.z):
++                raise ValueError('batch size changed without reset')
++            z=self.model.encode(image)
++            self.state=self.bridge.start(z) if self.state is None else self.bridge.see(self.state,z)
++        return self.bridge.read(self.state)
++
++    @torch.no_grad()
++    def predict(self,steps=1):
++        if self.state is None:
++            raise ValueError('empty state')
++        return self.bridge.read(self.bridge.run(self.state,steps))
+diff --git a/research/jepa_state_bridge/challenge.py b/research/jepa_state_bridge/challenge.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/challenge.py
+@@ -0,0 +1,129 @@
++"""Independent follow-up on World.step: does a causal reset decision help after reappearance?"""
++import io
++import json
++import sys
++import numpy as np
++import torch
++from mjepa.world import World
++from .audit import HERE,sha,pin
++from .study import setup,check,save,load,LOCK
++from .bridge import State,clear
++from .gate import correct
++
++COUNT=1024
++SEED=552903
++BRANCHES=['coast','reverse','turn','stop','drag']
++METHODS=['normal','reset_at_return','gate','clear_latest','linear','wide_repeat','open_loop']
++L=HERE/'challenge_lock.json'
++
++
++def protocol():
++    return dict(parent=sha(LOCK),prior_summary=sha(HERE/'summary.json'),
++                code={p:sha(HERE/p) for p in ('gate.py','challenge.py')},
++                frozen=[sha(HERE/f'bridge_s{i}.pt') for i in range(3)],
++                design='independent of initial worlds. 4 visible, 3 missing, k4 and k5 observed, predict k7; no future with k>5 shown. 5 matched branches, original World.step. Equal weights not field frequencies.',
++                bases=COUNT,seed=SEED,branches=BRANCHES,methods=METHODS,
++                rule='at k4 reset memory iff actual student z is further from its k4 forecast than from last actual pre-gap z. No labels, thresholds or fitting. 128 extra floats while blind.',
++                endpoint='one MSE per base; average over checkpoints and branches, 10000 paired cluster bootstrap resamples. Gate must beat both normal refresh and always resetting on first return, 95% lower >0; individual strata and other baselines exploratory.')
++
++
++def bundle(seed):
++    w=World(seed=seed,mu=0,g=0,e=1,bg_fresh=0,bg_persist=0,vscale=1).reset(128)
++    w.st[...,:2]=w.rng.uniform(20,44,(128,3,2))
++    w.st[...,2:]=w.rng.uniform(-1.3,1.3,(128,3,2))
++    act=np.zeros(128,dtype='int64')
++    past=[w.render()]+[w.step(act) for _ in range(3)]
++    for kind in BRANCHES:
++        q=w.clone()
++        v=q.st[...,2:]
++        if kind=='reverse':
++            v*=-1
++        if kind=='turn':
++            v[:]=np.stack([-v[...,1],v[...,0]],axis=-1)
++        if kind=='stop':
++            v[:]=0
++        if kind=='drag':
++            q.set_rule(mu=.20)
++        for _ in range(3):
++            q.step(act)
++        # The caller can consult the target generator only after prediction.
++        yield kind,past,q.step(act),q.step(act),q
++
++
++def predictions(m,b,past,x4,x5):
++    dev=b.origin.device
++    zs=[m.encode(x.to(dev)) for x in past]
++    s=b.observe(torch.stack(zs,1))
++    last=s.z
++    blind=b.run(s,3)
++    obs4=m.encode(x4.to(dev))
++    guard,mask=correct(b,blind,last,obs4)
++    normal=b.see(blind,obs4)
++    obs5=m.encode(x5.to(dev))
++    out={}
++    for name,start in [('normal',normal),('reset_at_return',clear(normal)),('gate',guard)]:
++        updated=b.see(start,obs5)
++        out[name]=b.read(b.run(updated,2))
++    out['clear_latest']=b.read(b.run(b.start(obs5),2))
++    out['linear']=b.read(State(obs5-b.origin+2*(obs5-obs4),None))
++    out['wide_repeat']=m.predict_from_past([obs4,obs4,obs5])[:,1]
++    out['open_loop']=b.read(b.run(s,7))
++    selected=torch.where(mask[:,None],out['reset_at_return'],out['normal'])
++    assert torch.equal(out['gate'],selected)
++    return out,mask
++
++
++@torch.no_grad()
++def run():
++    check()
++    assert json.loads(L.read_bytes())==protocol()
++    seed_rows=[]
++    for i in range(3):
++        m,b,_=load(i)
++        blocks=[]
++        for ib in range(COUNT//128):
++            per=[]
++            for name,past,x4,x5,q in bundle(SEED+ib):
++                out,mask=predictions(m,b,past,x4,x5)
++                # Score only after forecasts are frozen.
++                act=np.zeros(128,dtype='int64')
++                q.step(act)
++                target=m.target_encode(q.step(act).to(b.origin.device)).double()
++                err=[(out[k].double()-target).square().mean(1) for k in METHODS]
++                per.append(torch.stack(err+[mask.double()],1).cpu().numpy())
++            blocks.append(np.stack(per))
++        seed_rows.append(np.concatenate(blocks,1))
++    raw=np.stack(seed_rows)
++    assert raw.shape==(3,5,COUNT,8) and np.isfinite(raw).all()
++    buf=io.BytesIO()
++    np.savez_compressed(buf,per_base=raw)
++    pin(HERE/'challenge_rows.npz',buf.getvalue())
++    rng=np.random.default_rng(61300)
++    result={}
++    for key,rows in list(zip(BRANCHES,raw.mean(0)))+[('mixture',raw.mean((0,1)))]:
++        avg=rows.mean(0)
++        stats=dict(zip(METHODS+['reset_rate'],avg.tolist()))
++        samples=np.concatenate([rows[rng.integers(COUNT,size=(100,COUNT))].mean(1) for _ in range(100)])
++        for j,ref in enumerate(METHODS):
++            if ref=='gate':
++                continue
++            ci=np.quantile(100*(1-samples[:,2]/samples[:,j]),[.025,.975])
++            stats['vs_'+ref]=[100*(1-avg[2]/avg[j]),*ci.tolist()]
++        result[key]=stats
++        print(key,'reset',round(avg[-1],4),'mean MSE x1000',np.round(1000*avg[:-1],4),
++              'gain vs normal/reset',np.round([stats['vs_normal'],stats['vs_reset_at_return']],3))
++    ok=all(result['mixture']['vs_'+key][1]>0 for key in METHODS[:2])
++    print('mixed gate endpoint:',ok)
++    save('challenge.json',dict(lock=sha(L),rows=sha(HERE/'challenge_rows.npz'),
++         mixed_pass=ok,order=METHODS+['reset_rate'],groups=result))
++
++
++if __name__=='__main__':
++    setup()
++    if sys.argv[1:] == ['lock']:
++        check()
++        save(L.name,protocol())
++    elif sys.argv[1:] == ['run']:
++        run()
++    else:
++        raise ValueError('choose lock or run')
+diff --git a/research/jepa_state_bridge/demo.py b/research/jepa_state_bridge/demo.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/demo.py
+@@ -0,0 +1,59 @@
++"""CPU demo: replay one actual pair through two separate streams, no pairing at inference."""
++import json
++import numpy as np
++import torch
++from .study import check,N,SPLITS
++from .audit import HERE
++from .bridge import Stream,State
++from .worlds import scenes,render
++from .rollback import read_example
++
++
++def first_pair():
++    sc=scenes(SPLITS['carry'],N,'carry',steps=4)
++    ids=[0,N]
++    images=[render(sc.past[ids,j]) for j in range(7)]
++    assert all(torch.equal(x[0],x[1]) for x in images[-3:])
++    assert not torch.equal(images[-4][0],images[-4][1])
++    return images,sc.future[ids,3]
++
++
++@torch.no_grad()
++def run():
++    torch.set_num_threads(3)
++    check()
++    model,bridge=read_example()
++    frames,pos=first_pair()
++    past=[model.encode(x[0:1]) for x in frames[-3:]]
++    basemodel=model.predict_from_past(past)[:,2]
++    print('pair #0, 7 frames, last three pixel-identical; h=4')
++    if bridge is None:
++        print('baseline restored; one common prediction:',tuple(basemodel.shape))
++        return
++    a,b=Stream(model,bridge),Stream(model,bridge)
++    for x in frames:
++        a.push(x[0:1])
++        b.push(x[1:2])
++    u,v=a.state,b.state
++    assert torch.equal(u.z,v.z) and not torch.equal(u.memory,v.memory)
++    predictions={}
++    for name,r,s in [('keep',u.memory,v.memory),('clear',u.memory*0,v.memory*0),('swap',v.memory,u.memory)]:
++        a.state=State(u.z,r)
++        b.state=State(v.z,s)
++        predictions[name]=torch.cat([a.predict(4),b.predict(4)])
++    assert torch.equal(predictions['keep'].flip(0),predictions['swap'])
++    assert torch.equal(predictions['clear'][0],predictions['clear'][1])
++    target=model.target_encode(render(pos))
++    with np.load(HERE/'rows_s0.npz',allow_pickle=False) as f:
++        for name,p in predictions.items():
++            np.testing.assert_allclose(p.numpy(),f['raw__carry4__'+name][[0,32]],atol=3e-5,rtol=3e-5)
++            d=(p[:,None]-target[None]).square().mean(-1)
++            print(name,'cost original / exchanged =',round(d.trace().item(),7),round(d.flip(0).trace().item(),7))
++    groups=json.loads((HERE/'summary.json').read_bytes())['groups']
++    for name in ('carry4','blind4','long4','reverse7'):
++        print(name,', '.join(k+' %.2f%%'%(groups[name]['all'][k]['match']*100)
++                         for k in ('keep','clear','swap')))
++
++
++if __name__=='__main__':
++    run()
+diff --git a/research/jepa_state_bridge/evaluate.py b/research/jepa_state_bridge/evaluate.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/evaluate.py
+@@ -0,0 +1,24 @@
++"""Repair the missing target-encoder import in locked experiment.evaluate; do not re-fit."""
++import sys
++import json
++from . import experiment, worlds, study
++from .audit import HERE, sha, pin
++
++# The locked evaluator still calls codes(m, pos, True) for target-only frames.
++# The preflight switch to paired_codes for observations missed this import.
++def main(*seeds):
++    study.check()
++    receipt=dict(lock=sha(study.LOCK),runner=sha(HERE/'evaluate.py'),
++        defect='NameError: codes in experiment.evaluate; aborted before first score',
++        repair='bind experiment.codes to worlds.codes (locked); score targets only',
++        scope='no changes to training, splits, forward path, controls, metrics or gates')
++    pin(HERE/'repair.json',(json.dumps(receipt,indent=2)+'\n').encode())
++    experiment.codes=worlds.codes
++    study.setup()
++    for i in (map(int,seeds) if seeds else range(3)):
++        experiment.evaluate(i)
++    study.check()
++
++
++if __name__=='__main__':
++    main(*sys.argv[1:])
+diff --git a/research/jepa_state_bridge/experiment.py b/research/jepa_state_bridge/experiment.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/experiment.py
+@@ -0,0 +1,156 @@
++"""Forward interventions. Outcomes are evaluated only after all forecasts have been made."""
++import io
++import numpy as np
++import torch
++from .audit import HERE,pin,sha
++from .bridge import State,clear
++from .worlds import scenes,paired_codes,xy,check_pair
++from .study import N,SPLITS,DEVICE,LOCK,load,save
++
++TASKS={'carry':('carry',3,4),'blind':('blind',3,11),
++       'long':('carry',5,4),'reverse':('reverse',3,7)}
++
++
++def flip(x):
++    if len(x)%2:
++        raise ValueError('pair batch required')
++    return torch.cat(x.chunk(2)[::-1],dim=0)
++
++
++def swap(s):
++    return State(s.z,flip(s.memory))
++
++
++def tied(z):
++    a,b=z.chunk(2)
++    return torch.equal(a,b)
++
++
++def parallel(fn,*args):
++    """Execute each independent side with identical batch shape and row ordering."""
++    return torch.cat([fn(*part) for part in zip(*(x.chunk(2) for x in args))])
++
++
++def conventional(m,z,gap,h):
++    """Three-frame standard entry and a separately labeled streaming diagnostic."""
++    if gap:
++        blank=parallel(m.encode,z.new_zeros(len(z),1,64,64))
++        zs=torch.cat([z,blank[:,None].expand(-1,gap,-1)],1)
++    else:
++        zs=z
++    past=list(zs[:,-3:].unbind(1))
++    assert all(map(tied,past))
++    index=(1,2,4,8).index(h)
++    out={'standard':parallel(lambda *p:m.predict_from_past(list(p))[:,index],*past)}
++    # The native streaming variant is not the checkpoint's default inference path.
++    s=parallel(m.advance,zs[:,0],zs[:,0])
++    for code in zs[:,1:].unbind(1):
++        s=parallel(m.advance,s,code)
++    a=torch.zeros(len(z),device=z.device,dtype=torch.long)
++    cur,r=s.chunk(2,-1)
++    for name,memory in [('native',r),('native_clear',torch.zeros_like(r)),('native_swap',flip(r))]:
++        out[name]=parallel(lambda st,act,*p:m.predict(st,act,act+index,list(p)),torch.cat([cur,memory],-1),a,*past)
++    assert tied(out['standard']) and tied(out['native_clear'])
++    assert torch.equal(flip(out['native']),out['native_swap'])
++    if gap and h+gap in (1,2,4,8):
++        past=list(z[:,-3:].unbind(1))
++        out['wide_direct']=parallel(lambda *p:m.predict_from_past(list(p))[:,(1,2,4,8).index(h+gap)],*past)
++    return out
++
++
++def forecast(m,b,z,gap,k):
++    """k counts all silent ticks since last observation, including the gap."""
++    s=b.observe(z)
++    assert tied(s.z)
++    def run(st,d=k):
++        return parallel(lambda a,r:b.read(b.run(State(a,r),d)),*st)
++    out={'keep':run(s),'clear':run(clear(s)),'swap':run(swap(s)),'hold':run(s,0)}
++    out['linear']=b.read(State(s.z+(z[:,-1]-z[:,0])*(k/(z.shape[1]-1)),s.memory))
++    out['shuffle']=run(State(s.z,s.memory.roll(1,0)))
++    if gap:
++        out['skip_gap']=run(s,k-gap)
++    if k-gap in (1,2,4,8):
++        out.update(conventional(m,z,gap,k-gap))
++    if not gap:
++        early=b.observe(z[:,:-3])
++        # Earlier intervention excludes a bypass through a hit in the last three frames.
++        for name,old in [('early_swap',State(flip(early.z),flip(early.memory))),
++                         ('early_clear',State(z[:,-3]-b.origin,torch.zeros_like(s.memory)))]:
++            for frame in z[:,-3:].unbind(1):
++                old=b.see(old,frame)
++            out[name]=run(old)
++        assert tied(out['early_clear']) and torch.equal(out['early_swap'],flip(out['keep']))
++    assert tied(out['clear']) and tied(out['hold'])
++    assert torch.equal(out['swap'],flip(out['keep']))
++    return out
++
++
++def stats(p,y,truth,probe):
++    """Per-pair sufficient statistics. Choice scores each prediction on its own."""
++    p,y=p.double(),y.double()
++    dp=p.chunk(2)[0]-p.chunk(2)[1]
++    dy=y.chunk(2)[0]-y.chunk(2)[1]
++    if not torch.isfinite(p).all() or not (dy.square().sum(1)>0).all():
++        raise RuntimeError('nonfinite output or identical target')
++    def avg(a):
++        return torch.stack(a.chunk(2)).mean(0)
++    e=(p-y).square().mean(-1)
++    choice=.5+.5*((p-flip(y)).square().mean(-1)-e).sign()
++    ma,mb,w=probe
++    px=(p-ma)@w+mb
++    return torch.stack([.5+.5*(dp*dy).sum(-1).sign(),avg(choice),avg(e),
++                        avg((px-truth).square().mean(-1)),(dp-dy).square().mean(-1),
++                        dy.square().mean(-1),(dp==0).all(-1).double()],1).cpu().numpy()
++
++
++@torch.no_grad()
++def evaluate(i):
++    m,b,probe=load(i)
++    rows={}
++    meta={}
++    for label,(kind,width,steps) in TASKS.items():
++        sc=scenes(SPLITS[label],N,kind,width=width,steps=steps)
++        count=check_pair(sc)
++        assert count==N
++        past=paired_codes(m,sc.past)
++        plans={}
++        ticks=[4,7,11] if label=='blind' else ([7] if label=='reverse' else [4])
++        for k in ticks:
++            key=label+str(k)
++            plans[key]=(k,forecast(m,b,past,sc.gap,k))
++        if label in ('blind','reverse'):
++            # The open-loop forecasts have been committed. Only now reveal k4 and k5.
++            s=b.run(b.observe(past),3)
++            two=paired_codes(m,sc.future[:,3:5])
++            preds=plans[label+'7'][1]
++            for j in range(2):
++                s=b.see(s,two[:,j])
++                preds['refresh'+str(j+1)]=b.read(b.run(s,3-j))
++                preds['refresh_clear'+str(j+1)]=b.read(b.run(clear(s),3-j))
++        if label=='blind':
++            # Timing curve: forecast the same k=4 target at alternative internal ticks.
++            s=b.observe(past)
++            for j in (0,1,2,3,4,5,6,7,8,9,10,11):
++                plans['blind4'][1]['tick'+str(j)]=b.read(b.run(s,j))
++        meta[label]=dict(pixel_checked_pairs=count,paired_order='A block then B block',
++                         latest_identical=width,blank=bool(sc.gap),steps=ticks)
++        for key,(k,preds) in plans.items():
++            pos=sc.future[:,k-1]
++            y=codes(m,pos,True)
++            truth=xy(pos).to(DEVICE)
++            for name,p in preds.items():
++                rows[key+'__'+name]=stats(p,y,truth,probe)
++            rows[key+'__teacher']=stats(y,y,truth,probe)
++            if key in ('carry4','blind4'):
++                # Samples allow direct checking of both pair assignment and individual error.
++                idx=torch.cat([torch.arange(32),torch.arange(N,N+32)]).to(DEVICE)
++                for name,val in dict(target=y,truth=truth,**preds).items():
++                    rows['raw__'+key+'__'+name]=val[idx].cpu().numpy()
++        print(i,label,count,'pairs',flush=True)
++    buf=io.BytesIO()
++    np.savez_compressed(buf,**rows)
++    dst=HERE/f'rows_s{i}.npz'
++    pin(dst,buf.getvalue())
++    save(f'eval_s{i}.json',dict(index=i,lock=sha(LOCK),tasks=meta,rows_sha256=sha(dst),
++         columns=['match','choice','mse','centroid_mse','delta_error','delta_energy','identical_prediction'],
++         paired_swap='exact; checked with torch.equal before scoring',rows=len(rows)))
+diff --git a/research/jepa_state_bridge/figure.py b/research/jepa_state_bridge/figure.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/figure.py
+@@ -0,0 +1,96 @@
++"""Render the first locked pair and measured statistics without inventing predicted video."""
++import io
++import json
++from pathlib import Path
++from PIL import Image,ImageDraw,ImageFont
++from .audit import HERE,pin
++from .demo import first_pair
++from .worlds import render
++
++W,H=1600,1180
++bg='#F1F5F7'
++ink='#152C40'
++minor='#496278'
++teal='#087460'
++coral='#B6442B'
++blue='#215AB3'
++canvas=Image.new('RGB',(W,H),bg)
++draw=ImageDraw.Draw(canvas)
++fontdir=Path('C:/Windows/Fonts')
++
++
++def text(x,y,s,size=24,color=ink,bold=False,center=False,limit=None):
++    f=ImageFont.truetype(str(fontdir/('msyhbd.ttc' if bold else 'msyh.ttc')),size)
++    args=dict(font=f,anchor='mm' if center else 'lm')
++    bounds=draw.textbbox((x,y),s,**args)
++    assert bounds[0]>=0 and bounds[1]>=0 and bounds[2]<W and bounds[3]<H, (s,bounds)
++    if limit:
++        assert bounds[2]-bounds[0]<=limit,(s,bounds)
++    draw.text((x,y),s,fill=color,**args)
++
++
++def panel(box,fill='white'):
++    draw.rounded_rectangle(box,radius=23,fill=fill)
++
++
++def run():
++    frames,pos=first_pair()
++    data=json.loads((HERE/'summary.json').read_bytes())['groups']
++    text(60,59,'三帧画面相同，预测会跟着哪段经历走？',47,ink,True)
++    text(62,125,'WideMJEPA   /   冻结底座 + 循环状态模块     ·     1,024 对合成世界，3 套权重，先预测后评分',26,minor)
++    panel((46,178,1554,650))
++    panel((811,196,1339,631),'#E0F4ED')
++    text(448,229,'不同的历史',28,ink,True,True)
++    text(1075,229,'逐像素相同的最后三帧',27,teal,True,True)
++    text(1440,229,'真实未来',27,coral,True,True)
++    positions=[182,356,530,704,901,1075,1249,1440]
++    for i,img in enumerate(frames+[render(pos)]):
++        x=positions[i]
++        for j in range(2):
++            arr=(img[j,0].numpy()*255).round().astype('uint8')
++            tile=Image.fromarray(arr).convert('RGB').resize((150,150),Image.Resampling.NEAREST)
++            canvas.paste(tile,(x-75,271+166*j))
++        text(x,610,['−6','−5','−4','−3','−2','−1','0','+4'][i],23,
++             teal if 4<=i<=6 else minor,True,True)
++    for j,name in enumerate(['A','B']):
++        text(78,346+166*j,name,29,minor,True,True)
++    text(60,688,'示例取主检验第 0 对。右侧为模拟器生成的真实结局，不是解码出来的预测图。',23,minor)
++    panel((46,732,772,1101))
++    panel((798,732,1554,1101))
++    text(78,779,'①  交换记忆，预测也随之交换',30,ink,True)
++    text(78,826,'四步后的整对配对正确率，平局记一半',22,minor)
++    for j,(name,label,col) in enumerate([('keep','保留',teal),('clear','清空',minor),('swap','交换',coral)]):
++        v=data['carry4']['all'][name]['match']
++        y=890+j*72
++        text(80,y,label,27,ink,True)
++        draw.rounded_rectangle((185,y-13,589,y+13),10,fill=bg)
++        draw.rounded_rectangle((185,y-13,185+round(404*v),y+13),min(10,int(202*v)),fill=col)
++        text(617,y,f'{100*v:.2f}%',27,col,True)
++    text(830,779,'②  断观后，内部需要推进几步？',30,ink,True)
++    text(830,826,'同一第 4 步目标  /  表征误差 × 1,000，越低越好',22,minor)
++    v=[1000*data['blind4']['all']['tick'+str(i)]['mse'] for i in range(12)]
++    pts=[(869+i*57,1036-155*val/max(v)) for i,val in enumerate(v)]
++    draw.line([(855,1036),(1515,1036)],fill='#B9C8D3',width=2)
++    draw.line(pts,fill=blue,width=4)
++    for i,(x,y) in enumerate(pts):
++        radius=9 if i==4 else 5
++        col=teal if i==4 else blue
++        draw.ellipse((x-radius,y-radius,x+radius,y+radius),fill=col)
++        text(x,1062,str(i),20,col if i==4 else minor,True,True)
++    t=v.index(min(v))
++    text(pts[t][0],pts[t][1]-48,f'最低 {min(v):.2f}',23,teal,True,True)
++    text(60,1142,'边界：这是受控合成实验。运动在遮挡中突然反向时，未重新观测的旧状态会误导预测。',24,minor)
++    buf=io.BytesIO()
++    canvas.save(buf,format='PNG')
++    pin(HERE/'evidence.png',buf.getvalue())
++    with Image.open(HERE/'evidence.png') as p:
++        p.load()
++        assert p.size==(W,H)
++        for i,x in enumerate(positions):
++            a,b=[p.crop((x-75,y,x+75,y+150)).tobytes() for y in (271,437)]
++            assert (a==b)==(i in [4,5,6])
++    print('pixels checked: 8 columns x 2 rows; only the final three observations match')
++
++
++if __name__=='__main__':
++    run()
+diff --git a/research/jepa_state_bridge/gate.py b/research/jepa_state_bridge/gate.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/gate.py
+@@ -0,0 +1,38 @@
++"""Optional first-reappearance gate. Needs one extra old z only while blind."""
++import torch
++from .bridge import State,Stream
++
++
++def correct(b,pre,anchor,code):
++    """Compare two k-step predictions at the instant the observation becomes available."""
++    fresh=b.see(pre,code)
++    predicted=b.tick(pre).z
++    miss=(fresh.z-predicted).square().mean(-1)
++    stay=(fresh.z-anchor).square().mean(-1)
++    reset=miss>stay
++    memory=torch.where(reset[:,None],torch.zeros_like(fresh.memory),fresh.memory)
++    return State(fresh.z,memory),reset
++
++
++class GuardedStream(Stream):
++    def __init__(self,model,bridge):
++        super().__init__(model,bridge)
++        self.reset()
++
++    def reset(self):
++        super().reset()
++        self.anchor=None
++        self.last_reset=None
++
++    @torch.no_grad()
++    def push(self,image):
++        self.last_reset=None
++        if image is None and self.state is not None and self.anchor is None:
++            self.anchor=self.state.z
++        if image is None or self.anchor is None:
++            return super().push(image)
++        if image.shape!=(len(self.state.z),1,64,64):
++            raise ValueError('unexpected reappearance shape')
++        self.state,self.last_reset=correct(self.bridge,self.state,self.anchor,self.model.encode(image))
++        self.anchor=None
++        return self.bridge.read(self.state)
+diff --git a/research/jepa_state_bridge/independent.py b/research/jepa_state_bridge/independent.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/independent.py
+@@ -0,0 +1,155 @@
++"""Independent checks: rebuild streaming predictions, compute error distances via NumPy, check summaries."""
++import json
++import numpy as np
++import torch
++from .audit import HERE,sha
++from .study import setup,load,SPLITS,N,save,check
++from .worlds import scenes,render
++from .bridge import Stream,State
++from .gate import GuardedStream
++from .challenge import bundle,SEED,COUNT,L,protocol
++
++
++def get(name):
++    return json.loads((HERE/name).read_bytes())
++
++
++def near(a,b,tol=2.e-10):
++    np.testing.assert_allclose(a,b,rtol=tol,atol=tol)
++
++
++def direct(p,y):
++    """Use costs of two complete assignments, not inner product of differences."""
++    n=len(p)//2
++    p,y=p.astype('d'),y.astype('d')
++    d=np.square(p-y).mean(1).reshape(2,n)
++    r=np.square(p-np.roll(y,n,axis=0)).mean(1).reshape(2,n)
++    match=np.where(r.sum(0)>d.sum(0),1.,np.where(r.sum(0)==d.sum(0),.5,0.))
++    choice=((r>d)+.5*(r==d)).mean(0)
++    return np.stack([match,choice,d.mean(0)],1)
++
++
++def stream_pair(m,b,label,i,archive):
++    dev=b.origin.device
++    kind=label[:-1]
++    sc=scenes(SPLITS[kind],N,kind,steps=4)
++    # Replay as two separate sequences. No intervention until the split.
++    s1,s2=Stream(m,b),Stream(m,b)
++    def img(x):
++        return render(x).to(dev)
++    for j in range(sc.past.shape[1]):
++        left,right=np.split(sc.past[:,j],2)
++        s1.push(img(left))
++        s2.push(img(right))
++    u,v=s1.state,s2.state
++    assert torch.equal(u.z,v.z)
++    assert not torch.equal(u.memory,v.memory)
++    predictions={}
++    for name,r1,r2 in [('keep',u.memory,v.memory),('swap',v.memory,u.memory),
++                       ('clear',torch.zeros_like(u.memory),torch.zeros_like(v.memory))]:
++        s1.state=State(u.z,r1)
++        s2.state=State(v.z,r2)
++        for _ in range(sc.gap):
++            s1.push(None)
++            s2.push(None)
++        predictions[name]=torch.cat([s.predict(4-sc.gap) for s in (s1,s2)]).cpu().numpy()
++    target=torch.cat([m.target_encode(img(p)) for p in np.split(sc.future[:,3],4)]).cpu().numpy()
++    # Complete-history duplicate: even acquired state cannot distinguish identical histories.
++    near(predictions['swap'],np.roll(predictions['keep'],N,axis=0),0)
++    near(predictions['clear'][:N],predictions['clear'][N:],0)
++    num=0
++    for name,p in predictions.items():
++        row=direct(p,target)
++        saved=archive[label+'__'+name]
++        near(row[:,:2],saved[:,:2],0)
++        near(row[:,2],saved[:,2],8e-7)
++        near(p[np.r_[0:32,N:N+32]],archive['raw__'+label+'__'+name],3e-5)
++        num+=len(row)
++    near(target[np.r_[0:32,N:N+32]],archive['raw__'+label+'__target'],3e-5)
++    return num
++
++
++def guard(m,b,raw,seed):
++    dev=b.origin.device
++    count=0
++    for j in range(COUNT//128):
++        for k,(_,past,x4,x5,q) in enumerate(bundle(SEED+j)):
++            s=GuardedStream(m,b)
++            for x in past:
++                s.push(x.to(dev))
++            for _ in range(3):
++                s.push(None)
++            s.push(x4.to(dev))
++            idx=slice(128*j,128*j+128)
++            near(s.last_reset.cpu().numpy(),raw[seed,k,idx,-1],0)
++            assert s.anchor is None
++            s.push(x5.to(dev))
++            p=s.predict(2)
++            act=np.zeros(128,dtype='int64')
++            q.step(act)
++            err=(p.double()-m.target_encode(q.step(act).to(dev)).double()).square().mean(1)
++            near(err.cpu().numpy(),raw[seed,k,idx,2],1.e-9)
++            count+=128
++    return count
++
++
++@torch.no_grad()
++def run():
++    setup()
++    check()
++    assert get('challenge_lock.json')==protocol()
++    main=get('summary.json')
++    ext=get('challenge.json')
++    assert sha(L)==ext['lock']
++    assert sha(HERE/'challenge_rows.npz')==ext['rows']
++    with np.load(HERE/'challenge_rows.npz',allow_pickle=False) as data:
++        raw=data['per_base']
++    assert np.array_equal(raw[:,:,:,2],np.where(raw[:,:,:,-1]==1,raw[:,:,:,1],raw[:,:,:,0]))
++    near(raw.mean((0,1,2)),[ext['groups']['mixture'][name] for name in ext['order']])
++    counts={'stream_rows':0,'guard_observations':0,'raw_rows':0,'summary_cells':0}
++    rows={}
++    for i in range(3):
++        m,b,_=load(i)
++        path=HERE/f'rows_s{i}.npz'
++        assert sha(path)==get(f'eval_s{i}.json')['rows_sha256']
++        with np.load(path,allow_pickle=False) as archive:
++            for label in ('carry4','blind4'):
++                counts['stream_rows']+=stream_pair(m,b,label,i,archive)
++            for k in archive.files:
++                if k.startswith('raw__'):
++                    _,task,method=k.split('__')
++                    if method not in ('truth','target'):
++                        x=direct(archive[k],archive['raw__'+task+'__target'])
++                        near(x,archive[task+'__'+method][:32,:3])
++                        counts['raw_rows']+=len(x)
++                else:
++                    rows.setdefault(k,[]).append(archive[k])
++        counts['guard_observations']+=guard(m,b,raw,i)
++        print('replayed',i,counts)
++    for k,val in rows.items():
++        task,method=k.split('__')
++        reported=main['groups'][task]['all'][method]
++        a=np.concatenate(val).mean(0)
++        near([*a[:3],np.sqrt(a[3]),1-a[4]/a[5],a[6]],
++             [reported[f] for f in ('match','choice','mse','centroid_rmse_px_per_axis','delta_skill','identical')])
++        near([v[:,0].mean() for v in val],reported['seed_match'])
++        near([v[:,2].mean() for v in val],reported['seed_mse'])
++        counts['summary_cells']+=12
++    for label,group in main['groups'].items():
++        g=group['all']
++        for field,(value,lo,hi) in group['bootstrap'].items():
++            if '_vs_' in field:
++                p,r=field[:-4].split('_vs_')
++                near(100*(1-g[p]['mse']/g[r]['mse']),value,1e-8)
++            else:
++                p,r=field.split('_')
++                near(g[p][r],value)
++            assert lo<=value<=hi
++    ticks=[main['groups']['blind4']['all'][f'tick{j}']['mse'] for j in range(12)]
++    print('minimum tick for k4',np.argmin(ticks),'totals',counts)
++    save('independent.json',dict(**counts,summary_sha256=sha(HERE/'summary.json'),guard_sha256=sha(HERE/'challenge.json'),
++        best_tick_for_k4=int(np.argmin(ticks)),replay='fresh frame-by-frame, targets withheld, exact match and choice; streaming MSE tolerance 8e-7'))
++
++
++if __name__=='__main__':
++    run()
+diff --git a/research/jepa_state_bridge/rollback.py b/research/jepa_state_bridge/rollback.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/rollback.py
+@@ -0,0 +1,110 @@
++"""Byte-exact rollback/re-application of the isolated demonstration checkpoint only."""
++import io
++import json
++import os
++import sys
++from pathlib import Path
++import torch
++from mjepa.core import WideMJEPA
++from .audit import HERE,SOURCES,sha,pin
++from .study import check,load,save
++from .bridge import Bridge
++
++BASE=SOURCES[2]
++EXAMPLE=HERE/'example_s0.pt'
++ADAPTER=HERE/'bridge_s0.pt'
++RECEIPT=HERE/'example.json'
++
++
++def payload():
++    base=torch.load(BASE,weights_only=True,map_location='cpu')
++    bridge=torch.load(ADAPTER,weights_only=True,map_location='cpu')
++    if 'temporal_adapter' in base or bridge['source']!=sha(BASE):
++        raise RuntimeError('unexpected base')
++    base['temporal_adapter']=bridge['params']
++    buf=io.BytesIO()
++    torch.save(base,buf)
++    return buf.getvalue()
++
++
++def read_example():
++    info=json.loads(RECEIPT.read_bytes())
++    if EXAMPLE.is_symlink() or sha(EXAMPLE) not in [info['before'],info['after']]:
++        raise RuntimeError('unrecognized demo copy')
++    obj=torch.load(EXAMPLE,weights_only=True,map_location='cpu')
++    base=WideMJEPA.load(EXAMPLE,'cpu').requires_grad_(False)
++    if 'temporal_adapter' not in obj:
++        return base,None
++    b=Bridge().eval().requires_grad_(False)
++    b.load_state_dict(obj['temporal_adapter'])
++    return base,b
++
++
++def switch(restore):
++    check()
++    rec=json.loads(RECEIPT.read_bytes())
++    if (sha(BASE)!=rec['before'] or sha(ADAPTER)!=rec['adapter'] or EXAMPLE.is_symlink()
++            or EXAMPLE.resolve().parent!=HERE or EXAMPLE.stat().st_nlink!=1):
++        raise RuntimeError('source or destination mismatch')
++    old,new=('after','before') if restore else ('before','after')
++    if sha(EXAMPLE)!=rec[old]:
++        raise RuntimeError('refuse to overwrite unknown/already switched file')
++    raw=BASE.read_bytes() if restore else payload()
++    temp=HERE/'example.pending'
++    with temp.open('xb') as f:
++        f.write(raw)
++    if sha(temp)!=rec[new] or sha(EXAMPLE)!=rec[old]:
++        raise RuntimeError('pre-commit mismatch')
++    os.replace(temp,EXAMPLE)
++    assert sha(EXAMPLE)==rec[new]
++    m,b=read_example()
++    assert (b is None)==restore
++    print('RESTORE' if restore else 'REAPPLY',EXAMPLE,EXAMPLE.stat().st_size,sha(EXAMPLE))
++    if restore:
++        assert EXAMPLE.read_bytes()==BASE.read_bytes()
++        print('byte-identical',sha(BASE)==sha(EXAMPLE),'source',sha(BASE),'restored',sha(EXAMPLE))
++    return sha(EXAMPLE)
++
++
++@torch.no_grad()
++def test():
++    torch.set_num_threads(3)
++    m,b,_=load(0,'cpu')
++    if not RECEIPT.exists():
++        pin(EXAMPLE,payload())
++        save('example.json',dict(before=sha(BASE),adapter=sha(ADAPTER),after=sha(EXAMPLE)))
++    other,addon=read_example()
++    assert addon is not None
++    for x,y in ((m,other),(b,addon)):
++        for k,v in x.state_dict().items():
++            if isinstance(v,torch.Tensor):
++                assert torch.equal(v,y.state_dict()[k])
++            else:
++                assert v==y.state_dict()[k]
++    x=torch.rand(2,3,1,64,64,generator=torch.Generator().manual_seed(909))
++    def run(net,head):
++        z=net.encode(x.flatten(0,1)).view(2,3,-1)
++        return net.predict_from_past(list(z.unbind(1))) if head is None else head(z,4)
++    baseline=run(m,None)
++    enhanced=run(other,addon)
++    assert not torch.equal(baseline,enhanced)
++    assert torch.equal(enhanced,run(m,b))
++    original=sha(BASE)
++    restored=switch(True)
++    assert torch.equal(baseline,run(*read_example()))
++    reapplied=switch(False)
++    assert torch.equal(enhanced,run(*read_example()))
++    save('rollback_check.json',dict(path=EXAMPLE.name,source_sha256=original,
++         restored_sha256=restored,source_after=sha(BASE),reapplied_sha256=reapplied,
++         base_tensor_check=True,original_forward_equal=True,augmented_forward_equal=True,
++         restored_byte_identical=original==restored==sha(BASE)))
++
++
++if __name__=='__main__':
++    task=sys.argv[1:]
++    if task==['test']:
++        test()
++    elif task in (['restore'],['reapply']):
++        switch(task==['restore'])
++    else:
++        raise ValueError('test, restore or reapply')
+diff --git a/research/jepa_state_bridge/scores.py b/research/jepa_state_bridge/scores.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/scores.py
+@@ -0,0 +1,74 @@
++"""Pair-cluster bootstrap. Checkpoint means are not independent observations."""
++import json
++import numpy as np
++from .study import N,save,LOCK
++from .audit import HERE,sha
++
++
++def load_rows():
++    items=[]
++    for i in range(3):
++        path=HERE/f'rows_s{i}.npz'
++        meta=json.loads((HERE/f'eval_s{i}.json').read_bytes())
++        if sha(path)!=meta['rows_sha256'] or sha(LOCK)!=meta['lock']:
++            raise RuntimeError('row archive mismatch')
++        with np.load(path,allow_pickle=False) as f:
++            items.append({k:f[k] for k in f.files if not k.startswith('raw__')})
++    assert all(item.keys()==items[0].keys() for item in items)
++    return {k:np.stack([item[k] for item in items]) for k in items[0]}
++
++
++def summarize():
++    arr=load_rows()
++    summary={}
++    rng=np.random.default_rng(717071)
++    for key in sorted({k.split('__')[0] for k in arr}):
++        names={k.split('__')[1]:a for k,a in arr.items() if k.startswith(key+'__')}
++        assert all(a.shape==(3,N,7) and np.isfinite(a).all() for a in names.values())
++        assert np.all(names['clear'][:,:,6]==1)
++        assert np.all(names['standard'][:,:,6]==1)
++        assert np.all(names['swap'][:,:,0]+names['keep'][:,:,0]==1)
++        av={k:v.mean(0) for k,v in names.items()}
++        data={}
++        for name,a in av.items():
++            r=a.mean(0)
++            data[name]=dict(match=r[0],choice=r[1],mse=r[2],centroid_rmse_px_per_axis=np.sqrt(r[3]),
++                       delta_skill=1-r[4]/r[5],identical=r[6],
++                       seed_match=names[name][:,:,0].mean(1).tolist(),seed_mse=names[name][:,:,2].mean(1).tolist())
++        contrasts=[('keep',ref) for ref in ('clear','hold','linear','skip_gap','wide_direct','standard','native','shuffle') if ref in av]
++        contrasts.append(('native','native_clear'))
++        if 'refresh1' in av:
++            contrasts += [('refresh1','keep'),('refresh2','keep'),('refresh2','refresh_clear2')]
++        if 'tick4' in av:
++            contrasts += [('tick4','tick3'),('tick4','tick5')]
++        fields=['keep_match','keep_choice','native_match','native_choice']
++        series=[av['keep'][:,0],av['keep'][:,1],av['native'][:,0],av['native'][:,1]]
++        for a,b in contrasts:
++            fields.append(a+'_vs_'+b+'_pct')
++            series.extend([av[a][:,2],av[b][:,2]])
++        def calc(x):
++            return np.concatenate([x[...,:4],100*(1-x[...,4::2]/x[...,5::2])],-1)
++        values=np.stack(series,1)
++        point=calc(values.mean(0))
++        results=[]
++        for _ in range(100):
++            idx=rng.integers(N,size=(100,N))
++            results.append(calc(values[idx].mean(1)))
++        low,high=np.quantile(np.concatenate(results),[.025,.975],axis=0)
++        boot={name:[z,l,h] for name,z,l,h in zip(fields,point,low,high)}
++        summary[key]=dict(all=data,bootstrap=boot)
++        print(key,' | '.join(f'{k}: {v[0]:.5f} [{v[1]:.5f},{v[2]:.5f}]' for k,v in boot.items()
++                             if k in ('keep_match','keep_choice','keep_vs_clear_pct','keep_vs_skip_gap_pct','refresh2_vs_keep_pct')))
++    def passes(key,blind):
++        t=summary[key]
++        a,b=t['all'],t['bootstrap']
++        ok=(b['keep_match'][1]>.60 and b['keep_vs_clear_pct'][1]>0)
++        if blind:
++            return bool(ok and b['keep_vs_skip_gap_pct'][1]>0 and
++                        np.all(np.array(a['keep']['seed_mse'])<a['skip_gap']['seed_mse']))
++        return bool(ok and b['keep_choice'][1]>.50 and min(a['keep']['seed_match'])>.60)
++    result=dict(source_lock=sha(LOCK),n_pairs_per_task=N,seed_ids=[0,1,2],
++                primary_pass=passes('carry4',False),dynamics_pass=passes('blind4',True),
++                bootstrap_order=['point','p2.5','p97.5'],groups=summary)
++    print('primary',result['primary_pass'],'dynamics',result['dynamics_pass'])
++    save('summary.json',result)
+diff --git a/research/jepa_state_bridge/study.py b/research/jepa_state_bridge/study.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/study.py
+@@ -0,0 +1,162 @@
++"""Lock before training, fit three adapters on unpaired trajectories, evaluate once per source."""
++import io
++import json
++from pathlib import Path
++import sys
++
++import numpy as np
++import torch
++from mjepa.core import WideMJEPA
++
++from .audit import HERE,ROOT,SOURCES,pin,sha
++from .worlds import scenes,xy,codes
++from .bridge import Bridge,ridge
++
++DEVICE='cuda' if torch.cuda.is_available() else 'cpu'
++N=1024
++TRAIN=8192
++STATIC=8192
++EPOCHS=32
++BATCH=512
++SPLITS={'static':393100,'train_carry':393101,'train_blind':393102,
++        'carry':393111,'blind':393112,'long':393113,'reverse':393114}
++FILES=['bridge.py','worlds.py','study.py','experiment.py','scores.py']
++LOCK=HERE/'lock.json'
++
++
++def setup():
++    torch.set_num_threads(4)
++    torch.use_deterministic_algorithms(True)
++    torch.backends.cudnn.benchmark=False
++    torch.backends.cudnn.allow_tf32=False
++    torch.backends.cuda.matmul.allow_tf32=False
++    print('python',sys.version.split()[0],'torch',torch.__version__,'numpy',np.__version__,
++          'device',torch.cuda.get_device_name() if DEVICE=='cuda' else 'cpu',flush=True)
++
++
++def save(name,data):
++    pin(HERE/name,(json.dumps(data,indent=2,allow_nan=False,ensure_ascii=False)+'\n').encode())
++
++
++def protocol():
++    return dict(sources={p.relative_to(ROOT).as_posix():sha(p) for p in SOURCES},
++                code={p:sha(HERE/p) for p in FILES},seeds=SPLITS,
++                design='No gradients to WideMJEPA. Static student-to-teacher ridge; XY probe only for scoring. Three frozen checkpoints, common worlds. No pair training.',
++                fit=dict(unpaired_per_kind=TRAIN,static=STATIC,epochs=EPOCHS,batch_per_kind=BATCH,
++                         objective='mean of two teacher MSE / teacher variance; carrier k1..4, blind k1..7'),
++                primary=dict(n_pairs=N,task='carry: three nonblank identical moving frames, h=4; intervene at t0 on memory only',
++                    success='All original last-three and clear outputs tied, swapped predictions exchange exactly. For keep: 95% pair-bootstrap lower bounds > 0.60 match, > 0.50 individual choice and > 0% relative MSE gain vs clear; each seed match >0.60.',
++                    note='Swap complement and reset ties are structural checks, not independent evidence.'),
++                dynamics=dict(n_pairs=N,task='blind: same last visible position, blackout 3 steps then predict 1. Intervene before gap.',
++                    success='keep match lower >.60 and relative MSE gains lower >0 vs clear and vs skipping the 3 silent ticks; each seed must beat skip in MSE.'),
++                secondary='long = five carrier frames; blind k7 and k11; velocity reversal after last sight: same k7 target with 0, 1 or 2 new frames; static and naive extrapolation; latest-visible direct Wide; native advance diagnostic.',
++                inference='paired 10000 draws over worlds, average three seeds first, common indices per comparison; two-sided percentile 95%, not multiplicity-adjusted. No claim of seed-population CI.',
++                frozen_before='adapter training and paired testing')
++
++
++def check():
++    if json.loads(LOCK.read_text('utf-8'))!=protocol():
++        raise RuntimeError('lock mismatch')
++
++
++def wide(i,device=DEVICE):
++    if i not in (0,1,2):
++        raise ValueError(i)
++    model=WideMJEPA.load(SOURCES[i+2],device)
++    if not model.residual or model.Fmem.count_nonzero():
++        raise RuntimeError('unexpected source')
++    return model.requires_grad_(False).eval()
++
++
++def load(i,device=DEVICE):
++    check()
++    file=HERE/f'bridge_s{i}.pt'
++    digest=json.loads((HERE/f'fit_s{i}.json').read_bytes())['adapter_sha256']
++    if sha(file)!=digest:
++        raise RuntimeError('adapter mismatch')
++    obj=torch.load(file,map_location=device,weights_only=True)
++    if obj['source']!=sha(SOURCES[i+2]) or obj['lock']!=sha(LOCK):
++        raise RuntimeError('provenance mismatch')
++    b=Bridge().to(device)
++    b.load_state_dict(obj['params'])
++    return wide(i,device),b.eval().requires_grad_(False),obj['probe']
++
++
++def train(i):
++    check()
++    if (HERE/f'bridge_s{i}.pt').exists():
++        raise FileExistsError('adapter is sealed')
++    torch.manual_seed(9070+i)
++    m=wide(i)
++    b=Bridge().to(DEVICE)
++    pos=np.random.default_rng(SPLITS['static']).uniform(6,58,(STATIC,3,2)).astype('f')
++    student,teacher=codes(m,pos),codes(m,pos,True)
++    a,c,w=ridge(student,teacher)
++    b.origin.copy_(a)
++    b.target_origin.copy_(c)
++    b.to_target.copy_(w)
++    probe=ridge(teacher,xy(pos).to(DEVICE))
++    scale=teacher.var(0).mean()
++    sets=[]
++    for kind,k in [('carry',4),('blind',7)]:
++        scene=scenes(SPLITS['train_'+kind],TRAIN,kind,False,steps=k)
++        sets.append((codes(m,scene.past),codes(m,scene.future,True)))
++    opt=torch.optim.AdamW(b.parameters(),lr=.0015,weight_decay=.001,foreach=False)
++    sched=torch.optim.lr_scheduler.CosineAnnealingLR(opt,EPOCHS,eta_min=.00008)
++    losses=[]
++    for epoch in range(EPOCHS):
++        perms=[torch.randperm(TRAIN,device=DEVICE) for _ in sets]
++        rows=[]
++        for j in range(0,TRAIN,BATCH):
++            opt.zero_grad(set_to_none=True)
++            err=[]
++            for (past,y),idx in zip(sets,perms):
++                ix=idx[j:j+BATCH]
++                pred=b(past[ix],y.shape[1])
++                err.append((pred-y[ix]).square().mean()/scale)
++            loss=torch.stack(err).mean()
++            loss.backward()
++            torch.nn.utils.clip_grad_norm_(b.parameters(),1.,error_if_nonfinite=True)
++            opt.step()
++            rows.append(torch.stack(err).detach())
++        sched.step()
++        losses.append(torch.stack(rows).mean(0).tolist())
++    assert not any(p.grad is not None for p in m.parameters())
++    file=HERE/f'bridge_s{i}.pt'
++    data=dict(params={k:v.detach().cpu() for k,v in b.state_dict().items()},
++              probe=tuple(v.cpu() for v in probe),source=sha(SOURCES[i+2]),lock=sha(LOCK))
++    buf=io.BytesIO()
++    torch.save(data,buf)
++    pin(file,buf.getvalue())
++    save(f'fit_s{i}.json',dict(index=i,source=data['source'],lock=data['lock'],adapter_sha256=sha(file),
++             seed=9070+i,trainable=sum(p.numel() for p in b.parameters()),
++             columns=['carry_scaled_loss','blind_scaled_loss'],losses=losses,
++             retention_mean=b.retention.sigmoid().mean().item()))
++    _,reloaded,_=load(i)
++    assert torch.equal(b(sets[0][0][:8],4),reloaded(sets[0][0][:8],4))
++    print('fit',i,losses[0],losses[-1],'readback identical',flush=True)
++
++
++def main(task,*args):
++    setup()
++    if task=='lock':
++        save(LOCK.name,protocol())
++        check()
++    elif task=='train':
++        for i in (map(int,args) if args else range(3)):
++            train(i)
++    elif task=='eval':
++        from .experiment import evaluate
++        check()
++        for i in (map(int,args) if args else range(3)):
++            evaluate(i)
++    elif task=='score':
++        from .scores import summarize
++        check()
++        summarize()
++    else:
++        raise ValueError(task)
++
++
++if __name__=='__main__':
++    main(*sys.argv[1:])
+diff --git a/research/jepa_state_bridge/test_bridge.py b/research/jepa_state_bridge/test_bridge.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/test_bridge.py
+@@ -0,0 +1,111 @@
++"""Fast structural tests. No training cases or confirmatory pairs consumed."""
++import unittest
++import torch
++import numpy as np
++from .worlds import scenes,render,check_pair,paired_codes,xy
++from .study import wide
++from .bridge import Bridge,State,Stream,clear
++from .experiment import forecast,flip,stats,swap
++
++
++class Tests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        torch.set_num_threads(3)
++        cls.m=wide(0,'cpu')
++        cls.b=Bridge().eval().requires_grad_(False)
++        cls.sc=scenes(672,12,'carry')
++        cls.z=paired_codes(cls.m,cls.sc.past)
++
++    def test_pixels(self):
++        for kw in ({'kind':'carry'},{'kind':'carry','width':5},{'kind':'blind','steps':11},{'kind':'reverse'}):
++            self.assertEqual(check_pair(scenes(674,15,**kw)),15)
++
++    def test_early_history(self):
++        z=self.z
++        self.assertTrue(torch.equal(z[:,-3:],flip(z[:,-3:])))
++        self.assertFalse(torch.equal(z[:,:-3],flip(z[:,:-3])))
++        self.assertTrue((z[:,-3]!=z[:,-1]).any(1).all())
++
++    def test_occluded_anchor(self):
++        left,right=[scenes(683,16,k) for k in ('blind','reverse')]
++        np.testing.assert_array_equal(left.past,right.past)
++        self.assertFalse(np.array_equal(left.future,right.future))
++
++    def test_hidden_change(self):
++        z=self.z
++        a=forecast(self.m,self.b,z,0,4)
++        self.assertTrue(torch.equal(a['keep'],flip(a['swap'])))
++        self.assertFalse(torch.equal(a['keep'],a['clear']))
++        self.assertTrue(torch.equal(a['clear'],flip(a['clear'])))
++
++    def test_blind_paths(self):
++        sc=scenes(680,8,'blind',steps=11)
++        z=paired_codes(self.m,sc.past)
++        for k in [4,7,11]:
++            a=forecast(self.m,self.b,z,3,k)
++            self.assertFalse(torch.equal(a['skip_gap'],a['keep']))
++            self.assertTrue(torch.equal(a['standard'],flip(a['standard'])))
++
++    def test_state_swap_inverse(self):
++        s=self.b.observe(self.z)
++        self.assertTrue(torch.equal(s.memory,swap(swap(s)).memory))
++        self.assertTrue(torch.equal(s.z,clear(s).z))
++        self.assertFalse(clear(s).memory.any())
++
++    def test_stream(self):
++        st=Stream(self.m,self.b)
++        for p in self.sc.past.transpose(1,0,2,3):
++            st.push(render(p))
++        x=st.predict(4)
++        for _ in range(3):
++            st.push(None)
++        torch.testing.assert_close(st.predict(),x)
++        torch.testing.assert_close(self.b(self.z,4)[:,-1],x)
++        st.reset()
++        with self.assertRaises(ValueError):
++            st.push(None)
++
++    def test_read_does_not_mutate(self):
++        b=self.b
++        s=b.observe(self.z)
++        x=b.read(s).clone()
++        b.run(s,4)
++        self.assertTrue(torch.equal(x,b.read(s)))
++
++    def test_inference_not_paired(self):
++        s=self.b(self.z,4)
++        torch.testing.assert_close(s[5:6],self.b(self.z[5:6],4))
++        order=torch.randperm(len(self.z))
++        torch.testing.assert_close(s[order],self.b(self.z[order],4))
++
++    def test_invalid(self):
++        st=Stream(self.m,self.b)
++        with self.assertRaises(ValueError):
++            st.predict()
++        with self.assertRaises(ValueError):
++            st.push(torch.zeros(2,64,64))
++        with self.assertRaises(ValueError):
++            st.bridge.run(st.state,-1)
++        with self.assertRaises(ValueError):
++            flip(torch.zeros(3,1))
++
++    def test_metric(self):
++        y=torch.tensor([[1.,0.],[3.,1.],[0.,1.],[1.,3.]],dtype=torch.double)
++        probe=torch.zeros(2),torch.zeros(2),torch.eye(2,dtype=torch.double)
++        for x,rate in [(y,1.),(flip(y),0.),(y*0,.5)]:
++            r=stats(x,y,y,probe)
++            self.assertAlmostEqual(r[:,0].mean(),rate)
++            self.assertAlmostEqual(r[:,1].mean(),rate)
++
++    def test_wrong_tie(self):
++        y=xy(self.sc.future[:,3])
++        self.assertTrue((y!=flip(y)).any(1).all())
++        s=self.b.observe(self.z)
++        with self.assertRaises(RuntimeError):
++            stats(y,y*0,y,(0,0,0))
++        self.assertEqual(s.memory.shape,s.z.shape)
++
++
++if __name__=='__main__':
++    unittest.main(verbosity=2)
+diff --git a/research/jepa_state_bridge/verify.py b/research/jepa_state_bridge/verify.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/verify.py
+@@ -0,0 +1,72 @@
++"""Release check: verify pins, results, controls, challenge and the operation trail."""
++import json
++from pathlib import Path
++import numpy as np
++from PIL import Image
++from .audit import HERE,LOG,ROOT,SOURCES,sha,receipt,files
++from .study import check,LOCK
++from .ablation import P,lock
++from .challenge import L,protocol
++
++
++def get(f):
++    return json.loads((HERE/f).read_bytes())
++
++
++def verify():
++    check()
++    assert get(P.name)==lock() and get(L.name)==protocol()
++    assert get('repair.json')['runner']==sha(HERE/'evaluate.py')
++    assert get('repair.json')['lock']==sha(LOCK)
++    for i in range(3):
++        assert get(f'fit_s{i}.json')['adapter_sha256']==sha(HERE/f'bridge_s{i}.pt')
++        assert get(f'eval_s{i}.json')['rows_sha256']==sha(HERE/f'rows_s{i}.npz')
++    a=get('ablation.json')
++    assert sha(P)==a['lock'] and sha(HERE/'ablation_rows.npz')==a['rows']
++    with np.load(HERE/'ablation_rows.npz',allow_pickle=False) as x:
++        for k in ['carry','blind']:
++            actual=x[k].mean((0,2))
++            r=a['results'][k]
++            np.testing.assert_allclose(actual,[r['trained'],r['unfit'],r['full_ridge']],atol=1e-10)
++            for index,name in [(1,'unfit'),(2,'full_ridge')]:
++                gain=100*(1-actual[0,2]/actual[index,2])
++                np.testing.assert_allclose(gain,r['gain_vs_'+name+'_pct'][0],atol=1e-9)
++            assert max(r['unfolded_max_err'])<3e-5
++    ext=get('challenge.json')
++    assert sha(L)==ext['lock'] and ext['rows']==sha(HERE/'challenge_rows.npz')
++    with np.load(HERE/'challenge_rows.npz',allow_pickle=False) as f:
++        v=f['per_base']
++        np.testing.assert_array_equal(v[:,:,:,2],np.where(v[:,:,:,-1],v[:,:,:,1],v[:,:,:,0]))
++        for kind,x in list(zip(protocol()['branches'],v.mean((0,2))))+[('mixture',v.mean((0,1,2)))]:
++            r=ext['groups'][kind]
++            np.testing.assert_allclose(x,[r[m] for m in ext['order']],atol=1e-11)
++    s=get('summary.json')
++    assert s['primary_pass'] and s['dynamics_pass'] and ext['mixed_pass']
++    assert s['source_lock']==sha(LOCK)
++    assert get('independent.json')['summary_sha256']==sha(HERE/'summary.json')
++    assert get('independent.json')['guard_sha256']==sha(HERE/'challenge.json')
++    for tag,group in s['groups'].items():
++        m=group['all']
++        assert m['standard']['identical']==m['clear']['identical']==1
++        assert abs(m['keep']['match']+m['swap']['match']-1)<1e-12
++    rc=get('rollback_check.json')
++    assert rc['restored_sha256']==sha(SOURCES[2])==rc['source_sha256']
++    assert sha(HERE/'example_s0.pt')==rc['reapplied_sha256']==get('example.json')['after']
++    with Image.open(HERE/'evidence.png') as im:
++        assert im.size==(1600,1180)
++        im.verify()
++    records=[json.loads(row) for row in LOG.read_bytes().splitlines()]
++    failures=[item for item in records if item.get('exit') and item['kind']=='run']
++    assert any('NameError' in item['stderr'] for item in failures)
++    assert any('AssertionError' in item['stderr'] for item in failures)
++    print('prior run failures preserved:',[(r['cmd'][-1],r['exit']) for r in failures])
++    for path in files()+SOURCES:
++        row=receipt(path)
++        assert row['bytes']==path.stat().st_size and row['sha256']==sha(path)
++    print('readback files:',len(files()),'sources:',len(SOURCES),'status: source hashes still locked')
++    print('primary / blind / gate:',s['primary_pass'],s['dynamics_pass'],ext['mixed_pass'])
++    print('ablation and release verification passed')
++
++
++if __name__=='__main__':
++    verify()
+diff --git a/research/jepa_state_bridge/worlds.py b/research/jepa_state_bridge/worlds.py
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/worlds.py
+@@ -0,0 +1,97 @@
++"""Trajectory generator. All physics labels stay on the rendering/scoring side."""
++from dataclasses import dataclass
++import numpy as np
++import torch
++from mjepa.world import World, SHADE
++
++
++@dataclass
++class Scene:
++    past: np.ndarray      # [B,steps,3,2]; only actually visible frames
++    future: np.ndarray    # from the last available observation, not from t=0
++    gap: int
++    paired: bool
++    width: int
++
++
++def scenes(seed,n,kind,paired=True,width=3,steps=7):
++    """Common moving carrier or unobserved coasting; A,B not ordered by speed."""
++    rng=np.random.default_rng(seed)
++    def draw(lo,hi,count):
++        return rng.uniform(lo,hi,(count,1,3,2)).astype(np.float32)
++    x=draw(22,42,n)
++    u=draw(-.38,.38,n)
++    if paired:
++        x=np.concatenate([x,x])
++        u=np.concatenate([u,u])
++    v=draw(-1.35,1.35,len(x))
++    k=np.arange(1,steps+1,dtype=np.float32)[None,:,None,None]
++    if kind=='carry':
++        # The discs travel on a moving carrier for 'width' ticks, then resume.
++        # Their hidden relative velocities never enter the predictor.
++        t=np.arange(-width-3,1,dtype=np.float32)[None,:,None,None]
++        past=x+t*u+np.minimum(t+width-1,0)*v
++        future=x+k*(u+v)
++        gap=0
++    elif kind in ('blind','reverse'):
++        t=np.arange(-3,1,dtype=np.float32)[None,:,None,None]
++        past=x+t*v
++        future=x+k*(v if kind=='blind' else -v)
++        gap=width
++    else:
++        raise ValueError(kind)
++    for a in (past,future):
++        if not (np.isfinite(a).all() and a.min()>=4 and a.max()<=59.5):
++            raise ValueError('trajectory out of frame')
++    return Scene(past,future,gap,paired,width)
++
++
++def render(pos):
++    w=World(seed=202611,bg_persist=0,bg_fresh=0,vscale=1).reset(len(pos))
++    w.st[...,:2]=pos
++    return w.render()
++
++
++def xy(pos):
++    return torch.from_numpy(np.average(pos,axis=-2,weights=SHADE)).double()
++
++
++def check_pair(scene):
++    """Check pixels, not just latent coordinates, in bounded batches."""
++    n=len(scene.past)//2
++    if not scene.paired or n==0:
++        raise ValueError('paired only')
++    count=0
++    for i in range(0,n,128):
++        ix=np.arange(i,min(i+128,n))
++        indices=np.r_[ix,ix+n]
++        def equal(pos):
++            left,right=render(pos[indices]).chunk(2)
++            return (left==right).flatten(1).all(1)
++        assert not equal(scene.past[:,0]).any()
++        assert equal(scene.past[:,-1]).all()
++        if not scene.gap:
++            for j in range(-scene.width,0):
++                assert equal(scene.past[:,j]).all()
++            a,b=[render(scene.past[ix,j]) for j in (-3,-1)]
++            assert (a!=b).flatten(1).any(1).all()
++            assert not equal(scene.past[:,-scene.width-1]).any()
++        for step in (0,3,6):
++            if step<scene.future.shape[1]:
++                assert not equal(scene.future[:,step]).any()
++        count+=len(ix)
++    return count
++
++
++@torch.no_grad()
++def codes(m,pos,teacher=False):
++    """Cache frozen frame encodings; each row and frame encoded independently."""
++    dev=next(m.parameters()).device
++    enc=m.target_encode if teacher else m.encode
++    flat=pos.reshape(-1,3,2)
++    parts=[enc(render(flat[i:i+512]).to(dev)) for i in range(0,len(flat),512)]
++    return torch.cat(parts).view(*pos.shape[:-2],m.dz)
++
++def paired_codes(m,pos,teacher=False):
++    # Same kernel geometry on both halves. Avoid CPU SIMD tail roundoff as a cue.
++    return torch.cat([codes(m,p,teacher) for p in np.split(pos,2)])
+diff --git a/research/jepa_state_bridge/README.md b/research/jepa_state_bridge/README.md
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/README.md
+@@ -0,0 +1,125 @@
++# JEPA：最后三帧完全一样，历史还会改变预测吗？
++
++**会，但这是外接循环状态模块的表现，不是原版三帧入口突然拥有了长期记忆。** 在 1,024 对合成世界里，保留状态的整对配对正确率为 **98.99%**，清空 **50.00%**，交换 **1.01%**。训练前的结构已经能区分大部分方向；学习的主要价值体现在误差幅度，而不是从零发现记忆。原始代码与三套 WideMJEPA 检查点未改，不接实机。
++
++![相同的三帧和两种未来](evidence.png)
++
++## 先运行
++
++在 `G:\JPEA`，用项目的 Python 3.11 环境。以下为已交付产物上的只读命令，CPU 即可演示：
++
++~~~powershell
++.\.venv\Scripts\python.exe -B -m research.jepa_state_bridge.demo
++.\.venv\Scripts\python.exe -B -m research.jepa_state_bridge.test_bridge
++.\.venv\Scripts\python.exe -B -m research.jepa_state_bridge.verify
++~~~
++
++[演示检查点](example_s0.pt) = 原版 s0 + 独立顶层字段 temporal_adapter；用 [read_example](rollback.py) 读取。直接用原版 WideMJEPA.load 只会读底座，不会启用新增时序模块。单条流示例（每帧为 0–1 的 [1,1,64,64] float32 张量）：
++
++~~~python
++from research.jepa_state_bridge.rollback import read_example
++from research.jepa_state_bridge.bridge import Stream
++model, bridge = read_example()
++stream = Stream(model, bridge)
++for frame in visible_frames:
++    stream.push(frame)
++for _ in range(3):
++    stream.push(None)             # 断观一帧；不是用黑图当作真实观测
++prediction = stream.predict(1)   # [1,128]，不改变流状态
++stream.push(next_real_frame)     # 真实观测恢复；不把上面的预测当真值
++stream.reset()                   # 换场景时显式清空
++~~~
++
++独立适配器：[s0](bridge_s0.pt) · [s1](bridge_s1.pt) · [s2](bridge_s2.pt)。可用 `study.load(i,'cpu')` 取得底座、适配器和只用于评分的位置探针。若试用可选的重见门控，用 `gate.GuardedStream` 替代 Stream，不改变主检验。
++
++## 1. 实验是什么
++
++**可见载运。** 三个圆盘。两条轨迹的初始相对速度各自独立。两边运动历史不同，最后三个时刻 −2、−1、0 随同一载体运动，三幅画面本身仍在变，但每一时刻 A/B 两幅图逐像素相同。释放后，圆盘恢复先前相对速度。以 t=0 为截止，预测第 +4 帧。模拟规则是有意构造的，不能据此断言一般物理环境都满足这种关联。
++
++代码中的位置为 x + t·u + min(t+2,0)·v（t≤0）及 x + t·(u+v)（t>0）。同对共享 x、u，不共享 v。七帧观察；五帧同像的外推检验用九帧。状态模块**不接收**这些量、时刻、分支名、配对编号和答案，只接收当下图像编码。原版标准入口仅能看末三帧。另列 native：把原生 advance 连续喂给按 signed 三帧训练的头，属于非默认接法诊断，不代表重新训练后的原生记忆上限。
++
++**断观。** 先看四帧，到最后一帧 A/B 的位置一致、来速不同。接着不给第 1、2、3 帧，在同一个第 4 帧目标上比较：每个缺帧都推进一次再预测一步，或在三帧里完全冻结再只走一步。适配器明确知道发生了一次缺帧；不推断遮挡是否发生。原版无缺帧接口，除黑图占位外也做了更公平的最后可见三帧直接预测四步对照。
++
++**怎么学。** 冻结每套底座，以独立的 8,192 张静态图在线性映射中对齐 student 与 teacher；另用各 8,192 条非成对的载运和匀速序列，优化 32 轮。损失是冻结目标编码的表征 MSE（载运 1–4 步、匀速 1–7 步），不给位置、速度和规则标签。质心探针仅供验收。三个底座看同一批世界，不是 3,072 个独立样本。
++
++[模块](bridge.py) 每条流保存 128 维中心化表征 z 和 128 维变化记忆 r，float32 共 1,024 字节，不包含共享权重。共 49,280 个可训练参数。新图像到达时 r ← sigmoid(a)⊙r + (z新−z)，z ← z新；断观时 z ← z + rP + zC，r ← rB，右端都用更新前的值。训练后权重固定。速度差分、状态槽和缺帧时钟是设计提供的归纳偏置，不是模型自主发现的。
++
++## 2. 主检验与时间检验
++
++[预注册](lock.json) · [生成器](worlds.py) · [干预](experiment.py) · [统计](scores.py) · [全部结果](summary.json)
++
++| 三帧同像，+4 | 整对配对率 | 单条择真率 | 表征 MSE × 1,000 |
++|---|---:|---:|---:|
++| 原版只看最后三帧 | 50.00% | 50.00% | 5.193 |
++| 保留 | **98.99%** | **92.07%** | **1.824** |
++| 只清空变化记忆 | 50.00% | 50.00% | 5.338 |
++| 只交换变化记忆 | 1.01% | 7.93% | 7.382 |
++| 跨对错配记忆 | 47.98% | 48.99% | 8.580 |
++| 全段首尾差分外推 | 97.88% | 81.51% | 3.592 |
++
++表中黑体只比较表内方法。整对配对：两条预测分别完成后，才拿出两个未来，比较正确和互换两种配法的总平方误差，平局计半。单条择真：每条预测独自选更近的结局。两者都不等于像素重建率。配对率区间 [98.50%,99.41%]；相对清空的 MSE 降幅 **65.83%** [64.85%,66.77%]。相同画面下，只剩记忆携带差异，清空平局、交换互补是结构检查，不算三份独立证据。还检查了在共同三帧前交换整个状态，预测同样互换。共同可见末段延到五帧，另 1,024 对配对率 98.80%、单条 84.05%。
++
++断观三帧后，同一第 4 步目标，持续推进与暂停的配对率均为 99.80%，但前者单条择真为 97.46%，后者 72.87%。前者 MSE 从 0.003229 降到 0.001199，降幅 **62.86%** [61.84%,63.83%]。内部走 0…11 步逐一对照，最低误差出现在第 4 步。说明方向记对了不代表时间对了。第 7、11 步的误差分别升至 0.004589 和 0.011692。
++
++**强对照。** 知道要预测四步时，原版在失去观测前一次性预测四步的 MSE 为 0.000715，比循环方案更低。新增模块不是这个固定跨度任务的最佳预测器。三个种子先按整对平均，以世界对为抽样单位做 10,000 次配对 bootstrap。区间不覆盖换设备、重训种子或真实世界的不确定性，探索性比较未做多重校正。
++
++## 3. 记忆何时反而有害
++
++遮挡开始后突然反向且未收到新信息，预测第 7 步的配对率只有 **0.13%**。恢复第 4、5 步观察后，仍预测同一个第 7 步，误差比一路闭眼少 91.28%；但此时直接清空记忆也能更好。这一改善不能全部归于学会修正，更不是提前预知无信号的反转。
++
++[独立门控方案](challenge_lock.json) · [代码](gate.py) · [结果](challenge.json)。换新随机流并实际调用 World.step：1,024 个初始历史，各自分出匀速、反向、直角转弯、停下、阻尼五路。只在第一帧恢复时比较“之前预计的位置表征”和“上次真实表征”谁更接近新观测，前者更差就重置变化记忆。断观时额外缓存 128 个数。看第 4、5 步，预测第 7 步。五种情况等权，不代表现实发生率。
++
++| 恢复策略 | 混合表征 MSE × 1,000 |
++|---|---:|
++| 通常的观测更新 | 1.0920 |
++| 恢复首帧一律重置 | 0.4895 |
++| 按当时误差决定是否重置 | 0.4536 |
++| 只用恢复后两帧线性外推 | **0.1150** |
++
++门控比常规更新少错 58.46%，比首帧一律重置少错 7.33% [5.99%,8.63%]；但在匀速和阻尼上分别比常规更新差 3.30%、45.31%，也比不过短时两帧线性外推。保留为可选实验，不接入原版。
++
++## 4. 是学到的，还是结构自带的？
++
++[另锁两批新世界](ablation_lock.json) · [解析展开与对照](ablation.py) · [结果](ablation.json)。每种情形另取 1,024 对。未训练组保留同一静态对齐，仅把时间参数恢复为初始化。完整历史岭回归组用相同训练轨迹、所有可见帧，专拟合第四步，输入更大，不是等参数、等内存对照。
++
++| 载运，+4 | 整对配对率 | 单条择真率 | MSE × 1,000 |
++|---|---:|---:|---:|
++| 时间参数未训练 | 98.70% | 82.42% | 3.404 |
++| 训练后的循环状态 | 99.12% | 92.87% | 1.821 |
++| 完整历史岭回归 | 99.93% | 99.58% | 0.522 |
++
++对未训练时间参数，学习使载运、断观的 MSE 分别降低 46.49% 和 50.25%。固定窗口下，该线性递推可以直接展开为历史编码的加权映射；解析展开与逐步推进最大绝对差 < 0.000001。证据支持“历史在影响当前预测，状态值能按时间推进”，**不支持“只有循环能解决、模型自主发现物理定律或能长期自主适应”**。下一步若继续，应比较等存储预算下的变长遮挡与简单历史读出。
++
++## 5. 证据与恢复
++
++[独立复算](independent.json) · [文件与原件指纹](MANIFEST.md) · [命令及输出](verification.jsonl) · [新增源码补丁](changes.diff) · [回滚实测](rollback_check.json)
++
++逐帧重放保留、清空、交换，共 18,432 个对×方法×底座记录，用两种总成本而非原内积公式核分。另核对 15,360 个门控分支结果。按种子保存 rows_s*.npz（含前 32 对原始预测与目标）、eval_s*.json 与 fit_s*.json。训练参数、种子、代码和原件 SHA-256 见 lock.json。
++
++预检曾因长序列的帧号断言和不同批次行的浮点尾差失败；改为按真实共享长度断言、两侧使用相同批形。首次锁定评估因缺少目标编码函数名字中断，未产生首批评分。[修复记录](repair.json) 对应 [evaluate.py](evaluate.py)，只绑定锁内 worlds.codes，未改训练、打分或门槛。请用 evaluate 而非归档的 study eval。失败与重跑都保留在日志中。
++
++如需从头复跑，在**独立工作副本**中保留五个源文件、此目录的 .py 与 lock.json，勿把旧结果带入新输出目录。以下在项目根执行，审计包装器固定 CUDA 算法环境并记录结果。训练使用 RTX 4060、PyTorch 2.6.0+cu124、NumPy 2.4.6；绘图需 Pillow 与微软雅黑。
++
++~~~powershell
++function run { & .\.venv\Scripts\python.exe -B -m research.jepa_state_bridge.audit @args; if ($LASTEXITCODE) { throw $LASTEXITCODE } }
++run test_bridge
++run study lock
++run study train
++run evaluate
++run study score
++run challenge lock
++run challenge run
++run ablation lock
++run ablation run
++run independent
++run rollback test
++run demo
++run figure
++~~~
++
++交付目录中的 verify 也核对首次失败的审计记录，干净复现不应人为制造失败。权重和结果有防覆盖校验。演示副本可以按以下命令**只在本目录内**恢复为原始 s0，再重新安装。已实测两次前向一致，恢复后 5,081,289 字节与原件逐字节相同；正式模型从未被替换。
++
++~~~powershell
++.\.venv\Scripts\python.exe -B -m research.jepa_state_bridge.audit rollback restore
++.\.venv\Scripts\python.exe -B -m research.jepa_state_bridge.audit rollback reapply
++~~~
+diff --git a/research/jepa_state_bridge/lock.json b/research/jepa_state_bridge/lock.json
+new file mode 100644
+--- /dev/null
++++ b/research/jepa_state_bridge/lock.json
+@@ -0,0 +1,47 @@
++{
++  "sources": {
++    "mjepa/core.py": "6d8871240293907e9566ec6462b6f0d8b1da1589113e2bba8361f379b87f86c1",
++    "mjepa/world.py": "b19eb7754acc21b919bec0897e0a6d348ab91057bf315a51093c5bd523f521ad",
++    "results/solve_v2/wide_s0.pt": "0b159beded3ea34a0d8c74717531763fda5ee4ce90c4e2313d03ddfdfcfb169e",
++    "results/solve_v2/wide_s1.pt": "380a739d0e10b2480559ff1f92d27242735470eaf3986cb74e1c77bc8d722f87",
++    "results/solve_v2/wide_s2.pt": "088d239e3b644558d85fd16d9b98ce9f629628c385508650db4842ea96814d87"
++  },
++  "code": {
++    "bridge.py": "59a4dd50009f95baebfa197879daf7ad5eaa7a9929e5f58e1a79d15a058cc58f",
++    "worlds.py": "3256eaaeb3a76e5754d23a22bfe7af91b1392c21b0ccb3cf9f0ea7fe52f88893",
++    "study.py": "1d73e0fcfc92f315989ba6f54440efc33a12d1f9acb575e21e8d0ae3f64c668a",
++    "experiment.py": "abf2ab72bbd57e02522438a6d49dcec3a8d7475873ddfc6eb4ce29096e7e8c85",
++    "scores.py": "447c2b048078eaf05dda5df80a1ba48fa236cc1b5c99cac5e038a9664b27d169"
++  },
++  "seeds": {
++    "static": 393100,
++    "train_carry": 393101,
++    "train_blind": 393102,
++    "carry": 393111,
++    "blind": 393112,
++    "long": 393113,
++    "reverse": 393114
++  },
++  "design": "No gradients to WideMJEPA. Static student-to-teacher ridge; XY probe only for scoring. Three frozen checkpoints, common worlds. No pair training.",
++  "fit": {
++    "unpaired_per_kind": 8192,
++    "static": 8192,
++    "epochs": 32,
++    "batch_per_kind": 512,
++    "objective": "mean of two teacher MSE / teacher variance; carrier k1..4, blind k1..7"
++  },
++  "primary": {
++    "n_pairs": 1024,
++    "task": "carry: three nonblank identical moving frames, h=4; intervene at t0 on memory only",
++    "success": "All original last-three and clear outputs tied, swapped predictions exchange exactly. For keep: 95% pair-bootstrap lower bounds > 0.60 match, > 0.50 individual choice and > 0% relative MSE gain vs clear; each seed match >0.60.",
++    "note": "Swap complement and reset ties are structural checks, not independent evidence."
++  },
++  "dynamics": {
++    "n_pairs": 1024,
++    "task": "blind: same last visible position, blackout 3 steps then predict 1. Intervene before gap.",
++    "success": "keep match lower >.60 and relative MSE gains lower >0 vs clear and vs skipping the 3 silent ticks; each seed must beat skip in MSE."
++  },
++  "secondary": "long = five carrier frames; blind k7 and k11; velocity reversal after last sight: same k7 target with 0, 1 or 2 new frames; static and naive extrapolation; latest-visible direct Wide; native advance diagnostic.",
++  "inference": "paired 10000 draws over worlds, average three seeds first, common indices per comparison; two-sided percentile 95%, not multiplicity-adjusted. No claim of seed-population CI.",
++  "frozen_before": "adapter training and paired testing"
++}
