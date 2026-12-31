@@ -17,13 +17,13 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install numpy
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e .
       - name: Unit tests
-        run: python -m unittest discover -s . -p "test_*.py" -v
+        run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Numerical verification P1/P2
         run: |
-          python research/verify_p1.py
-          python research/verify_p2.py
+          python -m research.cawm.verify_p1
+          python -m research.cawm.verify_p2
       - name: Byte-compile all Python sources
-        run: python -m compileall -q warpjepa warp.py research test_*.py
+        run: python -m compileall -q warpjepa mjepa warp.py research tests scripts

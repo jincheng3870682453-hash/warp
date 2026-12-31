@@ -13,7 +13,7 @@ export OMP_NUM_THREADS=4
 export MKL_NUM_THREADS=4
 
 echo "==> [1/2] GPU benchmark on this machine"
-"$VENV_PY" research/visual_phase_crystallization.py --bench --device cuda --amp
+"$VENV_PY" -m research.physics.visual_phase_crystallization --bench --device cuda --amp
 
 echo "==> [2/2] Visual crystallization & nucleation: preset=$PRESET"
-"$VENV_PY" research/visual_phase_crystallization.py --preset "$PRESET" --device cuda --amp --resume
+"$VENV_PY" -m research.physics.visual_phase_crystallization --preset "$PRESET" --device cuda --amp --resume

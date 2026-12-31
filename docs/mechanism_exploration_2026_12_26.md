@@ -6,14 +6,14 @@
 
 ## 1. 实验台与测试世界
 
-- 原加性干扰世界：`research/mode_gate_phase_transition.py` 的 `build_gate_world`（8 个离散隐藏模态，信号幅度 `beta` 直接叠加）。
-- 载波调制世界 v2：`research/mech_world_v2.py` 的 `build_am_world`。隐藏模态向量乘以带相位随机游走的余弦载波 `cos(phi_t)` 后混入 6 路强正弦背景、尖刺噪声并经正交矩阵混合。
+- 原加性干扰世界：`research/dynamics/mode_gate_phase_transition.py` 的 `build_gate_world`（8 个离散隐藏模态，信号幅度 `beta` 直接叠加）。
+- 载波调制世界 v2：`research/search/mech_world_v2.py` 的 `build_am_world`。隐藏模态向量乘以带相位随机游走的余弦载波 `cos(phi_t)` 后混入 6 路强正弦背景、尖刺噪声并经正交矩阵混合。
   - 校准事实：在 `beta <= 1.5` 区间，带标签监督 MLP 也出现过拟合（训练准确率 0.95、留出测试约 0.14），信号在物理上难以泛化解码；在 `beta=4.0` 区间，监督 MLP 留出测试约 0.93，而原始输入线性探针约 0.17～0.20，属于“线性难读、非线性能解码”的有效区间。
 - 实验脚本：
-  - `research/novel_mech_lab.py`：单帧/多滞后拼接 MLP 实验台（CUDA Graph 加速），运行 `run_jobs(jobs, out_path, tag)`。
-  - `research/mech_lab2.py`：多算子编码器对比台 `Lab2Runner`（窗口输入 W=8/16/24）。
-  - `research/svq_lab.py`：梯度塑形离散码本 `SVQRunner`。
-  - `research/anneal_lab.py`：内部权重与 EMA 节拍退火扰动 `AnnealRunner`。
+  - `research/search/novel_mech_lab.py`：单帧/多滞后拼接 MLP 实验台（CUDA Graph 加速），运行 `run_jobs(jobs, out_path, tag)`。
+  - `research/search/mech_lab2.py`：多算子编码器对比台 `Lab2Runner`（窗口输入 W=8/16/24）。
+  - `research/search/svq_lab.py`：梯度塑形离散码本 `SVQRunner`。
+  - `research/search/anneal_lab.py`：内部权重与 EMA 节拍退火扰动 `AnnealRunner`。
 
 ## 2. 观察到正效果的算子与现象
 

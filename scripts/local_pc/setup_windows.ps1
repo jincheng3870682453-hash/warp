@@ -54,15 +54,15 @@ if (-not $SkipTests) {
     Write-Host "==> Running unit tests (CPU; ~30s)" -ForegroundColor Cyan
     $env:OMP_NUM_THREADS = "2"
     $env:MKL_NUM_THREADS = "2"
-    & $VenvPy -m unittest discover -s . -p "test_*.py" -v
+    & $VenvPy -m unittest discover -s tests -p "test_*.py" -v
     if ($LASTEXITCODE -ne 0) { throw "Unit tests failed." }
-    & $VenvPy research/verify_p1.py
-    & $VenvPy research/verify_p2.py
+    & $VenvPy -m research.cawm.verify_p1
+    & $VenvPy -m research.cawm.verify_p2
 }
 
 Write-Host ""
 Write-Host "Setup complete! Next commands (PowerShell):" -ForegroundColor Green
 Write-Host "  cd `"$RepoRoot`"" -ForegroundColor White
 Write-Host "  .\.venv\Scripts\Activate.ps1" -ForegroundColor White
-Write-Host "  python research\visual_phase_crystallization.py --bench --device cuda --amp" -ForegroundColor White
+Write-Host "  python -m research.physics.visual_phase_crystallization --bench --device cuda --amp" -ForegroundColor White
 Write-Host "  powershell -ExecutionPolicy Bypass -File scripts\local_pc\run_4060.ps1 -Preset quick" -ForegroundColor White

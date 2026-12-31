@@ -58,7 +58,7 @@ To work with the PyTorch model and run the motion tests:
 
 ```bash
 python -m pip install -e .
-python -m unittest test_mjepa_solve test_mjepa_frozen test_mjepa_frozen_readout
+python -m unittest discover -s tests -p "test_mjepa*.py"
 ```
 
 ## Inside the predictor
@@ -70,7 +70,7 @@ During [training](mjepa/scratch.py), the model sees ordinary videos. The paired 
 ## More experiments
 
 - [Weak signals in noise](docs/benchmarks.md) · At β = 0.05, a linear probe identified the hidden mode with **97.5%** accuracy across three simulated worlds and four seeds per world.
-- [WARP](warp.py) · Learn which action changes which part of a system. Start with the [two-switch experiment](test_warp.py).
+- [WARP](warp.py) · Learn which action changes which part of a system. Start with the [two-switch experiment](tests/test_warp.py).
 - [Multimodal training](warpjepa/) · Vision, text, audio and video encoders, with a [sample configuration](configs/omni_smoke.json).
 
-[Reproduction guide](docs/reproduction.md) · [Research notes](technical-report.md) · [Data release](https://github.com/jincheng3870682453-hash/warp/releases/tag/v0.5.0) · [Changelog](CHANGELOG.md) · [License: MITNC-1.0](LICENSE)
+[Reproduction guide](docs/reproduction.md) · [Research notes](docs/technical-report.md) · [Data release](https://github.com/jincheng3870682453-hash/warp/releases/tag/v0.5.0) · [Changelog](CHANGELOG.md) · [License: MITNC-1.0](LICENSE)

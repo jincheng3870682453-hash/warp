@@ -24,25 +24,25 @@ $env:MKL_NUM_THREADS = "4"
 
 Write-Host "==> [1/2] GPU benchmark on this exact 4060 (measures ms/step and estimates grid ETA)" -ForegroundColor Cyan
 if (-not $SkipBench) {
-    & $VenvPy research/visual_phase_crystallization.py --bench --device cuda --amp
+    & $VenvPy -m research.physics.visual_phase_crystallization --bench --device cuda --amp
 }
 
 Write-Host "==> [2/2] Visual crystallization & nucleation grid: preset=$Preset (bf16 AMP on CUDA, auto-resume)" -ForegroundColor Cyan
-& $VenvPy research/visual_phase_crystallization.py --preset $Preset --device cuda --amp --resume --workers $Workers
+& $VenvPy -m research.physics.visual_phase_crystallization --preset $Preset --device cuda --amp --resume --workers $Workers
 if ($LASTEXITCODE -ne 0) { throw "Visual phase grid failed." }
 
 if ($CpuRepro) {
     Write-Host "==> CPU linear-phase reproduction on i5-12400F (5 workers x 1 thread)" -ForegroundColor Cyan
     $env:OMP_NUM_THREADS = "1"
     $env:MKL_NUM_THREADS = "1"
-    & $VenvPy research/jepa_phase_physics.py --part forces,random_base,crystal,nucleation `
+    & $VenvPy -m research.physics.jepa_phase_physics --part forces,random_base,crystal,nucleation `
         --workers 5 --mp-context spawn `
         --ckpt-dir results/phase_ckpts --out-dir results/local_cpu_repro
 }
 
 if ($TrainMnistCnn) {
     Write-Host "==> MNIST CNN-JEPA on 4060 (downloads MNIST into ./data on first run)" -ForegroundColor Cyan
-    & $VenvPy research/real_image_jepa_cnn.py --device cuda --amp --epochs 20 --data-dir data
+    & $VenvPy -m research.vision.real_image_jepa_cnn --device cuda --amp --epochs 20 --data-dir data
 }
 
 Write-Host "All requested runs finished. Results are under results\visual_phase\ and results\" -ForegroundColor Green

@@ -4,7 +4,7 @@
 
 ## 1. 测试环境与评价指标
 
-- **合成基准环境**（`research/mode_gate_phase_transition.py`）：3 组不同尺度的耦合摆锤动力学叠加 8 个离散隐藏模态（调制摆锤角频率，信号幅度参数记为 `beta`），外加高能量平滑背景干扰信号（代码中称为 decoy）与白噪声、脉冲噪声，经 128×128 正交矩阵投影为 128 维观测。`beta` 越小代表隐藏模态信号越微弱。
+- **合成基准环境**（`research/dynamics/mode_gate_phase_transition.py`）：3 组不同尺度的耦合摆锤动力学叠加 8 个离散隐藏模态（调制摆锤角频率，信号幅度参数记为 `beta`），外加高能量平滑背景干扰信号（代码中称为 decoy）与白噪声、脉冲噪声，经 128×128 正交矩阵投影为 128 维观测。`beta` 越小代表隐藏模态信号越微弱。
 - **训练约束**：除明确标注的初始低干扰训练窗口实验外，背景干扰（decoy）在全部训练步内保持满功率输入，观测数据不做删改，训练损失不含对比学习项或方差正则项，训练过程不读取模态标签 `M`。
 - **评价指标**：
   - `linM`：潜空间特征的线性探针（ridge 回归）模态分类准确率，前一半样本拟合、后一半样本测试，随机基线为 0.125。
@@ -13,7 +13,7 @@
 
 ## 2. 纯预测自举与编码器消融
 
-前置归一化残差编码器（`PreLNResEnc`，定义于 `research/arch_endogenous_v1.py`）由输入投影与 2 个残差块组成：
+前置归一化残差编码器（`PreLNResEnc`，定义于 `research/bootstrap/arch_endogenous_v1.py`）由输入投影与 2 个残差块组成：
 
 ```python
 h = inp(x)
@@ -39,7 +39,7 @@ z = out(h)
 
 ### 3.1 结构配置
 
-`U_dual`（`research/ultimate_res_jepa.py` 中的 `UltimateResJEPA`）将输入拆分为两条残差支路：
+`U_dual`（`research/bootstrap/ultimate_res_jepa.py` 中的 `UltimateResJEPA`）将输入拆分为两条残差支路：
 
 - 瞬时支路 `trunk_r`：处理当前观测 `x_t`（128 维）。
 - 历史支路 `trunk_c`：处理过去 8 帧拼接 `x_{t-1} ... x_{t-8}`（1024 维）。
@@ -115,7 +115,7 @@ L_total = L_pred + λ · MSE(z · R, enc_ref(x))
 
 ## 5. 外部干扰强度突变测试
 
-`research/main_shock_drift.py`（`beta=0.05`，n=3）：
+`research/bootstrap/main_shock_drift.py`（`beta=0.05`，n=3）：
 
 - 第 4000 步将背景干扰振幅从 1 倍突增至 3 倍：第 30000 步 `linM` 为 0.95~0.96，`ARI` 为 0.77~0.91。
 - 第 4000 步施加 5 倍干扰振幅加 2 倍随机噪声：第 30000 步 `linM` 稳定在 0.66~0.70，保持在随机基线之上。
@@ -133,11 +133,11 @@ L_total = L_pred + λ · MSE(z · R, enc_ref(x))
 
 ## 7. 图像与多模态基线
 
-- MNIST CNN-JEPA 基线（`research/real_image_jepa_cnn.py`）：17.7 万参数卷积编码器，自监督预训练（默认 20 轮）后冻结编码器做线性探测：
+- MNIST CNN-JEPA 基线（`research/vision/real_image_jepa_cnn.py`）：17.7 万参数卷积编码器，自监督预训练（默认 20 轮）后冻结编码器做线性探测：
   - 1 万标签样本拟合探针：准确率 **95.21%**（`results/real_mnist_cnn_jepa.json`，随机初始化编码器对照为 91.29%）。
   - 全部 6 万训练样本拟合探针：准确率 **95.88%**（`results/real_mnist_cnn_jepa_full_probe.json`）。
   - 继续训练至 30 轮后 1 万样本探针：准确率 **96.28%**（`results/real_mnist_cnn_jepa_30ep.json`）。
-- 多模态包 `warpjepa` 支持视觉、文本、音频、视频编码器配置化组合，配置与早期研究报告见 [`../technical-report.md`](../technical-report.md) 与 [`../configs/`](../configs/)。
+- 多模态包 `warpjepa` 支持视觉、文本、音频、视频编码器配置化组合，配置与早期研究报告见 [`technical-report.md`](technical-report.md) 与 [`../configs/`](../configs/)。
 - 完整本地复现步骤、单包原始数据解压与确定性世界重建方法见 [`docs/reproduction.md`](reproduction.md)。
 
 ---
@@ -160,7 +160,7 @@ L_total = L_pred + λ · MSE(z · R, enc_ref(x))
 
 ![前置归一化残差编码器结构](../results/first_principles/fp_arch_v2_structure.png)
 
-`PreLNResEnc` 前置 LayerNorm 残差编码器结构示意：输入投影后串联 2 个带残差直连的 Pre-LN 块，再映射至 64 维潜空间。脚本：`research/plot_arch_optimization.py`。
+`PreLNResEnc` 前置 LayerNorm 残差编码器结构示意：输入投影后串联 2 个带残差直连的 Pre-LN 块，再映射至 64 维潜空间。脚本：`research/bootstrap/plot_arch_optimization.py`。
 
 ![编码器结构消融](../results/first_principles/fp_arch_optimization.png)
 
@@ -168,17 +168,17 @@ L_total = L_pred + λ · MSE(z · R, enc_ref(x))
 
 ![纯预测自举结晶主图](../results/first_principles/fp_bootstrap_nucleation_master.png)
 
-自举结晶机制总览：慢 EMA 惯性自举、初始低干扰窗口训练以及双窗口对照训练的内部状态轨迹。数据来源：`fp_traces_real.json`、`fp_window_dual_eval.json`。脚本：`research/plot_nucleation_master.py`。
+自举结晶机制总览：慢 EMA 惯性自举、初始低干扰窗口训练以及双窗口对照训练的内部状态轨迹。数据来源：`fp_traces_real.json`、`fp_window_dual_eval.json`。脚本：`research/bootstrap/plot_nucleation_master.py`。
 
 ![内生自举成核曲线](../results/first_principles/fp_endogenous_nucleation.png)
 
-内生自举成核扫描：普通 MLP 骨架下目标编码器动量系数 `EMA` 与 `linM` / `ARI` 的关系，展示先线性可读性上升、后簇边界形成的两阶段成核过程，以及 `EMA=1.0` 完全冻结目标编码器的对照。数据来源：`fp_intrinsic_nucleation_scan.json`、`fp_slow_teacher_followup.json`、`fp_frozen_teacher_control.json`。脚本：`research/plot_endogenous_nucleation.py`。
+内生自举成核扫描：普通 MLP 骨架下目标编码器动量系数 `EMA` 与 `linM` / `ARI` 的关系，展示先线性可读性上升、后簇边界形成的两阶段成核过程，以及 `EMA=1.0` 完全冻结目标编码器的对照。数据来源：`fp_intrinsic_nucleation_scan.json`、`fp_slow_teacher_followup.json`、`fp_frozen_teacher_control.json`。脚本：`research/bootstrap/plot_endogenous_nucleation.py`。
 
 ### 8.3 相变门槛、窗口定律与状态解剖
 
 ![隐藏模态调制相变](../results/first_principles/fp_mode_gate_transition.png)
 
-隐藏模态信号强度 `beta` 与马尔可夫驻留概率 `stay_prob` 的双门控扫描结果：单帧直接耦合与跨帧历史上下文下的可学习性分布。数据来源：`fp_mode_gate_transition.json`。脚本：`research/summarize_gate_transition.py`。
+隐藏模态信号强度 `beta` 与马尔可夫驻留概率 `stay_prob` 的双门控扫描结果：单帧直接耦合与跨帧历史上下文下的可学习性分布。数据来源：`fp_mode_gate_transition.json`。脚本：`research/dynamics/summarize_gate_transition.py`。
 
 ![S4000 机制对比](../results/first_principles/fp_phase_s4000.png)
 
@@ -186,11 +186,11 @@ S4000 测试网格下 35 组标签自由机制的骨架恢复率（`R2_S`，蓝�
 
 ![初始低干扰训练窗口解剖](../results/first_principles/fp_window_dissection.png)
 
-初始低干扰窗口期前 600 步（每 25 步记录一次）内部表征动力学解剖：特征方向对齐、簇内尺度收缩与后续满干扰测试保持率的时间关系。数据来源：`fp_window_dissection.json`。脚本：`research/plot_window_dissection.py`。
+初始低干扰窗口期前 600 步（每 25 步记录一次）内部表征动力学解剖：特征方向对齐、簇内尺度收缩与后续满干扰测试保持率的时间关系。数据来源：`fp_window_dissection.json`。脚本：`research/bootstrap/plot_window_dissection.py`。
 
 ![窗口定律经验公式拟合](../results/first_principles/fp_window_law_fit.png)
 
-半饱和窗口长度 `W_half` 随 `beta` 变化的拟合曲线 `W_half ≈ 0.0765 · beta^(-1.97)`，以及窗口绝对步数与训练总步数 `T` 的解耦关系（绝对步数恒定，占比 `W/T` 变化）。数据来源：`fp_window_law_scan.json`、`fp_window_law_summary.json`。脚本：`research/analyze_window_law.py`。
+半饱和窗口长度 `W_half` 随 `beta` 变化的拟合曲线 `W_half ≈ 0.0765 · beta^(-1.97)`，以及窗口绝对步数与训练总步数 `T` 的解耦关系（绝对步数恒定，占比 `W/T` 变化）。数据来源：`fp_window_law_scan.json`、`fp_window_law_summary.json`。脚本：`research/bootstrap/analyze_window_law.py`。
 
 ### 8.4 早期探索机制边界探测
 
@@ -198,7 +198,7 @@ S4000 测试网格下 35 组标签自由机制的骨架恢复率（`R2_S`，蓝�
 
 ![第一性原理机制汇总](../results/first_principles/fp_master_top.png)
 
-早期第一性原理候选机制汇总排名：对比 8 模态线性准确率 `lin_M`（红）与连续物理骨架还原度 `R2_S`（蓝），纯 MSE 基线（`B0_bare_h1` 等）的模态准确率贴近 0.125 随机基线。数据来源：`results/first_principles/` 下对应实验 JSON 汇总（`fp_master_summary.json`）。脚本：`research/summarize_fp_master.py`。
+早期第一性原理候选机制汇总排名：对比 8 模态线性准确率 `lin_M`（红）与连续物理骨架还原度 `R2_S`（蓝），纯 MSE 基线（`B0_bare_h1` 等）的模态准确率贴近 0.125 随机基线。数据来源：`results/first_principles/` 下对应实验 JSON 汇总（`fp_master_summary.json`）。脚本：`research/dynamics/summarize_fp_master.py`。
 
 ![干扰束缚相平面](../results/first_principles/fp_decoy_escape_phase.png)
 
@@ -206,51 +206,51 @@ S4000 测试网格下 35 组标签自由机制的骨架恢复率（`R2_S`，蓝�
 
 ![边界探测实验](../results/first_principles/fp_boundary_probes.png)
 
-五类边界探测机制（正交/保守预测、停止梯度、冻结随机目标、低秩线性预测、时间箭头盲测/多尺度）在背景干扰顺序编码度与模态发现率上的散点分布，展示单纯关闭或扰动背景信息路径无法同时恢复模态与物理骨架。数据来源：`fp_boundary_probes.json`。脚本：`research/summarize_boundary.py`。
+五类边界探测机制（正交/保守预测、停止梯度、冻结随机目标、低秩线性预测、时间箭头盲测/多尺度）在背景干扰顺序编码度与模态发现率上的散点分布，展示单纯关闭或扰动背景信息路径无法同时恢复模态与物理骨架。数据来源：`fp_boundary_probes.json`。脚本：`research/dynamics/summarize_boundary.py`。
 
 ### 8.5 动作物理世界与早期相图系列
 
 ![动作物理世界 v2](../results/first_principles/fp_action_physics_v2.png)
 
-受迫耦合摆锤动作世界（RK4 积分、力矩动作）中不同预测机制与动作条件下的骨架还原和离散模态学习对照。数据来源：`fp_action_physics_v2.json`。脚本：`research/summarize_action_v2.py`。
+受迫耦合摆锤动作世界（RK4 积分、力矩动作）中不同预测机制与动作条件下的骨架还原和离散模态学习对照。数据来源：`fp_action_physics_v2.json`。脚本：`research/dynamics/summarize_action_v2.py`。
 
 ![恢复力与相图](../results/phase_figures/fig1_restoring_force_and_phase_diagram.png)
 
-早期双稳态潜空间物理实验（SADL/INTACT 机制复现阶段）：潜空间恢复力曲线与失稳相图，说明纯预测目标下坍缩与结构保持的临界条件。脚本：`research/plot_jepa_phases.py`。
+早期双稳态潜空间物理实验（SADL/INTACT 机制复现阶段）：潜空间恢复力曲线与失稳相图，说明纯预测目标下坍缩与结构保持的临界条件。脚本：`research/physics/plot_jepa_phases.py`。
 
 ![四相潜空间几何](../results/phase_figures/fig2_four_phases_latent_geometry.png)
 
-早期潜空间四种几何相（坍缩、扩散、流形缠绕、离散结晶）的特征分布可视化对照。脚本：`research/plot_jepa_phases.py`。
+早期潜空间四种几何相（坍缩、扩散、流形缠绕、离散结晶）的特征分布可视化对照。脚本：`research/physics/plot_jepa_phases.py`。
 
 ![群表示与 3M 判据](../results/phase_figures/fig3_group_representation_and_3m.png)
 
-群表示论视角下的潜空间对称性与早期分组机制指标可视化。脚本：`research/plot_jepa_phases.py`。
+群表示论视角下的潜空间对称性与早期分组机制指标可视化。脚本：`research/physics/plot_jepa_phases.py`。
 
 ![成核滞后与维持](../results/phase_figures/fig4_nucleation_hysteresis_sustain.png)
 
-潜空间结构成核的滞后回线与撤去外加强制项后的自维持测试曲线。脚本：`research/plot_jepa_phases.py`。
+潜空间结构成核的滞后回线与撤去外加强制项后的自维持测试曲线。脚本：`research/physics/plot_jepa_phases.py`。
 
 ![盲测验证与高斯对照](../results/phase_figures/fig5_blind_validation_and_gauss_control.png)
 
-盲测验证集与高斯各向同性对照环境下的相变稳定性测试。脚本：`research/plot_jepa_phases.py`。
+盲测验证集与高斯各向同性对照环境下的相变稳定性测试。脚本：`research/physics/plot_jepa_phases.py`。
 
 ### 8.6 视觉动力学相图与动作规划基线对照
 
 ![视觉相图总览](../results/visual_phase_figures/vfig1_visual_phase_map.png)
 
-带视觉输入的耦合动力学世界在 `beta` × 其他动力学参数平面上的相图扫描，颜色代表模态恢复指标。数据来源：`results/visual_phase/`。脚本：`research/summarize_visual_phase.py`。
+带视觉输入的耦合动力学世界在 `beta` × 其他动力学参数平面上的相图扫描，颜色代表模态恢复指标。数据来源：`results/visual_phase/`。脚本：`research/physics/summarize_visual_phase.py`。
 
 ![视觉自举与几何](../results/visual_phase_figures/vfig2_nucleation_and_geometry.png)
 
-视觉动力学输入下的自举过程与潜空间几何指标演化。数据来源：`results/visual_phase/`。脚本：`research/summarize_visual_phase.py`。
+视觉动力学输入下的自举过程与潜空间几何指标演化。数据来源：`results/visual_phase/`。脚本：`research/physics/summarize_visual_phase.py`。
 
 ![余辉维持测试](../results/visual_phase_figures/vfig3_remanence_sustain.png)
 
-撤去外部结构干预后的潜空间余辉（remanence）与结构维持曲线。脚本：`research/summarize_visual_sustain.py`。
+撤去外部结构干预后的潜空间余辉（remanence）与结构维持曲线。脚本：`research/physics/summarize_visual_sustain.py`。
 
 ![临界成核曲线](../results/visual_phase_figures/vfig4_critical_nucleation.png)
 
-临界点附近不同初始条件下的成核概率与临界步数分布。脚本：`research/summarize_visual_sustain.py`。
+临界点附近不同初始条件下的成核概率与临界步数分布。脚本：`research/physics/summarize_visual_sustain.py`。
 
 ![业界成熟配方粗筛](../results/visual_industry/industry_fig.png)
 
@@ -258,10 +258,10 @@ S4000 测试网格下 35 组标签自由机制的骨架恢复率（`R2_S`，蓝�
 
 ![业界配方精跑对照](../results/visual_industry/industry_final_fig.png)
 
-动作规划对照实验的最终汇总图：各配方精跑后的规划成功率与晶格聚类结构指标。数据来源：`results/visual_industry/industry_final_showdown.json`、`industry_master_summary.json`。脚本：`research/summarize_industry.py`。
+动作规划对照实验的最终汇总图：各配方精跑后的规划成功率与晶格聚类结构指标。数据来源：`results/visual_industry/industry_final_showdown.json`、`industry_master_summary.json`。脚本：`research/physics/summarize_industry.py`。
 
 ### 8.7 样本效率补充图
 
-![样本效率曲线](../results/sample_efficiency.svg)
+![样本效率曲线](../results/cawm/legacy/sample_efficiency.svg)
 
-早期不同训练配置下的样本效率曲线（原始矢量图 `results/sample_efficiency.svg`）。
+早期不同训练配置下的样本效率曲线（原始矢量图 `results/cawm/legacy/sample_efficiency.svg`）。

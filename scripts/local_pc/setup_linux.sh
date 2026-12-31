@@ -24,9 +24,9 @@ echo "==> Checking CUDA"
 "$VENV_PY" -c "import torch; print('torch:', torch.__version__, 'cuda:', torch.version.cuda); print('cuda available:', torch.cuda.is_available()); print('gpu:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'NONE')"
 
 echo "==> Running unit tests"
-OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$VENV_PY" -m unittest discover -s . -p "test_*.py"
-"$VENV_PY" research/verify_p1.py
-"$VENV_PY" research/verify_p2.py
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$VENV_PY" -m unittest discover -s tests -p "test_*.py"
+"$VENV_PY" -m research.cawm.verify_p1
+"$VENV_PY" -m research.cawm.verify_p2
 
 echo "Done. Run next:"
 echo "  source .venv/bin/activate"

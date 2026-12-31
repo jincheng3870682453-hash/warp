@@ -13,7 +13,7 @@
 
 模型：4 个独立房间，每房间预测公式为双线性残差形式 `z'_i = A_i z_i + a_i B_i z_i + b_i`（近恒等初始化 `A=I, B=0`），动作输入按接线限制。**全程纯 MSE + EMA 目标编码器，无 InfoNCE、无 VICReg/白化、无稀疏惩罚、无状态标签。**
 
-实验台：`research/local_causal_slots.py`。观测为 4 个三态因子的 one-hot 经随机正交矩阵 `Q` 混合（12 维）。
+实验台：`research/control/local_causal_slots.py`。观测为 4 个三态因子的 one-hot 经随机正交矩阵 `Q` 混合（12 维）。
 
 - **普通留出划分**（`results/first_principles/ls_s1_local.json`）：
   - `l=4`、局部动作接线、训练样本 64 条、3000 步：4/4 随机种子当前状态精确率 1.000、下一步预测精确率 1.000、未见连续转移链闭眼推演 8 步精确率 1.000。
@@ -28,7 +28,7 @@
 
 ## 3. 一步闭式快修正（局部规则差额适应）
 
-实验台：`research/pure_mse_adapt_test.py`、`research/youth_palace_fast_adapt.py`。
+实验台：`research/control/pure_mse_adapt.py`、`research/control/youth_palace_fast_adapt.py`。
 
 - 冻结编码器与目标编码器，将每房间局部双线性预测参数视为线性方程 `Phi @ theta = z_target`，以慢底座参数为先验做带 L2 收缩的一步最小二乘（岭回归闭式解）求快修正量 `delta`。
 - 在上述**纯 MSE 自学生成的底座**上（`results/first_principles/pure_mse_adapt2.json`）：
@@ -38,7 +38,7 @@
 
 ## 4. 私有平滑背景与跨通道互猜
 
-实验台：`research/causal_squeeze_lab.py`、`research/sinkhorn_button_lab.py`。
+实验台：`research/control/causal_squeeze_lab.py`、`research/control/sinkhorn_button_lab.py`。
 
 - **跨通道互猜滤私有背景**（`cs_s1_cross.json`）：两路非线性独立观测各叠加互不相关的 AR(1) 平滑背景。背景强度为信号 2 倍时，允许信息互通的跨通道预测（`cross` + `full`）保持状态读出 0.94~0.98、跨通道预测 0.99~1.00，背景残留 R² 约 0.43；同通道自猜（`self`）背景残留 R² 达 0.98~0.999、状态读出降至 0.35~0.41。
 - **跨通道互猜本身不保证房间分工**：`cross` + `full` 的房间对角/非对角 R² 特异性仅约 0.05（倾向存储完整共享世界）。
@@ -46,7 +46,7 @@
 
 ## 5. 数学骨架零件检验（阴性/边界结果）
 
-实验台：`research/math_skeleton_lab.py`（`skel_*.json`），全程纯 MSE + EMA。
+实验台：`research/control/math_skeleton_lab.py`（`skel_*.json`），全程纯 MSE + EMA。
 
 - **Min-of-K 多头最小误差**：在 Gate 世界导致潜空间塌缩（erank→1.0，KMeans ARI≈0）；在双线性房间预测中引起预测尺度脱钩爆炸。**止损，不再沿用该形态。**
 - **单位圆投影（每房间维度成对归一化到圆环）**：能严格锁定 latent 尺度不缩水/不膨胀；但不能阻止“所有样本映射到圆环同一方向”。观测到余弦相似度 0.995 而真实状态读出仅 0.07 的伪一致现象。**注意：圆环上高余弦相似度不可作为学习成功的证据。**
@@ -54,7 +54,7 @@
 
 ## 6. 选项 A 实测：两段接力 + 源侧非线性净化器（纯 MSE 下同时做到因子分工与大幅滤除私有背景）
 
-实验脚本：`research/relay_wash_lab.py`、`research/latent_purifier_lab.py`、`research/latent_purifier_v2.py`。汇总数据：`results/first_principles/relay_optionA_summary.json`。全部无标签训练、无对比、无白化。观测为两路独立正交线性投影 `QA, QB`（12 维），各叠加**互相独立**的 AR(1) 平滑私有背景（`rho=0.96, d_bg=8`）。相比旧台，训练时**每个 batch 重新随机抽背景片段**，避免模型背下固定窗口的背景偏置。
+实验脚本：`research/control/relay_wash_lab.py`、`research/control/latent_purifier_lab.py`、`research/control/latent_purifier_v2.py`。汇总数据：`results/first_principles/relay_optionA_summary.json`。全部无标签训练、无对比、无白化。观测为两路独立正交线性投影 `QA, QB`（12 维），各叠加**互相独立**的 AR(1) 平滑私有背景（`rho=0.96, d_bg=8`）。相比旧台，训练时**每个 batch 重新随机抽背景片段**，避免模型背下固定窗口的背景偏置。
 
 ### 6.1 纯线性接力的效果与瓶颈（`relay_s1.json`，60 组，4 种子）
 

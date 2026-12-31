@@ -58,7 +58,7 @@ python -m mjepa.frozen_archive results/solve_v2/scores.json
 
 ```bash
 python -m pip install -e .
-python -m unittest test_mjepa_solve test_mjepa_frozen test_mjepa_frozen_readout
+python -m unittest discover -s tests -p "test_mjepa*.py"
 ```
 
 ## 模型怎样预测
@@ -70,7 +70,6 @@ python -m unittest test_mjepa_solve test_mjepa_frozen test_mjepa_frozen_readout
 ## 其他实验
 
 - [从强干扰里分辨微弱信号](docs/benchmarks.md)：信号强度 β = 0.05 时，隐藏模态的线性探针准确率为 **97.5%**，覆盖三个模拟世界，每个世界四个种子。
-- [WARP 的双开关实验](warp-article-zh.md)：只看状态怎么变，能学出哪个开关控制哪个计数器吗？
 - [多模态训练](warpjepa/)：视觉、文本、音频和视频编码器，以及[配置示例](configs/omni_smoke.json)。
 
-[复现指南](docs/reproduction.md) · [技术报告](technical-report.md) · [实验数据](https://github.com/jincheng3870682453-hash/warp/releases/tag/v0.5.0) · [更新记录](CHANGELOG.md) · [许可证 MITNC-1.0](LICENSE)
+[复现指南](docs/reproduction.md) · [技术报告](docs/technical-report.md) · [实验数据](https://github.com/jincheng3870682453-hash/warp/releases/tag/v0.5.0) · [更新记录](CHANGELOG.md) · [许可证 MITNC-1.0](LICENSE)

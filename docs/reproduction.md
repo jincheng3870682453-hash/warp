@@ -6,7 +6,6 @@
 
 - **参考测试硬件**：Windows 11，NVIDIA RTX 4060 8GB（PyTorch CUDA 版，cu124）。文中耗时均指 RTX 4060 单卡独占运行时的实测耗时。
 - **软件要求**：Python ≥ 3.10、PyTorch ≥ 2.0、`numpy`、`scikit-learn`、`matplotlib`、`pillow`；运行 MNIST 图像基线另需 `torchvision`。
-- **本项目原开发环境**：Python 解释器位于 `G:/JPEA/.venv/Scripts/python.exe`，项目根目录为 `G:/JPEA`。外部用户将下面命令中的 `python` 换成自己环境中的 Python 解释器即可。
 
 ### 安装
 
@@ -33,20 +32,19 @@ python -m pip install -e . -i https://pypi.tuna.tsinghua.edu.cn/simple
 | `JEPA_CACHE_DIR` | `<仓库根目录>/.cache` | 仿真世界 `.pt` 缓存文件的读写目录 |
 | `JEPA_RESULTS_DIR` | `<仓库根目录>/results/first_principles` | 消融、自校准、冲击、窗口扫描等脚本的输出 JSON 目录 |
 | `ULT_OUT` | `<仓库根目录>/results/first_principles/ultimate_res_jepa_results.json` | `ultimate_res_jepa.py` 的输出 JSON 完整路径 |
-| `TMP` / `TEMP` / `TMPDIR` | 系统临时目录 | 系统与 pip 临时文件目录（本机开发时指向 `G:/JPEA/.cache/tmp`，确保临时文件不落在 C 盘） |
-| `PYTHONPATH` | 无 | 运行 `research/` 下单个脚本时已自动按脚本位置加入路径；运行 `python -c` 片段时需设为 `research` |
+| `TMP` / `TEMP` / `TMPDIR` | 系统临时目录 | 系统与 pip 临时文件目录 |
 
 **断点续跑规则（重要）**：训练脚本默认读取输出 JSON 中已有的记录并跳过相同参数组合的实验。仓库内已附带报告使用的原始结果 JSON。若要完整重新训练并与报告数字逐项比对，请按下文命令把输出路径指向全新的 `results/repro/` 目录，原有报告数据保持不变。
 
 设置环境变量的写法：
 
-- **Git Bash / Linux / macOS**：`export JEPA_CACHE_DIR="$PWD/.cache"`、`export PYTHONPATH=research`
-- **Windows PowerShell**：`$env:JEPA_CACHE_DIR = "$PWD\.cache"`、`$env:PYTHONPATH = "research"`
+- **Git Bash / Linux / macOS**：`export JEPA_CACHE_DIR="$PWD/.cache"`
+- **Windows PowerShell**：`$env:JEPA_CACHE_DIR = "$PWD\.cache"`
 - **Windows CMD**：`set JEPA_CACHE_DIR=%CD%\.cache`
 
 ## 3. 获取原始仿真世界数据（两种方式）
 
-仿真世界生成器为 `research/mode_gate_phase_transition.py` 中的 `build_gate_world(device, beta, stay_prob, seed, n_frames=80000)`。文件名格式为 `gate_world_b{beta}_p{stay_prob}_s{seed}.pt`，内部包含 8 个张量字段：`base_x`（含满功率背景干扰的观测）、`base_x_nodecoy`（无背景干扰观测）、`eps`、`spikes`、`M`（隐藏模态标签，仅评估用）、`D`（干扰潜变量）、`X`、`V`。
+仿真世界生成器为 `research/dynamics/mode_gate_phase_transition.py` 中的 `build_gate_world(device, beta, stay_prob, seed, n_frames=80000)`。文件名格式为 `gate_world_b{beta}_p{stay_prob}_s{seed}.pt`，内部包含 8 个张量字段：`base_x`（含满功率背景干扰的观测）、`base_x_nodecoy`（无背景干扰观测）、`eps`、`spikes`、`M`（隐藏模态标签，仅评估用）、`D`（干扰潜变量）、`X`、`V`。
 
 ### 方式 A：使用 Release 单包内的原始 `.pt` 文件（推荐，逐字节与报告一致）
 
@@ -92,7 +90,7 @@ cp cache_worlds/*.pt .cache/
 包内未直接放入的其余早期扫描世界缓存（例如 `beta=0.004/0.008/0.012`、驻留概率扫描 `stay_prob` 系列等）可按清单精确重建：
 
 ```bash
-python research/rebuild_world_cache.py --workers 6
+python -m research.dynamics.rebuild_world_cache --workers 6
 ```
 
 - 清单文件：`results/first_principles/world_cache_manifest.json`，列出全部 **32 个** `.pt` 世界文件（31 个门控世界 + 1 个动作摆锤世界）的生成参数、文件 SHA256 和张量内容哈希 `tensor_sha256`。
@@ -117,24 +115,24 @@ python research/rebuild_world_cache.py --workers 6
 ### 5.1 单元测试与框架冒烟测试
 
 ```bash
-python -m unittest discover -s . -p "test_*.py"
+python -m unittest discover -s tests -p "test_*.py"
 python -m warpjepa train --config configs/omni_smoke.json
 ```
 
-预期：45 个单元测试全部 `OK`（本机约 23 秒）；`omni_smoke.json` 正常生成 `results/omni_smoke.json` 并输出训练评估摘要。
+预期：单元测试全部 `OK`（本机约 23 秒）；`omni_smoke.json` 正常生成 `results/omni_smoke.json` 并输出训练评估摘要。
 
 ### 5.2 `U_dual` 最小冒烟测试（十几秒验证自举）
 
 Linux / macOS / Git Bash：
 
 ```bash
-PYTHONPATH=research python -c "from mode_gate_phase_transition import build_gate_world; from ultimate_res_jepa import UltimateResJEPA; w=build_gate_world('cuda', beta=0.05); m=UltimateResJEPA(w, 'demo', lags=(1,2,3,4,5,6,7,8), dz=64, hors=(4,), ema=0.99, lr=1.5e-3, wd=1e-4); print(m.run_job(4000, 0, milestones=(4000,))['final'])"
+python -c "from research.dynamics.mode_gate_phase_transition import build_gate_world; from research.bootstrap.ultimate_res_jepa import UltimateResJEPA; w=build_gate_world('cuda', beta=0.05); m=UltimateResJEPA(w, 'demo', lags=(1,2,3,4,5,6,7,8), dz=64, hors=(4,), ema=0.99, lr=1.5e-3, wd=1e-4); print(m.run_job(4000, 0, milestones=(4000,))['final'])"
 ```
 
 PowerShell：
 
 ```powershell
-$env:PYTHONPATH = "research"; python -c "from mode_gate_phase_transition import build_gate_world; from ultimate_res_jepa import UltimateResJEPA; w=build_gate_world('cuda', beta=0.05); m=UltimateResJEPA(w, 'demo', lags=(1,2,3,4,5,6,7,8), dz=64, hors=(4,), ema=0.99, lr=1.5e-3, wd=1e-4); print(m.run_job(4000, 0, milestones=(4000,))['final'])"
+python -c "from research.dynamics.mode_gate_phase_transition import build_gate_world; from research.bootstrap.ultimate_res_jepa import UltimateResJEPA; w=build_gate_world('cuda', beta=0.05); m=UltimateResJEPA(w, 'demo', lags=(1,2,3,4,5,6,7,8), dz=64, hors=(4,), ema=0.99, lr=1.5e-3, wd=1e-4); print(m.run_job(4000, 0, milestones=(4000,))['final'])"
 ```
 
 预期：单组 4000 步训练实测约 **9～15 秒**（不含首次世界构建），`lin_M` 约 `0.95～0.99`，`km_ari` 约 `0.85～0.99`。
@@ -145,13 +143,13 @@ $env:PYTHONPATH = "research"; python -c "from mode_gate_phase_transition import 
 
 ```bash
 mkdir -p results/repro
-ULT_OUT="results/repro/ultimate_grid.json" python research/ultimate_res_jepa.py grid_a
+ULT_OUT="results/repro/ultimate_grid.json" python -m research.bootstrap.ultimate_res_jepa grid_a
 ```
 
 PowerShell 写法：
 
 ```powershell
-$env:ULT_OUT = "results/repro/ultimate_grid.json"; python research/ultimate_res_jepa.py grid_a; Remove-Item Env:ULT_OUT
+$env:ULT_OUT = "results/repro/ultimate_grid.json"; python -m research.bootstrap.ultimate_res_jepa grid_a; Remove-Item Env:ULT_OUT
 ```
 
 - **预计耗时**：44 组训练总训练时长实测约 **11.7 分钟**（单组平均 16 秒，区间 9～37 秒）。
@@ -168,7 +166,7 @@ $env:ULT_OUT = "results/repro/ultimate_grid.json"; python research/ultimate_res_
 ### 5.4 10 万步自校准对照（对应 benchmarks 第 4.2 节）
 
 ```bash
-ULT_OUT="results/repro/ultimate_drift_a.json" python research/ultimate_res_jepa.py drift_a
+ULT_OUT="results/repro/ultimate_drift_a.json" python -m research.bootstrap.ultimate_res_jepa drift_a
 ```
 
 - **预计耗时**：共 8 次 100,000 步训练（4 个无自校准 `U_dual_noanc` + 4 个自校准 `U_dual_sc8k`），实测总训练时长约 **15.2 分钟**（单次平均 114 秒，区间 67～228 秒；无锚组约 67～80 秒/次，自校准组因定期 SVD 对齐耗时更长）。
@@ -178,7 +176,7 @@ ULT_OUT="results/repro/ultimate_drift_a.json" python research/ultimate_res_jepa.
 ### 5.5 残差与 LayerNorm 消融（对应 benchmarks 第 2 节）
 
 ```bash
-JEPA_RESULTS_DIR="results/repro" python research/ablate_res_ln.py
+JEPA_RESULTS_DIR="results/repro" python -m research.bootstrap.ablate_res_ln
 ```
 
 - **任务规模**：6 种编码器变体 × 潜空间维度 `{32, 64}` × `beta` `{0.05, 0.1}` × 4 种子 = 96 次 4,000 步训练。
@@ -188,7 +186,7 @@ JEPA_RESULTS_DIR="results/repro" python research/ablate_res_ln.py
 ### 5.6 单支路 6 万步自校准方案对照（对应 benchmarks 第 4.3 节）
 
 ```bash
-JEPA_RESULTS_DIR="results/repro" python research/ad_self_correct.py --jobs "base:0.05:60000:0,1,2;anc_procrustes[lambda_anc=0.05]:0.05:60000:0,1,2;anc_direct[lambda_anc=0.03]:0.05:60000:0,1,2;fb_lam[signal=rel_dev,d_target=0.35,kp=0.05,ki=0.1,lam_min=0,lam_max=0.08]:0.05:60000:0,1"
+JEPA_RESULTS_DIR="results/repro" python -m research.bootstrap.ad_self_correct --jobs "base:0.05:60000:0,1,2;anc_procrustes[lambda_anc=0.05]:0.05:60000:0,1,2;anc_direct[lambda_anc=0.03]:0.05:60000:0,1,2;fb_lam[signal=rel_dev,d_target=0.35,kp=0.05,ki=0.1,lam_min=0,lam_max=0.08]:0.05:60000:0,1"
 ```
 
 - **任务规模**：4 种方案共 11 次 60,000 步训练。
@@ -198,7 +196,7 @@ JEPA_RESULTS_DIR="results/repro" python research/ad_self_correct.py --jobs "base
 ### 5.7 外部背景干扰强度冲击测试（对应 benchmarks 第 5 节）
 
 ```bash
-JEPA_RESULTS_DIR="results/repro" python research/main_shock_drift.py
+JEPA_RESULTS_DIR="results/repro" python -m research.bootstrap.main_shock_drift
 ```
 
 - **任务规模**：2 种冲击场景（第 4,000 步干扰振幅升至 3 倍；升至 5 倍且噪声升至 2 倍）× 2 种输入归一化（`base` / `rms`）× 3 种子，共 12 次 30,000 步训练。脚本自动跳过 `results/repro/` 中已完成项。
@@ -208,15 +206,15 @@ JEPA_RESULTS_DIR="results/repro" python research/main_shock_drift.py
 ### 5.8 初始低干扰训练窗口定律（对应 benchmarks 第 6 节）
 
 ```bash
-JEPA_RESULTS_DIR="results/repro" python research/scan_window_law.py
-JEPA_RESULTS_DIR="results/repro" python research/analyze_window_law.py
+JEPA_RESULTS_DIR="results/repro" python -m research.bootstrap.scan_window_law
+JEPA_RESULTS_DIR="results/repro" python -m research.bootstrap.analyze_window_law
 ```
 
 - **任务规模**：`scan_window_law.py` 内置 87 组 `(beta, T, W)` 配置 × 4 种子 = 348 次训练；报告原始文件 `fp_window_law_scan.json` 共含 115 组配置、460 行记录（另含 W=0/10/20/30 小步数细网格补测）。
 - **预计耗时**：全量 87 组网格在 RTX 4060 单卡上约需 **1.5～3 小时**。只想在 1 分钟内快速验证留出点 `beta=0.025` 的上升曲线，可运行下面这条命令（已在本机实测通过）：
 
 ```bash
-PYTHONPATH=research python -c "from mode_gate_phase_transition import build_gate_world; from nucleation_window_test import WindowPureJEPA; w=build_gate_world('cuda', beta=0.025); g=WindowPureJEPA(w, win_steps=100, ctx=1, lag=4, hor=4, ema=0.99); [(g.win_buf.fill_(W), setattr(g, 'name', f'b0.025_w{W}'), print('W=', W, [round(g.run_job(4000, s)['lin_M'], 3) for s in (0,1,2,3)], flush=True)) for W in (50, 100, 150, 200)]"
+python -c "from research.dynamics.mode_gate_phase_transition import build_gate_world; from research.bootstrap.nucleation_window_test import WindowPureJEPA; w=build_gate_world('cuda', beta=0.025); g=WindowPureJEPA(w, win_steps=100, ctx=1, lag=4, hor=4, ema=0.99); [(g.win_buf.fill_(W), setattr(g, 'name', f'b0.025_w{W}'), print('W=', W, [round(g.run_job(4000, s)['lin_M'], 3) for s in (0,1,2,3)], flush=True)) for W in (50, 100, 150, 200)]"
 ```
 
 - **本机实测 4 种子均值参考**：W=50 时 `linM≈0.128`，W=100 时 `0.314`，W=150 时 `0.655`，W=200 时 `0.732`；按 `analyze_window_law.py` 的半饱和插值定义（`L0 + 0.5*(Lc - L0)`）对应 `W_gain_half` 约 110～120 步。全量网格拟合公式 `W_half ≈ 0.0765 · beta^(-1.97)` 对留出点 `beta=0.025` 的预测为 `109.4`（幂律拟合）/ `110.4`（固定平方反比 `0.069/beta²`）步，全网格实测插值为 `117.7` 步。
@@ -228,7 +226,7 @@ PYTHONPATH=research python -c "from mode_gate_phase_transition import build_gate
 
 ```bash
 python -m pip install torchvision
-python research/eval_cnn_jepa_full_probe.py --out results/repro/real_mnist_cnn_jepa_full_probe.json
+python -m research.vision.eval_cnn_jepa_full_probe --out results/repro/real_mnist_cnn_jepa_full_probe.json
 ```
 
 预期输出 `probe_acc_all60k ≈ 0.9588`（CPU 特征提取加 600 轮线性探针拟合约 1～3 分钟）。
@@ -236,7 +234,7 @@ python research/eval_cnn_jepa_full_probe.py --out results/repro/real_mnist_cnn_j
 从头训练 20 轮基线：
 
 ```bash
-python research/real_image_jepa_cnn.py --out results/repro/real_mnist_cnn_jepa.json --save-model results/repro/real_mnist_cnn_jepa.pt
+python -m research.vision.real_image_jepa_cnn --out results/repro/real_mnist_cnn_jepa.json --save-model results/repro/real_mnist_cnn_jepa.pt
 ```
 
 预期：`probe_acc ≈ 0.952`（1 万标签拟合探针）；30 轮对照结果 `results/real_mnist_cnn_jepa_30ep.json` 为 `0.9628`。该图像基线脚本配置为 CNN-JEPA + EMA + VICReg 正则，与第 5.2～5.4 节合成基准的“纯 MSE 无正则”设定分开说明。
@@ -245,7 +243,7 @@ python research/real_image_jepa_cnn.py --out results/repro/real_mnist_cnn_jepa.j
 
 ```bash
 # 按仓库自带原始 JSON 重新生成两张 U_dual 主图（写入 results/first_principles/）
-python research/plot_ultimate_results.py
+python -m research.bootstrap.plot_ultimate_results
 
 # 重新生成六边形 J 箭头 Logo、SVG 与社交预览横幅
 python scripts/generate_logo.py
@@ -255,4 +253,4 @@ python scripts/generate_logo.py
 
 ## 6. 国内镜像仓库
 
-代码与标签同步托管于 Gitee：`https://gitee.com/jinchengjincheng/jepa-engine`（镜像仓库不含超过平台附件限制的超大单文件 Release，完整原始世界数据包以 GitHub Release `v0.5.0` 附件或 `research/rebuild_world_cache.py` 本地重建为准）。
+代码与标签同步托管于 Gitee：`https://gitee.com/jinchengjincheng/jepa-engine`（镜像仓库不含超过平台附件限制的超大单文件 Release，完整原始世界数据包以 GitHub Release `v0.5.0` 附件或 `research/dynamics/rebuild_world_cache.py` 本地重建为准）。
