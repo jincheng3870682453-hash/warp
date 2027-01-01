@@ -1,0 +1,10 @@
+intervention early-cue verification record
+scope: research/jepa_echo/learned/intervention (new descriptive diagnostics only; frozen artefacts unchanged)
+command: python -B -m py_compile research/jepa_echo/learned/intervention/early_cues.py; exit_code=0
+command: python -B -m research.jepa_echo.learned.intervention.early_cues; exit_code=0
+early_stdout: {"path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\early_cues.json", "bytes": 10006, "sha256": "4fc3e04f3f5eb809f219088bed4fb7e2e84730775876ebab47a5cc863cd67d34", "original_mi": [8.6302e-05, 0.000101873, 0.000192153, 0.000119804, 9.9784e-05, 0.000269006, 0.000211574], "linked_mi": [0.024521612, 0.068638159, 0.040383396, 0.034170594, 0.02113663, 0.006185681, 0.002575668]}
+command: python -B -m research.jepa_echo.learned.intervention.experiment verify; exit_code=0
+verify_stdout_tail: checks {'original_active': False, 'existing_active': False, 'linked_active': True, 'linked_controls': False, 'assignment': True, 'linked_joint': False} interaction {'mean': 0.3632981760553817, 'lo': 0.3573963468341177, 'hi': 0.3692075860366667, 'by_fit': [0.4366381425927508, 0.43995343184323704, 0.43986530217184716, 0.2536267920108165, 0.24640721165825724]} | verify verified | 
+artefacts:
+{"path":"G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\early_cues.py","bytes":4450,"sha256":"08e34fe3627e93c91503b8ef4d883179ab2229cae906a2bf8c4c014971b1e42a","first":"\"\"\"Descriptive timing diagnostic: when does a simple displacement cue become useful?"}
+{"path":"G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\early_cues.json","bytes":10006,"sha256":"4fc3e04f3f5eb809f219088bed4fb7e2e84730775876ebab47a5cc863cd67d34","first":"{"}

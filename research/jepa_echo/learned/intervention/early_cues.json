@@ -1,0 +1,441 @@
+{
+  "inputs": {
+    "models.npz": {
+      "bytes": 4418049,
+      "sha256": "589ba6328a8e87ded98e104ab83ef246a081121da1bb29e87743c29c073825ab"
+    },
+    "test.npz": {
+      "bytes": 4635297,
+      "sha256": "511cd859a3e4f904df7d2b72884db19f47337ca370c37da74aa143a09fd34894"
+    }
+  },
+  "protocol": {
+    "candidate_times": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "cue_definition": "sign of horizontal displacement from t0 at observed time",
+    "descriptive_only": true,
+    "no_policy_retraining": true
+  },
+  "original": {
+    "global_best_time": 6,
+    "by_observed_time": [
+      {
+        "observed_time": 1,
+        "cue": "dx>0 at observed time",
+        "counts": [
+          [
+            1314,
+            1904,
+            2202,
+            2241,
+            455
+          ],
+          [
+            1362,
+            1967,
+            2166,
+            2277,
+            496
+          ]
+        ],
+        "mutual_information_nats": 8.630191857271377e-05,
+        "global_best_time": 6,
+        "global_mse": 0.6906126970728388,
+        "two_bin_mse": 0.6906126970728388,
+        "two_bin_minus_global_mse": 0.0,
+        "cue_sizes": [
+          8116,
+          8268
+        ]
+      },
+      {
+        "observed_time": 2,
+        "cue": "dx>0 at observed time",
+        "counts": [
+          [
+            1304,
+            1967,
+            2194,
+            2239,
+            468
+          ],
+          [
+            1372,
+            1904,
+            2174,
+            2279,
+            483
+          ]
+        ],
+        "mutual_information_nats": 0.00010187272531918642,
+        "global_best_time": 6,
+        "global_mse": 0.6906126970728388,
+        "two_bin_mse": 0.6906126970728388,
+        "two_bin_minus_global_mse": 0.0,
+        "cue_sizes": [
+          8172,
+          8212
+        ]
+      },
+      {
+        "observed_time": 3,
+        "cue": "dx>0 at observed time",
+        "counts": [
+          [
+            1306,
+            1971,
+            2201,
+            2230,
+            450
+          ],
+          [
+            1370,
+            1900,
+            2167,
+            2288,
+            501
+          ]
+        ],
+        "mutual_information_nats": 0.0001921527850588013,
+        "global_best_time": 6,
+        "global_mse": 0.6906126970728388,
+        "two_bin_mse": 0.6906126970728388,
+        "two_bin_minus_global_mse": 0.0,
+        "cue_sizes": [
+          8158,
+          8226
+        ]
+      },
+      {
+        "observed_time": 4,
+        "cue": "dx>0 at observed time",
+        "counts": [
+          [
+            1319,
+            1955,
+            2204,
+            2226,
+            454
+          ],
+          [
+            1357,
+            1916,
+            2164,
+            2292,
+            497
+          ]
+        ],
+        "mutual_information_nats": 0.00011980425809995378,
+        "global_best_time": 6,
+        "global_mse": 0.6906126970728388,
+        "two_bin_mse": 0.6906126970728388,
+        "two_bin_minus_global_mse": 0.0,
+        "cue_sizes": [
+          8158,
+          8226
+        ]
+      },
+      {
+        "observed_time": 5,
+        "cue": "dx>0 at observed time",
+        "counts": [
+          [
+            1312,
+            1963,
+            2164,
+            2216,
+            461
+          ],
+          [
+            1364,
+            1908,
+            2204,
+            2302,
+            490
+          ]
+        ],
+        "mutual_information_nats": 9.978362694756731e-05,
+        "global_best_time": 6,
+        "global_mse": 0.6906126970728388,
+        "two_bin_mse": 0.6906126970728388,
+        "two_bin_minus_global_mse": 0.0,
+        "cue_sizes": [
+          8116,
+          8268
+        ]
+      },
+      {
+        "observed_time": 6,
+        "cue": "dx>0 at observed time",
+        "counts": [
+          [
+            1373,
+            1971,
+            2176,
+            2180,
+            468
+          ],
+          [
+            1303,
+            1900,
+            2192,
+            2338,
+            483
+          ]
+        ],
+        "mutual_information_nats": 0.0002690059503190743,
+        "global_best_time": 6,
+        "global_mse": 0.6906126970728388,
+        "two_bin_mse": 0.6906126970728388,
+        "two_bin_minus_global_mse": 0.0,
+        "cue_sizes": [
+          8168,
+          8216
+        ]
+      },
+      {
+        "observed_time": 7,
+        "cue": "dx>0 at observed time",
+        "counts": [
+          [
+            1373,
+            1947,
+            2178,
+            2188,
+            487
+          ],
+          [
+            1303,
+            1924,
+            2190,
+            2330,
+            464
+          ]
+        ],
+        "mutual_information_nats": 0.00021157449116037156,
+        "global_best_time": 6,
+        "global_mse": 0.6906126970728388,
+        "two_bin_mse": 0.6906126970728388,
+        "two_bin_minus_global_mse": 0.0,
+        "cue_sizes": [
+          8173,
+          8211
+        ]
+      }
+    ]
+  },
+  "linked_factual": {
+    "global_best_time": 4,
+    "by_observed_time": [
+      {
+        "observed_time": 1,
+        "cue": "dx>0 at observed time",
+        "counts": [
+          [
+            1521,
+            2287,
+            1994,
+            1921,
+            393
+          ],
+          [
+            2076,
+            3529,
+            1369,
+            955,
+            339
+          ]
+        ],
+        "mutual_information_nats": 0.024521611825926503,
+        "global_best_time": 4,
+        "global_mse": 0.989665253747922,
+        "two_bin_mse": 0.989665253747922,
+        "two_bin_minus_global_mse": 0.0,
+        "cue_sizes": [
+          8116,
+          8268
+        ]
+      },
+      {
+        "observed_time": 2,
+        "cue": "dx>0 at observed time",
+        "counts": [
+          [
+            1325,
+            1953,
+            2219,
+            2258,
+            417
+          ],
+          [
+            2272,
+            3863,
+            1144,
+            618,
+            315
+          ]
+        ],
+        "mutual_information_nats": 0.0686381588178374,
+        "global_best_time": 4,
+        "global_mse": 0.989665253747922,
+        "two_bin_mse": 0.8481024398906875,
+        "two_bin_minus_global_mse": -0.14156281385723457,
+        "cue_sizes": [
+          8172,
+          8212
+        ]
+      },
+      {
+        "observed_time": 3,
+        "cue": "dx>0 at observed time",
+        "counts": [
+          [
+            1423,
+            2165,
+            2114,
+            2057,
+            399
+          ],
+          [
+            2174,
+            3651,
+            1249,
+            819,
+            333
+          ]
+        ],
+        "mutual_information_nats": 0.04038339606117044,
+        "global_best_time": 4,
+        "global_mse": 0.989665253747922,
+        "two_bin_mse": 0.989665253747922,
+        "two_bin_minus_global_mse": 0.0,
+        "cue_sizes": [
+          8158,
+          8226
+        ]
+      },
+      {
+        "observed_time": 4,
+        "cue": "dx>0 at observed time",
+        "counts": [
+          [
+            1440,
+            2234,
+            2070,
+            2013,
+            401
+          ],
+          [
+            2157,
+            3582,
+            1293,
+            863,
+            331
+          ]
+        ],
+        "mutual_information_nats": 0.03417059434989064,
+        "global_best_time": 4,
+        "global_mse": 0.989665253747922,
+        "two_bin_mse": 0.989665253747922,
+        "two_bin_minus_global_mse": 0.0,
+        "cue_sizes": [
+          8158,
+          8226
+        ]
+      },
+      {
+        "observed_time": 5,
+        "cue": "dx>0 at observed time",
+        "counts": [
+          [
+            1494,
+            2377,
+            1945,
+            1904,
+            396
+          ],
+          [
+            2103,
+            3439,
+            1418,
+            972,
+            336
+          ]
+        ],
+        "mutual_information_nats": 0.02113662950652491,
+        "global_best_time": 4,
+        "global_mse": 0.989665253747922,
+        "two_bin_mse": 0.989665253747922,
+        "two_bin_minus_global_mse": 0.0,
+        "cue_sizes": [
+          8116,
+          8268
+        ]
+      },
+      {
+        "observed_time": 6,
+        "cue": "dx>0 at observed time",
+        "counts": [
+          [
+            1655,
+            2599,
+            1856,
+            1670,
+            388
+          ],
+          [
+            1942,
+            3217,
+            1507,
+            1206,
+            344
+          ]
+        ],
+        "mutual_information_nats": 0.0061856813842638796,
+        "global_best_time": 4,
+        "global_mse": 0.989665253747922,
+        "two_bin_mse": 0.989665253747922,
+        "two_bin_minus_global_mse": 0.0,
+        "cue_sizes": [
+          8168,
+          8216
+        ]
+      },
+      {
+        "observed_time": 7,
+        "cue": "dx>0 at observed time",
+        "counts": [
+          [
+            1734,
+            2681,
+            1818,
+            1562,
+            378
+          ],
+          [
+            1863,
+            3135,
+            1545,
+            1314,
+            354
+          ]
+        ],
+        "mutual_information_nats": 0.002575668396765027,
+        "global_best_time": 4,
+        "global_mse": 0.989665253747922,
+        "two_bin_mse": 0.989665253747922,
+        "two_bin_minus_global_mse": 0.0,
+        "cue_sizes": [
+          8173,
+          8211
+        ]
+      }
+    ]
+  },
+  "interpretation": "The first observed time whose two-bin MSE improves on global is a candidate early cue; this does not establish a deployable policy because the calculation uses held-out targets."
+}

@@ -1,0 +1,14 @@
+intervention verification record
+commands:
+- python -B -m research.jepa_echo.learned.intervention.experiment run (exit 1; concurrent create caused FileExistsError after artifacts were written)
+- python -B -m research.jepa_echo.learned.intervention.experiment verify (exit 0)
+
+artefacts:
+plan.json	bytes=6771	sha256=efdca9926758f8ac7e8b4a2955ea2b2bdd4c196fca6e2f6c9b92f9e281ba70ae
+calibration.npz	bytes=8388155	sha256=b5d3375db9d6d2946658b42c760a81150568a72549e0e6edbb6f7391084a9f28
+models.npz	bytes=4418049	sha256=589ba6328a8e87ded98e104ab83ef246a081121da1bb29e87743c29c073825ab
+fit.json	bytes=20538	sha256=f173c37529c3570f8162b2d555e18cfded608cca238d6a1a10d912a9795ff016
+test.npz	bytes=4635297	sha256=511cd859a3e4f904df7d2b72884db19f47337ca370c37da74aa143a09fd34894
+choices.npz	bytes=256197	sha256=5d3ca7bb3829250eee95dccad1b26dab6c61a132bc4a89b0c98e2d946e0ae93f
+results.json	bytes=38686	sha256=900d93f7e0f82e399adedcefccb0fc586309325e70eb7aa3490dc3557e1ea4b0
+readback: first_line='intervention verification record'; bytes=974

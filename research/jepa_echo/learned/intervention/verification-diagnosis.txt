@@ -1,0 +1,10 @@
+intervention diagnosis verification record
+scope: research/jepa_echo/learned/intervention (new diagnostics only; frozen artefacts unchanged)
+command: python -B -m py_compile research/jepa_echo/learned/intervention/diagnose.py; exit_code=0
+command: python -B -m research.jepa_echo.learned.intervention.diagnose; exit_code=0
+diagnose_stdout: {"path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\diagnosis.json", "bytes": 31999, "sha256": "ac68954fe3480cfd934b9b90d0362c1501649318766c7aec99771ab7782dfef5", "original_mi": 0.00010187272531918642, "linked_mi": 0.0686381588178374}
+command: python -B -m research.jepa_echo.learned.intervention.experiment verify; exit_code=0
+verify_stdout_tail: checks {'original_active': False, 'existing_active': False, 'linked_active': True, 'linked_controls': False, 'assignment': True, 'linked_joint': False} interaction {'mean': 0.3632981760553817, 'lo': 0.3573963468341177, 'hi': 0.3692075860366667, 'by_fit': [0.4366381425927508, 0.43995343184323704, 0.43986530217184716, 0.2536267920108165, 0.24640721165825724]} | verify verified | 
+artefacts:
+{"path":"G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\diagnose.py","bytes":6929,"sha256":"1e8bb94ea0ae0309767d323e15d9709d7bbd5a2209e045d8fe0f75cc0f510945","first":"\"\"\"Read-only diagnosis for the frozen intervention study."}
+{"path":"G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\diagnosis.json","bytes":31999,"sha256":"ac68954fe3480cfd934b9b90d0362c1501649318766c7aec99771ab7782dfef5","first":"{"}

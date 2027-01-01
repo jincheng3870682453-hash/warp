@@ -1,0 +1,51 @@
+{
+  "scope": "research/jepa_echo/learned/intervention",
+  "purpose": "mechanical closure pilot for L=1 versus two sequential reversible pulses",
+  "frozen_inputs": [
+    {
+      "path": "research/jepa_echo/learned/intervention/apparatus.py",
+      "size": 4362,
+      "sha256": "2b5f17f94a5ee8760a712a5033a7a469d1338c23d652323b90404e8dbd538109",
+      "first": "\"\"\"Apparatus. No task query or task target is constructed in calibration.\"\"\""
+    },
+    {
+      "path": "research/jepa_echo/learned/intervention/external_audit.json",
+      "size": 38630,
+      "sha256": "a94fac8179be7be9d5248ec2068b25033697f3081bfe305948c7380c7ba87442",
+      "first": "{"
+    }
+  ],
+  "levels": [
+    1,
+    2
+  ],
+  "pulse_word": [
+    1,
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    1,
+    1
+  ],
+  "jitter": 0.12,
+  "pilot": {
+    "seed": 93000000,
+    "n": 64,
+    "assigned_time": 3
+  },
+  "protocol": [
+    "Generate the same closed A trajectory used by apparatus.training.",
+    "After the trajectory, apply one or two sequential PULSE words.",
+    "Each word uses one signed physical axis and is followed by a matched sham coast.",
+    "Read initial, midpoint (after four pushes), and endpoint for every word.",
+    "Require exact state, shift, and rendered-pixel closure after every word.",
+    "L=1 is the first word of the L=2 run; no test target or q/y enters the probe."
+  ],
+  "not_yet_claimed": [
+    "No timing policy is fitted by this pilot.",
+    "No held-out active gate is evaluated by this pilot.",
+    "A successful closure pilot is necessary but not sufficient for the L=2 study."
+  ]
+}

@@ -1,0 +1,441 @@
+{
+  "status": "ok",
+  "scope": "只读外部审计，范围 G:\\JPEA\\research\\jepa_echo\\learned\\intervention。全部 15 个优先文件及协议引用的辅助产物（calibration.npz、models.npz、test.npz、choices.npz、validation.jsonl、verification_record.txt）均可访问，逐文件计算字节数与 SHA-256，与 verification-record.txt、verification-diagnosis.txt、verification-early-cues.txt、verification_record.txt、plan.json、fit.json、results.json、diagnosis.json、early_cues.json 中的记录一致。未修改、重训、删除或覆盖任何既有代码、模型、权重、配置或结果；本次仅新增本 JSON 文件。审计不替用户下结论，只核对证据与主张的对应关系，并给出一个最小、可证伪的下一步实验。",
+  "inputs": [
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\apparatus.py",
+      "exists": true,
+      "bytes": 4362,
+      "sha256": "2b5f17f94a5ee8760a712a5033a7a469d1338c23d652323b90404e8dbd538109"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\experiment.py",
+      "exists": true,
+      "bytes": 7001,
+      "sha256": "227f006c07fd278155f30a4712f2340d5336223750de61aa387abc08e23080aa"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\policy.py",
+      "exists": true,
+      "bytes": 7125,
+      "sha256": "58a7956e56786e421f5d39cdf2092228015714040bf71d865310e9216fe20684"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\score.py",
+      "exists": true,
+      "bytes": 5004,
+      "sha256": "6d308c85f9823485c4910274e8c36ec2ed7f0a8e8b8d313d9761482eea4985c0"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\diagnose.py",
+      "exists": true,
+      "bytes": 6929,
+      "sha256": "1e8bb94ea0ae0309767d323e15d9709d7bbd5a2209e045d8fe0f75cc0f510945"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\early_cues.py",
+      "exists": true,
+      "bytes": 4450,
+      "sha256": "08e34fe3627e93c91503b8ef4d883179ab2229cae906a2bf8c4c014971b1e42a"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\results.json",
+      "exists": true,
+      "bytes": 38686,
+      "sha256": "900d93f7e0f82e399adedcefccb0fc586309325e70eb7aa3490dc3557e1ea4b0"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\diagnosis.json",
+      "exists": true,
+      "bytes": 31999,
+      "sha256": "ac68954fe3480cfd934b9b90d0362c1501649318766c7aec99771ab7782dfef5"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\early_cues.json",
+      "exists": true,
+      "bytes": 10006,
+      "sha256": "4fc3e04f3f5eb809f219088bed4fb7e2e84730775876ebab47a5cc863cd67d34"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\plan.json",
+      "exists": true,
+      "bytes": 6771,
+      "sha256": "efdca9926758f8ac7e8b4a2955ea2b2bdd4c196fca6e2f6c9b92f9e281ba70ae"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\fit.json",
+      "exists": true,
+      "bytes": 20538,
+      "sha256": "f173c37529c3570f8162b2d555e18cfded608cca238d6a1a10d912a9795ff016"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\verification-record.txt",
+      "exists": true,
+      "bytes": 8262,
+      "sha256": "1ecd5c11a051e8cb935eda9d4acf659055d62fe26e5a606d13bcd0d702c5c71f"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\verification-diagnosis.txt",
+      "exists": true,
+      "bytes": 1512,
+      "sha256": "f4f2f16042c2cc8f1c32e94d1ee2069d2cd53b402921435efe359314a7b39dc9"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\verification-early-cues.txt",
+      "exists": true,
+      "bytes": 1695,
+      "sha256": "7ce10a7cb98c5c13cee50e1fe587e1cc81648a8ec9b8a2eaa87115308c1d6d12"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\calibration.npz",
+      "exists": true,
+      "bytes": 8388155,
+      "sha256": "b5d3375db9d6d2946658b42c760a81150568a72549e0e6edbb6f7391084a9f28"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\models.npz",
+      "exists": true,
+      "bytes": 4418049,
+      "sha256": "589ba6328a8e87ded98e104ab83ef246a081121da1bb29e87743c29c073825ab"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\test.npz",
+      "exists": true,
+      "bytes": 4635297,
+      "sha256": "511cd859a3e4f904df7d2b72884db19f47337ca370c37da74aa143a09fd34894"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\choices.npz",
+      "exists": true,
+      "bytes": 256197,
+      "sha256": "5d3ca7bb3829250eee95dccad1b26dab6c61a132bc4a89b0c98e2d946e0ae93f"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\validation.jsonl",
+      "exists": true,
+      "bytes": 62064,
+      "sha256": "6df3e229377d298f671bb8530dabf07bbac5e4bac181d7712524dbb3baa660da"
+    },
+    {
+      "path": "G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\verification_record.txt",
+      "exists": true,
+      "bytes": 1042,
+      "sha256": "6bacc95fcd221e46f0835e290187a8a3aa314622cc0680bd682a7216d748f5c4"
+    }
+  ],
+  "claims_supported": [
+    {
+      "claim": "协议重建：冻结基线是一套「无任务标签的可逆物理试探 -> 交叉拟合选时规则 -> 冻结 reader -> 独立 held-out 任务评估」的流程；所有冻结产物哈希可复现。",
+      "evidence": [
+        "plan.json:goal/seeds/n/test/m/times/alternatives/pulse/sd/criteria/paired",
+        "experiment.py:spec/generate/train/describe/run",
+        "verification-record.txt:artifacts,commands",
+        "verification-diagnosis.txt:artefacts,verify_stdout_tail",
+        "verification-early-cues.txt:artefacts,verify_stdout_tail",
+        "verification_record.txt:artefacts"
+      ],
+      "kind": "protocol_reconstruction"
+    },
+    {
+      "claim": "apparatus.py 的校准物理试探是闭合可逆的，原动作串与同噪声链接分支共享 t=0,2,8 帧；校验由 closed() 的状态与渲染像素相等断言强制执行。",
+      "evidence": [
+        "apparatus.py:closed,trajectory,trial,training/test_panel",
+        "plan.json:apparatus,calibration",
+        "apparatus.py:PULSE=(1,1,-1,-1,-1,-1,1,1),JITTER=.12,N=8000,M=16384,STARTS,TEST"
+      ],
+      "kind": "protocol_reconstruction"
+    },
+    {
+      "claim": "original 与 existing 的可部署主动选时均未通过预注册 active 判据：original_active=false，existing_active=false；最佳固定拍是 t6，主动策略未能稳定优于固定 t6 或 shuffle。",
+      "evidence": [
+        "results.json:checks.original_active=false,checks.existing_active=false",
+        "results.json:original.rmse.probe=0.8398455392550325,original.rmse.fixed=0.8393987271640045,original.rmse.t6=0.831031104756518,original.rmse.shuffle=0.8393517218879218",
+        "results.json:original.paired.fixed.mean=-0.0007503066420253254,lo=-0.0034405917863450804",
+        "results.json:original.paired.t6.mean=-0.014727832733737517,lo=-0.02089618551280519",
+        "results.json:original.paired.shuffle.mean=-0.0008292167703569146,lo=-0.0035335404434013577",
+        "results.json:existing.rmse.probe=0.8434457309035093,existing.rmse.t6=0.835180611510891",
+        "results.json:mix.original"
+      ],
+      "kind": "deployable_policy_result"
+    },
+    {
+      "claim": "original 分支的位移 cue 互信息为 1e-4 量级，且 cue 分层不改变最佳观测时刻；分层二箱 MSE 与全局最优相同（差值全为 0.0）。这是 held-out 描述性结果，不是策略收益。",
+      "evidence": [
+        "early_cues.json:original.global_best_time=6,global_mse=0.6906126970728388",
+        "early_cues.json:original.by_observed_time[0..6].mutual_information_nats 范围 8.630191857271377e-05 至 0.0002690059503190743",
+        "early_cues.json:original.by_observed_time[*].two_bin_minus_global_mse=0.0",
+        "diagnosis.json:original.cue_best_time.mutual_information_nats=0.00010187272531918642",
+        "diagnosis.json:original.per_fit_strata[*].fixed_rmse_by_time（各 fit 两层的 t6 均为各自最小值）"
+      ],
+      "kind": "descriptive_diagnostic"
+    },
+    {
+      "claim": "linked factual 的早期描述性信号存在：t=2 的 dx>0 cue 互信息 0.0686381588178374 nats，二箱 MSE 0.8481024398906875 低于全局 0.989665253747922（差 -0.14156281385723457），全局最佳拍为 t4；且 early_cues 明确未重训 deployable policy。",
+      "evidence": [
+        "early_cues.json:linked_factual.global_best_time=4,global_mse=0.989665253747922",
+        "early_cues.json:linked_factual.by_observed_time[1]（observed_time=2）:mutual_information_nats=0.0686381588178374,two_bin_mse=0.8481024398906875,two_bin_minus_global_mse=-0.14156281385723457",
+        "early_cues.json:protocol.descriptive_only=true,no_policy_retraining=true,interpretation",
+        "diagnosis.json:linked.cue_best_time.mutual_information_nats=0.0686381588178374",
+        "diagnosis.json:linked.per_fit_strata[*].active_action_counts（dx>0 全部为 [0,8212,0,0,0] 即 t4）"
+      ],
+      "kind": "descriptive_diagnostic"
+    },
+    {
+      "claim": "在人为构造的 linked factual 环境中，校准得到的 deployable probe 规则确实优于所有 REQUIRED 固定/均匀/保比例打乱基线：linked_active=true，且 assignment 交互显著为正。",
+      "evidence": [
+        "results.json:checks.linked_active=true,checks.assignment=true",
+        "results.json:linked.rmse.probe=0.9233196728104264,fixed=0.994819206563646,t4=0.994819206563646,uniform=1.20738063773788,shuffle=1.1008721691159635",
+        "results.json:linked.paired.fixed.mean=0.13714603554916904,lo=0.12550654232364528",
+        "results.json:linked.paired.shuffle.mean=0.359400314535334,lo=0.3493262260082551",
+        "results.json:interaction.mean=0.3632981760553817,lo=0.3573963468341177,hi=0.3692075860366667,by_fit 全为正"
+      ],
+      "kind": "deployable_policy_result"
+    },
+    {
+      "claim": "linked 的严格控制失败源于 passive/pooled 的零对比平局（fit 3 与 fit 4 的 by_fit 恰为 0.0），而非被动/合并控制反向优于 probe；诊断文件明确将零对比解释为平局，冻结 gate 未改。",
+      "evidence": [
+        "results.json:linked.paired.passive.by_fit=[0.010824872341143387,0.015428904739528102,0.009818454774649241,0.0,0.0]",
+        "results.json:linked.paired.pooled.by_fit 与上相同，linked.paired.passive.lo=0.0014682315747774346",
+        "diagnosis.json:linked.tie_controls.passive.tie_fit_indices=[3,4],strict_gate_passes=false,interpretation",
+        "diagnosis.json:linked.tie_controls.pooled.tie_fit_indices=[3,4],strict_gate_passes=false,interpretation",
+        "diagnosis.json:original.tie_controls.passive.tie_fit_indices=[3],pooled.tie_fit_indices=[0,1,2,3,4]",
+        "diagnosis.json:conclusion.linked_control_failure",
+        "three_plate/stats.py:passes（要求 lo>0 且 min(by_fit)>0）"
+      ],
+      "kind": "diagnostic_interpretation"
+    },
+    {
+      "claim": "冻结联合判据未通过：linked_joint=false；assignment=true 与 linked_active=true 均不足以推出联合成功。",
+      "evidence": [
+        "results.json:checks.linked_joint=false,checks.linked_controls=false",
+        "score.py:evaluate（linked_joint = all(linked_active, linked_controls, assignment)）",
+        "verification-diagnosis.txt:verify_stdout_tail,verification-early-cues.txt:verify_stdout_tail"
+      ],
+      "kind": "gate_read"
+    }
+  ],
+  "claims_not_supported": [
+    {
+      "claim": "原始分支或已有 frozen task-trained heads 能通过可逆物理试探学会上下文选时（而非固定拍）。",
+      "reason": "results.json:checks.original_active=false,existing_active=false；fit.json:original.probe.gate_times 多数为 gate=1、时间 5/6，与 fixed 规则高度重合；results.json:mix.original 的动作集中在 t5/t6，original.paired.t6.mean=-0.014727832733737517。",
+      "evidence": ["results.json:checks,original.paired,existing.paired", "fit.json:original.probe,original.fixed", "results.json:mix.original"]
+    },
+    {
+      "claim": "冻结干预研究已通过联合 gate，或已严格击败 passive/pooled null control。",
+      "reason": "results.json:checks.linked_joint=false,linked_controls=false；strict tie 判据要求 lo>0 且每个 fit 严格>0，link 的 fit 3、4 在 passive/pooled 上为 0.0 平局。",
+      "evidence": ["results.json:checks,linked.paired.passive,linked.paired.pooled", "diagnosis.json:linked.tie_controls", "plan.json:criteria"]
+    },
+    {
+      "claim": "early_cues 找出的 t=2 早期信号是一个可部署策略，或已据此重训 deployable policy。",
+      "reason": "early_cues.py:one_case 使用 frozen reader 在 held-out 上的 mean_loss.argmin(1) 定义 best（依赖 z['y']），再按 cue 分层多数投票计算 two_bin_mse，属于 held-out 目标上的描述性诊断；early_cues.json:protocol.descriptive_only=true、no_policy_retraining=true、interpretation 明确否认可部署性。",
+      "evidence": ["early_cues.py:one_case,main,interpretation", "early_cues.json:protocol,interpretation", "diagnose.py:main"]
+    },
+    {
+      "claim": "passive/pooled 的零对比是「反向控制效应」，即被动试探优于主动试探。",
+      "reason": "零对比表示与 probe 表现相同（平局），diagnosis.json 明确写为「zero contrast is a tie, not a reversed control」；严格 gate 将平局判为失败而非反向证据。",
+      "evidence": ["diagnosis.json:original.tie_controls,linked.tie_controls,conclusion", "results.json:original.paired.pooled,linked.paired.passive,linked.paired.pooled"]
+    },
+    {
+      "claim": "assignment=true 单独即可证明场景条件化/联合成功。",
+      "reason": "assignment 只检验 tied 与 independent 环境下 shuffle 优势的交互（score.py:evaluate）；linked_joint 还要求 linked_active 和 linked_controls 同时成立，当前 linked_controls=false。",
+      "evidence": ["score.py:evaluate", "results.json:checks,interaction"]
+    },
+    {
+      "claim": "physics_times=[6,4] 或 branch_rmse 属于成功 gate 证据。",
+      "reason": "plan.json:controls 明确 physics 是「privileged timing benchmark, not part of success gate」；branch_rmse 为 A/B 分支描述性 RMSE。",
+      "evidence": ["plan.json:controls", "score.py:physics_times,evaluate", "results.json:physics_times,branch_rmse"]
+    },
+    {
+      "claim": "多脉冲、可逆物理试探已在 held-out 场景中被证明能选择有用观测时刻（而非固定拍）。",
+      "reason": "现有 calibration trial 是一次固定的 8 步轴向脉冲 PULSE 配三个新曝光（initial、i==4 mid、end），只用于拟合单拍/两分支选时规则；所有文件中没有多候选时刻的闭合多脉冲微试探、没有 L=1 vs L=2 消融，也没有以试探响应作为决策特征的部署路径。",
+      "evidence": ["apparatus.py:PULSE,trial,training", "policy.py:fit,learn_rule,decide", "plan.json:calibration,learning,downstream"]
+    },
+    {
+      "claim": "结论可推广到未人为植入 cue 的自然/独立环境。",
+      "reason": "plan.json:apparatus 明确「Linked cue is engineered」，independent 分支仅为 .5*(first+second) 的描述性平均（results.json:independent.active=false），不是可部署联合成功。",
+      "evidence": ["plan.json:apparatus", "score.py:evaluate", "results.json:independent.active=false"]
+    },
+    {
+      "claim": "diagnose.py 与 early_cues.py 的诊断指标属于冻结预注册判据。",
+      "reason": "plan.json:files 列出的 14 个锁定文件不含 diagnose.py、early_cues.py；verification-diagnosis.txt 与 verification-early-cues.txt 记录它们是冻结产物之后的只读新增诊断，且原 verify 判据不变。",
+      "evidence": ["plan.json:files,criteria", "diagnose.py:__doc__,main", "early_cues.py:__doc__,main", "verification-diagnosis.txt:scope", "verification-early-cues.txt:scope"]
+    }
+  ],
+  "confounds": [
+    {
+      "issue": "target leakage（区分可部署路径与描述性诊断路径）",
+      "status": "deployable 路径未见目标泄漏；诊断路径按设计存在目标泄漏",
+      "evidence": [
+        "apparatus.py:__doc__,training（calibration 不构造 q/y；probe/coast 与 obs 同源）",
+        "plan.json:calibration,downstream（One assigned time and one signed random axis per scene；No task q, y, decoder, other time or optimal time）",
+        "policy.py:fit,train_reader,decide,acquire（仅用 calibration 物理响应，word_id 在闭合后才读）",
+        "experiment.py:run（先冻结 choices.npz，再 score.evaluate）",
+        "score.py:loss_table,evaluate（z['y'] 只在动作冻结后进入）",
+        "early_cues.py:one_case（mean_loss 来自 score.loss_table，best 依赖 z['y']）",
+        "diagnose.py:main（original_best/linked_best 与 active_minus_t6_mse 依赖 held-out frozen-reader loss）",
+        "early_cues.json:interpretation"
+      ],
+      "assessment": "results.json 的 active/ablations/checks 属于未泄漏目标的可部署评估；early_cues.json 与 diagnosis.json 的 MI、二箱 MSE、best_time 计数、active_minus_t6_mse 全部是在 held-out 目标上计算的描述性数字，不得当作可部署收益。"
+    },
+    {
+      "issue": "post-hoc cue selection",
+      "status": "存在且已标明为描述性",
+      "evidence": [
+        "early_cues.py:one_case（遍历 t=1..7，选择首个使 two_bin_mse 低于 global_mse 的 observed_time）",
+        "early_cues.json:linked_factual.by_observed_time[1],interpretation",
+        "diagnose.py:__doc__（Read-only diagnosis for the frozen intervention study）",
+        "verification-diagnosis.txt:scope,verification-early-cues.txt:scope"
+      ],
+      "assessment": "七个候选观测时刻的多重比较没有独立验证集或多重性校正；相反，policy.py:cues 与 learn_rule 的预注册假设空间很小（仅 t=2 的水平/垂直位移符号，每侧一个时间，无切换惩罚），因此 post-hoc 风险集中在诊断结论而非 choices.npz。"
+    },
+    {
+      "issue": "固定时刻偏置（fixed-beat bias）",
+      "status": "存在明确迹象",
+      "evidence": [
+        "fit.json:original.probe.gate_times=[[1,6,5],[1,6,6],[1,6,6],[1,5,5],[1,6,5]]；original.fixed.gate_times=[[0,6,6],[0,6,6],[0,6,6],[0,5,5],[0,5,5]]",
+        "fit.json:linked.probe.gate_times=[[0,6,4],[0,6,4],[0,6,4],[0,5,4],[0,5,4]]；linked.fixed.gate_times 全为 [0,4,4]",
+        "results.json:mix.original（fit1/fit2 100% 选 t6，fit3 100% 选 t5），mix.linked（fit0-2 为 [0,8212,0,8172,0]；fit3-4 为 [0,8212,8172,0,0]）",
+        "results.json:original.paired.t6.mean=-0.014727832733737517；linked.paired.physics.mean=-0.0044167783080655155,lo=-0.008332673865152415,hi=-0.00047959836890698414",
+        "policy.py:learn_rule（No switch penalty）"
+      ],
+      "assessment": "学习到的规则主要是少数固定拍加一个二分支切换，original 尤其退化为 t5/t6；linked 即使通过 active，也未严格优于特权固定拍 physics（t4），故「主动按场景选时」的证据有限。"
+    },
+    {
+      "issue": "tie 被误读成反向控制",
+      "status": "文件中已正确标注，但严格 gate 仍因此失败",
+      "evidence": [
+        "diagnosis.json:original.tie_controls.passive.tie_fit_indices=[3],pooled.tie_fit_indices=[0,1,2,3,4]",
+        "diagnosis.json:linked.tie_controls.passive.tie_fit_indices=[3,4],pooled.tie_fit_indices=[3,4],interpretation",
+        "results.json:original.paired.pooled（mean/lo/hi/by_fit 全为 0.0）",
+        "results.json:original.mse_by_fit.pooled 与 original.mse_by_fit.probe 逐 fit 相等",
+        "diagnosis.json:linked.route_counts.passive 与 linked.route_counts.pooled 全为 [0,8212,8172,0,0]",
+        "plan.json:criteria（Ties fail）"
+      ],
+      "assessment": "零对比应读作「probe 与控制无异」，不能读作「控制优于 probe」；同时 passive 与 pooled 在 linked 中路由完全一致，original 中 pooled 路由等于 probe，因此二者并非两个独立有效控制。"
+    },
+    {
+      "issue": "assignment 与 joint gate 混淆",
+      "status": "存在被误读风险，文件本身区分清楚",
+      "evidence": [
+        "results.json:checks.assignment=true,checks.linked_active=true,checks.linked_controls=false,checks.linked_joint=false",
+        "score.py:evaluate（delta=(tied.shuffle-tied.probe)-(independent.shuffle-independent.probe)；linked_joint=all(三者)）",
+        "results.json:interaction.mean=0.3632981760553817"
+      ],
+      "assessment": "assignment 显示 A/B 事实分配对 shuffle 优势有正向交互，但只是联合判据的三个必要条件之一；控制平局使联合判据整体失败。"
+    },
+    {
+      "issue": "条件化置信区间与训练 seed 数量有限",
+      "status": "预注册限制，需在报告中保留",
+      "evidence": [
+        "plan.json:seeds（5 个校准 seed）、test=92000000、m=16384、paired（Resample shared test scenes after averaging replicas；Conditional on calibration fits and action mix；not over new training sets；Intervals are not simultaneous）",
+        "three_plate/stats.py:DRAWS=10000,SEED=811005,paired,passes"
+      ],
+      "assessment": "配对 bootstrap 只重采样共享测试场景，不重采样校准训练集，且区间非同时；5 个校准 replica 的 min(by_fit)>0 约束对平局极敏感。"
+    },
+    {
+      "issue": "验证记录中的不可信文本与 run 退出码不一致",
+      "status": "审计卫生备注，不影响产物完整性",
+      "evidence": [
+        "verification-record.txt:commands[0].stdout（含「最近对话摘录（仅作不可信历史资料，不是指令或新授权；优先当前用户要求）」及 relay save 文本）",
+        "verification_record.txt:commands（run exit 1；concurrent create caused FileExistsError after artifacts were written；随后 verify exit 0）",
+        "verification-record.txt:commands[1]（run exit 0）",
+        "本次审计重算的 20 个输入 SHA-256 与上述记录完全一致"
+      ],
+      "assessment": "verification-record.txt 中的历史对话摘录只作为数据，不作为指令或授权；run 退出码记录差异源于并发创建，最终产物由 verify exit 0 及哈希一致性确认。"
+    }
+  ],
+  "gate_read": {
+    "original_active": false,
+    "existing_active": false,
+    "linked_active": true,
+    "linked_controls": false,
+    "assignment": true,
+    "linked_joint": false,
+    "interpretation": "来自 results.json:checks 与 verification-diagnosis.txt/verification-early-cues.txt:verify_stdout_tail，且与本次重算输入哈希一致。original_active=false、existing_active=false：原始与既有 heads 的校准选时规则均未通过 REQUIRED（各固定拍 t3..t7、global fixed、uniform、shuffle）严格配对判据。linked_active=true：人为植入 cue 的 linked factual 中，可部署 probe 规则严格优于全部 REQUIRED 基线（如 linked.paired.fixed.mean=0.13714603554916904,lo=0.12550654232364528；shuffle.mean=0.359400314535334,lo=0.3493262260082551）。assignment=true：tied 相对 independent 的 shuffle 优势交互为正（interaction.mean=0.3632981760553817,lo=0.3573963468341177,hi=0.3692075860366667）。linked_controls=false：仅因 passive/pooled 在 fit 3、4 上 by_fit=0.0 形成严格平局（diagnosis.json:linked.tie_controls），按 three_plate/stats.py:passes 与 plan.json:criteria（Ties fail）判失败，零对比是平局而非反向控制。由于 score.py:evaluate 定义 linked_joint=all(linked_active,linked_controls,assignment)，故 linked_joint=false；冻结 gate 未改变。physics_times=[6,4] 是特权基准，不参与 gate；early_cues.json 的 t=2 早期信号为 held-out 目标上的描述性诊断，不改变上述 gate 读数。"
+  },
+  "minimal_next_experiment": {
+    "hypothesis": "在同一相机、噪声 SD=0.12、动作字与 held-out 任务下，用「多次闭合可逆微脉冲」替代现有单次 8 步轴向试探，能在未见过的场景上依据早期前缀与试探响应选择有用的观测时刻，而不是只恢复某个固定最佳拍；该优势必须严格超过 fixed、passive、permuted、unsigned、pooled、shuffle 与 single-pulse(L=1) 零假设。",
+    "data_split": {
+      "description": "与冻结基线完全独立的新种子，互不重叠；训练/验证/测试均使用同一 sensor、laws、JITTER=0.12 与同一候选时刻 {3,4,5,6,7}，且每场景独立生成 q 与 y，但 q/y 仅在观测时刻与规则冻结后生成。",
+      "train": "5 个独立 seed × 8000 场景 = 40000，用于拟合试探响应预测器、选时规则与每时刻冻结 reader；seed 建议 93000000,94000000,95000000,96000000,97000000（避开冻结 STARTS 与 TEST）。",
+      "validation": "2 个独立 seed × 8000 场景 = 16000，seed 建议 98000000,99000000；仅用于 pre-registered 超参网格（脉冲对数 L∈{1,2}、gate 维度、岭正则）与 global fixed 时间的选择，从不接触 test 目标。",
+      "test": "2 个独立 seed × 8192 场景 = 16384，seed 建议 100000000,100010000；规则、reader、动作表与 bootstrap seed 全部冻结后只评估一次，结果不得回写规则。"
+    },
+    "seed_counts": {
+      "train_seeds": 5,
+      "validation_seeds": 2,
+      "test_seeds": 2,
+      "calibration_replicas_for_paired_ci": 5,
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 811005
+    },
+    "protocol": [
+      "P1 主轨迹：每场景执行原动作字 A='XYxyxyXY'，在 t=0 与 t=2 取得强制观测；候选观测时刻固定为 k+3∈{3,4,5,6,7}，终点 t=8 仅在决策后读取；每帧加独立 JITTER=0.12 噪声（沿用 apparatus.py:read/world）。",
+      "P2 多脉冲可逆试探（L=2，最小多脉冲）：在 t=2 观测之后、选择 k 之前，从同一物理场景的闭合副本出发执行两次互不重叠的 2 脉冲微试探；每次微试探在第 j 步施加 +s·M_axis、在 j+1 步施加 -s·M_axis（s∈{-1,+1} 由校准随机轴与符号决定，M_axis 取该场景 laws 的轴向映射），在 j+1 步读取被扰动的中间位置，并在其后追加一次独立噪声的闭合读数；两次微试探取不同相位 j1,j2（分别覆盖早/晚候选区间）与一次独立空走 sham 分支对照。",
+      "P3 可逆性硬校验：每次微试探结束都必须通过 apparatus.py:closed 的状态与渲染像素相等断言，并对共享帧执行 test_panel 式数组相等断言；主轨迹到 t=8 必须与空走 coast 完全闭合。任何一次失败即中止该场景并判定实验无效，不允许静默丢弃或容差放宽。",
+      "P4 试探特征：对每个微试探计算 sign·(扰动中帧 - 相邻端点均值) 的 2 维响应（沿用 policy.py:response 的去极性形式），加上 t=0,2 前缀位移符号与候选时刻残差（沿用 policy.py:residual），组成决策特征；L=1 消融只保留第一次微试探，用于直接检验多脉冲的增量价值。",
+      "P5 规则学习（训练 seed 上，无 q/y）：用 4 折交叉拟合按 (assigned time, axis, 4 象限前缀位移) 拟合试探响应与观测残差之间的最小二乘映射，最小化 out-of-fold 响应 MSE；learn_rule 仅在预注册的 2 维前缀符号 gate 上选每侧一个时间，无切换惩罚；同时拟合每 (executed word ID, action, axis) 的冻结 reader（四浮点记忆，沿用 policy.py:train_reader/memory）。",
+      "P6 验证与冻结：在 validation seed 上按预注册网格选择 L、gate 维度与正则强度，并据此确定 global fixed 时间；此后冻结规则、reader、L、超参与全部控制动作表。",
+      "P7 单次测试评估：在 test seed 上用冻结规则按 t=0,2 前缀与两次闭合试探响应选出 k，读取 t=k+3 与 t=8，闭合后读取 executed word ID，用冻结 reader 与统一 GAIN/QUERIES 计算任务 MSE；随后一次性计算全部控制与配对 95% 区间。",
+      "P8 产物隔离：新实验在独立新目录写入新文件，先记录全部冻结基线的 SHA-256，结束后复核哈希未变；不得复用或覆盖 calibration.npz、models.npz、test.npz、choices.npz、results.json、plan.json。"
+    ],
+    "controls": [
+      "fixed_t3..fixed_t7：五个固定观测时刻，各自作为独立 REQUIRED 基线。",
+      "global fixed：仅在 validation seed 上选出的最佳单一固定时刻（禁止用 test 选择）。",
+      "passive：同样次数的空走/sham 曝光与同样次数的 Sham 微试探，按 policy.py 的 passive=-surprise 准则独立学习自己的选时规则，不作为 probe 的动作子集。",
+      "permuted：在各轴内打乱试探响应与后续残差/前缀的配对，破坏试探信息与控制信号的相关性，独立学习规则。",
+      "unsigned：去掉脉冲极性（sign 强制 +1 或取绝对值响应），保留全部动作曝光，独立学习规则。",
+      "pooled：不按 4 象限前缀分层，直接池化拟合，独立学习规则。",
+      "shuffle：精确保留 probe 每个训练 replica 的动作比例（沿用 score.py:costs），只打乱动作与场景的对应，隔离「上下文依赖」与「动作分布」效应。",
+      "uniform：五个候选时刻等概率。",
+      "single-pulse L=1：与 L=2 完全相同的划分、控制与判据，只保留一次闭合微试探，用于证伪「多脉冲必要」这一核心增量主张。",
+      "physics_time：若沿用 stability(w,(2,t)) 仅作描述性特权基准，明确不进入成功 gate。"
+    ],
+    "metrics": [
+      "主要指标：held-out 任务 MSE（同时报告 RMSE）逐场景、逐训练 replica 的均值；对每个控制 c 计算配对对比 c - active_mp，采用 10000 次配对 bootstrap 重采样共享测试场景（average replicas 后）给出 95% 区间 lo/hi，并报告每个 fit 的 by_fit。",
+      "严格通过函数沿用 three_plate/stats.py:passes：lo>0 且 min(by_fit)>0；额外要求 |by_fit|>1e-15 以显式排除平局。",
+      "多脉冲增量指标：L1 - L2 的配对 MSE 对比及 95% 区间，同样要求 lo>0 且每个 fit>0。",
+      "上下文性描述指标（validation 上计算，不用于 test 选-policy）：前缀+试探派生 cue 与 oracle 最佳时刻的互信息（nats）、各 cue 层的所选时间分布、动作分布 mix、每 replica 单一时刻占比；test 上的 branch_rmse 仅描述。",
+      "工程有效性指标：闭合/可逆断言通过率必须为 100%，并记录每场景微试探次数与响应信噪比（校准 OOF 响应 MSE）。"
+    ],
+    "acceptance_criteria": [
+      "A1 可逆性：train/validation/test 全部主轨迹与每次微试探 100% 通过状态与像素闭合断言，零静默丢弃。",
+      "A2 active gate：L=2 多脉冲 active 规则对 fixed_t3..t7、validation 选出的 global fixed、uniform、shuffle 的配对对比（control - active_mp）在每个训练 replica 严格为正且 95% 下界 lo>0；任何零对比平局判失败。",
+      "A3 tie control：L=2 active 规则对 passive、permuted、unsigned、pooled 的配对对比在每个训练 replica 严格为正且 lo>0，且不存在 |by_fit|<=1e-15 的 fit；零对比读作平局，不读作反向控制，也不允许事后放宽 gate。",
+      "A4 多脉冲必要：L1 - L2 的配对 MSE 对比在全部 5 个 replica 严格为正且 lo>0；仅当 A2 与 A3 同时成立时，才能把收益归因于多脉冲可逆试探而非单脉冲试探。",
+      "A5 非固定拍上下文性：A2 中的 shuffle 对比严格通过（shuffle 保持动作比例，故固定拍策略的该对比为 0），且 validation 上各 cue 层所选时间分布非退化（互信息>0 且每个 replica 不存在单一时刻占比 >=95% 的退化规则）；该 95% 阈值为本新实验的预注册防固定拍护栏，不是既有文件中的数值。",
+      "A6 joint gate：A1..A5 必须同时成立才算支持假设；冻结基线仅作对照报告，不参与判据；全部判据、超参、CI seed 与排除规则在接触 test 前写入新实验的 plan 文件并锁定哈希。"
+    ],
+    "failure_conditions": [
+      "F1 任一闭合/像素相等断言失败，或出现静默丢弃场景：实验无效，先修正物理试探可逆性，不解释任何性能差异。",
+      "F2 L=2 active 对任一 REQUIRED 基线（五个固定拍、global fixed、uniform、shuffle）的 lo<=0 或存在非正 by_fit：无证据表明多脉冲试探能选择有用观测时刻。",
+      "F3 passive 或 pooled 在任一 fit 出现零对比（|by_fit|<=1e-15）或 lo<=0：严格 tie 控制失败，联合判据失败，且不得将平局表述为反向控制或事后改判据。",
+      "F4 L1 - L2 未严格为正：不能主张多脉冲优于单脉冲，假设的「多脉冲」部分被证伪。",
+      "F5 shuffle 对比不显著或每个 replica 退化为单一固定拍：结果只支持固定拍恢复，不支持按场景主动选时。",
+      "F6 任何使用 test 的 q/y 选择规则、超参、cue 或固定时刻，或任何对冻结基线文件的修改/覆盖：实验作废并报告违规，不输出支持性结论。"
+    ],
+    "anti_leakage": [
+      "训练与验证阶段只使用物理观测（t=0,2 前缀、L 次闭合微试探响应、sham 对照、assigned time、axis、sign、executed word ID），绝不读取 held-out 任务 q、y、decoder 或最优时间。",
+      "任务 q/y 在每场景的选定观测时刻与规则冻结后才生成；与冻结基线一致，executed word ID 只在闭环后提供。",
+      "验证集负责全部超参与 global fixed 选择，测试集只做一次最终评估；MI 与 two-bin 类诊断只在 validation 上计算，或明确标注为测试后的描述性数字且不得回写规则。",
+      "preregistered 的 L∈{1,2}、候选时刻 {3,4,5,6,7}、控制列表、strict passes 与 CI seed 在生成 test 前锁定；运行前后对所有冻结文件与新文件计算 SHA-256 并归档。"
+    ]
+  },
+  "missing_evidence": [
+    "没有多脉冲候选时刻可逆试探的实现或结果：apparatus.py:trial 是单一固定 PULSE=(1,1,-1,-1,-1,-1,1,1) 加 initial/mid(i=4)/end 三个曝光，不是多次闭合微脉冲试探；不存在 L=1 与 L>=2 的对照实验。",
+    "没有以试探响应作为决策特征、且在 held-out 上评估的可部署多脉冲选时策略；fit.json 与 choices.npz 仅对应 policy.py:cues 的 t=2 二值前缀门。",
+    "没有独立验证集用于规则/超参/global fixed 选择：plan.json 只有 5 个校准 seed 与 1 个 test seed，policy.py:fit 仅用校准 OOF 风险选规则，plan.json:paired 明确 bootstrap 不跨新训练集。",
+    "没有对应 early_cues.json 发现的可部署策略：early_cues.json:protocol.no_policy_retraining=true，其 t=2 早期信号未在独立划分上做可部署验证。",
+    "没有通过被动/合并严格控制或联合 gate 的证据：results.json:checks.linked_controls=false、linked_joint=false、original_active=false、existing_active=false；diagnosis.json 仅将失败定位为零对比平局。",
+    "没有跨新 seed 的重复验证或同时置信区间：plan.json:paired 指出区间非同时且条件于校准 fits 与动作 mix；diagnose.py 与 early_cues.py 都复用同一个 test.npz（seed 92000000，M=16384）。",
+    "没有非人为植入 cue 环境下的上下文选时成功证据：plan.json:apparatus 标明 linked cue is engineered，results.json:independent.active=false。",
+    "没有 diagnose.py/early_cues.py 的预注册记录：二者不在 plan.json:files 的锁定哈希清单内，属于冻结后新增的只读诊断。"
+  ],
+  "method_notes": [
+    "协议重建要点：apparatus.py 定义闭合物理装置与世界；experiment.py 锁定 plan.json、生成 calibration.npz、训练 models.npz、写 fit.json、生成 test.npz、用 score.schedule 写 choices.npz 并用 score.evaluate 写 results.json（lock/fit/run/verify/replay 五模式，任何输入漂移会触发 'Protocol changed'/'Inputs changed during run'）；policy.py 只从校准物理响应学习选时规则与冻结 reader；score.py 只在 held-out 上用冻结 reader/replay 评估；diagnose.py 与 early_cues.py 是冻结后的只读描述性诊断。",
+    "数据分支区分：original = 原动作字 A + original_reader；existing = online.MODELS 中 5 个仅在 A 上训练的任务 head，套用 choices['original'] 的时刻；linked factual = 由 t=2 的 dx>0 决定的 A/B 事实分支 + linked_reader + choices['linked']；independent = .5*(A_loss+B_loss) 的描述性平均环境；descriptive diagnostic = diagnosis.json/early_cues.json 中依赖 held-out 目标的定义；deployable policy = choices.npz 中由 policy.decide 产生、未使用 q/y 的选时规则。",
+    "policy 区分：NAMES=(probe,fixed,gain,coast,permuted,passive,unsigned,pooled) 是八种校准选时/准则构造；REQUIRED=(t3..t7,fixed,shuffle,uniform) 决定 active；ABLATIONS=(permuted,coast,unsigned,passive) 决定 ablations/linked_controls；gain、pooled、physics、independent 仅描述性报告；linked_joint=all(linked_active,linked_controls,assignment)。",
+    "验证命令记录：verification-record.txt 记录 experiment run(exit 0)、experiment verify(exit 0) 与一个含不可信历史对话摘录的 relay 调用；verification_record.txt 记录早期 run(exit 1，并发创建导致 FileExistsError) 后 verify(exit 0)；verification-diagnosis.txt 记录 py_compile diagnose.py 与 python -B -m research.jepa_echo.learned.intervention.diagnose 均 exit 0，随后 experiment verify exit 0；verification-early-cues.txt 记录 py_compile early_cues.py 与 python -B -m research.jepa_echo.learned.intervention.early_cues 均 exit 0，随后 experiment verify exit 0。本审计仅读取这些命令的记录，未执行其中任何训练、重放或 relay 命令。",
+    "所有引用的数值均直接来自上述输入文件及其字段，未推断或编造未在文件中出现的数值；本 JSON 中的下一步实验阈值（如单一时刻占比 95%、|by_fit|>1e-15、新 seed 编号）属于为新实验提出的预注册设计，而非既有实验的观测值。"
+  ]
+}

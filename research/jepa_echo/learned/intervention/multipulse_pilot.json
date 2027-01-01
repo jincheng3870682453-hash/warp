@@ -1,0 +1,34 @@
+{
+  "plan": {
+    "path": "research/jepa_echo/learned/intervention/multipulse_plan.json",
+    "size": 1596,
+    "sha256": "029c6494decdb73ab84e2dc573e413cee1fab02a8b9bfa29bc2eb7daff062a79",
+    "first": "{"
+  },
+  "seed": 93000000,
+  "n": 64,
+  "levels": [
+    1,
+    2
+  ],
+  "trajectory_shape": [
+    64,
+    4,
+    2
+  ],
+  "probe_shape": [
+    2,
+    64,
+    3,
+    2
+  ],
+  "closed_each_word": [
+    true,
+    true
+  ],
+  "closed_all": true,
+  "finite": true,
+  "l1_response_rms": 1.0920705002478972,
+  "l2_response_rms": 1.2071397522723204,
+  "claim": "mechanical closure and finite multi-pulse readout only"
+}

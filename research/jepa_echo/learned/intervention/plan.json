@@ -1,0 +1,144 @@
+{
+  "files": [
+    {
+      "path": "research/jepa_echo/learned/intervention/apparatus.py",
+      "size": 4362,
+      "sha256": "2b5f17f94a5ee8760a712a5033a7a469d1338c23d652323b90404e8dbd538109",
+      "first": "\"\"\"Apparatus. No task query or task target is constructed in calibration.\"\"\""
+    },
+    {
+      "path": "research/jepa_echo/learned/intervention/policy.py",
+      "size": 7125,
+      "sha256": "58a7956e56786e421f5d39cdf2092228015714040bf71d865310e9216fe20684",
+      "first": "\"\"\"Predict a physical response, then learn when to look. No task model or simula"
+    },
+    {
+      "path": "research/jepa_echo/learned/intervention/score.py",
+      "size": 5004,
+      "sha256": "6d308c85f9823485c4910274e8c36ec2ed7f0a8e8b8d313d9761482eea4985c0",
+      "first": "\"\"\"Held-out task only. Reuse each reader unchanged for every timing policy.\"\"\""
+    },
+    {
+      "path": "research/jepa_echo/learned/three_plate/stats.py",
+      "size": 946,
+      "sha256": "1aab0637c93127448a23e55b74d845ad1f2231f2b87f721b9a2b89101142c74c",
+      "first": "\"\"\"Paired resampling. Each row is a fitted replica; columns are new scenes.\"\"\""
+    },
+    {
+      "path": "research/jepa_echo/learned/sensor.py",
+      "size": 2936,
+      "sha256": "e18156ee6f8435fb71ffe184a2d52b4212a0d82488a1d274cec78bae2acd9a5a",
+      "first": "\"\"\"Environment only. A training episode delivers four measured xy pairs and one "
+    },
+    {
+      "path": "research/jepa_echo/learned/online.py",
+      "size": 7893,
+      "sha256": "919e683f3d67026c2d527dc2a924ef9533264486103615fb87579be566fef87e",
+      "first": "\"\"\"Within-episode active sensing from the first intermediate observation."
+    },
+    {
+      "path": "research/jepa_echo/learned/intervention/experiment.py",
+      "size": 7001,
+      "sha256": "227f006c07fd278155f30a4712f2340d5336223750de61aa387abc08e23080aa",
+      "first": "\"\"\"Freeze protocol, fit on probes only, score separately, and verify or replay.\""
+    },
+    {
+      "path": "research/jepa_echo/learned/three_plate/plan.json",
+      "size": 5487,
+      "sha256": "b9f4f7f0508d5f03d759ec2658a4a0ab861a740756f8dd40ba4c0b8461c2c703",
+      "first": "{"
+    },
+    {
+      "path": "research/jepa_echo/learned/three_plate/REPORT.md",
+      "size": 9990,
+      "sha256": "f27547d9550014c1951d148248d9447a6e109bd53354501f4f8c00e02e498105",
+      "first": "# 三板互研：能校准读数，不等于能选对预测时机"
+    },
+    {
+      "path": "research/jepa_echo/learned/models.npz",
+      "size": 1316312,
+      "sha256": "91d480f7c34676746723d07d4bcb286f2d35a8c29afbcb6c8dc5e5d8fece1126",
+      "first": "504b03042d000000080000002100b218d575ffffffffffff"
+    },
+    {
+      "path": "research/jepa_echo/worlds.py",
+      "size": 5397,
+      "sha256": "f1ec0bc38841584e450b80d0579b4ec507e15164ad621b3b494e76a29ebaabce",
+      "first": "\"\"\"Closed action words on the original three-disc simulator; no model sees a law"
+    },
+    {
+      "path": "research/jepa_echo/mirror.py",
+      "size": 9490,
+      "sha256": "cb6fd74982f44f986a2969d3f6b7731f50b28b3d9d671b192affa31f10efb56f",
+      "first": "\"\"\"New paired test: rotations and reflections which collide on the 3:1 exposure."
+    },
+    {
+      "path": "research/jepa_echo/question.py",
+      "size": 6474,
+      "sha256": "e16d32c230c62576eae9faa8aec176dc6d46bee0f8e88b7eb51ce579d64782eb",
+      "first": "\"\"\"Know the intended diagonal before probing, or ask it after the state is writt"
+    },
+    {
+      "path": "research/jepa_echo/vector_world.py",
+      "size": 6265,
+      "sha256": "73c5e3c2fca0e742b663e9c40907043d3993f2e2b803376c12d8542b42b8c80f",
+      "first": "# -*- coding: utf-8 -*-"
+    }
+  ],
+  "goal": "Distinguish recovering useful global times from contextual sensing without task targets",
+  "seeds": [
+    87000000,
+    88000000,
+    89000000,
+    90000000,
+    91000000
+  ],
+  "n": 8000,
+  "test": 92000000,
+  "m": 16384,
+  "times": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "alternatives": [
+    "XYxyxyXY",
+    "XYxyyxYX"
+  ],
+  "pulse": [
+    1,
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    1,
+    1
+  ],
+  "sd": 0.12,
+  "apparatus": "Same camera and laws as original. Original A only. Linked A if dx<=0 else B; dx is the horizontal change at t=2. Same t=0..4 and t=8. Verify state and pixels. Linked cue is engineered. Independent: equal mix of A and B per held-out scene.",
+  "calibration": "Per fit and environment: one assigned time and one signed random axis per scene. Four task observations then 8 extra kicks and three new noisy exposures for a closed trial. No task q, y, decoder, other time or optimal time. Matched sham branch only for control. Same scenes across matched environments and sham; no pooling.",
+  "learning": "Sign-corrected trial midpoint minus average endpoints. Residuals vs interpolated coast at t=2 and the assigned time. Four-fold least squares per axis/time and early displacement quadrant. Minimize out-of-fold response MSE. Gate: choose one of horizontal or vertical sign and a time on each side. No switch penalty. Axis-balanced risks.",
+  "alternatives_policy": [
+    "probe",
+    "fixed",
+    "gain",
+    "coast",
+    "permuted",
+    "passive",
+    "unsigned",
+    "pooled"
+  ],
+  "controls": "fixed=lowest global probe risk; gain=max error reduction vs omitting selected reading; coast=sham; permuted=break within-axis pairing; passive=max unpredictable motion; unsigned=remove pulse sign; pooled=pool quadrant fits. shuffle=exact expectation preserving per-fit proportions; uniform=uniform arms. physics=known design stability from executed program, privileged timing benchmark, not part of success gate.",
+  "downstream": "Common frozen per-time probe reader per fit. Uses executed program ID after closing for all controls. Known linear combination and gain 7.625/4 map two responses to an unseen diagonal query, four floats of memory. Same held-out query and target across paths. Also cross-check timing with five frozen task-trained heads on A only, paired by index.",
+  "criteria": "Control minus probe MSE positive in all five fits and paired pointwise lower 95% >0. Active: beat each fixed time, global probe fixed, uniform and shuffle. Original and existing separately. Linked joint: active AND beat coast, permuted, unsigned, passive AND positive interaction of shuffle advantage vs independent assignment. Ties fail. Report gain, pooled, physics, A/B timing profiles and independent controls descriptively.",
+  "paired": "Resample shared test scenes after averaging replicas. Conditional on calibration fits and action mix; not over new training sets. Intervals are not simultaneous.",
+  "folds": 4,
+  "draws": 10000,
+  "bootstrap_seed": 811005,
+  "torch": "2.16.0+cpu",
+  "numpy": "2.5.5",
+  "threads": 1
+}

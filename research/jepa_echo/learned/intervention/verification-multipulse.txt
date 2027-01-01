@@ -1,0 +1,13 @@
+multipulse verification record
+scope: research/jepa_echo/learned/intervention (new protocol/pilot only; frozen single-pulse artefacts read-only)
+command: py_compile multipulse.py; exit_code=0
+stdout: py_compile ok
+command: multipulse verify; exit_code=0
+stdout: {"plan": {"path": "research/jepa_echo/learned/intervention/multipulse_plan.json", "size": 1596, "sha256": "029c6494decdb73ab84e2dc573e413cee1fab02a8b9bfa29bc2eb7daff062a79", "first": "{"}, "pilot": {"path": "research/jepa_echo/learned/intervention/multipulse_pilot.json", "size": 617, "sha256": "4cb5bc181e9a54a76be9806fe78d652fc5e41e7eeb046d98b22dd42c77d14ef0", "first": "{"}, "closed_all": true, "probe_shape": [2, 64, 3, 2]}
+command: audit hash recheck; exit_code=0
+stdout: audit_sha256 a94fac8179be7be9d5248ec2068b25033697f3081bfe305948c7380c7ba87442 input_bad []
+artefacts:
+{"sha256":"b2a501671d21d0cc345962534ef7f7e8236874a4e4ad1fe8639011212bd58f32","first":"\"\"\"Closed multi-pulse probe pilot for the intervention study.","path":"G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\multipulse.py","bytes":6574}
+{"sha256":"029c6494decdb73ab84e2dc573e413cee1fab02a8b9bfa29bc2eb7daff062a79","first":"{","path":"G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\multipulse_plan.json","bytes":1596}
+{"sha256":"4cb5bc181e9a54a76be9806fe78d652fc5e41e7eeb046d98b22dd42c77d14ef0","first":"{","path":"G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\multipulse_pilot.json","bytes":617}
+{"sha256":"a94fac8179be7be9d5248ec2068b25033697f3081bfe305948c7380c7ba87442","first":"{","path":"G:\\JPEA\\research\\jepa_echo\\learned\\intervention\\external_audit.json","bytes":38630}
